@@ -1,0 +1,4 @@
+test,category,cwe,label,pred,n_flows
+BenchmarkTest00011,pathtraver,22,True,True,1
+BenchmarkTest00036,xss,79,True,True,1
+BenchmarkTest00041,xss,79,True,True,1

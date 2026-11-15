@@ -1,0 +1,30 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1226,
+  "total_tokens": 1237,
+  "completion_tokens": 11,
+  "prompt_tokens_details": null
+ },
+ "latency_s": 0.336,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/backend/MBeanServerExecutorLocal.java",
+ "sample": 0,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/backend/MBeanServerExecutorLocal.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.backend;\n   19| import java.io.IOException;\n   20| import java.util.*;\n   22| import javax.management.*;\n   24| import org.jolokia.backend.executor.AbstractMBeanServerExecutor;\n   25| import org.jolokia.backend.executor.NotChangedException;\n   26| import org.jolokia.detector.ServerDetector;\n   27| import org.jolokia.handler.JsonRequestHandler;\n   28| import org.jolokia.request.JmxRequest;\n   44| public class MBeanServerExecutorLocal extends AbstractMBeanServerExecutor implements NotificationListener {\n   47|     private MBeanServers mbeanServers;\n   54|     public MBeanServerExecutorLocal(List<ServerDetector> pDetectors) {\n   55|         init(pDetectors);\n   56|     }\n   61|     public MBeanServerExecutorLocal() {\n   62|         this(Collections.<ServerDetector>emptyList());\n   63|     }\n   81|     private synchronized void init(List<ServerDetector> pDetectors) {\n   84|         mbeanServers = new MBeanServers(pDetectors,this);\n   87|         registerForMBeanNotifications();\n   88|     }\n  102|     public <R extends JmxRequest> Object handleRequest(JsonRequestHandler<R> pRequestHandler, R pJmxReq)\n  103|             throws MBeanException, ReflectionException, AttributeNotFoundException, InstanceNotFoundException, NotChangedException {\n  104|         AttributeNotFoundException attrException = null;\n  105|         InstanceNotFoundException objNotFoundException = null;\n  107|         for (MBeanServerConnection conn : getMBeanServers()) {\n  108|             try {\n  109|                 return pRequestHandler.handleRequest(conn, pJmxReq);\n  110|             } catch (InstanceNotFoundException exp) {\n  112|                 objNotFoundException = exp;\n  113|             } catch (AttributeNotFoundException exp) {\n  114|                 attrException = exp;\n  115|             } catch (IOException exp) {\n  116|                 throw new IllegalStateException(\"I/O Error while dispatching\",exp);\n  117|             }\n  118|         }\n  119|         if (attrException != null) {\n  120|             throw attrException;\n  121|         }\n  123|         throw objNotFoundException;\n  124|     }\n  129|     public void destroy() {\n  130|         unregisterFromMBeanNotifications();\n  131|         mbeanServers.destroy();\n  132|     }\n  139|     public String getServersInfo() {\n  140|         return mbeanServers.dump();\n  141|     }\n  146|     @Override\n  147|     protected Set<MBeanServerConnection> getMBeanServers() {\n  148|         return mbeanServers.getMBeanServers();\n  149|     }\n  154|     @Override\n  155|     protected MBeanServerConnection getJolokiaMBeanServer() {\n  156|         return mbeanServers.getJolokiaMBeanServer();\n  157|     }\n  158| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-15T16:25:45"
+}

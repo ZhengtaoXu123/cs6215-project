@@ -1,0 +1,18 @@
+{
+ "variant": "b0c",
+ "cs": "ci",
+ "category": "xss",
+ "extra_layers": [],
+ "pta_extra": "",
+ "n_cases": 2,
+ "cases": [
+  "BenchmarkTest00036",
+  "BenchmarkTest00041"
+ ],
+ "n_spec_files": 28,
+ "exit_code": 0,
+ "wall_seconds": 3.98,
+ "detected": 42,
+ "parsed_flows": 42,
+ "timed_out": false
+}

@@ -1,0 +1,286 @@
+[
+ {
+  "source": "<org.jolokia.discovery.DiscoveryIncomingMessage: void <init>(java.net.DatagramPacket)>@L28",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v5 = invokevirtual $1.getAddress()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.discovery.MulticastSocketListenerThread: org.jolokia.discovery.DiscoveryIncomingMessage receiveMessage()>@L119",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v24 = invokevirtual %v6.getAddress()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.discovery.MulticastSocketListenerThread: void send(org.jolokia.discovery.DiscoveryOutgoingMessage)>@L157",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v21 = invokevirtual %v6.getAddress()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet: void doOptions(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L257",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v9 = invokeinterface $1.getHeader(%c6)",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet: void doOptions(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L258",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v10 = invokeinterface $1.getHeader(%c8)",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet: void handle(org.jolokia.http.AgentServlet$ServletRequestHandler,javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L269",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v10 = invokeinterface $2.getRemoteHost()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.http.AgentServlet.sendResponse",
+   "org.jolokia.http.AgentServlet.sendStreamingResponse"
+  ]
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet: void handle(org.jolokia.http.AgentServlet$ServletRequestHandler,javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L270",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v11 = invokeinterface $2.getRemoteAddr()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.http.AgentServlet.sendResponse",
+   "org.jolokia.http.AgentServlet.sendStreamingResponse"
+  ]
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet: java.lang.String getOriginOrReferer(javax.servlet.http.HttpServletRequest)>@L306",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "$2 = invokeinterface $1.getHeader(%c3)",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet: java.lang.String getOriginOrReferer(javax.servlet.http.HttpServletRequest)>@L308",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "$2 = invokeinterface $1.getHeader(%c5)",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet: void updateAgentDetailsIfNeeded(javax.servlet.http.HttpServletRequest)>@L322",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v12 = invokeinterface $1.getRequestURL()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet: java.lang.String extractServletPath(javax.servlet.http.HttpServletRequest)>@L336",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v3 = invokeinterface $1.getRequestURI()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet: java.lang.String getBaseUrl(java.lang.String,java.lang.String)>@L344",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v7 = invokevirtual %v6.getHost()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet: void setCorsHeader(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L376",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v6 = invokeinterface $1.getHeader(%c4)",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet: java.lang.String getMimeType(javax.servlet.http.HttpServletRequest)>@L385",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v5 = invokeinterface $1.getParameter(%v4)",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.http.AgentServlet.getMimeType",
+   "org.jolokia.http.AgentServlet.sendResponse"
+  ]
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet: void sendResponse(javax.servlet.http.HttpServletResponse,javax.servlet.http.HttpServletRequest,org.json.simple.JSONAware)>@L472",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v7 = invokeinterface $2.getParameter(%v6)",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.http.AgentServlet.sendResponse",
+   "org.jolokia.http.AgentServlet.sendStreamingResponse"
+  ]
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet$3: org.json.simple.JSONAware handleRequest(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L418",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v5 = invokeinterface $1.getCharacterEncoding()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet$3: org.json.simple.JSONAware handleRequest(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L420",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v9 = invokeinterface $1.getRequestURI()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet$4: org.json.simple.JSONAware handleRequest(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L430",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v5 = invokeinterface $1.getRequestURI()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet$ServletConfigFacade: java.lang.String getParameter(java.lang.String)>@L568",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v3 = invokeinterface %v2.getInitParameter($1)",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet$ServletContextFacade: java.lang.String getParameter(java.lang.String)>@L587",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v3 = invokeinterface %v2.getInitParameter($1)",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.jvmagent.ParsedUri: void <init>(java.net.URI,java.lang.String[])>@L50",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v3 = invokevirtual $1.getPath()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.jvmagent.handler.JolokiaHttpHandler.doHandle"
+  ]
+ },
+ {
+  "source": "<org.jolokia.jvmagent.ParsedUri: void <init>(java.net.URI,java.lang.String[])>@L62",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v23 = invokevirtual $1.getQuery()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.jvmagent.handler.JolokiaHttpHandler.doHandle"
+  ]
+ },
+ {
+  "source": "<org.jolokia.jvmagent.handler.JolokiaHttpHandler: void doHandle(com.sun.net.httpserver.HttpExchange)>@L217",
+  "sink": "<org.jolokia.jvmagent.ParsedUri: java.lang.String toString()>@L156",
+  "source_stmt": "%v12 = invokevirtual $1.getRequestURI()",
+  "sink_stmt": "%v2 = invokevirtual %v1.toString()",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.jvmagent.handler.JolokiaHttpHandler.doHandle"
+  ]
+ },
+ {
+  "source": "<org.jolokia.jvmagent.handler.JolokiaHttpHandler: void doHandle(com.sun.net.httpserver.HttpExchange)>@L217",
+  "sink": "<org.jolokia.jvmagent.handler.JolokiaHttpHandler: org.json.simple.JSONAware executeGetRequest(org.jolokia.jvmagent.ParsedUri)>@L265",
+  "source_stmt": "%v12 = invokevirtual $1.getRequestURI()",
+  "sink_stmt": "%v4 = invokevirtual %v3.toString()",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.jvmagent.handler.JolokiaHttpHandler.doHandle"
+  ]
+ },
+ {
+  "source": "<org.jolokia.jvmagent.handler.JolokiaHttpHandler: void doHandle(com.sun.net.httpserver.HttpExchange)>@L225",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v24 = invokevirtual $1.getRequestMethod()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.jvmagent.handler.JolokiaHttpHandler.doHandle"
+  ]
+ },
+ {
+  "source": "<org.jolokia.jvmagent.handler.JolokiaHttpHandler: java.lang.String extractOriginOrReferer(com.sun.net.httpserver.HttpExchange)>@L252",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "$3 = invokevirtual %v4.getFirst(%c5)",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.jvmagent.handler.JolokiaHttpHandler.doHandle"
+  ]
+ },
+ {
+  "source": "<org.jolokia.jvmagent.handler.JolokiaHttpHandler: java.lang.String extractOriginOrReferer(com.sun.net.httpserver.HttpExchange)>@L254",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "$3 = invokevirtual %v4.getFirst(%c7)",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.jvmagent.handler.JolokiaHttpHandler.doHandle"
+  ]
+ },
+ {
+  "source": "<org.jolokia.jvmagent.handler.JolokiaHttpHandler: org.json.simple.JSONAware executePostRequest(com.sun.net.httpserver.HttpExchange,org.jolokia.jvmagent.ParsedUri)>@L271",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v9 = invokevirtual %v7.getFirst(%c8)",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.jvmagent.handler.JolokiaHttpHandler.doHandle"
+  ]
+ },
+ {
+  "source": "<org.jolokia.util.NetworkUtil: java.lang.String sanitizeLocalUrl(java.lang.String)>@L190",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v6 = invokevirtual %v5.getHost()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.util.NetworkUtil: java.lang.String sanitizeLocalUrl(java.lang.String)>@L193",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v12 = invokevirtual %v5.getFile()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>@L91",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "$2 = invokevirtual $4.readLine()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>@L94",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "$2 = invokevirtual $4.readLine()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ }
+]

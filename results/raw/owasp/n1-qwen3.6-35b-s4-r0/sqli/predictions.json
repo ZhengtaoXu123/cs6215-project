@@ -1,0 +1,66 @@
+{
+ "BenchmarkTest00592": {
+  "analysis": "Untrusted input is retrieved from request parameter names/values (line 28-35). The variable 'param' is set to the parameter name if its value equals 'BenchmarkTest00592'. This name is then processed through string manipulations and Base64 encoding/decoding, resulting in 'f36502'. 'f36502' is passed to 'thing.doSomething()', which returns 'bar'. Finally, 'bar' is concatenated directly into the SQL string 'sql' on line 65. Although 'statement.setString(1, ...)' is used for the first parameter, the second part of the WHERE clause uses string concatenation with 'bar', making it vulnerable to SQL injection.",
+  "cached": false,
+  "completion_tokens": 198,
+  "confidence": 0.9,
+  "context_files": [
+   "testcode/BenchmarkTest00592.java",
+   "helpers/DatabaseHelper.java (excerpt)",
+   "helpers/ThingFactory.java",
+   "resources/thing.properties",
+   "helpers/ThingInterface.java",
+   "helpers/Thing1.java",
+   "helpers/Thing2.java"
+  ],
+  "latency_s": 2.739,
+  "pred": true,
+  "prompt_tokens": 3621,
+  "sink_line": 65,
+  "source_line": 28
+ },
+ "BenchmarkTest00770": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest00770' at line 26. It is added to a list at line 35, and the first element ('safe') is removed at line 38, leaving the user input as the first element of the list at line 40. This value is directly concatenated into the SQL string at line 43 without sanitization. The SQL string is then executed via Statement.addBatch at line 48, creating a direct SQL injection path.",
+  "cached": false,
+  "completion_tokens": 156,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00770.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 2.229,
+  "pred": true,
+  "prompt_tokens": 2651,
+  "sink_line": 48,
+  "source_line": 26
+ },
+ "BenchmarkTest01085": {
+  "analysis": "Untrusted input is read from the HTTP header 'BenchmarkTest01085' at line 28. This value is passed to Test.doSomething, where it is added to a list and retrieved at index 1 (line 67), effectively bypassing the initial 'safe' constant and retaining the raw user input. The resulting string 'bar' is concatenated directly into the SQL query string at line 36. This dynamic SQL string is executed via JDBCtemplate.execute at line 38, which does not use parameterized queries, allowing SQL injection.",
+  "cached": false,
+  "completion_tokens": 163,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01085.java"
+  ],
+  "latency_s": 2.333,
+  "pred": true,
+  "prompt_tokens": 1332,
+  "sink_line": 38,
+  "source_line": 28
+ },
+ "BenchmarkTest02653": {
+  "analysis": "Untrusted input is extracted from the query string at line 26 and processed through URLDecoder at line 49. The variable 'param' is passed to 'doSomething', which returns it unchanged because the condition at line 73 evaluates to true (constant arithmetic). The resulting 'bar' variable is concatenated directly into the SQL string at line 53. This SQL string is executed via Statement.executeQuery at line 58, which is a vulnerable sink for SQL injection.",
+  "cached": false,
+  "completion_tokens": 145,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02653.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 2.061,
+  "pred": true,
+  "prompt_tokens": 2918,
+  "sink_line": 58,
+  "source_line": 26
+ }
+}

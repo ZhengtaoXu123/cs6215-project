@@ -1,0 +1,641 @@
+{
+ "BenchmarkTest00159": {
+  "analysis": "Untrusted input is retrieved from the HTTP header 'BenchmarkTest00159' at line 28. The value is URL-decoded at line 31 and passed to ThingFactory.createThing(). Based on thing.properties, Thing2 is instantiated, which returns the input string unchanged at line 35. This unsanitized string 'bar' is concatenated into the command argument 'echo ' + bar at line 47. The ProcessBuilder at line 49 executes this command, allowing shell injection via the header value.",
+  "cached": false,
+  "completion_tokens": 157,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00159.java",
+   "helpers/ThingFactory.java",
+   "resources/thing.properties",
+   "helpers/ThingInterface.java",
+   "helpers/Utils.java (excerpt)",
+   "helpers/Thing1.java",
+   "helpers/Thing2.java"
+  ],
+  "latency_s": 4.01,
+  "pred": true,
+  "prompt_tokens": 2168,
+  "sink_line": 49,
+  "source_line": 28
+ },
+ "BenchmarkTest00173": {
+  "analysis": "Untrusted input is retrieved from the HTTP header 'BenchmarkTest00173' at line 28. This value is URL-decoded at line 31 and stored in the variable 'param'. The variable 'param' is placed into a HashMap at line 36 and immediately retrieved back into 'bar' at line 38, preserving the attacker-controlled value. The variable 'bar' is then passed as an argument to Runtime.exec at line 48 via the argsEnv array. Since the command string is fixed but arguments are passed directly from user input without sanitization, the attacker can inject OS commands via the header value.",
+  "cached": false,
+  "completion_tokens": 179,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00173.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 4.379,
+  "pred": true,
+  "prompt_tokens": 1880,
+  "sink_line": 48,
+  "source_line": 28
+ },
+ "BenchmarkTest00303": {
+  "analysis": "Untrusted input is retrieved from the HTTP header 'BenchmarkTest00303' at line 27-30. The value is URL-decoded and then passed through a Base64 encode/decode cycle (lines 38-41), which preserves the original content without sanitization. This value ('bar') is concatenated directly into the command string argument for 'sh -c' on non-Windows systems (line 59) or passed as an argument to 'cmd.exe' on Windows (line 54). The resulting command array is executed via Runtime.exec(args) at line 65, allowing arbitrary command injection.",
+  "cached": false,
+  "completion_tokens": 180,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00303.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 4.317,
+  "pred": true,
+  "prompt_tokens": 2028,
+  "sink_line": 65,
+  "source_line": 30
+ },
+ "BenchmarkTest00308": {
+  "analysis": "Untrusted input is retrieved from the HTTP header 'BenchmarkTest00308' at line 30 and stored in 'param'. The variable 'bar' is assigned the value of 'param' because the condition at line 38 is always false (7*42 - 86 = 208, which is not > 200). The command string 'cmd' is constructed by Utils.getOSCommandString, which appends a space to the command name. At line 51, 'r.exec(cmd + bar)' concatenates the command string with the unsanitized user input 'bar'. Since 'bar' contains raw user input without sanitization, it is directly passed to the OS command execution sink.",
+  "cached": false,
+  "completion_tokens": 200,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00308.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 4.854,
+  "pred": true,
+  "prompt_tokens": 1844,
+  "sink_line": 51,
+  "source_line": 30
+ },
+ "BenchmarkTest00409": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest00409' at line 26. The variable 'bar' is assigned this input value in the switch cases for 'A' and 'D' (lines 35, 42). On non-Windows systems, 'bar' is concatenated directly into the command string passed to 'sh -c' at line 64. This concatenated string is then passed as an argument to Runtime.exec at line 72, allowing shell injection.",
+  "cached": false,
+  "completion_tokens": 152,
+  "confidence": 1,
+  "context_files": [
+   "testcode/BenchmarkTest00409.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 2.939,
+  "pred": true,
+  "prompt_tokens": 2086,
+  "sink_line": 72,
+  "source_line": 26
+ },
+ "BenchmarkTest00480": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest00480' at line 30. The variable 'bar' is assigned the value of 'param' because the condition at line 37 evaluates to false (constant expression). The value of 'bar' is concatenated into a shell command string at line 49. This command string is passed to ProcessBuilder at line 53, which executes it via the OS shell. No sanitization or encoding is applied to 'bar' before execution.",
+  "cached": false,
+  "completion_tokens": 154,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00480.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 3.215,
+  "pred": true,
+  "prompt_tokens": 1788,
+  "sink_line": 53,
+  "source_line": 30
+ },
+ "BenchmarkTest00495": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest00495' at line 30. It is added to a list at line 37, but the first element (the constant 'safe') is removed at line 40, leaving the user input as the first element. This input is assigned to 'bar' at line 42. 'bar' is then passed as an environment variable argument to Runtime.exec at line 54. Since environment variable values are processed by the shell in many contexts or can be exploited via injection if the command interprets them, and no sanitization occurs, the input reaches the OS command execution sink.",
+  "cached": false,
+  "completion_tokens": 184,
+  "confidence": 0.9,
+  "context_files": [
+   "testcode/BenchmarkTest00495.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 3.469,
+  "pred": true,
+  "prompt_tokens": 1881,
+  "sink_line": 54,
+  "source_line": 30
+ },
+ "BenchmarkTest00657": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest00657' at line 28. Although the input is stored in a HashMap at line 34, it is immediately overwritten at line 37 by a constant string 'a_Value' retrieved from the same map. Consequently, the variable 'bar' holds the constant value 'safe!' and never contains the untrusted input. The command executed at line 48 is therefore constructed from a constant command prefix and the constant string 'safe!', preventing any attacker control over the OS command.",
+  "cached": false,
+  "completion_tokens": 162,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00657.java",
+   "helpers/SeparateClassRequest.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 2.965,
+  "pred": false,
+  "prompt_tokens": 2095,
+  "sink_line": 48,
+  "source_line": 28
+ },
+ "BenchmarkTest00740": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest00740' at line 26. This input is stored in a HashMap at line 34 and immediately retrieved into variable 'bar' at line 36, preserving the attacker-controlled value. The variable 'bar' is passed as an environment variable argument to Runtime.exec at line 47. Since environment variables are part of the process execution context and can be exploited by shell commands (e.g., via LD_PRELOAD or similar mechanisms depending on the OS and command), the untrusted input reaches the OS command execution sink without sanitization.",
+  "cached": false,
+  "completion_tokens": 173,
+  "confidence": 0.9,
+  "context_files": [
+   "testcode/BenchmarkTest00740.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 3.552,
+  "pred": true,
+  "prompt_tokens": 1873,
+  "sink_line": 47,
+  "source_line": 26
+ },
+ "BenchmarkTest00741": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest00741' at line 26. The input is added to a list at line 35, and the first element (a constant 'safe') is removed at line 38. Consequently, the variable 'bar' at line 40 is assigned the value of the untrusted input. This untrusted 'bar' is concatenated with the OS command string at line 53 and passed directly to Runtime.exec, allowing command injection.",
+  "cached": false,
+  "completion_tokens": 153,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00741.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 3.252,
+  "pred": true,
+  "prompt_tokens": 1867,
+  "sink_line": 53,
+  "source_line": 26
+ },
+ "BenchmarkTest00814": {
+  "analysis": "Untrusted input is extracted from the query string at line 26 and decoded at line 49 into the variable 'param'. At line 55, a ternary operator determines the value of 'bar': since (7 * 18) + 106 equals 238, which is greater than 200, the condition is always true. Consequently, 'bar' is assigned the constant string 'This_should_always_happen', and the user-controlled 'param' is discarded. The constant string is then passed to the ProcessBuilder at line 67, meaning no untrusted data reaches the OS command execution sink.",
+  "cached": false,
+  "completion_tokens": 181,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00814.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 3.066,
+  "pred": false,
+  "prompt_tokens": 2020,
+  "sink_line": 71,
+  "source_line": 26
+ },
+ "BenchmarkTest00827": {
+  "analysis": "Untrusted input is extracted from the query string at line 26 and decoded at line 49 into the variable 'param'. This 'param' is added to a list at line 55, and the first element ('safe') is removed at line 58, leaving 'param' at index 1. The value at index 1 is assigned to 'bar' at line 60. 'bar' is then passed as an argument to Runtime.exec at line 69 via the argsEnv array. Since 'bar' contains the raw user input without sanitization, it is directly executed by the OS command.",
+  "cached": false,
+  "completion_tokens": 176,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00827.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 3.75,
+  "pred": true,
+  "prompt_tokens": 2099,
+  "sink_line": 69,
+  "source_line": 26
+ },
+ "BenchmarkTest00895": {
+  "analysis": "The untrusted input is retrieved via SeparateClassRequest.getTheValue() at line 28. However, the implementation of getTheValue() in the helper class (line 20 of SeparateClassRequest.java) always returns the hardcoded string 'bar', completely ignoring the request parameter. Consequently, the variable 'param' is always 'bar'. The variable 'bar' in the servlet is set to 'bar' (or remains empty if param is null, but here it is 'bar'). The command executed is 'echo bar' (or 'echo '). Since the attacker's input is never used and is replaced by a constant, no injection is possible.",
+  "cached": false,
+  "completion_tokens": 180,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00895.java",
+   "helpers/SeparateClassRequest.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 3.413,
+  "pred": false,
+  "prompt_tokens": 2006,
+  "sink_line": 54,
+  "source_line": 28
+ },
+ "BenchmarkTest00897": {
+  "analysis": "The variable 'param' is retrieved via SeparateClassRequest.getTheValue(\"BenchmarkTest00897\"), which is hardcoded to return the constant string \"bar\" in the helper class. Consequently, 'param' never holds untrusted input. Although 'param' is assigned to 'bar' in certain switch cases, 'bar' is then concatenated into the command string passed to ProcessBuilder. Since the source value is a constant, no untrusted data reaches the OS command execution sink.",
+  "cached": false,
+  "completion_tokens": 145,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00897.java",
+   "helpers/SeparateClassRequest.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 2.751,
+  "pred": false,
+  "prompt_tokens": 2087,
+  "sink_line": 62,
+  "source_line": null
+ },
+ "BenchmarkTest00969": {
+  "analysis": "Untrusted input originates from the HTTP cookie 'BenchmarkTest00969' (line 43). This value is passed to Test.doSomething, which performs Base64 encoding and decoding but ultimately returns the original cookie value (line 100-102). The returned value 'bar' is concatenated into a command string 'echo ' + bar (line 61). This string is added to the argument list for ProcessBuilder (line 63), which executes the OS command (line 66). Since the cookie value is attacker-controlled and not sanitized, it allows OS command injection.",
+  "cached": false,
+  "completion_tokens": 171,
+  "confidence": 1,
+  "context_files": [
+   "testcode/BenchmarkTest00969.java",
+   "helpers/ThingFactory.java",
+   "resources/thing.properties",
+   "helpers/ThingInterface.java",
+   "helpers/Utils.java (excerpt)",
+   "helpers/Thing1.java",
+   "helpers/Thing2.java"
+  ],
+  "latency_s": 3.122,
+  "pred": true,
+  "prompt_tokens": 2911,
+  "sink_line": 63,
+  "source_line": 43
+ },
+ "BenchmarkTest01064": {
+  "analysis": "Untrusted input is retrieved from the HTTP header 'BenchmarkTest01064' at line 28. This value is URL-decoded at line 31 and passed to Test.doSomething. Inside doSomething, the input is stored in a HashMap and immediately retrieved by key at line 64, effectively passing the raw user input through without modification or sanitization. The resulting string 'bar' is concatenated with the OS command string 'cmd' at line 44. This concatenated string is passed directly to Runtime.exec, allowing the attacker-controlled input to influence the executed command.",
+  "cached": false,
+  "completion_tokens": 167,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01064.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 3.176,
+  "pred": true,
+  "prompt_tokens": 1988,
+  "sink_line": 44,
+  "source_line": 28
+ },
+ "BenchmarkTest01068": {
+  "analysis": "Untrusted input is read from the HTTP header 'BenchmarkTest01068' at line 28. This value is passed to Test.doSomething, where the ternary operator at line 65 evaluates to 'This_should_always_happen' because (7 * 18) + 106 > 200 is true. Consequently, the variable 'bar' is assigned the constant string 'This_should_always_happen' and never contains the user input. The command executed at line 46 is constructed from a constant prefix and this constant string, meaning no attacker-controlled data reaches the Runtime.exec sink.",
+  "cached": false,
+  "completion_tokens": 178,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01068.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 3.537,
+  "pred": false,
+  "prompt_tokens": 1948,
+  "sink_line": 46,
+  "source_line": 28
+ },
+ "BenchmarkTest01194": {
+  "analysis": "Untrusted input is retrieved from the HTTP header 'BenchmarkTest01194' at line 30 and URL-decoded at line 33. This value is passed to Test.doSomething, which assigns it to 'bar' when the switch target is 'A' or 'D' (lines 68, 75). The variable 'bar' is concatenated directly into the command string 'cmd + bar' at line 47. Since 'bar' contains unsanitized user input, an attacker can inject OS commands via the header value.",
+  "cached": false,
+  "completion_tokens": 163,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01194.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 2.987,
+  "pred": true,
+  "prompt_tokens": 2089,
+  "sink_line": 47,
+  "source_line": 30
+ },
+ "BenchmarkTest01269": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest01269' at line 26. This input is passed to Test.doSomething, which assigns it directly to the variable 'bar' because the conditional branch at line 65 is statically false (7*42-86 = 208, which is not > 200). The variable 'bar' is then concatenated into the command string 'echo ' + bar at line 41. This string is passed as an argument to ProcessBuilder at line 45, allowing the attacker's input to be executed by the shell.",
+  "cached": false,
+  "completion_tokens": 176,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01269.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 3.412,
+  "pred": true,
+  "prompt_tokens": 1850,
+  "sink_line": 45,
+  "source_line": 26
+ },
+ "BenchmarkTest01285": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest01285' at line 26. In the helper method doSomething, the input is added to a list at index 1, and index 0 is removed, causing the variable 'bar' to hold the original untrusted input value. This 'bar' value is concatenated with a command string derived from Utils.getOSCommandString at line 40. The resulting string is passed directly to Runtime.exec, allowing an attacker to inject OS commands.",
+  "cached": false,
+  "completion_tokens": 154,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01285.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 2.999,
+  "pred": true,
+  "prompt_tokens": 1919,
+  "sink_line": 40,
+  "source_line": 26
+ },
+ "BenchmarkTest01286": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest01286' at line 26. In the helper method doSomething, the input is added to a list and then the first element ('safe') is removed, leaving the untrusted input as the first element of the list (line 76). This untrusted value is assigned to 'bar'. On Windows, 'bar' is passed as a separate argument to Runtime.exec (line 41). On Unix, 'bar' is concatenated directly into the command string passed to Runtime.exec (line 46). Since the input is not sanitized or encoded before reaching the command execution, it is exploitable.",
+  "cached": false,
+  "completion_tokens": 187,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01286.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 4.232,
+  "pred": true,
+  "prompt_tokens": 2096,
+  "sink_line": 52,
+  "source_line": 26
+ },
+ "BenchmarkTest01529": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest01529' at line 28. In the inner class Test.doSomething, the variable 'bar' is assigned the value of 'param' because the condition (7 * 18) + 106 > 200 evaluates to false (232 > 200 is true, wait: 7*18=126, 126+106=232, 232>200 is true, so it returns 'This_should_always_happen'). Let's re-evaluate: 7 * 18 = 126. 126 + 106 = 232. 232 > 200 is true. Therefore, the ternary operator returns the first branch: 'This_should_always_happen'. The variable 'bar' is thus a constant string, not the user input. Consequently, 'bar' does not contain untrusted input. The command executed uses this constant 'bar', so no injection is possible.",
+  "cached": false,
+  "completion_tokens": 281,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01529.java",
+   "helpers/SeparateClassRequest.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 4.133,
+  "pred": false,
+  "prompt_tokens": 2276,
+  "sink_line": 54,
+  "source_line": 28
+ },
+ "BenchmarkTest01532": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest01532' at line 28. This input is passed to Test.doSomething, which assigns it to 'bar' because the condition at line 62 is always false (294 - 86 is not > 200). The variable 'bar' is concatenated directly into the command string at line 44: r.exec(cmd + bar, ...). Since 'bar' contains unsanitized user input, an attacker can inject OS commands via this parameter.",
+  "cached": false,
+  "completion_tokens": 161,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01532.java",
+   "helpers/SeparateClassRequest.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 3.075,
+  "pred": true,
+  "prompt_tokens": 2140,
+  "sink_line": 44,
+  "source_line": 28
+ },
+ "BenchmarkTest01533": {
+  "analysis": "Untrusted input is retrieved from the HTTP request parameter 'BenchmarkTest01533' at line 28. This input is passed to Test.doSomething, which performs a Base64 encode-then-decode operation, effectively returning the original input string unchanged (line 31). The resulting string 'bar' is placed into the argsEnv array at line 36. This array is passed as the second argument to Runtime.exec at line 39. Since Runtime.exec treats the second argument as an array of environment variables (key=value pairs) rather than command arguments, the attacker-controlled value is not interpreted as part of the command string or its arguments, preventing command injection.",
+  "cached": false,
+  "completion_tokens": 187,
+  "confidence": 0.9,
+  "context_files": [
+   "testcode/BenchmarkTest01533.java",
+   "helpers/SeparateClassRequest.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 4.56,
+  "pred": false,
+  "prompt_tokens": 2129,
+  "sink_line": 39,
+  "source_line": 28
+ },
+ "BenchmarkTest01692": {
+  "analysis": "Untrusted input is extracted from the query string at line 26 and decoded at line 49. This value is passed to Test.doSomething, which performs string manipulations but ultimately returns a value derived from the input (specifically, the input string with ' SafeStuff' appended and 'Chars' replacing the last 5 characters, then Base64 encoded/decoded and split). The resulting string 'bar' is concatenated directly into the command string at line 64. Since the input is not sanitized or restricted, an attacker can inject OS commands via the query parameter.",
+  "cached": false,
+  "completion_tokens": 165,
+  "confidence": 0.9,
+  "context_files": [
+   "testcode/BenchmarkTest01692.java",
+   "helpers/ThingFactory.java",
+   "resources/thing.properties",
+   "helpers/ThingInterface.java",
+   "helpers/Utils.java (excerpt)",
+   "helpers/Thing1.java",
+   "helpers/Thing2.java"
+  ],
+  "latency_s": 2.467,
+  "pred": true,
+  "prompt_tokens": 2958,
+  "sink_line": 64,
+  "source_line": 26
+ },
+ "BenchmarkTest01779": {
+  "analysis": "The untrusted input is retrieved via SeparateClassRequest.getTheValue() at line 28. However, the implementation of getTheValue() in the helper class (line 18 of SeparateClassRequest.java) always returns the hardcoded string 'bar', completely ignoring the actual request data. Consequently, the variable 'param' is always 'bar'. This value is passed to Test.doSomething(), which further processes it but ultimately returns a string derived from 'bar' (specifically 'bar' itself after list manipulation). Since the actual untrusted input from the HTTP request never enters the application logic, it cannot reach the ProcessBuilder sink at line 46.",
+  "cached": false,
+  "completion_tokens": 179,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01779.java",
+   "helpers/SeparateClassRequest.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 3.352,
+  "pred": false,
+  "prompt_tokens": 2139,
+  "sink_line": 46,
+  "source_line": null
+ },
+ "BenchmarkTest01793": {
+  "analysis": "The untrusted input is retrieved via SeparateClassRequest.getTheValue() at line 28. However, the implementation of getTheValue() in the helper class always returns the hardcoded string 'bar', completely ignoring the request parameter. Consequently, the variable 'param' is never attacker-controlled. The variable 'bar' is derived from 'param' (which is 'bar') and passed as an environment variable to Runtime.exec(). Since the command string itself is generated by Utils.getInsecureOSCommandString() (a constant path) and the environment variable value is fixed ('bar'), no attacker-controlled data influences the executed command or its arguments.",
+  "cached": false,
+  "completion_tokens": 175,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01793.java",
+   "helpers/SeparateClassRequest.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 3.508,
+  "pred": false,
+  "prompt_tokens": 2230,
+  "sink_line": 41,
+  "source_line": 28
+ },
+ "BenchmarkTest01942": {
+  "analysis": "Untrusted input is retrieved from the HTTP header 'BenchmarkTest01942' at line 28. This value is URL-decoded at line 31 and passed to doSomething, which returns it unchanged as 'bar' at line 61. The command string 'cmd' is constructed via Utils.getOSCommandString, which appends a space after the base command (e.g., 'echo '). At line 46, 'bar' is concatenated directly to 'cmd' in the first argument of Runtime.exec. Since 'bar' contains attacker-controlled data and is not sanitized or escaped, it allows injection of additional OS commands.",
+  "cached": false,
+  "completion_tokens": 178,
+  "confidence": 1,
+  "context_files": [
+   "testcode/BenchmarkTest01942.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 3.377,
+  "pred": true,
+  "prompt_tokens": 1861,
+  "sink_line": 46,
+  "source_line": 28
+ },
+ "BenchmarkTest02070": {
+  "analysis": "Untrusted input is read from the HTTP header 'BenchmarkTest02070' at line 30 and stored in 'param'. This value is passed to 'doSomething', which returns it unchanged as 'bar' because the conditional expression at line 60 always evaluates to false (7*42-106 = 188, which is not > 200). The variable 'bar' is then passed as an argument to Runtime.exec at line 43 via the argsEnv array. Since the command string itself is a fixed script path, but the argument 'bar' is attacker-controlled and passed directly to the OS command execution, the attacker can inject arguments into the script execution, constituting a CWE-78 vulnerability.",
+  "cached": false,
+  "completion_tokens": 203,
+  "confidence": 0.9,
+  "context_files": [
+   "testcode/BenchmarkTest02070.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 2.611,
+  "pred": true,
+  "prompt_tokens": 1899,
+  "sink_line": 43,
+  "source_line": 30
+ },
+ "BenchmarkTest02153": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest02153' at line 26. It is passed to doSomething, where it is stored in a StringBuilder, appended with a constant, and then partially replaced by a constant string 'Chars'. The resulting string is Base64 encoded and then decoded, effectively restoring the original input (plus the appended constant, minus the last character). This processed string 'bar' is passed as an environment variable to Runtime.exec at line 40. The command itself is a hardcoded script path, but the environment variable allows the attacker to influence the execution environment, which can be exploited for OS command injection (e.g., via LD_PRELOAD or similar environment-based attacks).",
+  "cached": false,
+  "completion_tokens": 196,
+  "confidence": 0.9,
+  "context_files": [
+   "testcode/BenchmarkTest02153.java",
+   "helpers/ThingFactory.java",
+   "resources/thing.properties",
+   "helpers/ThingInterface.java",
+   "helpers/Utils.java (excerpt)",
+   "helpers/Thing1.java",
+   "helpers/Thing2.java"
+  ],
+  "latency_s": 3.688,
+  "pred": true,
+  "prompt_tokens": 2632,
+  "sink_line": 40,
+  "source_line": 26
+ },
+ "BenchmarkTest02249": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest02249' at line 30. This input is passed to doSomething, where it is added to a list and then retrieved as the first element after removing the initial constant, effectively passing the raw input through to 'bar'. The variable 'bar' is concatenated directly into the command string 'cmd + bar' at line 44. This concatenated string is passed to Runtime.exec, allowing an attacker to inject OS commands via the parameter value.",
+  "cached": true,
+  "completion_tokens": 153,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02249.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 2.289,
+  "pred": true,
+  "prompt_tokens": 1948,
+  "sink_line": 44,
+  "source_line": 30
+ },
+ "BenchmarkTest02252": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest02252' at line 30. This value is passed to doSomething, which returns it unchanged as 'bar' because the conditional branch at line 74 is always false (86 > 200 is false). The variable 'bar' is then concatenated into the command arguments passed to Runtime.exec at line 58. On non-Windows systems, the command is 'sh -c \"ls <bar>\"', allowing command injection via shell metacharacters in 'bar'. On Windows, the command is 'cmd.exe /c echo <bar>', which is also vulnerable to injection via cmd.exe metacharacters.",
+  "cached": false,
+  "completion_tokens": 194,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02252.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 3.715,
+  "pred": true,
+  "prompt_tokens": 2088,
+  "sink_line": 58,
+  "source_line": 30
+ },
+ "BenchmarkTest02253": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest02253' at line 30. This input is passed to doSomething, which assigns it directly to 'bar' because the switch target is 'B' (charAt(1) of 'ABC'). On non-Windows systems, 'bar' is concatenated into the command string passed to 'sh -c' at line 50. The resulting command string is executed via Runtime.exec at line 58, allowing arbitrary command injection.",
+  "cached": false,
+  "completion_tokens": 152,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02253.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 1.745,
+  "pred": true,
+  "prompt_tokens": 2217,
+  "sink_line": 58,
+  "source_line": 30
+ },
+ "BenchmarkTest02334": {
+  "analysis": "Untrusted input is retrieved from request parameter values (line 34). The code searches for a parameter whose value equals 'BenchmarkTest02334' and uses that parameter's name as the input to doSomething (line 36). Inside doSomething, the switch target is derived from a constant 'ABC', so the switch always falls through to case 'A' or 'D' where bar is assigned the param value (the parameter name) directly (lines 79-81 or 86-88). This parameter name is then concatenated into the command string 'echo ' + bar (line 55) and passed to ProcessBuilder (line 59). Since the parameter name is attacker-controlled and not sanitized, it can contain shell metacharacters, leading to OS command injection.",
+  "cached": false,
+  "completion_tokens": 215,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02334.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 4.009,
+  "pred": true,
+  "prompt_tokens": 2136,
+  "sink_line": 59,
+  "source_line": 34
+ },
+ "BenchmarkTest02335": {
+  "analysis": "Untrusted input is retrieved from request parameter values (line 31). The code iterates through parameters to find one whose value equals 'BenchmarkTest02335', then uses that parameter's NAME as the input to doSomething (line 36). Inside doSomething, this name is added to a list and retrieved (line 78, 83), effectively passing the parameter name to the command construction. The command string is constructed as 'echo ' + bar (line 55), where bar contains the untrusted parameter name. This string is passed to ProcessBuilder (line 59), which executes it via the shell (sh -c or cmd.exe /c). Since the parameter name is attacker-controlled and not sanitized, it can contain shell metacharacters, leading to OS command injection.",
+  "cached": false,
+  "completion_tokens": 215,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02335.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 2.548,
+  "pred": true,
+  "prompt_tokens": 2067,
+  "sink_line": 59,
+  "source_line": 31
+ },
+ "BenchmarkTest02340": {
+  "analysis": "Untrusted input is retrieved from request parameter values (line 31). The code iterates through parameters to find one whose value equals 'BenchmarkTest02340', then assigns the parameter NAME to 'param' (line 36). This 'param' (the name) is passed to doSomething, which returns it as 'bar' (line 87). 'bar' is then concatenated into the command arguments passed to Runtime.exec (lines 55, 60). Since parameter names are attacker-controlled, an attacker can inject shell metacharacters via the parameter name, which reaches the OS command execution sink without sanitization.",
+  "cached": false,
+  "completion_tokens": 181,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02340.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 2.953,
+  "pred": true,
+  "prompt_tokens": 2332,
+  "sink_line": 68,
+  "source_line": 31
+ },
+ "BenchmarkTest02343": {
+  "analysis": "Untrusted input is retrieved from request parameter values (line 34). The code searches for a parameter whose value equals 'BenchmarkTest02343' and uses that parameter's name as the input to doSomething (line 36). The doSomething method (via Thing2) returns the parameter name unchanged (line 71-73). This name is concatenated into the command string passed to Runtime.exec (line 56). Since parameter names are attacker-controlled, an attacker can inject OS commands via the parameter name.",
+  "cached": true,
+  "completion_tokens": 157,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02343.java",
+   "helpers/ThingFactory.java",
+   "resources/thing.properties",
+   "helpers/ThingInterface.java",
+   "helpers/Utils.java (excerpt)",
+   "helpers/Thing1.java",
+   "helpers/Thing2.java"
+  ],
+  "latency_s": 2.264,
+  "pred": true,
+  "prompt_tokens": 2442,
+  "sink_line": 56,
+  "source_line": 34
+ },
+ "BenchmarkTest02431": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest02431' at line 28. This input is passed to doSomething, where it is stored in a HashMap and immediately retrieved back into the variable 'bar' at line 60, preserving the original untrusted value. The variable 'bar' is then passed as the environment array (argsEnv) to Runtime.exec at line 42. Since the environment variables are passed directly to the OS command execution without sanitization, an attacker can inject malicious environment variables via the input parameter.",
+  "cached": false,
+  "completion_tokens": 162,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02431.java",
+   "helpers/SeparateClassRequest.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 2.704,
+  "pred": true,
+  "prompt_tokens": 2165,
+  "sink_line": 42,
+  "source_line": 28
+ },
+ "BenchmarkTest02516": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest02516' at line 26. This input is passed to doSomething, which stores it in a HashMap and retrieves it unchanged at line 57, assigning it to 'bar'. The variable 'bar' is then passed as an argument in the argsEnv array to Runtime.exec at line 39. Since the helper method getInsecureOSCommandString returns a static script path and the script likely interprets its arguments, the attacker-controlled 'bar' value reaches the OS command execution context without sanitization.",
+  "cached": false,
+  "completion_tokens": 167,
+  "confidence": 0.9,
+  "context_files": [
+   "testcode/BenchmarkTest02516.java",
+   "helpers/Utils.java (excerpt)"
+  ],
+  "latency_s": 2.946,
+  "pred": true,
+  "prompt_tokens": 1939,
+  "sink_line": 39,
+  "source_line": 26
+ },
+ "BenchmarkTest02611": {
+  "analysis": "Untrusted input is extracted from the query string at line 26 and processed through URLDecoder at line 49. This value is passed to doSomething, which delegates to Thing2 (configured in thing.properties), returning the input unchanged. The unsanitized variable 'bar' is concatenated into the command arguments at lines 63 and 68. These arguments are passed directly to Runtime.exec at line 76, allowing an attacker to inject OS commands.",
+  "cached": false,
+  "completion_tokens": 142,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02611.java",
+   "helpers/ThingFactory.java",
+   "resources/thing.properties",
+   "helpers/ThingInterface.java",
+   "helpers/Utils.java (excerpt)",
+   "helpers/Thing1.java",
+   "helpers/Thing2.java"
+  ],
+  "latency_s": 2.093,
+  "pred": true,
+  "prompt_tokens": 2708,
+  "sink_line": 76,
+  "source_line": 26
+ }
+}

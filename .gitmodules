@@ -1,0 +1,6 @@
+[submodule "tools/tai-e"]
+	path = tools/tai-e
+	url = https://github.com/pascal-lab/Tai-e.git
+[submodule "subjects/BenchmarkJava"]
+	path = subjects/BenchmarkJava
+	url = https://github.com/OWASP-Benchmark/BenchmarkJava.git

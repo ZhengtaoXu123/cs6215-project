@@ -1,0 +1,6 @@
+# B0c (post-diagnosis): the official java/xss/output.yml marks
+# PrintWriter.write(String,int,int) and write(char[],int,int) with index 2 (the
+# length int) instead of index 0 (the data). Add the data argument as sink.
+sinks:
+  - { method: "<java.io.PrintWriter: void write(java.lang.String,int,int)>", index: 0 }
+  - { method: "<java.io.PrintWriter: void write(char[],int,int)>", index: 0 }

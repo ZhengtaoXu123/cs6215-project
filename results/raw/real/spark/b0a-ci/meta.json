@@ -1,0 +1,15 @@
+{
+ "subject": "spark",
+ "slug": "perwendel__spark_CVE-2016-9177_2.5.1",
+ "category": "pathtraver",
+ "variant": "b0a",
+ "cs": "ci",
+ "extra_layers": [],
+ "n_spec_files": 21,
+ "exit_code": 0,
+ "wall_seconds": 5.8,
+ "detected": 336,
+ "parsed_flows": 336,
+ "timed_out": false,
+ "reachable_methods": "(sens)"
+}

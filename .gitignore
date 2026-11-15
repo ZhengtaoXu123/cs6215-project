@@ -1,0 +1,15 @@
+output/
+*.class
+.DS_Store
+__pycache__/
+.venv/
+.env
+build/
+
+# third-party clones (re-fetch: subjects/cwe-bench-java = dataset, subjects/real/<slug> = buggy commits)
+subjects/cwe-bench-java/
+subjects/real/*
+!subjects/real/harness/
+
+# full Tai-e flow dumps on OWASP (hundreds of MB; regenerate with scripts/run_*.py)
+results/raw/owasp/**/flows.json

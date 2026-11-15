@@ -1,0 +1,378 @@
+{
+ "BenchmarkTest00011": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00065": {
+  "analysis": "The second reported flow traces untrusted input from a cookie value through URL decoding and a redundant Base64 encode/decode cycle, which preserves the original attacker-controlled string. This tainted value is concatenated with a base directory path to form 'fileName' and passed to Paths.get(), which is a file system sink. The first reported flow is a false alarm because the source is a helper method returning a constant classpath file, not user input. Since the cookie value is directly used to influence the file path without sanitization, path traversal is feasible.",
+  "cached": false,
+  "completion_tokens": 148,
+  "confidence": 0.95,
+  "latency_s": 3.082,
+  "pred": true,
+  "prompt_tokens": 1817,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00216": {
+  "analysis": "The taint source is identified as `Utils.getFileFromClasspath`, which is incorrect; the actual untrusted input originates from `request.getHeaderNames()` and `request.getHeaders()` in the servlet. The variable `param` is assigned a header name, and `bar` is assigned `param` because the condition `(500 / 42) + num > 200` evaluates to `11 + 196 > 200` (207 > 200), which is always true. Consequently, `bar` contains attacker-controlled header names. This value is passed to `new java.io.File(..., bar)`, creating a path traversal vulnerability as the attacker can supply a header name containing `../` sequences. The HTML encoding applied later does not sanitize the file system path.",
+  "cached": false,
+  "completion_tokens": 207,
+  "confidence": 0.95,
+  "latency_s": 3.083,
+  "pred": true,
+  "prompt_tokens": 1308,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest00362": {
+  "analysis": "The attacker controls the HTTP parameter 'BenchmarkTest00362' (line 26). This value is assigned directly to 'bar' (line 29) and then concatenated to a base directory path to form 'fileName' (line 35). The resulting 'fileName' is passed to FileOutputStream (line 37). Since there is no validation or sanitization of the input to prevent directory traversal sequences (like '../'), an attacker can specify a path that escapes the intended directory.",
+  "cached": false,
+  "completion_tokens": 140,
+  "confidence": 1.0,
+  "latency_s": 2.059,
+  "pred": true,
+  "prompt_tokens": 1234,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00621": {
+  "analysis": "The taint flow starts with user-controlled input from `request.getParameter` in `SeparateClassRequest.getTheParameter`. This value is passed through several transformations (StringBuilder, HashMap, substring, Base64 encode/decode, split) but remains a string derived from the user input. Crucially, at line 51, the variable `bar` is assigned the result of `thing.doSomething(g28566)`, where `g28566` is the constant string \"barbarians_at_the_gate\". The `doSomething` method in both `Thing1` and `Thing2` simply returns the input string unchanged or as a new StringBuilder instance of that input. Therefore, `bar` is always the constant \"barbarians_at_the_gate\", regardless of the user input. The second reported flow involving `Utils.getFileFromClasspath` is also irrelevant because the sink uses `bar`, not the result of that utility method. Since the value passed to the `File` constructor is a constant, no path traversal is possible.",
+  "cached": false,
+  "completion_tokens": 254,
+  "confidence": 1.0,
+  "latency_s": 3.7,
+  "pred": false,
+  "prompt_tokens": 2248,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 2,
+  "taie_flows": 4
+ },
+ "BenchmarkTest00622": {
+  "analysis": "The taint source is `request.getParameter`, which is untrusted input. This value flows into `param` and then into `bar` via the switch statement. The switch target `switchTarget` is derived from the constant string 'ABC' (specifically 'B'), so the switch always executes the case 'B' block. In this block, `bar` is assigned the constant string 'bob', completely replacing the tainted `param` value. Consequently, the `File` object is constructed using a constant path, not user input.",
+  "cached": false,
+  "completion_tokens": 148,
+  "confidence": 1.0,
+  "latency_s": 2.153,
+  "pred": false,
+  "prompt_tokens": 1591,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 2,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00626": {
+  "analysis": "The analyzer reports two flows, but the second (from Utils.getFileFromClasspath) is irrelevant as that method is not called in the servlet. The first flow traces `param` from `request.getParameter` to `fileName` via `bar`. Although `param` is inserted into a list and retrieved via `get(1)`, the list also contains the constant 'safe' at index 0 and 'moresafe' at index 2. The code removes index 0, shifting 'param' to index 0 and 'moresafe' to index 1. Thus, `bar` becomes `param` (if param is not null) or 'moresafe' (if param is null, though the logic sets bar='alsosafe' initially, the if-block overwrites it). Wait, if param is null, the if block is skipped, bar remains 'alsosafe'. If param is not null, param is added, 'safe' is removed, and `bar` becomes `valuesList.get(1)`. Since 'safe' was at 0 and removed, the list is [param, 'moresafe']. Index 1 is 'moresafe'. Therefore, `bar` is always 'moresafe' when param is not null. When param is null, `bar` is 'alsosafe'. Neither 'alsosafe' nor 'moresafe' contains path traversal sequences like '../'. The attacker-controlled `param` is effectively discarded or replaced by a constant string in the final assignment to `bar`. Thus, the file path is constructed from safe constants.",
+  "cached": false,
+  "completion_tokens": 367,
+  "confidence": 0.95,
+  "latency_s": 4.738,
+  "pred": false,
+  "prompt_tokens": 1627,
+  "reason": "collection_other_element",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00697": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00865": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01025": {
+  "analysis": "The attacker controls the HTTP header 'BenchmarkTest01025', which is read into 'param' and URL-decoded. This tainted 'param' is passed to 'Test.doSomething', which delegates to 'Thing2.doSomething'. 'Thing2' constructs a new String from the input using StringBuilder, effectively passing the tainted data through without sanitization. The resulting string 'bar' is used to construct a java.io.File path relative to a base directory. Since the input is not validated or sanitized against path traversal sequences (like '../'), an attacker can supply a path like '../../../etc/passwd' to escape the intended directory.",
+  "cached": false,
+  "completion_tokens": 167,
+  "confidence": 0.95,
+  "latency_s": 2.56,
+  "pred": true,
+  "prompt_tokens": 1746,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 4
+ },
+ "BenchmarkTest01032": {
+  "analysis": "The attacker controls the HTTP header 'BenchmarkTest01032', which is read into 'param' (line 28). 'param' is URL-decoded (line 31) and passed to 'Test.doSomething'. Inside 'doSomething', the condition '(500 / 42) + num > 200' evaluates to '11 + 196 > 200' (207 > 200), which is always true. Thus, 'bar' is always assigned the value of 'param'. 'bar' is concatenated with a base directory to form 'fileName' (line 39) and used in 'FileOutputStream' (line 41). Since the branch is always taken, the tainted input reaches the sink without sanitization.",
+  "cached": false,
+  "completion_tokens": 206,
+  "confidence": 1.0,
+  "latency_s": 2.672,
+  "pred": true,
+  "prompt_tokens": 1465,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest01035": {
+  "analysis": "The attacker controls the HTTP header 'BenchmarkTest01035', which is read into 'param' (line 28). 'param' is URL-decoded (line 31) and passed to 'Test.doSomething'. Inside 'doSomething', the condition '(7 * 42) - 86 > 200' evaluates to '294 - 86 > 200' (208 > 200), which is false. Therefore, the 'else' branch is taken, and 'bar' is assigned the value of 'param' (line 71). 'bar' is returned and assigned to 'fileName' (line 39) after concatenating with a base directory. Since the attacker can control 'param', they can inject path traversal sequences (e.g., '../') into 'fileName', allowing access to files outside the intended directory.",
+  "cached": false,
+  "completion_tokens": 227,
+  "confidence": 1.0,
+  "latency_s": 3.212,
+  "pred": true,
+  "prompt_tokens": 1446,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest01110": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01115": {
+  "analysis": "The analyzer's reported source (getFileFromClasspath) is irrelevant to the actual code path, which uses request header names. The servlet iterates over request header names, skipping common ones, and assigns the first non-common header name to 'param'. This 'param' is passed to 'doSomething', which performs various string manipulations but ultimately returns a value derived from the original header name (via Thing2.doSomething which returns the input string). This tainted 'bar' is concatenated with a base directory to form 'fileName', which is then used in a FileOutputStream constructor. Since the attacker can control HTTP headers, they can inject path traversal sequences (e.g., '../') into a header name, which will propagate to the file path, allowing access to files outside the intended directory.",
+  "cached": false,
+  "completion_tokens": 195,
+  "confidence": 0.95,
+  "latency_s": 2.844,
+  "pred": true,
+  "prompt_tokens": 2286,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01235": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01239": {
+  "analysis": "The untrusted input `param` is retrieved from the request. Inside `doSomething`, it is added to a list at index 1 (after removing index 0). The method returns the element at index 1, which is exactly the untrusted `param`. This value is concatenated with a base directory to form `fileName`, which is then used to open a `FileOutputStream`. Since the attacker controls `param`, they can provide a path traversal sequence (e.g., `../../etc/passwd`) to access files outside the intended directory.",
+  "cached": false,
+  "completion_tokens": 148,
+  "confidence": 1.0,
+  "latency_s": 2.397,
+  "pred": true,
+  "prompt_tokens": 1349,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest01328": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01330": {
+  "analysis": "The analyzer's reported source is incorrect; the actual taint originates from the HTTP request parameter 'BenchmarkTest01330' in the servlet. This parameter is passed to Test.doSomething, where the condition (500/42) + 196 > 200 evaluates to true (11 + 196 > 200), so the variable 'bar' is assigned the untrusted 'param'. The variable 'fileName' is constructed by concatenating a constant directory path with 'bar'. This path is then used to create a FileOutputStream, allowing an attacker to write to arbitrary files via path traversal.",
+  "cached": false,
+  "completion_tokens": 170,
+  "confidence": 1.0,
+  "latency_s": 2.518,
+  "pred": true,
+  "prompt_tokens": 1414,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01744": {
+  "analysis": "The first reported flow is a false alarm because `SeparateClassRequest.getTheValue` returns the hardcoded string \"bar\", completely ignoring the untrusted HTTP parameter. The second reported flow is also a false alarm because `Utils.getFileFromClasspath` is never called in the servlet; the actual code uses `new File(dir, bar)`. The variable `bar` is derived from `param` (which is tainted) but is processed through `Test.doSomething`. In `doSomething`, `param` is appended with \" SafeStuff\" and then truncated, but crucially, the final value of `bar` returned to the servlet is determined by `thing.doSomething(g17402)`, where `g17402` is the constant string \"barbarians_at_the_gate\". Since `thing` is instantiated via `ThingFactory` which loads `Thing2` (as per `thing.properties`), and `Thing2.doSomething` simply returns the input string, `bar` becomes \"barbarians_at_the_gate\". This is a constant string, not derived from user input, so no path traversal is possible.",
+  "cached": false,
+  "completion_tokens": 274,
+  "confidence": 0.95,
+  "latency_s": 3.928,
+  "pred": false,
+  "prompt_tokens": 2329,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 2,
+  "taie_flows": 4
+ },
+ "BenchmarkTest01904": {
+  "analysis": "The taint source is the HTTP header 'BenchmarkTest01904', which is untrusted input. This value is passed to 'doSomething', where it is stored in a HashMap and immediately retrieved using a constant key 'keyB-13742'. Since the retrieval key is constant and matches the insertion key, the original tainted value is preserved. The value is then used to construct a java.io.File object at line 35. No sanitization or validation occurs between the source and the sink, allowing an attacker to specify a path outside the intended directory.",
+  "cached": true,
+  "completion_tokens": 156,
+  "confidence": 1.0,
+  "latency_s": 6.111,
+  "pred": true,
+  "prompt_tokens": 1327,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01985": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02026": {
+  "analysis": "The analyzer's reported source (Utils.getFileFromClasspath) is not part of the execution path in this servlet; the actual taint source is the HTTP header 'BenchmarkTest02026' read at line 27. The header value is passed to doSomething, where it is added to a list and retrieved at index 1 (line 68), effectively bypassing the constant 'safe' at index 0. This tainted value 'bar' is then used to construct a File path at line 39. Although the path is relative to TESTFILES_DIR, the lack of validation on 'bar' allows directory traversal sequences (e.g., '../') to escape the intended directory, making this a true path traversal vulnerability.",
+  "cached": false,
+  "completion_tokens": 189,
+  "confidence": 0.95,
+  "latency_s": 2.701,
+  "pred": true,
+  "prompt_tokens": 1381,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 2
+ },
+ "BenchmarkTest02032": {
+  "analysis": "The taint source is the HTTP header 'BenchmarkTest02032', which is untrusted input. This input is passed to `doSomething`, where the condition `(500 / 42) + 196 > 200` evaluates to `11 + 196 > 200` (207 > 200), which is always true. Consequently, `bar` is always assigned the value of `param`. The variable `bar` is then concatenated to `Utils.TESTFILES_DIR` to form `fileName`, which is used in `new FileInputStream(fileName)`. Since the attacker controls the header value, they can inject path traversal sequences (e.g., `../../etc/passwd`) into `bar`, allowing access to files outside the intended directory.",
+  "cached": false,
+  "completion_tokens": 205,
+  "confidence": 1.0,
+  "latency_s": 2.692,
+  "pred": true,
+  "prompt_tokens": 1470,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02034": {
+  "analysis": "The analyzer's reported source is incorrect; the actual taint source is the HTTP header 'BenchmarkTest02034' read at line 30. This untrusted input is passed to doSomething, which assigns it to 'bar' because the condition (500/42 + 196 > 200) evaluates to true (11 + 196 = 207 > 200). The variable 'bar' is concatenated with a base directory at line 37 to form 'fileName'. This 'fileName' is then used to create a FileInputStream at line 42, which is a file system sink. Since the attacker controls the header value, they can provide path traversal sequences (e.g., '../../../etc/passwd') to access arbitrary files.",
+  "cached": false,
+  "completion_tokens": 204,
+  "confidence": 1.0,
+  "latency_s": 3.034,
+  "pred": true,
+  "prompt_tokens": 1290,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02199": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02200": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02201": {
+  "analysis": "The analyzer's reported source is irrelevant because `getFileFromClasspath` is never called in the servlet. The actual taint flow starts from the HTTP request parameter `BenchmarkTest02201` at line 29. This parameter is passed to `doSomething`, where the switch target is a constant ('B' from 'ABC'.charAt(1)), causing the branch at line 87 to execute, returning the constant string 'bob'. Consequently, `bar` is always 'bob', making `fileName` a constant path. Since the input is never used to construct the file path, there is no path traversal vulnerability.",
+  "cached": false,
+  "completion_tokens": 167,
+  "confidence": 1.0,
+  "latency_s": 3.18,
+  "pred": false,
+  "prompt_tokens": 1693,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02204": {
+  "analysis": "The analyzer incorrectly identifies `Utils.getFileFromClasspath` as the source, but this method is never called in the servlet. The actual flow starts with `param` from the request parameter map (line 29). In `doSomething`, `param` is added to a list and then retrieved via `valuesList.get(1)` (line 63), which corresponds to the user-controlled input. This tainted `bar` is concatenated with a base directory to form `fileName` (line 35). `fileName` is then used to create a `FileInputStream` and subsequently a `FileOutputStream` (line 39-40). Since the input is not sanitized or validated against path traversal, an attacker can control `fileName` to access arbitrary files.",
+  "cached": false,
+  "completion_tokens": 195,
+  "confidence": 0.95,
+  "latency_s": 2.922,
+  "pred": true,
+  "prompt_tokens": 1336,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02206": {
+  "analysis": "The taint source is the request parameter 'BenchmarkTest02206', which is untrusted. In the `doSomething` method, the condition `(7 * 42) - 86 > 200` evaluates to `294 - 86 > 200` (208 > 200), which is false. Therefore, the `else` branch is taken, and `bar` is assigned the value of `param`. The variable `fileName` is constructed by concatenating a constant directory path with `bar`. This `fileName` is passed to `Paths.get`, which is a sink for path traversal. Since the attacker controls `param`, they can control `bar` and thus `fileName`, allowing them to specify paths outside the intended directory (e.g., using `../`).",
+  "cached": false,
+  "completion_tokens": 212,
+  "confidence": 1.0,
+  "latency_s": 2.757,
+  "pred": true,
+  "prompt_tokens": 1570,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02300": {
+  "analysis": "The analyzer's reported source (Utils.getFileFromClasspath) is not part of the execution path in this servlet; the actual file path is constructed using the variable 'bar'. The variable 'bar' originates from 'param', which is derived from request parameter names. While 'param' is untrusted, it is used as a filename component. The code does not sanitize 'bar' against path traversal sequences (e.g., '../'). The ESAPI encoding on line 55 is applied to the string representation of the file object for HTML output, which does not sanitize the file path used in the File constructor on line 45. Therefore, an attacker can supply a parameter name containing '../' to traverse directories.",
+  "cached": false,
+  "completion_tokens": 181,
+  "confidence": 0.9,
+  "latency_s": 2.595,
+  "pred": true,
+  "prompt_tokens": 2201,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 2
+ },
+ "BenchmarkTest02302": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02377": {
+  "analysis": "The source is `request.getParameter`, which provides untrusted user input. This value is passed to `doSomething`, which simply returns the input unchanged. The returned value is used as the first argument to `new java.io.File(bar, \"/Test.txt\")`. Since `bar` is directly derived from user input without sanitization, an attacker can supply a path traversal sequence (e.g., `../../etc/passwd`) in the parameter. The `File` constructor will interpret this, allowing access to files outside the intended directory.",
+  "cached": true,
+  "completion_tokens": 145,
+  "confidence": 1.0,
+  "latency_s": 6.273,
+  "pred": true,
+  "prompt_tokens": 1412,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02378": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02379": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02380": {
+  "analysis": "The taint source is `request.getParameter(\"BenchmarkTest02380\")`, which is untrusted user input. This value flows into `doSomething`, where it is stored in a StringBuilder, modified by appending 'SafeStuff' and replacing the last 5 characters with 'Chars', then retrieved from a HashMap, truncated, Base64 encoded/decoded (identity operation), and split. The resulting string `bar` is concatenated with `Utils.TESTFILES_DIR` to form the file path. Since the user input is never sanitized or validated against path traversal patterns (like '../'), an attacker can supply a path traversal sequence in the parameter, which will be preserved (modulo the specific string manipulation) and used to write to an arbitrary file location.",
+  "cached": false,
+  "completion_tokens": 190,
+  "confidence": 0.95,
+  "latency_s": 3.664,
+  "pred": true,
+  "prompt_tokens": 2420,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest02465": {
+  "analysis": "The taint source is `request.getParameterValues(\"BenchmarkTest02465\")`, which retrieves untrusted user input. This input is passed to `doSomething`, where it is assigned to `bar` because the condition `(7 * 42) - 106 > 200` evaluates to false (294 - 106 = 188, which is not > 200). The variable `bar` is then concatenated with a constant directory path `TESTFILES_DIR` to form `fileName`. This `fileName` is used directly in `new java.io.File(fileName)` and subsequently in `FileInputStream`. Since the attacker controls `param` (and thus `bar`), they can inject path traversal sequences (e.g., `../../etc/passwd`) into the file path, bypassing the intended directory restriction.",
+  "cached": false,
+  "completion_tokens": 216,
+  "confidence": 1.0,
+  "latency_s": 2.924,
+  "pred": true,
+  "prompt_tokens": 1535,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02557": {
+  "analysis": "The taint source is the raw query string from the HTTP request. The code extracts a specific parameter value using substring operations and URL decoding, preserving the attacker's input. This value is passed to `doSomething`, which adds it to a list and retrieves it at index 1, effectively returning the unmodified user input. This value is then used as the first argument to `new java.io.File(bar, \"/Test.txt\")`. Since `bar` contains untrusted input, an attacker can provide a path traversal sequence (e.g., `../../etc/passwd`) to access files outside the intended directory.",
+  "cached": true,
+  "completion_tokens": 161,
+  "confidence": 1.0,
+  "latency_s": 4.459,
+  "pred": true,
+  "prompt_tokens": 1550,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02559": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02565": {
+  "analysis": "The query string is extracted and URL-decoded into 'param'. This value is passed to 'doSomething', which performs a Base64 encode-then-decode cycle, effectively returning the original decoded string unchanged. The result 'bar' is concatenated with a constant directory path to form 'fileName'. This 'fileName' is used to create a FileInputStream, whose FileDescriptor is passed to FileOutputStream. Since the attacker controls the query string parameter, they can supply path traversal sequences (e.g., '../../../etc/passwd') that survive the Base64 round-trip and are used to access arbitrary files.",
+  "cached": false,
+  "completion_tokens": 158,
+  "confidence": 1.0,
+  "latency_s": 3.617,
+  "pred": true,
+  "prompt_tokens": 1566,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest02666": {
+  "analysis": "The first reported flow is a false alarm because the source method getTheValue returns the hardcoded string 'bar', not the HTTP parameter. The second reported flow is a false alarm because the source method getFileFromClasspath is never invoked in the servlet. The actual code path uses the constant 'bar' for the file name, as the untrusted input is retrieved via getTheParameter but never passed to the file construction logic. Consequently, no untrusted data reaches the file system sink.",
+  "cached": false,
+  "completion_tokens": 135,
+  "confidence": 1.0,
+  "latency_s": 2.036,
+  "pred": false,
+  "prompt_tokens": 2885,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ }
+}

@@ -1,0 +1,78 @@
+[
+ {
+  "source": "request.getServletPath() and request.getPathInfo() (lines 54-55) or request attributes (lines 46-47) which contain attacker-controlled URI components",
+  "sink": "spark.resource.AbstractResourceHandler.getResource@L59",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.9,
+  "explanation": "The method extracts path components directly from the HTTP request without validating or sanitizing for directory traversal sequences (e.g., '../'). These components are concatenated via addPaths and passed to getResource, which likely resolves them to file system paths, allowing access to files outside the intended directory."
+ },
+ {
+  "source": "The 'path' parameter passed to the constructor is attacker-controlled, as this class is used by the Spark framework to resolve static resources from HTTP request URIs.",
+  "sink": "spark.resource.ExternalResource.ExternalResource@L40",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.9,
+  "explanation": "The constructor accepts a raw path string and passes it to StringUtils.cleanPath before creating a java.io.File. If cleanPath does not adequately prevent directory traversal sequences (like '../'), an attacker can supply a path that escapes the intended resource directory. The resulting File object is then used in getInputStream to read arbitrary files."
+ },
+ {
+  "source": "The 'path' parameter is passed from the parent class AbstractResourceHandler, which is invoked by the Spark framework to resolve static resources from HTTP requests. The 'baseResource' field is also set via the constructor, which can be influenced by application configuration or user input if the handler is instantiated dynamically.",
+  "sink": "spark.resource.ExternalResourceHandler.getResource@L69",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ExternalResourceHandler.getResource"
+  ],
+  "confidence": 0.8,
+  "explanation": "The code constructs a file system path by concatenating 'baseResource' and the canonicalized 'path'. Although UriPath.canonical is used, it may not fully prevent all path traversal sequences depending on its implementation and the underlying file system. The resulting 'addedPath' is used to create an ExternalResource, which likely resolves to a file on disk, potentially allowing access outside the intended directory if the canonicalization is insufficient."
+ },
+ {
+  "source": "HTTP request parameters: `request.getServletPath()` and `request.getPathInfo()` (lines 71-72) or request attributes (lines 63-68) are attacker-controlled strings derived from the URL path.",
+  "sink": "spark.resource.JarResourceHandler.getResource@L76",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.9,
+  "explanation": "The method constructs a resource path from untrusted HTTP request data (`servletPath` and `pathInfo`). This path is passed to `getResourceStream`, which uses it to load a resource via `JarResourceHandler.class.getResourceAsStream(path)`. Although `UriPath.canonical` is called, it may not fully prevent traversal in all Java implementations or if the base resource logic is flawed, allowing access to resources outside the intended JAR entry point."
+ },
+ {
+  "source": "The `httpRequest` parameter passed to `consumeWithFileResourceHandlers`, which originates from the HTTP request URI/path handled by the Spark framework.",
+  "sink": "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers@L86",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers"
+  ],
+  "confidence": 0.9,
+  "explanation": "The method calls `staticResourceHandler.getResource(httpRequest)`. In `ClassPathResourceHandler` (a registered handler), this typically extracts the URI from the request and uses it to resolve a file path. If the handler does not strictly validate or canonicalize the path against the configured static folder, an attacker can supply `../` sequences in the URL to traverse directories."
+ },
+ {
+  "source": "The `httpRequest` parameter passed to `consumeWithJarResourceHandler`, originating from the HTTP request URI/path.",
+  "sink": "spark.staticfiles.StaticFilesConfiguration.consumeWithJarResourceHandler@L108",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.9,
+  "explanation": "The method calls `jarResourceHandler.getResource(httpRequest)`. Similar to file handlers, if the `JarResourceHandler` uses the request URI to locate resources within a JAR without proper validation, an attacker could potentially access unintended resources if the implementation allows path traversal within the JAR structure."
+ },
+ {
+  "source": "The `resourceLocation` parameter of the `getFile(String)` method. In the context of the Spark framework, this method is used to resolve static resources for HTTP requests, meaning the input string typically originates from the URL path provided by the client.",
+  "sink": "spark.utils.ResourceUtils.getFile@L182",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.9,
+  "explanation": "The method accepts a string `resourceLocation` and directly instantiates a `java.io.File` object with it if it is not a valid URL. There is no validation or sanitization to prevent path traversal sequences (e.g., `../`) from escaping the intended resource directory."
+ },
+ {
+  "source": "The `resourceUrl` parameter of the `getFile(URL, String)` method. This URL is often derived from the initial request path or resource location string passed by the caller, which handles HTTP requests.",
+  "sink": "spark.utils.ResourceUtils.getFile@L219",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.8,
+  "explanation": "The method extracts the scheme-specific part of a file URL and passes it to the `File` constructor. If the URL was constructed from untrusted input without proper normalization, the resulting file path may traverse outside the intended directory."
+ },
+ {
+  "source": "The `resourceUri` parameter of the `getFile(URI, String)` method. This URI is typically derived from the initial request path or resource location string passed by the caller, which handles HTTP requests.",
+  "sink": "spark.utils.ResourceUtils.getFile@L258",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.8,
+  "explanation": "The method extracts the scheme-specific part of a file URI and passes it to the `File` constructor. Similar to the URL variant, if the URI contains traversal sequences, they will be interpreted by the file system, potentially allowing access to unauthorized files."
+ }
+]

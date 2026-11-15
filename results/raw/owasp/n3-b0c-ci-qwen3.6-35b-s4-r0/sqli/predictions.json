@@ -1,0 +1,34 @@
+{
+ "BenchmarkTest00592": {
+  "analysis": "The taint source is `request.getParameterNames()`, which returns parameter names (strings). The code iterates these names and assigns one to `param` if its corresponding value equals 'BenchmarkTest00592'. This `param` (a parameter name) is then processed through a chain of transformations (StringBuilder, HashMap, Base64, split) and eventually passed to `thing.doSomething()`. The result `bar` is concatenated into the SQL string `sql` at line 65. Although `param` is untrusted, it is a parameter name, not a parameter value. The SQL injection vulnerability typically arises from untrusted parameter *values* being injected into the query structure. Here, the attacker controls the parameter name (e.g., `?username=admin'--`), but the value is checked against a constant. If the value matches, the name is used. The name is then sanitized/transformed. However, the critical flaw is that `bar` is concatenated directly into the SQL string. If an attacker can control the parameter name such that it survives the transformations and contains SQL metacharacters, it could be injected. The transformations (Base64 encode/decode, split) are lossless for ASCII characters not containing spaces. The `replace` call might truncate, but if the name is short enough, it passes. Since parameter names are user-controllable, and the resulting string is concatenated into the SQL query (not used as a bound parameter), this is a potential SQL injection. The analyzer's flow is valid: untrusted input (param name) -> SQL sink (concatenation).",
+  "cached": false,
+  "completion_tokens": 370,
+  "confidence": 0.9,
+  "latency_s": 4.857,
+  "pred": true,
+  "prompt_tokens": 3694,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest00770": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01085": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02653": {
+  "analysis": "The query string is extracted from the HTTP request (untrusted source) and parsed to isolate the value of the 'BenchmarkTest02653' parameter. This value is passed to 'doSomething', which assigns it to 'bar' because the condition (500/42 + 196 > 200) evaluates to true. The variable 'bar' is then concatenated directly into the SQL string 'sql'. Finally, 'sql' is passed to 'statement.executeQuery(sql)', which executes the dynamically constructed SQL. No sanitization or parameterization is applied to the user input before execution.",
+  "cached": false,
+  "completion_tokens": 163,
+  "confidence": 1.0,
+  "latency_s": 2.249,
+  "pred": true,
+  "prompt_tokens": 2993,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ }
+}

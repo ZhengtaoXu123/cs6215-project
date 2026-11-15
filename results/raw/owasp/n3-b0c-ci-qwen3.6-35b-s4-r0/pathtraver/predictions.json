@@ -1,0 +1,42 @@
+{
+ "BenchmarkTest00362": {
+  "analysis": "The untrusted input from request.getParameter is assigned to 'param' and then directly copied to 'bar' without any modification or validation. The variable 'bar' is concatenated with a base directory path to form 'fileName'. This 'fileName' is passed directly to the FileOutputStream constructor, allowing an attacker to inject path traversal sequences (e.g., '../') to access files outside the intended directory.",
+  "cached": false,
+  "completion_tokens": 116,
+  "confidence": 1.0,
+  "latency_s": 1.698,
+  "pred": true,
+  "prompt_tokens": 1164,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01032": {
+  "analysis": "The taint source is the HTTP header 'BenchmarkTest01032', which is untrusted input. The value is passed to Test.doSomething, where the condition (500/42) + 196 > 200 evaluates to 21 + 196 > 200 (217 > 200), which is always true. Thus, the variable 'bar' always receives the tainted 'param' value. The tainted 'bar' is concatenated with a base directory to form 'fileName', which is then used to create a FileOutputStream. No sanitization prevents path traversal sequences (e.g., '../') from being included in the header value.",
+  "cached": false,
+  "completion_tokens": 183,
+  "confidence": 1.0,
+  "latency_s": 2.729,
+  "pred": true,
+  "prompt_tokens": 1393,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02200": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02301": {
+  "analysis": "The source is the enumeration of parameter names, which is attacker-controlled. The code iterates through these names and assigns the name of the first parameter whose value equals 'BenchmarkTest02301' to the variable 'param'. This 'param' (the parameter name) is passed to 'doSomething'. Inside 'doSomething', if 'param' is not null, it is added to a list and then retrieved as the value for 'bar'. Consequently, 'bar' becomes the attacker-controlled parameter name. This 'bar' is then used to construct a java.io.File object at line 45. Since the attacker can control the parameter name (e.g., via a crafted request with a parameter named '../etc/passwd' and value 'BenchmarkTest02301'), they can inject path traversal sequences into the file path.",
+  "cached": false,
+  "completion_tokens": 209,
+  "confidence": 0.9,
+  "latency_s": 3.196,
+  "pred": true,
+  "prompt_tokens": 1442,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ }
+}

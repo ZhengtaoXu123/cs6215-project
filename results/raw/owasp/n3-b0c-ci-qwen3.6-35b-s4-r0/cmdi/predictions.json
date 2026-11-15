@@ -1,0 +1,26 @@
+{
+ "BenchmarkTest01445": {
+  "analysis": "The analyzer traces `request.getParameterNames()` to the sink, but the actual value passed to `Runtime.exec` is `bar`. `bar` is derived from `param`, which is set to a parameter name only if a parameter value equals 'BenchmarkTest01445'. Crucially, inside `Test.doSomething`, `bar` is overwritten by `map3083.get(\"keyA-3083\")`, which is the constant string 'a_Value'. Since `bar` is always 'a_Value' regardless of input, no untrusted data reaches the command execution.",
+  "cached": false,
+  "completion_tokens": 160,
+  "confidence": 1.0,
+  "latency_s": 2.14,
+  "pred": false,
+  "prompt_tokens": 2215,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02156": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02249": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02343": {
+  "pred": false,
+  "taie_flows": 0
+ }
+}

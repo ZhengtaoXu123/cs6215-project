@@ -1,0 +1,260 @@
+[
+ {
+  "source": "<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L100",
+  "sink": "<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40",
+  "source_stmt": "%v25 = invokeinterface %v18.getRequestURI()",
+  "sink_stmt": "invokespecial %v2.<init>(%v3)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ExternalResourceHandler.getResource",
+   "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers"
+  ]
+ },
+ {
+  "source": "<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L100",
+  "sink": "<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219",
+  "source_stmt": "%v25 = invokeinterface %v18.getRequestURI()",
+  "sink_stmt": "invokespecial %v15.<init>(%v17)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ClassPathResourceHandler.getResource",
+   "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers"
+  ]
+ },
+ {
+  "source": "<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L100",
+  "sink": "<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222",
+  "source_stmt": "%v25 = invokeinterface %v18.getRequestURI()",
+  "sink_stmt": "invokespecial %v19.<init>(%v20)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ClassPathResourceHandler.getResource",
+   "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers"
+  ]
+ },
+ {
+  "source": "<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L101",
+  "sink": "<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40",
+  "source_stmt": "%v27 = invokeinterface %v18.getHeader(%c26)",
+  "sink_stmt": "invokespecial %v2.<init>(%v3)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ExternalResourceHandler.getResource",
+   "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers"
+  ]
+ },
+ {
+  "source": "<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L101",
+  "sink": "<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219",
+  "source_stmt": "%v27 = invokeinterface %v18.getHeader(%c26)",
+  "sink_stmt": "invokespecial %v15.<init>(%v17)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ClassPathResourceHandler.getResource",
+   "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers"
+  ]
+ },
+ {
+  "source": "<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L101",
+  "sink": "<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222",
+  "source_stmt": "%v27 = invokeinterface %v18.getHeader(%c26)",
+  "sink_stmt": "invokespecial %v19.<init>(%v20)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ClassPathResourceHandler.getResource",
+   "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers"
+  ]
+ },
+ {
+  "source": "<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L166",
+  "sink": "<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40",
+  "source_stmt": "$2 = invokeinterface $1.getHeader(%c3)",
+  "sink_stmt": "invokespecial %v2.<init>(%v3)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L166",
+  "sink": "<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219",
+  "source_stmt": "$2 = invokeinterface $1.getHeader(%c3)",
+  "sink_stmt": "invokespecial %v15.<init>(%v17)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L166",
+  "sink": "<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222",
+  "source_stmt": "$2 = invokeinterface $1.getHeader(%c3)",
+  "sink_stmt": "invokespecial %v19.<init>(%v20)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L51",
+  "sink": "<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40",
+  "source_stmt": "$3 = invokeinterface $1.getPathInfo()",
+  "sink_stmt": "invokespecial %v2.<init>(%v3)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ExternalResourceHandler.getResource",
+   "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers"
+  ]
+ },
+ {
+  "source": "<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L51",
+  "sink": "<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219",
+  "source_stmt": "$3 = invokeinterface $1.getPathInfo()",
+  "sink_stmt": "invokespecial %v15.<init>(%v17)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ClassPathResourceHandler.getResource",
+   "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers"
+  ]
+ },
+ {
+  "source": "<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L51",
+  "sink": "<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222",
+  "source_stmt": "$3 = invokeinterface $1.getPathInfo()",
+  "sink_stmt": "invokespecial %v19.<init>(%v20)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ClassPathResourceHandler.getResource",
+   "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers"
+  ]
+ },
+ {
+  "source": "<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L55",
+  "sink": "<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40",
+  "source_stmt": "$3 = invokeinterface $1.getPathInfo()",
+  "sink_stmt": "invokespecial %v2.<init>(%v3)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ExternalResourceHandler.getResource",
+   "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers"
+  ]
+ },
+ {
+  "source": "<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L55",
+  "sink": "<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219",
+  "source_stmt": "$3 = invokeinterface $1.getPathInfo()",
+  "sink_stmt": "invokespecial %v15.<init>(%v17)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ClassPathResourceHandler.getResource",
+   "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers"
+  ]
+ },
+ {
+  "source": "<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L55",
+  "sink": "<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222",
+  "source_stmt": "$3 = invokeinterface $1.getPathInfo()",
+  "sink_stmt": "invokespecial %v19.<init>(%v20)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ClassPathResourceHandler.getResource",
+   "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers"
+  ]
+ },
+ {
+  "source": "<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L68",
+  "sink": "<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40",
+  "source_stmt": "$3 = invokeinterface $1.getPathInfo()",
+  "sink_stmt": "invokespecial %v2.<init>(%v3)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L68",
+  "sink": "<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219",
+  "source_stmt": "$3 = invokeinterface $1.getPathInfo()",
+  "sink_stmt": "invokespecial %v15.<init>(%v17)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L68",
+  "sink": "<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222",
+  "source_stmt": "$3 = invokeinterface $1.getPathInfo()",
+  "sink_stmt": "invokespecial %v19.<init>(%v20)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L72",
+  "sink": "<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40",
+  "source_stmt": "$3 = invokeinterface $1.getPathInfo()",
+  "sink_stmt": "invokespecial %v2.<init>(%v3)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L72",
+  "sink": "<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219",
+  "source_stmt": "$3 = invokeinterface $1.getPathInfo()",
+  "sink_stmt": "invokespecial %v15.<init>(%v17)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L72",
+  "sink": "<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222",
+  "source_stmt": "$3 = invokeinterface $1.getPathInfo()",
+  "sink_stmt": "invokespecial %v19.<init>(%v20)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34",
+  "sink": "<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40",
+  "source_stmt": "%v5 = invokeinterface $0.getRequestURI()",
+  "sink_stmt": "invokespecial %v2.<init>(%v3)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34",
+  "sink": "<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219",
+  "source_stmt": "%v5 = invokeinterface $0.getRequestURI()",
+  "sink_stmt": "invokespecial %v15.<init>(%v17)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34",
+  "sink": "<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222",
+  "source_stmt": "%v5 = invokeinterface $0.getRequestURI()",
+  "sink_stmt": "invokespecial %v19.<init>(%v20)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<spark.utils.GzipUtils: java.io.OutputStream checkAndWrap(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse,boolean)>@L66",
+  "sink": "<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40",
+  "source_stmt": "%v7 = invokeinterface $0.getHeaders(%c6)",
+  "sink_stmt": "invokespecial %v2.<init>(%v3)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers"
+  ]
+ },
+ {
+  "source": "<spark.utils.GzipUtils: java.io.OutputStream checkAndWrap(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse,boolean)>@L66",
+  "sink": "<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219",
+  "source_stmt": "%v7 = invokeinterface $0.getHeaders(%c6)",
+  "sink_stmt": "invokespecial %v15.<init>(%v17)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers"
+  ]
+ },
+ {
+  "source": "<spark.utils.GzipUtils: java.io.OutputStream checkAndWrap(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse,boolean)>@L66",
+  "sink": "<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222",
+  "source_stmt": "%v7 = invokeinterface $0.getHeaders(%c6)",
+  "sink_stmt": "invokespecial %v19.<init>(%v20)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers"
+  ]
+ }
+]

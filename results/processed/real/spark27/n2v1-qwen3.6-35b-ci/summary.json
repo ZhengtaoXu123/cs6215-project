@@ -1,0 +1,11 @@
+{
+ "subject": "spark27",
+ "run": "n2v1-qwen3.6-35b-ci",
+ "n_raw_flows": 1080,
+ "n_alarms": 100,
+ "n_cve_alarms": 60,
+ "detected": true,
+ "n_fixed_methods": 6,
+ "wall_seconds": 8.44,
+ "llm": null
+}

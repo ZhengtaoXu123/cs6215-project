@@ -1,0 +1,1302 @@
+[
+ {
+  "source": {
+   "class": "java.io.DataInputStream",
+   "outer_class": "java.io.DataInputStream",
+   "method": "<java.io.DataInputStream: java.lang.String readUTF()>",
+   "line": 564,
+   "stmt": "%v1 = invokestatic java.io.DataInputStream.readUTF(this)",
+   "index": "result",
+   "raw": "<java.io.DataInputStream: java.lang.String readUTF()>[0@L564] %v1 = invokestatic java.io.DataInputStream.readUTF(this)/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void print(java.lang.String)>",
+   "line": 603,
+   "stmt": "invokevirtual this.write($1)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void print(java.lang.String)>[2@L603] invokevirtual this.write($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "java.io.DataInputStream",
+   "outer_class": "java.io.DataInputStream",
+   "method": "<java.io.DataInputStream: java.lang.String readUTF()>",
+   "line": 564,
+   "stmt": "%v1 = invokestatic java.io.DataInputStream.readUTF(this)",
+   "index": "result",
+   "raw": "<java.io.DataInputStream: java.lang.String readUTF()>[0@L564] %v1 = invokestatic java.io.DataInputStream.readUTF(this)/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void println(java.lang.Object)>",
+   "line": 756,
+   "stmt": "invokevirtual this.print(%v5)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void println(java.lang.Object)>[3@L756] invokevirtual this.print(%v5)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "java.io.DataInputStream",
+   "outer_class": "java.io.DataInputStream",
+   "method": "<java.io.DataInputStream: java.lang.String readUTF()>",
+   "line": 564,
+   "stmt": "%v1 = invokestatic java.io.DataInputStream.readUTF(this)",
+   "index": "result",
+   "raw": "<java.io.DataInputStream: java.lang.String readUTF()>[0@L564] %v1 = invokestatic java.io.DataInputStream.readUTF(this)/result"
+  },
+  "sink": {
+   "class": "java.lang.Throwable$WrappedPrintWriter",
+   "outer_class": "java.lang.Throwable",
+   "method": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>",
+   "line": 765,
+   "stmt": "invokevirtual %v2.println($1)",
+   "index": "0",
+   "raw": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>[1@L765] invokevirtual %v2.println($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "java.io.DataInputStream",
+   "outer_class": "java.io.DataInputStream",
+   "method": "<java.io.DataInputStream: java.lang.String readUTF()>",
+   "line": 564,
+   "stmt": "%v1 = invokestatic java.io.DataInputStream.readUTF(this)",
+   "index": "result",
+   "raw": "<java.io.DataInputStream: java.lang.String readUTF()>[0@L564] %v1 = invokestatic java.io.DataInputStream.readUTF(this)/result"
+  },
+  "sink": {
+   "class": "java.util.Formatter",
+   "outer_class": "java.util.Formatter",
+   "method": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>",
+   "line": 2455,
+   "stmt": "%v4 = invokevirtual this.format(%v3, $1, $2)",
+   "index": "1",
+   "raw": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>[1@L2455] %v4 = invokevirtual this.format(%v3, $1, $2)/1"
+  }
+ },
+ {
+  "source": {
+   "class": "java.io.DataInputStream",
+   "outer_class": "java.io.DataInputStream",
+   "method": "<java.io.DataInputStream: java.lang.String readUTF()>",
+   "line": 564,
+   "stmt": "%v1 = invokestatic java.io.DataInputStream.readUTF(this)",
+   "index": "result",
+   "raw": "<java.io.DataInputStream: java.lang.String readUTF()>[0@L564] %v1 = invokestatic java.io.DataInputStream.readUTF(this)/result"
+  },
+  "sink": {
+   "class": "javax.servlet.http.HttpServlet",
+   "outer_class": "javax.servlet.http.HttpServlet",
+   "method": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>",
+   "line": 638,
+   "stmt": "invokevirtual out.print(responseString#1)",
+   "index": "0",
+   "raw": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>[39@L638] invokevirtual out.print(responseString#1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "java.util.Currency",
+   "outer_class": "java.util.Currency",
+   "method": "<java.util.Currency: java.lang.String[] readStringArray(java.io.DataInputStream,int)>",
+   "line": 674,
+   "stmt": "%v6 = invokevirtual $0.readUTF()",
+   "index": "result",
+   "raw": "<java.util.Currency: java.lang.String[] readStringArray(java.io.DataInputStream,int)>[5@L674] %v6 = invokevirtual $0.readUTF()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void print(java.lang.String)>",
+   "line": 603,
+   "stmt": "invokevirtual this.write($1)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void print(java.lang.String)>[2@L603] invokevirtual this.write($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "java.util.Currency",
+   "outer_class": "java.util.Currency",
+   "method": "<java.util.Currency: java.lang.String[] readStringArray(java.io.DataInputStream,int)>",
+   "line": 674,
+   "stmt": "%v6 = invokevirtual $0.readUTF()",
+   "index": "result",
+   "raw": "<java.util.Currency: java.lang.String[] readStringArray(java.io.DataInputStream,int)>[5@L674] %v6 = invokevirtual $0.readUTF()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void println(java.lang.Object)>",
+   "line": 756,
+   "stmt": "invokevirtual this.print(%v5)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void println(java.lang.Object)>[3@L756] invokevirtual this.print(%v5)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "java.util.Currency",
+   "outer_class": "java.util.Currency",
+   "method": "<java.util.Currency: java.lang.String[] readStringArray(java.io.DataInputStream,int)>",
+   "line": 674,
+   "stmt": "%v6 = invokevirtual $0.readUTF()",
+   "index": "result",
+   "raw": "<java.util.Currency: java.lang.String[] readStringArray(java.io.DataInputStream,int)>[5@L674] %v6 = invokevirtual $0.readUTF()/result"
+  },
+  "sink": {
+   "class": "java.lang.Throwable$WrappedPrintWriter",
+   "outer_class": "java.lang.Throwable",
+   "method": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>",
+   "line": 765,
+   "stmt": "invokevirtual %v2.println($1)",
+   "index": "0",
+   "raw": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>[1@L765] invokevirtual %v2.println($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "java.util.Currency",
+   "outer_class": "java.util.Currency",
+   "method": "<java.util.Currency: java.lang.String[] readStringArray(java.io.DataInputStream,int)>",
+   "line": 674,
+   "stmt": "%v6 = invokevirtual $0.readUTF()",
+   "index": "result",
+   "raw": "<java.util.Currency: java.lang.String[] readStringArray(java.io.DataInputStream,int)>[5@L674] %v6 = invokevirtual $0.readUTF()/result"
+  },
+  "sink": {
+   "class": "java.util.Formatter",
+   "outer_class": "java.util.Formatter",
+   "method": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>",
+   "line": 2455,
+   "stmt": "%v4 = invokevirtual this.format(%v3, $1, $2)",
+   "index": "1",
+   "raw": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>[1@L2455] %v4 = invokevirtual this.format(%v3, $1, $2)/1"
+  }
+ },
+ {
+  "source": {
+   "class": "java.util.Currency",
+   "outer_class": "java.util.Currency",
+   "method": "<java.util.Currency: java.lang.String[] readStringArray(java.io.DataInputStream,int)>",
+   "line": 674,
+   "stmt": "%v6 = invokevirtual $0.readUTF()",
+   "index": "result",
+   "raw": "<java.util.Currency: java.lang.String[] readStringArray(java.io.DataInputStream,int)>[5@L674] %v6 = invokevirtual $0.readUTF()/result"
+  },
+  "sink": {
+   "class": "javax.servlet.http.HttpServlet",
+   "outer_class": "javax.servlet.http.HttpServlet",
+   "method": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>",
+   "line": 638,
+   "stmt": "invokevirtual out.print(responseString#1)",
+   "index": "0",
+   "raw": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>[39@L638] invokevirtual out.print(responseString#1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "java.util.ServiceLoader",
+   "outer_class": "java.util.ServiceLoader",
+   "method": "<java.util.ServiceLoader: int parseLine(java.lang.Class,java.net.URL,java.io.BufferedReader,int,java.util.List)>",
+   "line": 255,
+   "stmt": "$6 = invokevirtual $3.readLine()",
+   "index": "result",
+   "raw": "<java.util.ServiceLoader: int parseLine(java.lang.Class,java.net.URL,java.io.BufferedReader,int,java.util.List)>[3@L255] $6 = invokevirtual $3.readLine()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void print(java.lang.String)>",
+   "line": 603,
+   "stmt": "invokevirtual this.write($1)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void print(java.lang.String)>[2@L603] invokevirtual this.write($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "java.util.ServiceLoader",
+   "outer_class": "java.util.ServiceLoader",
+   "method": "<java.util.ServiceLoader: int parseLine(java.lang.Class,java.net.URL,java.io.BufferedReader,int,java.util.List)>",
+   "line": 255,
+   "stmt": "$6 = invokevirtual $3.readLine()",
+   "index": "result",
+   "raw": "<java.util.ServiceLoader: int parseLine(java.lang.Class,java.net.URL,java.io.BufferedReader,int,java.util.List)>[3@L255] $6 = invokevirtual $3.readLine()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void println(java.lang.Object)>",
+   "line": 756,
+   "stmt": "invokevirtual this.print(%v5)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void println(java.lang.Object)>[3@L756] invokevirtual this.print(%v5)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "java.util.ServiceLoader",
+   "outer_class": "java.util.ServiceLoader",
+   "method": "<java.util.ServiceLoader: int parseLine(java.lang.Class,java.net.URL,java.io.BufferedReader,int,java.util.List)>",
+   "line": 255,
+   "stmt": "$6 = invokevirtual $3.readLine()",
+   "index": "result",
+   "raw": "<java.util.ServiceLoader: int parseLine(java.lang.Class,java.net.URL,java.io.BufferedReader,int,java.util.List)>[3@L255] $6 = invokevirtual $3.readLine()/result"
+  },
+  "sink": {
+   "class": "java.lang.Throwable$WrappedPrintWriter",
+   "outer_class": "java.lang.Throwable",
+   "method": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>",
+   "line": 765,
+   "stmt": "invokevirtual %v2.println($1)",
+   "index": "0",
+   "raw": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>[1@L765] invokevirtual %v2.println($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "java.util.ServiceLoader",
+   "outer_class": "java.util.ServiceLoader",
+   "method": "<java.util.ServiceLoader: int parseLine(java.lang.Class,java.net.URL,java.io.BufferedReader,int,java.util.List)>",
+   "line": 255,
+   "stmt": "$6 = invokevirtual $3.readLine()",
+   "index": "result",
+   "raw": "<java.util.ServiceLoader: int parseLine(java.lang.Class,java.net.URL,java.io.BufferedReader,int,java.util.List)>[3@L255] $6 = invokevirtual $3.readLine()/result"
+  },
+  "sink": {
+   "class": "java.util.Formatter",
+   "outer_class": "java.util.Formatter",
+   "method": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>",
+   "line": 2455,
+   "stmt": "%v4 = invokevirtual this.format(%v3, $1, $2)",
+   "index": "1",
+   "raw": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>[1@L2455] %v4 = invokevirtual this.format(%v3, $1, $2)/1"
+  }
+ },
+ {
+  "source": {
+   "class": "java.util.ServiceLoader",
+   "outer_class": "java.util.ServiceLoader",
+   "method": "<java.util.ServiceLoader: int parseLine(java.lang.Class,java.net.URL,java.io.BufferedReader,int,java.util.List)>",
+   "line": 255,
+   "stmt": "$6 = invokevirtual $3.readLine()",
+   "index": "result",
+   "raw": "<java.util.ServiceLoader: int parseLine(java.lang.Class,java.net.URL,java.io.BufferedReader,int,java.util.List)>[3@L255] $6 = invokevirtual $3.readLine()/result"
+  },
+  "sink": {
+   "class": "javax.servlet.http.HttpServlet",
+   "outer_class": "javax.servlet.http.HttpServlet",
+   "method": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>",
+   "line": 638,
+   "stmt": "invokevirtual out.print(responseString#1)",
+   "index": "0",
+   "raw": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>[39@L638] invokevirtual out.print(responseString#1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.discovery.DiscoveryIncomingMessage",
+   "outer_class": "org.jolokia.discovery.DiscoveryIncomingMessage",
+   "method": "<org.jolokia.discovery.DiscoveryIncomingMessage: void <init>(java.net.DatagramPacket)>",
+   "line": 28,
+   "stmt": "%v5 = invokevirtual $1.getAddress()",
+   "index": "result",
+   "raw": "<org.jolokia.discovery.DiscoveryIncomingMessage: void <init>(java.net.DatagramPacket)>[2@L28] %v5 = invokevirtual $1.getAddress()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void print(java.lang.String)>",
+   "line": 603,
+   "stmt": "invokevirtual this.write($1)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void print(java.lang.String)>[2@L603] invokevirtual this.write($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.discovery.DiscoveryIncomingMessage",
+   "outer_class": "org.jolokia.discovery.DiscoveryIncomingMessage",
+   "method": "<org.jolokia.discovery.DiscoveryIncomingMessage: void <init>(java.net.DatagramPacket)>",
+   "line": 28,
+   "stmt": "%v5 = invokevirtual $1.getAddress()",
+   "index": "result",
+   "raw": "<org.jolokia.discovery.DiscoveryIncomingMessage: void <init>(java.net.DatagramPacket)>[2@L28] %v5 = invokevirtual $1.getAddress()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void println(java.lang.Object)>",
+   "line": 756,
+   "stmt": "invokevirtual this.print(%v5)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void println(java.lang.Object)>[3@L756] invokevirtual this.print(%v5)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.discovery.DiscoveryIncomingMessage",
+   "outer_class": "org.jolokia.discovery.DiscoveryIncomingMessage",
+   "method": "<org.jolokia.discovery.DiscoveryIncomingMessage: void <init>(java.net.DatagramPacket)>",
+   "line": 28,
+   "stmt": "%v5 = invokevirtual $1.getAddress()",
+   "index": "result",
+   "raw": "<org.jolokia.discovery.DiscoveryIncomingMessage: void <init>(java.net.DatagramPacket)>[2@L28] %v5 = invokevirtual $1.getAddress()/result"
+  },
+  "sink": {
+   "class": "java.lang.Throwable$WrappedPrintWriter",
+   "outer_class": "java.lang.Throwable",
+   "method": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>",
+   "line": 765,
+   "stmt": "invokevirtual %v2.println($1)",
+   "index": "0",
+   "raw": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>[1@L765] invokevirtual %v2.println($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.discovery.DiscoveryIncomingMessage",
+   "outer_class": "org.jolokia.discovery.DiscoveryIncomingMessage",
+   "method": "<org.jolokia.discovery.DiscoveryIncomingMessage: void <init>(java.net.DatagramPacket)>",
+   "line": 28,
+   "stmt": "%v5 = invokevirtual $1.getAddress()",
+   "index": "result",
+   "raw": "<org.jolokia.discovery.DiscoveryIncomingMessage: void <init>(java.net.DatagramPacket)>[2@L28] %v5 = invokevirtual $1.getAddress()/result"
+  },
+  "sink": {
+   "class": "java.util.Formatter",
+   "outer_class": "java.util.Formatter",
+   "method": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>",
+   "line": 2455,
+   "stmt": "%v4 = invokevirtual this.format(%v3, $1, $2)",
+   "index": "1",
+   "raw": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>[1@L2455] %v4 = invokevirtual this.format(%v3, $1, $2)/1"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.discovery.DiscoveryIncomingMessage",
+   "outer_class": "org.jolokia.discovery.DiscoveryIncomingMessage",
+   "method": "<org.jolokia.discovery.DiscoveryIncomingMessage: void <init>(java.net.DatagramPacket)>",
+   "line": 28,
+   "stmt": "%v5 = invokevirtual $1.getAddress()",
+   "index": "result",
+   "raw": "<org.jolokia.discovery.DiscoveryIncomingMessage: void <init>(java.net.DatagramPacket)>[2@L28] %v5 = invokevirtual $1.getAddress()/result"
+  },
+  "sink": {
+   "class": "javax.servlet.http.HttpServlet",
+   "outer_class": "javax.servlet.http.HttpServlet",
+   "method": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>",
+   "line": 638,
+   "stmt": "invokevirtual out.print(responseString#1)",
+   "index": "0",
+   "raw": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>[39@L638] invokevirtual out.print(responseString#1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "outer_class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "method": "<org.jolokia.discovery.MulticastSocketListenerThread: org.jolokia.discovery.DiscoveryIncomingMessage receiveMessage()>",
+   "line": 119,
+   "stmt": "%v24 = invokevirtual %v6.getAddress()",
+   "index": "result",
+   "raw": "<org.jolokia.discovery.MulticastSocketListenerThread: org.jolokia.discovery.DiscoveryIncomingMessage receiveMessage()>[28@L119] %v24 = invokevirtual %v6.getAddress()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void print(java.lang.String)>",
+   "line": 603,
+   "stmt": "invokevirtual this.write($1)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void print(java.lang.String)>[2@L603] invokevirtual this.write($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "outer_class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "method": "<org.jolokia.discovery.MulticastSocketListenerThread: org.jolokia.discovery.DiscoveryIncomingMessage receiveMessage()>",
+   "line": 119,
+   "stmt": "%v24 = invokevirtual %v6.getAddress()",
+   "index": "result",
+   "raw": "<org.jolokia.discovery.MulticastSocketListenerThread: org.jolokia.discovery.DiscoveryIncomingMessage receiveMessage()>[28@L119] %v24 = invokevirtual %v6.getAddress()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void println(java.lang.Object)>",
+   "line": 756,
+   "stmt": "invokevirtual this.print(%v5)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void println(java.lang.Object)>[3@L756] invokevirtual this.print(%v5)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "outer_class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "method": "<org.jolokia.discovery.MulticastSocketListenerThread: org.jolokia.discovery.DiscoveryIncomingMessage receiveMessage()>",
+   "line": 119,
+   "stmt": "%v24 = invokevirtual %v6.getAddress()",
+   "index": "result",
+   "raw": "<org.jolokia.discovery.MulticastSocketListenerThread: org.jolokia.discovery.DiscoveryIncomingMessage receiveMessage()>[28@L119] %v24 = invokevirtual %v6.getAddress()/result"
+  },
+  "sink": {
+   "class": "java.lang.Throwable$WrappedPrintWriter",
+   "outer_class": "java.lang.Throwable",
+   "method": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>",
+   "line": 765,
+   "stmt": "invokevirtual %v2.println($1)",
+   "index": "0",
+   "raw": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>[1@L765] invokevirtual %v2.println($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "outer_class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "method": "<org.jolokia.discovery.MulticastSocketListenerThread: org.jolokia.discovery.DiscoveryIncomingMessage receiveMessage()>",
+   "line": 119,
+   "stmt": "%v24 = invokevirtual %v6.getAddress()",
+   "index": "result",
+   "raw": "<org.jolokia.discovery.MulticastSocketListenerThread: org.jolokia.discovery.DiscoveryIncomingMessage receiveMessage()>[28@L119] %v24 = invokevirtual %v6.getAddress()/result"
+  },
+  "sink": {
+   "class": "java.util.Formatter",
+   "outer_class": "java.util.Formatter",
+   "method": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>",
+   "line": 2455,
+   "stmt": "%v4 = invokevirtual this.format(%v3, $1, $2)",
+   "index": "1",
+   "raw": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>[1@L2455] %v4 = invokevirtual this.format(%v3, $1, $2)/1"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "outer_class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "method": "<org.jolokia.discovery.MulticastSocketListenerThread: org.jolokia.discovery.DiscoveryIncomingMessage receiveMessage()>",
+   "line": 119,
+   "stmt": "%v24 = invokevirtual %v6.getAddress()",
+   "index": "result",
+   "raw": "<org.jolokia.discovery.MulticastSocketListenerThread: org.jolokia.discovery.DiscoveryIncomingMessage receiveMessage()>[28@L119] %v24 = invokevirtual %v6.getAddress()/result"
+  },
+  "sink": {
+   "class": "javax.servlet.http.HttpServlet",
+   "outer_class": "javax.servlet.http.HttpServlet",
+   "method": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>",
+   "line": 638,
+   "stmt": "invokevirtual out.print(responseString#1)",
+   "index": "0",
+   "raw": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>[39@L638] invokevirtual out.print(responseString#1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "outer_class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "method": "<org.jolokia.discovery.MulticastSocketListenerThread: void send(org.jolokia.discovery.DiscoveryOutgoingMessage)>",
+   "line": 157,
+   "stmt": "%v21 = invokevirtual %v6.getAddress()",
+   "index": "result",
+   "raw": "<org.jolokia.discovery.MulticastSocketListenerThread: void send(org.jolokia.discovery.DiscoveryOutgoingMessage)>[21@L157] %v21 = invokevirtual %v6.getAddress()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void print(java.lang.String)>",
+   "line": 603,
+   "stmt": "invokevirtual this.write($1)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void print(java.lang.String)>[2@L603] invokevirtual this.write($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "outer_class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "method": "<org.jolokia.discovery.MulticastSocketListenerThread: void send(org.jolokia.discovery.DiscoveryOutgoingMessage)>",
+   "line": 157,
+   "stmt": "%v21 = invokevirtual %v6.getAddress()",
+   "index": "result",
+   "raw": "<org.jolokia.discovery.MulticastSocketListenerThread: void send(org.jolokia.discovery.DiscoveryOutgoingMessage)>[21@L157] %v21 = invokevirtual %v6.getAddress()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void println(java.lang.Object)>",
+   "line": 756,
+   "stmt": "invokevirtual this.print(%v5)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void println(java.lang.Object)>[3@L756] invokevirtual this.print(%v5)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "outer_class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "method": "<org.jolokia.discovery.MulticastSocketListenerThread: void send(org.jolokia.discovery.DiscoveryOutgoingMessage)>",
+   "line": 157,
+   "stmt": "%v21 = invokevirtual %v6.getAddress()",
+   "index": "result",
+   "raw": "<org.jolokia.discovery.MulticastSocketListenerThread: void send(org.jolokia.discovery.DiscoveryOutgoingMessage)>[21@L157] %v21 = invokevirtual %v6.getAddress()/result"
+  },
+  "sink": {
+   "class": "java.lang.Throwable$WrappedPrintWriter",
+   "outer_class": "java.lang.Throwable",
+   "method": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>",
+   "line": 765,
+   "stmt": "invokevirtual %v2.println($1)",
+   "index": "0",
+   "raw": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>[1@L765] invokevirtual %v2.println($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "outer_class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "method": "<org.jolokia.discovery.MulticastSocketListenerThread: void send(org.jolokia.discovery.DiscoveryOutgoingMessage)>",
+   "line": 157,
+   "stmt": "%v21 = invokevirtual %v6.getAddress()",
+   "index": "result",
+   "raw": "<org.jolokia.discovery.MulticastSocketListenerThread: void send(org.jolokia.discovery.DiscoveryOutgoingMessage)>[21@L157] %v21 = invokevirtual %v6.getAddress()/result"
+  },
+  "sink": {
+   "class": "java.util.Formatter",
+   "outer_class": "java.util.Formatter",
+   "method": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>",
+   "line": 2455,
+   "stmt": "%v4 = invokevirtual this.format(%v3, $1, $2)",
+   "index": "1",
+   "raw": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>[1@L2455] %v4 = invokevirtual this.format(%v3, $1, $2)/1"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "outer_class": "org.jolokia.discovery.MulticastSocketListenerThread",
+   "method": "<org.jolokia.discovery.MulticastSocketListenerThread: void send(org.jolokia.discovery.DiscoveryOutgoingMessage)>",
+   "line": 157,
+   "stmt": "%v21 = invokevirtual %v6.getAddress()",
+   "index": "result",
+   "raw": "<org.jolokia.discovery.MulticastSocketListenerThread: void send(org.jolokia.discovery.DiscoveryOutgoingMessage)>[21@L157] %v21 = invokevirtual %v6.getAddress()/result"
+  },
+  "sink": {
+   "class": "javax.servlet.http.HttpServlet",
+   "outer_class": "javax.servlet.http.HttpServlet",
+   "method": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>",
+   "line": 638,
+   "stmt": "invokevirtual out.print(responseString#1)",
+   "index": "0",
+   "raw": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>[39@L638] invokevirtual out.print(responseString#1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.util.ServiceObjectFactory",
+   "outer_class": "org.jolokia.util.ServiceObjectFactory",
+   "method": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>",
+   "line": 91,
+   "stmt": "$2 = invokevirtual $4.readLine()",
+   "index": "result",
+   "raw": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>[12@L91] $2 = invokevirtual $4.readLine()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void print(java.lang.String)>",
+   "line": 603,
+   "stmt": "invokevirtual this.write($1)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void print(java.lang.String)>[2@L603] invokevirtual this.write($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.util.ServiceObjectFactory",
+   "outer_class": "org.jolokia.util.ServiceObjectFactory",
+   "method": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>",
+   "line": 91,
+   "stmt": "$2 = invokevirtual $4.readLine()",
+   "index": "result",
+   "raw": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>[12@L91] $2 = invokevirtual $4.readLine()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void println(java.lang.Object)>",
+   "line": 756,
+   "stmt": "invokevirtual this.print(%v5)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void println(java.lang.Object)>[3@L756] invokevirtual this.print(%v5)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.util.ServiceObjectFactory",
+   "outer_class": "org.jolokia.util.ServiceObjectFactory",
+   "method": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>",
+   "line": 91,
+   "stmt": "$2 = invokevirtual $4.readLine()",
+   "index": "result",
+   "raw": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>[12@L91] $2 = invokevirtual $4.readLine()/result"
+  },
+  "sink": {
+   "class": "java.lang.Throwable$WrappedPrintWriter",
+   "outer_class": "java.lang.Throwable",
+   "method": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>",
+   "line": 765,
+   "stmt": "invokevirtual %v2.println($1)",
+   "index": "0",
+   "raw": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>[1@L765] invokevirtual %v2.println($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.util.ServiceObjectFactory",
+   "outer_class": "org.jolokia.util.ServiceObjectFactory",
+   "method": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>",
+   "line": 91,
+   "stmt": "$2 = invokevirtual $4.readLine()",
+   "index": "result",
+   "raw": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>[12@L91] $2 = invokevirtual $4.readLine()/result"
+  },
+  "sink": {
+   "class": "java.util.Formatter",
+   "outer_class": "java.util.Formatter",
+   "method": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>",
+   "line": 2455,
+   "stmt": "%v4 = invokevirtual this.format(%v3, $1, $2)",
+   "index": "1",
+   "raw": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>[1@L2455] %v4 = invokevirtual this.format(%v3, $1, $2)/1"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.util.ServiceObjectFactory",
+   "outer_class": "org.jolokia.util.ServiceObjectFactory",
+   "method": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>",
+   "line": 91,
+   "stmt": "$2 = invokevirtual $4.readLine()",
+   "index": "result",
+   "raw": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>[12@L91] $2 = invokevirtual $4.readLine()/result"
+  },
+  "sink": {
+   "class": "javax.servlet.http.HttpServlet",
+   "outer_class": "javax.servlet.http.HttpServlet",
+   "method": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>",
+   "line": 638,
+   "stmt": "invokevirtual out.print(responseString#1)",
+   "index": "0",
+   "raw": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>[39@L638] invokevirtual out.print(responseString#1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.util.ServiceObjectFactory",
+   "outer_class": "org.jolokia.util.ServiceObjectFactory",
+   "method": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>",
+   "line": 94,
+   "stmt": "$2 = invokevirtual $4.readLine()",
+   "index": "result",
+   "raw": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>[15@L94] $2 = invokevirtual $4.readLine()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void print(java.lang.String)>",
+   "line": 603,
+   "stmt": "invokevirtual this.write($1)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void print(java.lang.String)>[2@L603] invokevirtual this.write($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.util.ServiceObjectFactory",
+   "outer_class": "org.jolokia.util.ServiceObjectFactory",
+   "method": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>",
+   "line": 94,
+   "stmt": "$2 = invokevirtual $4.readLine()",
+   "index": "result",
+   "raw": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>[15@L94] $2 = invokevirtual $4.readLine()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void println(java.lang.Object)>",
+   "line": 756,
+   "stmt": "invokevirtual this.print(%v5)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void println(java.lang.Object)>[3@L756] invokevirtual this.print(%v5)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.util.ServiceObjectFactory",
+   "outer_class": "org.jolokia.util.ServiceObjectFactory",
+   "method": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>",
+   "line": 94,
+   "stmt": "$2 = invokevirtual $4.readLine()",
+   "index": "result",
+   "raw": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>[15@L94] $2 = invokevirtual $4.readLine()/result"
+  },
+  "sink": {
+   "class": "java.lang.Throwable$WrappedPrintWriter",
+   "outer_class": "java.lang.Throwable",
+   "method": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>",
+   "line": 765,
+   "stmt": "invokevirtual %v2.println($1)",
+   "index": "0",
+   "raw": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>[1@L765] invokevirtual %v2.println($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.util.ServiceObjectFactory",
+   "outer_class": "org.jolokia.util.ServiceObjectFactory",
+   "method": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>",
+   "line": 94,
+   "stmt": "$2 = invokevirtual $4.readLine()",
+   "index": "result",
+   "raw": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>[15@L94] $2 = invokevirtual $4.readLine()/result"
+  },
+  "sink": {
+   "class": "java.util.Formatter",
+   "outer_class": "java.util.Formatter",
+   "method": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>",
+   "line": 2455,
+   "stmt": "%v4 = invokevirtual this.format(%v3, $1, $2)",
+   "index": "1",
+   "raw": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>[1@L2455] %v4 = invokevirtual this.format(%v3, $1, $2)/1"
+  }
+ },
+ {
+  "source": {
+   "class": "org.jolokia.util.ServiceObjectFactory",
+   "outer_class": "org.jolokia.util.ServiceObjectFactory",
+   "method": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>",
+   "line": 94,
+   "stmt": "$2 = invokevirtual $4.readLine()",
+   "index": "result",
+   "raw": "<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>[15@L94] $2 = invokevirtual $4.readLine()/result"
+  },
+  "sink": {
+   "class": "javax.servlet.http.HttpServlet",
+   "outer_class": "javax.servlet.http.HttpServlet",
+   "method": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>",
+   "line": 638,
+   "stmt": "invokevirtual out.print(responseString#1)",
+   "index": "0",
+   "raw": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>[39@L638] invokevirtual out.print(responseString#1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.misc.JarIndex",
+   "outer_class": "sun.misc.JarIndex",
+   "method": "<sun.misc.JarIndex: void read(java.io.InputStream)>",
+   "line": 312,
+   "stmt": "%v11 = invokevirtual %v7.readLine()",
+   "index": "result",
+   "raw": "<sun.misc.JarIndex: void read(java.io.InputStream)>[9@L312] %v11 = invokevirtual %v7.readLine()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void print(java.lang.String)>",
+   "line": 603,
+   "stmt": "invokevirtual this.write($1)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void print(java.lang.String)>[2@L603] invokevirtual this.write($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.misc.JarIndex",
+   "outer_class": "sun.misc.JarIndex",
+   "method": "<sun.misc.JarIndex: void read(java.io.InputStream)>",
+   "line": 312,
+   "stmt": "%v11 = invokevirtual %v7.readLine()",
+   "index": "result",
+   "raw": "<sun.misc.JarIndex: void read(java.io.InputStream)>[9@L312] %v11 = invokevirtual %v7.readLine()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void println(java.lang.Object)>",
+   "line": 756,
+   "stmt": "invokevirtual this.print(%v5)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void println(java.lang.Object)>[3@L756] invokevirtual this.print(%v5)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.misc.JarIndex",
+   "outer_class": "sun.misc.JarIndex",
+   "method": "<sun.misc.JarIndex: void read(java.io.InputStream)>",
+   "line": 312,
+   "stmt": "%v11 = invokevirtual %v7.readLine()",
+   "index": "result",
+   "raw": "<sun.misc.JarIndex: void read(java.io.InputStream)>[9@L312] %v11 = invokevirtual %v7.readLine()/result"
+  },
+  "sink": {
+   "class": "java.lang.Throwable$WrappedPrintWriter",
+   "outer_class": "java.lang.Throwable",
+   "method": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>",
+   "line": 765,
+   "stmt": "invokevirtual %v2.println($1)",
+   "index": "0",
+   "raw": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>[1@L765] invokevirtual %v2.println($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.misc.JarIndex",
+   "outer_class": "sun.misc.JarIndex",
+   "method": "<sun.misc.JarIndex: void read(java.io.InputStream)>",
+   "line": 312,
+   "stmt": "%v11 = invokevirtual %v7.readLine()",
+   "index": "result",
+   "raw": "<sun.misc.JarIndex: void read(java.io.InputStream)>[9@L312] %v11 = invokevirtual %v7.readLine()/result"
+  },
+  "sink": {
+   "class": "java.util.Formatter",
+   "outer_class": "java.util.Formatter",
+   "method": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>",
+   "line": 2455,
+   "stmt": "%v4 = invokevirtual this.format(%v3, $1, $2)",
+   "index": "1",
+   "raw": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>[1@L2455] %v4 = invokevirtual this.format(%v3, $1, $2)/1"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.misc.JarIndex",
+   "outer_class": "sun.misc.JarIndex",
+   "method": "<sun.misc.JarIndex: void read(java.io.InputStream)>",
+   "line": 312,
+   "stmt": "%v11 = invokevirtual %v7.readLine()",
+   "index": "result",
+   "raw": "<sun.misc.JarIndex: void read(java.io.InputStream)>[9@L312] %v11 = invokevirtual %v7.readLine()/result"
+  },
+  "sink": {
+   "class": "javax.servlet.http.HttpServlet",
+   "outer_class": "javax.servlet.http.HttpServlet",
+   "method": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>",
+   "line": 638,
+   "stmt": "invokevirtual out.print(responseString#1)",
+   "index": "0",
+   "raw": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>[39@L638] invokevirtual out.print(responseString#1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.misc.JarIndex",
+   "outer_class": "sun.misc.JarIndex",
+   "method": "<sun.misc.JarIndex: void read(java.io.InputStream)>",
+   "line": 314,
+   "stmt": "$3 = invokevirtual %v7.readLine()",
+   "index": "result",
+   "raw": "<sun.misc.JarIndex: void read(java.io.InputStream)>[28@L314] $3 = invokevirtual %v7.readLine()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void print(java.lang.String)>",
+   "line": 603,
+   "stmt": "invokevirtual this.write($1)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void print(java.lang.String)>[2@L603] invokevirtual this.write($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.misc.JarIndex",
+   "outer_class": "sun.misc.JarIndex",
+   "method": "<sun.misc.JarIndex: void read(java.io.InputStream)>",
+   "line": 314,
+   "stmt": "$3 = invokevirtual %v7.readLine()",
+   "index": "result",
+   "raw": "<sun.misc.JarIndex: void read(java.io.InputStream)>[28@L314] $3 = invokevirtual %v7.readLine()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void println(java.lang.Object)>",
+   "line": 756,
+   "stmt": "invokevirtual this.print(%v5)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void println(java.lang.Object)>[3@L756] invokevirtual this.print(%v5)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.misc.JarIndex",
+   "outer_class": "sun.misc.JarIndex",
+   "method": "<sun.misc.JarIndex: void read(java.io.InputStream)>",
+   "line": 314,
+   "stmt": "$3 = invokevirtual %v7.readLine()",
+   "index": "result",
+   "raw": "<sun.misc.JarIndex: void read(java.io.InputStream)>[28@L314] $3 = invokevirtual %v7.readLine()/result"
+  },
+  "sink": {
+   "class": "java.lang.Throwable$WrappedPrintWriter",
+   "outer_class": "java.lang.Throwable",
+   "method": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>",
+   "line": 765,
+   "stmt": "invokevirtual %v2.println($1)",
+   "index": "0",
+   "raw": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>[1@L765] invokevirtual %v2.println($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.misc.JarIndex",
+   "outer_class": "sun.misc.JarIndex",
+   "method": "<sun.misc.JarIndex: void read(java.io.InputStream)>",
+   "line": 314,
+   "stmt": "$3 = invokevirtual %v7.readLine()",
+   "index": "result",
+   "raw": "<sun.misc.JarIndex: void read(java.io.InputStream)>[28@L314] $3 = invokevirtual %v7.readLine()/result"
+  },
+  "sink": {
+   "class": "java.util.Formatter",
+   "outer_class": "java.util.Formatter",
+   "method": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>",
+   "line": 2455,
+   "stmt": "%v4 = invokevirtual this.format(%v3, $1, $2)",
+   "index": "1",
+   "raw": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>[1@L2455] %v4 = invokevirtual this.format(%v3, $1, $2)/1"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.misc.JarIndex",
+   "outer_class": "sun.misc.JarIndex",
+   "method": "<sun.misc.JarIndex: void read(java.io.InputStream)>",
+   "line": 314,
+   "stmt": "$3 = invokevirtual %v7.readLine()",
+   "index": "result",
+   "raw": "<sun.misc.JarIndex: void read(java.io.InputStream)>[28@L314] $3 = invokevirtual %v7.readLine()/result"
+  },
+  "sink": {
+   "class": "javax.servlet.http.HttpServlet",
+   "outer_class": "javax.servlet.http.HttpServlet",
+   "method": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>",
+   "line": 638,
+   "stmt": "invokevirtual out.print(responseString#1)",
+   "index": "0",
+   "raw": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>[39@L638] invokevirtual out.print(responseString#1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.misc.MetaIndex",
+   "outer_class": "sun.misc.MetaIndex",
+   "method": "<sun.misc.MetaIndex: void registerDirectory(java.io.File)>",
+   "line": 183,
+   "stmt": "%v21 = invokevirtual %v12.readLine()",
+   "index": "result",
+   "raw": "<sun.misc.MetaIndex: void registerDirectory(java.io.File)>[25@L183] %v21 = invokevirtual %v12.readLine()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void print(java.lang.String)>",
+   "line": 603,
+   "stmt": "invokevirtual this.write($1)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void print(java.lang.String)>[2@L603] invokevirtual this.write($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.misc.MetaIndex",
+   "outer_class": "sun.misc.MetaIndex",
+   "method": "<sun.misc.MetaIndex: void registerDirectory(java.io.File)>",
+   "line": 183,
+   "stmt": "%v21 = invokevirtual %v12.readLine()",
+   "index": "result",
+   "raw": "<sun.misc.MetaIndex: void registerDirectory(java.io.File)>[25@L183] %v21 = invokevirtual %v12.readLine()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void println(java.lang.Object)>",
+   "line": 756,
+   "stmt": "invokevirtual this.print(%v5)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void println(java.lang.Object)>[3@L756] invokevirtual this.print(%v5)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.misc.MetaIndex",
+   "outer_class": "sun.misc.MetaIndex",
+   "method": "<sun.misc.MetaIndex: void registerDirectory(java.io.File)>",
+   "line": 183,
+   "stmt": "%v21 = invokevirtual %v12.readLine()",
+   "index": "result",
+   "raw": "<sun.misc.MetaIndex: void registerDirectory(java.io.File)>[25@L183] %v21 = invokevirtual %v12.readLine()/result"
+  },
+  "sink": {
+   "class": "java.lang.Throwable$WrappedPrintWriter",
+   "outer_class": "java.lang.Throwable",
+   "method": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>",
+   "line": 765,
+   "stmt": "invokevirtual %v2.println($1)",
+   "index": "0",
+   "raw": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>[1@L765] invokevirtual %v2.println($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.misc.MetaIndex",
+   "outer_class": "sun.misc.MetaIndex",
+   "method": "<sun.misc.MetaIndex: void registerDirectory(java.io.File)>",
+   "line": 183,
+   "stmt": "%v21 = invokevirtual %v12.readLine()",
+   "index": "result",
+   "raw": "<sun.misc.MetaIndex: void registerDirectory(java.io.File)>[25@L183] %v21 = invokevirtual %v12.readLine()/result"
+  },
+  "sink": {
+   "class": "java.util.Formatter",
+   "outer_class": "java.util.Formatter",
+   "method": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>",
+   "line": 2455,
+   "stmt": "%v4 = invokevirtual this.format(%v3, $1, $2)",
+   "index": "1",
+   "raw": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>[1@L2455] %v4 = invokevirtual this.format(%v3, $1, $2)/1"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.misc.MetaIndex",
+   "outer_class": "sun.misc.MetaIndex",
+   "method": "<sun.misc.MetaIndex: void registerDirectory(java.io.File)>",
+   "line": 183,
+   "stmt": "%v21 = invokevirtual %v12.readLine()",
+   "index": "result",
+   "raw": "<sun.misc.MetaIndex: void registerDirectory(java.io.File)>[25@L183] %v21 = invokevirtual %v12.readLine()/result"
+  },
+  "sink": {
+   "class": "javax.servlet.http.HttpServlet",
+   "outer_class": "javax.servlet.http.HttpServlet",
+   "method": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>",
+   "line": 638,
+   "stmt": "invokevirtual out.print(responseString#1)",
+   "index": "0",
+   "raw": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>[39@L638] invokevirtual out.print(responseString#1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.util.calendar.ZoneInfoFile",
+   "outer_class": "sun.util.calendar.ZoneInfoFile",
+   "method": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>",
+   "line": 305,
+   "stmt": "%v24 = invokevirtual $0.readUTF()",
+   "index": "result",
+   "raw": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>[19@L305] %v24 = invokevirtual $0.readUTF()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void print(java.lang.String)>",
+   "line": 603,
+   "stmt": "invokevirtual this.write($1)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void print(java.lang.String)>[2@L603] invokevirtual this.write($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.util.calendar.ZoneInfoFile",
+   "outer_class": "sun.util.calendar.ZoneInfoFile",
+   "method": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>",
+   "line": 305,
+   "stmt": "%v24 = invokevirtual $0.readUTF()",
+   "index": "result",
+   "raw": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>[19@L305] %v24 = invokevirtual $0.readUTF()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void println(java.lang.Object)>",
+   "line": 756,
+   "stmt": "invokevirtual this.print(%v5)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void println(java.lang.Object)>[3@L756] invokevirtual this.print(%v5)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.util.calendar.ZoneInfoFile",
+   "outer_class": "sun.util.calendar.ZoneInfoFile",
+   "method": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>",
+   "line": 305,
+   "stmt": "%v24 = invokevirtual $0.readUTF()",
+   "index": "result",
+   "raw": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>[19@L305] %v24 = invokevirtual $0.readUTF()/result"
+  },
+  "sink": {
+   "class": "java.lang.Throwable$WrappedPrintWriter",
+   "outer_class": "java.lang.Throwable",
+   "method": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>",
+   "line": 765,
+   "stmt": "invokevirtual %v2.println($1)",
+   "index": "0",
+   "raw": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>[1@L765] invokevirtual %v2.println($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.util.calendar.ZoneInfoFile",
+   "outer_class": "sun.util.calendar.ZoneInfoFile",
+   "method": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>",
+   "line": 305,
+   "stmt": "%v24 = invokevirtual $0.readUTF()",
+   "index": "result",
+   "raw": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>[19@L305] %v24 = invokevirtual $0.readUTF()/result"
+  },
+  "sink": {
+   "class": "java.util.Formatter",
+   "outer_class": "java.util.Formatter",
+   "method": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>",
+   "line": 2455,
+   "stmt": "%v4 = invokevirtual this.format(%v3, $1, $2)",
+   "index": "1",
+   "raw": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>[1@L2455] %v4 = invokevirtual this.format(%v3, $1, $2)/1"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.util.calendar.ZoneInfoFile",
+   "outer_class": "sun.util.calendar.ZoneInfoFile",
+   "method": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>",
+   "line": 305,
+   "stmt": "%v24 = invokevirtual $0.readUTF()",
+   "index": "result",
+   "raw": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>[19@L305] %v24 = invokevirtual $0.readUTF()/result"
+  },
+  "sink": {
+   "class": "javax.servlet.http.HttpServlet",
+   "outer_class": "javax.servlet.http.HttpServlet",
+   "method": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>",
+   "line": 638,
+   "stmt": "invokevirtual out.print(responseString#1)",
+   "index": "0",
+   "raw": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>[39@L638] invokevirtual out.print(responseString#1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.util.calendar.ZoneInfoFile",
+   "outer_class": "sun.util.calendar.ZoneInfoFile",
+   "method": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>",
+   "line": 312,
+   "stmt": "%v27 = invokevirtual $0.readUTF()",
+   "index": "result",
+   "raw": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>[27@L312] %v27 = invokevirtual $0.readUTF()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void print(java.lang.String)>",
+   "line": 603,
+   "stmt": "invokevirtual this.write($1)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void print(java.lang.String)>[2@L603] invokevirtual this.write($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.util.calendar.ZoneInfoFile",
+   "outer_class": "sun.util.calendar.ZoneInfoFile",
+   "method": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>",
+   "line": 312,
+   "stmt": "%v27 = invokevirtual $0.readUTF()",
+   "index": "result",
+   "raw": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>[27@L312] %v27 = invokevirtual $0.readUTF()/result"
+  },
+  "sink": {
+   "class": "java.io.PrintWriter",
+   "outer_class": "java.io.PrintWriter",
+   "method": "<java.io.PrintWriter: void println(java.lang.Object)>",
+   "line": 756,
+   "stmt": "invokevirtual this.print(%v5)",
+   "index": "0",
+   "raw": "<java.io.PrintWriter: void println(java.lang.Object)>[3@L756] invokevirtual this.print(%v5)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.util.calendar.ZoneInfoFile",
+   "outer_class": "sun.util.calendar.ZoneInfoFile",
+   "method": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>",
+   "line": 312,
+   "stmt": "%v27 = invokevirtual $0.readUTF()",
+   "index": "result",
+   "raw": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>[27@L312] %v27 = invokevirtual $0.readUTF()/result"
+  },
+  "sink": {
+   "class": "java.lang.Throwable$WrappedPrintWriter",
+   "outer_class": "java.lang.Throwable",
+   "method": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>",
+   "line": 765,
+   "stmt": "invokevirtual %v2.println($1)",
+   "index": "0",
+   "raw": "<java.lang.Throwable$WrappedPrintWriter: void println(java.lang.Object)>[1@L765] invokevirtual %v2.println($1)/0"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.util.calendar.ZoneInfoFile",
+   "outer_class": "sun.util.calendar.ZoneInfoFile",
+   "method": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>",
+   "line": 312,
+   "stmt": "%v27 = invokevirtual $0.readUTF()",
+   "index": "result",
+   "raw": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>[27@L312] %v27 = invokevirtual $0.readUTF()/result"
+  },
+  "sink": {
+   "class": "java.util.Formatter",
+   "outer_class": "java.util.Formatter",
+   "method": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>",
+   "line": 2455,
+   "stmt": "%v4 = invokevirtual this.format(%v3, $1, $2)",
+   "index": "1",
+   "raw": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>[1@L2455] %v4 = invokevirtual this.format(%v3, $1, $2)/1"
+  }
+ },
+ {
+  "source": {
+   "class": "sun.util.calendar.ZoneInfoFile",
+   "outer_class": "sun.util.calendar.ZoneInfoFile",
+   "method": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>",
+   "line": 312,
+   "stmt": "%v27 = invokevirtual $0.readUTF()",
+   "index": "result",
+   "raw": "<sun.util.calendar.ZoneInfoFile: void load(java.io.DataInputStream)>[27@L312] %v27 = invokevirtual $0.readUTF()/result"
+  },
+  "sink": {
+   "class": "javax.servlet.http.HttpServlet",
+   "outer_class": "javax.servlet.http.HttpServlet",
+   "method": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>",
+   "line": 638,
+   "stmt": "invokevirtual out.print(responseString#1)",
+   "index": "0",
+   "raw": "<javax.servlet.http.HttpServlet: void doTrace(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>[39@L638] invokevirtual out.print(responseString#1)/0"
+  }
+ }
+]

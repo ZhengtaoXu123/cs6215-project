@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Manual labels for the alarms/findings KEPT by LLM-based methods on real projects.
+
+Labels were assigned by reading the code (claude pre-labels, to be verified by the author),
+one rule per distinct (source location, sink location) pattern. Rules and evidence:
+
+spark 2.5.1 (CVE-2016-9177): ExternalResourceHandler, ClassPathResourceHandler and
+  JarResourceHandler all build a file/classpath path from servletPath+pathInfo with the
+  same weak UriPath.canonical() and no containment check -> request path to any of their
+  resource sinks is the CVE (jar handler: same weakness, the fix also touched configureJarCase).
+  The SparkFilter deployment wraps the request so getPathInfo() returns
+  FilterTools.getRelativePath(getRequestURI()) -> same flow.
+spark 2.7.1 (CVE-2018-9159): ExternalResourceHandler now calls
+  DirectoryTraversal.protectAgainstForExternal on the absolute normalized path before
+  serving -> flows to ExternalResource are sanitized (FP). The classpath branch
+  (ClassPathResource, fixed by the CVE) is still exploitable -> TP.
+Context-insensitive merges: a value read in one handler reported at another handler's
+  sink (e.g. AbstractResourceHandler -> JarResourceHandler.loadStream) -> FP (different_value).
+jolokia 1.4.0 (CVE-2018-1000129): JSONP `callback` request parameter written unescaped to
+  the response (AgentServlet, and JolokiaHttpHandler via ParsedUri query) -> TP.
+
+  scripts/prelabel_real.py  -> results/labels/real/labels.json
+"""
+import json
+import pathlib
+
+REPO = pathlib.Path(__file__).resolve().parent.parent
+OUT = REPO / "results/labels/real/labels.json"
+
+# (subject, kind, source substring or None, sink substring) -> (label, category, reason, certainty)
+TAIE = [
+    # spark 2.5.1
+    ("spark", "AbstractResourceHandler: ", "ExternalResource: void <init>", "TP", "cve", "feasible_flow", "high"),
+    ("spark", "AbstractResourceHandler: ", "ResourceUtils: java.io.File getFile", "TP", "cve", "feasible_flow (ClassPathResourceHandler: resource.getFile())", "high"),
+    ("spark", "AbstractResourceHandler: ", "ClassPathResource: ", "TP", "cve", "feasible_flow", "high"),
+    ("spark", "AbstractResourceHandler: ", "JarResourceHandler: java.io.InputStream loadStream", "FP", "-", "different_value (jar handler reads its own request path)", "high"),
+    ("spark", "JarResourceHandler: ", "JarResourceHandler: java.io.InputStream loadStream", "TP", "cve-variant", "feasible_flow (jar handler, same weak canonicalization)", "low"),
+    ("spark", "JarResourceHandler: ", "ClassPathResource: ", "FP", "-", "different_value (ci merge across handlers)", "high"),
+    ("spark", "FilterTools: ", "ExternalResource: void <init>", "TP", "cve", "feasible_flow (SparkFilter deployment)", "high"),
+    ("spark", "FilterTools: ", "ClassPathResource: ", "TP", "cve", "feasible_flow (SparkFilter deployment)", "high"),
+    ("spark", "FilterTools: ", "JarResourceHandler: java.io.InputStream loadStream", "TP", "cve-variant", "feasible_flow (SparkFilter deployment, jar handler)", "low"),
+    ("spark", "MatcherFilter: void doFilter", "", "FP", "-", "source_not_a_path (Accept header / method / URI used for routing)", "high"),
+    # spark 2.7.1
+    ("spark27", "", "ExternalResource: void <init>", "FP", "-", "sanitized (DirectoryTraversal.protectAgainstForExternal)", "high"),
+    ("spark27", "FilterTools: ", "ClassPathResource: ", "TP", "cve", "feasible_flow (classpath branch)", "high"),
+    ("spark27", "AbstractResourceHandler: ", "ClassPathResource: ", "TP", "cve", "feasible_flow (classpath branch)", "high"),
+    # jolokia
+    ("jolokia", "AgentServlet: void sendResponse", "IoUtil: void streamResponseAndClose", "TP", "cve", "feasible_flow (JSONP callback)", "high"),
+    ("jolokia", "ParsedUri: void <init>", "IoUtil: void streamResponseAndClose", "TP", "cve", "feasible_flow (JVM agent JSONP callback)", "high"),
+]
+
+# pure-LLM findings: (subject, "<class>.<method>@L<line>" substring) -> label
+N1 = [
+    ("spark", "AbstractResourceHandler.getResource@", "TP", "cve", "on the exploitable flow", "high"),
+    ("spark", "ExternalResource.ExternalResource@", "TP", "cve", "sink of the exploitable flow", "high"),
+    ("spark", "ExternalResourceHandler.getResource@", "TP", "cve", "vulnerable method", "high"),
+    ("spark", "JarResourceHandler.getResource@", "TP", "cve-variant", "jar handler, same weakness", "low"),
+    ("spark", "consumeWithFileResourceHandlers@", "TP", "cve", "vulnerable method", "high"),
+    ("spark", "consumeWithJarResourceHandler@", "TP", "cve-variant", "jar handler, same weakness", "low"),
+    ("spark", "ResourceUtils.getFile@L182", "FP", "-", "getFile(String) never receives request data", "high"),
+    ("spark", "ResourceUtils.getFile@L219", "TP", "cve", "reached via ClassPathResource.getFile() on the request path", "low"),
+    ("spark", "ResourceUtils.getFile@L258", "FP", "-", "getFile(URI) never receives request data", "high"),
+    ("spark27", "AbstractResourceHandler.getResource@", "TP", "cve", "request path reaches the (vulnerable) classpath handler", "low"),
+    ("spark27", "ExternalResource.ExternalResource@", "FP", "-", "sanitized in ExternalResourceHandler (protectAgainstForExternal)", "high"),
+    ("spark27", "ResourceUtils.getFile@L182", "FP", "-", "never receives request data", "high"),
+    ("spark27", "ResourceUtils.getFile@L219", "FP", "-", "only reached at configuration time in 2.7.1", "low"),
+    ("spark27", "ResourceUtils.getFile@L258", "FP", "-", "never receives request data", "high"),
+    ("jolokia", "AgentServlet.sendAllJSON@", "TP", "cve", "JSONP callback concatenated into response", "high"),
+    ("jolokia", "AgentServlet.sendStreamingResponse@", "TP", "cve", "JSONP callback streamed into response", "high"),
+    ("jolokia", "IoUtil.streamResponseAndClose@", "TP", "cve", "writes the callback unescaped", "high"),
+    ("jolokia", "RequestType.getTypeByName@", "FP", "-", "name echoed in a JSON-encoded error (not HTML)", "low"),
+    ("jolokia", "JolokiaHttpHandler.sendAllJSON@", "TP", "cve", "JSONP callback (JVM agent)", "high"),
+    ("jolokia", "JolokiaHttpHandler.sendStreamingResponse@", "TP", "cve", "JSONP callback (JVM agent)", "high"),
+]
+
+
+def label_for(subject, row):
+    if row["source"] is None or not str(row["source"]).startswith("<"):   # N1 finding
+        for subj, pat, *lab in N1:
+            if subj == subject and pat in row["sink"]:
+                return lab
+        return None
+    for subj, src, snk, *lab in TAIE:
+        if subj == subject and src in row["source"] and snk in row["sink"]:
+            return lab
+    return None
+
+
+def main():
+    out = {}
+    missing = []
+    for d in sorted((REPO / "results/processed/real").glob("*/*/alarms.json")):
+        subject, run = d.parts[-3], d.parts[-2]
+        if not (run.startswith("n1-") or run.startswith("n3-")):
+            continue
+        for r in json.loads(d.read_text()):
+            lab = label_for(subject, r)
+            key = f"{subject}|{r['source']}|{r['sink']}"
+            if lab is None:
+                missing.append((subject, run, r["source"], r["sink"]))
+                continue
+            out[key] = dict(zip(("label", "category", "reason", "certainty"), lab),
+                            labeler="claude-prelabel", verified=False)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(out, indent=1, sort_keys=True))
+    print(f"{len(out)} labels -> {OUT}; unlabelled: {len(missing)}")
+    for m in missing:
+        print("  MISSING", m)
+
+
+if __name__ == "__main__":
+    main()

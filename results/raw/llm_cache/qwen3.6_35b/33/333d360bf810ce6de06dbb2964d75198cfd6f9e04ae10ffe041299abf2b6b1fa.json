@@ -1,0 +1,30 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1557,
+  "total_tokens": 1568,
+  "completion_tokens": 11,
+  "prompt_tokens_details": null
+ },
+ "latency_s": 0.579,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:spark27:src/main/java/spark/route/RouteEntry.java",
+ "sample": 0,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-22 Path Traversal: untrusted input is used to build a file-system path (java.io.File, FileInputStream/FileOutputStream, java.nio.file.Paths/Files, etc.), allowing access to files outside the intended directory.\nProject: perwendel/spark (a Java web micro-framework (serves static files and routes HTTP requests))\nFile: src/main/java/spark/route/RouteEntry.java (comments removed; line numbers are from the project file)\n\n   17| package spark.route;\n   19| import java.util.List;\n   21| import spark.utils.SparkUtils;\n   28| class RouteEntry {\n   30|     HttpMethod httpMethod;\n   31|     String path;\n   32|     String acceptedType;\n   33|     Object target;\n   35|     RouteEntry() {\n   36|     }\n   38|     RouteEntry(RouteEntry entry) {\n   39|         this.httpMethod = entry.httpMethod;\n   40|         this.path = entry.path;\n   41|         this.acceptedType = entry.acceptedType;\n   42|         this.target = entry.target;\n   43|     }\n   45|     boolean matches(HttpMethod httpMethod, String path) {\n   46|         if ((httpMethod == HttpMethod.before || httpMethod == HttpMethod.after || httpMethod == HttpMethod.afterafter)\n   47|                 && (this.httpMethod == httpMethod)\n   48|                 && this.path.equals(SparkUtils.ALL_PATHS)) {\n   50|             return true;\n   51|         }\n   52|         boolean match = false;\n   53|         if (this.httpMethod == httpMethod) {\n   54|             match = matchPath(path);\n   55|         }\n   56|         return match;\n   57|     }\n   59|     private boolean matchPath(String path) { \n   60|         if (!this.path.endsWith(\"*\") && ((path.endsWith(\"/\") && !this.path.endsWith(\"/\")) \n   61|                 || (this.path.endsWith(\"/\") && !path.endsWith(\"/\")))) {\n   63|             return false;\n   64|         }\n   65|         if (this.path.equals(path)) {\n   67|             return true;\n   68|         }\n   71|         List<String> thisPathList = SparkUtils.convertRouteToList(this.path);\n   72|         List<String> pathList = SparkUtils.convertRouteToList(path);\n   74|         int thisPathSize = thisPathList.size();\n   75|         int pathSize = pathList.size();\n   77|         if (thisPathSize == pathSize) {\n   78|             for (int i = 0; i < thisPathSize; i++) {\n   79|                 String thisPathPart = thisPathList.get(i);\n   80|                 String pathPart = pathList.get(i);\n   82|                 if ((i == thisPathSize - 1) && (thisPathPart.equals(\"*\") && this.path.endsWith(\"*\"))) {\n   84|                     return true;\n   85|                 }\n   87|                 if ((!thisPathPart.startsWith(\":\"))\n   88|                         && !thisPathPart.equals(pathPart)\n   89|                         && !thisPathPart.equals(\"*\")) {\n   90|                     return false;\n   91|                 }\n   92|             }\n   94|             return true;\n   95|         } else {\n   98|             if (this.path.endsWith(\"*\")) {\n   99|                 if (pathSize == (thisPathSize - 1) && (path.endsWith(\"/\"))) {\n  101|                     pathList.add(\"\");\n  102|                     pathList.add(\"\");\n  103|                     pathSize += 2;\n  104|                 }\n  106|                 if (thisPathSize < pathSize) {\n  107|                     for (int i = 0; i < thisPathSize; i++) {\n  108|                         String thisPathPart = thisPathList.get(i);\n  109|                         String pathPart = pathList.get(i);\n  110|                         if (thisPathPart.equals(\"*\") && (i == thisPathSize - 1) && this.path.endsWith(\"*\")) {\n  112|                             return true;\n  113|                         }\n  114|                         if (!thisPathPart.startsWith(\":\")\n  115|                                 && !thisPathPart.equals(pathPart)\n  116|                                 && !thisPathPart.equals(\"*\")) {\n  117|                             return false;\n  118|                         }\n  119|                     }\n  121|                     return true;\n  122|                 }\n  124|             }\n  125|             return false;\n  126|         }\n  127|     }\n  129|     @Override\n  130|     public String toString() {\n  131|         return httpMethod.name() + \", \" + path + \", \" + target;\n  132|     }\n  133| }\n\nReport every method in this file that contains a CWE-22 vulnerability: a statement where attacker-controlled data reaches a CWE-22 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-15T16:25:42"
+}

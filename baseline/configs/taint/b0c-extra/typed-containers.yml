@@ -1,0 +1,16 @@
+# B0c: fixes added AFTER the FN diagnosis of the first full OWASP run of B0b.
+# Tuned on the benchmark, so B0c is an optimistic "expert after failure
+# analysis" baseline, not an a-priori one.
+#
+# Fix 1 (typed transfers): without `type`, a transfer creates a taint object of
+# the declared return type (Object), which the pointer analysis then drops at
+# the `(String)` / `(String[])` cast. Tai-e's own transfers always set `type`.
+# Fix 2 (container sources): sources returning arrays/containers taint the
+# container object; elements read from it are untainted, so taint the result
+# of element reads as well.
+sources:
+  - { kind: call, method: "<javax.servlet.ServletRequest: java.lang.String[] getParameterValues(java.lang.String)>", index: "result[*]", type: "java.lang.String" }
+transfers:
+  - { method: "<java.util.Enumeration: java.lang.Object nextElement()>", from: base, to: result, type: "java.lang.String" }
+  - { method: "<java.util.Map: java.lang.Object get(java.lang.Object)>", from: base, to: result, type: "java.lang.String[]" }
+  - { method: "<java.util.Map: java.lang.Object get(java.lang.Object)>", from: base, to: result, type: "java.lang.String" }

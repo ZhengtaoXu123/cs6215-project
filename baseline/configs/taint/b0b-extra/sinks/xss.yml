@@ -1,0 +1,7 @@
+# B0b hand-written CWE-79 sinks; PrintWriter.format is absent from the official spec set.
+sinks:
+  # CWE-79: PrintWriter.format is missing from the official XSS sinks
+  - { method: "<java.io.PrintWriter: java.io.PrintWriter format(java.lang.String,java.lang.Object[])>", index: 0 }
+  - { method: "<java.io.PrintWriter: java.io.PrintWriter format(java.lang.String,java.lang.Object[])>", index: 1 }
+  - { method: "<java.io.PrintWriter: java.io.PrintWriter format(java.util.Locale,java.lang.String,java.lang.Object[])>", index: 1 }
+  - { method: "<java.io.PrintWriter: java.io.PrintWriter format(java.util.Locale,java.lang.String,java.lang.Object[])>", index: 2 }

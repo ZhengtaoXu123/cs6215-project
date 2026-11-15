@@ -1,0 +1,22 @@
+# B0b hand-written CWE-89 sinks (JDBC); absent from the official spec set.
+sinks:
+  - { method: "<java.sql.Statement: boolean execute(java.lang.String)>", index: 0 }
+  - { method: "<java.sql.Statement: boolean execute(java.lang.String,int)>", index: 0 }
+  - { method: "<java.sql.Statement: boolean execute(java.lang.String,int[])>", index: 0 }
+  - { method: "<java.sql.Statement: boolean execute(java.lang.String,java.lang.String[])>", index: 0 }
+  - { method: "<java.sql.Statement: java.sql.ResultSet executeQuery(java.lang.String)>", index: 0 }
+  - { method: "<java.sql.Statement: int executeUpdate(java.lang.String)>", index: 0 }
+  - { method: "<java.sql.Statement: int executeUpdate(java.lang.String,int)>", index: 0 }
+  - { method: "<java.sql.Statement: int executeUpdate(java.lang.String,int[])>", index: 0 }
+  - { method: "<java.sql.Statement: int executeUpdate(java.lang.String,java.lang.String[])>", index: 0 }
+  - { method: "<java.sql.Statement: long executeLargeUpdate(java.lang.String)>", index: 0 }
+  - { method: "<java.sql.Statement: void addBatch(java.lang.String)>", index: 0 }
+  - { method: "<java.sql.Connection: java.sql.PreparedStatement prepareStatement(java.lang.String)>", index: 0 }
+  - { method: "<java.sql.Connection: java.sql.PreparedStatement prepareStatement(java.lang.String,int)>", index: 0 }
+  - { method: "<java.sql.Connection: java.sql.PreparedStatement prepareStatement(java.lang.String,int,int)>", index: 0 }
+  - { method: "<java.sql.Connection: java.sql.PreparedStatement prepareStatement(java.lang.String,int,int,int)>", index: 0 }
+  - { method: "<java.sql.Connection: java.sql.PreparedStatement prepareStatement(java.lang.String,int[])>", index: 0 }
+  - { method: "<java.sql.Connection: java.sql.PreparedStatement prepareStatement(java.lang.String,java.lang.String[])>", index: 0 }
+  - { method: "<java.sql.Connection: java.sql.CallableStatement prepareCall(java.lang.String)>", index: 0 }
+  - { method: "<java.sql.Connection: java.sql.CallableStatement prepareCall(java.lang.String,int,int)>", index: 0 }
+  - { method: "<java.sql.Connection: java.sql.CallableStatement prepareCall(java.lang.String,int,int,int)>", index: 0 }

@@ -1,0 +1,26 @@
+{
+ "method": "N1",
+ "prompt": "n1_detect.v1",
+ "model": "qwen3.6:35b",
+ "sample": 0,
+ "wall_seconds": 4.04,
+ "llm": {
+  "calls": 4,
+  "cache_hits": 0,
+  "prompt_tokens": 8356,
+  "completion_tokens": 680,
+  "latency_s": 10.815,
+  "errors": 0
+ },
+ "errors": 0,
+ "parse_errors": 0,
+ "timed_out": false,
+ "dry_run": false,
+ "cases": [
+  "BenchmarkTest01445",
+  "BenchmarkTest02156",
+  "BenchmarkTest02249",
+  "BenchmarkTest02343"
+ ],
+ "n_cases": 4
+}

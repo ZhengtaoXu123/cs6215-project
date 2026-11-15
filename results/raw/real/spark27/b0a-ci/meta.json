@@ -1,0 +1,15 @@
+{
+ "subject": "spark27",
+ "slug": "perwendel__spark_CVE-2018-9159_2.7.1",
+ "category": "pathtraver",
+ "variant": "b0a",
+ "cs": "ci",
+ "extra_layers": [],
+ "n_spec_files": 21,
+ "exit_code": 0,
+ "wall_seconds": 8.17,
+ "detected": 344,
+ "parsed_flows": 344,
+ "timed_out": false,
+ "reachable_methods": "(sens)"
+}

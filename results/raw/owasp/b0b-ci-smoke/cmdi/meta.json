@@ -1,0 +1,18 @@
+{
+ "variant": "b0b",
+ "cs": "ci",
+ "category": "cmdi",
+ "extra_layers": [],
+ "pta_extra": "",
+ "n_cases": 2,
+ "cases": [
+  "BenchmarkTest00006",
+  "BenchmarkTest00051"
+ ],
+ "n_spec_files": 22,
+ "exit_code": 0,
+ "wall_seconds": 4.6,
+ "detected": 0,
+ "parsed_flows": 0,
+ "timed_out": false
+}

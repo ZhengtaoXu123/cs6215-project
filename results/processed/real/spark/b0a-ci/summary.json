@@ -1,0 +1,11 @@
+{
+ "subject": "spark",
+ "run": "b0a-ci",
+ "n_raw_flows": 336,
+ "n_alarms": 0,
+ "n_cve_alarms": 0,
+ "detected": false,
+ "n_fixed_methods": 7,
+ "wall_seconds": 5.8,
+ "llm": null
+}

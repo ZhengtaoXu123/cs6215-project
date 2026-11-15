@@ -1,0 +1,30 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1172,
+  "total_tokens": 1183,
+  "completion_tokens": 11,
+  "prompt_tokens_details": null
+ },
+ "latency_s": 0.357,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:spark27:src/main/java/spark/CustomErrorPages.java",
+ "sample": 0,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-22 Path Traversal: untrusted input is used to build a file-system path (java.io.File, FileInputStream/FileOutputStream, java.nio.file.Paths/Files, etc.), allowing access to files outside the intended directory.\nProject: perwendel/spark (a Java web micro-framework (serves static files and routes HTTP requests))\nFile: src/main/java/spark/CustomErrorPages.java (comments removed; line numbers are from the project file)\n\n   18| package spark;\n   20| import java.util.HashMap;\n   22| import org.slf4j.Logger;\n   23| import org.slf4j.LoggerFactory;\n   30| public class CustomErrorPages {\n   32|     private static final Logger LOG = LoggerFactory.getLogger(CustomErrorPages.class);\n   33|     public static final String NOT_FOUND = \"<html><body><h2>404 Not found</h2></body></html>\";\n   34|     public static final String INTERNAL_ERROR = \"<html><body><h2>500 Internal Server Error</h2></body></html>\";\n   41|     public static boolean existsFor(int status) {\n   42|         return CustomErrorPages.getInstance().customPages.containsKey(status);\n   43|     }\n   54|     public static Object getFor(int status, Request request, Response response) {\n   56|         Object customRenderer = CustomErrorPages.getInstance().customPages.get(status);\n   57|         Object customPage = CustomErrorPages.getInstance().getDefaultFor(status);\n   59|         if (customRenderer instanceof String) {\n   60|             customPage = customRenderer;\n   61|         } else if (customRenderer instanceof Route) {\n   62|             try {\n   63|                 customPage = ((Route) customRenderer).handle(request, response);\n   64|             } catch (Exception e) {\n   66|                 LOG.warn(\"Custom error page handler for status code {} has thrown an exception: {}. Using default page instead.\", status, e.getMessage());\n   67|             }\n   68|         }\n   70|         return customPage;\n   71|     }\n   79|     public String getDefaultFor(int status){\n   80|         String defaultPage = defaultPages.get(status);\n   81|         return (defaultPage != null) ? defaultPage : \"<html><body><h2>HTTP Status \" + status + \"</h2></body></html>\";\n   82|     }\n   89|     static void add(int status, String page) {\n   90|         CustomErrorPages.getInstance().customPages.put(status, page);\n   91|     }\n   98|     static void add(int status, Route route) {\n   99|         CustomErrorPages.getInstance().customPages.put(status, route);\n  100|     }\n  104|     private final HashMap<Integer, Object> customPages;\n  105|     private final HashMap<Integer, String> defaultPages;\n  107|     private CustomErrorPages() {\n  108|         customPages = new HashMap<>();\n  109|         defaultPages = new HashMap<>();\n  110|         defaultPages.put(404, NOT_FOUND);\n  111|         defaultPages.put(500, INTERNAL_ERROR);\n  112|     }\n  114|     private static class SingletonHolder {\n  115|         private static final CustomErrorPages INSTANCE = new CustomErrorPages();\n  116|     }\n  118|     private static CustomErrorPages getInstance() {\n  119|         return SingletonHolder.INSTANCE;\n  120|     }\n  122| }\n\nReport every method in this file that contains a CWE-22 vulnerability: a statement where attacker-controlled data reaches a CWE-22 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-15T16:25:38"
+}

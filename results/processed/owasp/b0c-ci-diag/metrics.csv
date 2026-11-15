@@ -1,0 +1,5 @@
+category,n,TP,FP,FN,TN,TPR,FPR,score,precision,F1,wall_seconds,timed_out
+pathtraver,1,1,0,0,0,1.0,0.0,1.0,1.0,1.0,4.43,False
+xss,2,2,0,0,0,1.0,0.0,1.0,1.0,1.0,3.98,False
+micro,3,3,0,0,0,1.0,0.0,1.0,1.0,1.0,8.41,False
+macro,,,,,,1.0,0.0,1.0,1.0,1.0,,

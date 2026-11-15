@@ -1,0 +1,17 @@
+{
+ "variant": "b0c",
+ "cs": "ci",
+ "category": "pathtraver",
+ "extra_layers": [],
+ "pta_extra": "",
+ "n_cases": 1,
+ "cases": [
+  "BenchmarkTest00011"
+ ],
+ "n_spec_files": 23,
+ "exit_code": 0,
+ "wall_seconds": 4.43,
+ "detected": 352,
+ "parsed_flows": 352,
+ "timed_out": false
+}

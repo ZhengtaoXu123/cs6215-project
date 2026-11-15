@@ -1,0 +1,30 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1040,
+  "total_tokens": 1051,
+  "completion_tokens": 11,
+  "prompt_tokens_details": null
+ },
+ "latency_s": 1.046,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:spark:src/main/java/spark/embeddedserver/jetty/SocketConnectorFactory.java",
+ "sample": 0,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-22 Path Traversal: untrusted input is used to build a file-system path (java.io.File, FileInputStream/FileOutputStream, java.nio.file.Paths/Files, etc.), allowing access to files outside the intended directory.\nProject: perwendel/spark (a Java web micro-framework (serves static files and routes HTTP requests))\nFile: src/main/java/spark/embeddedserver/jetty/SocketConnectorFactory.java (comments removed; line numbers are from the project file)\n\n   17| package spark.embeddedserver.jetty;\n   19| import java.util.concurrent.TimeUnit;\n   21| import org.eclipse.jetty.server.Server;\n   22| import org.eclipse.jetty.server.ServerConnector;\n   23| import org.eclipse.jetty.util.ssl.SslContextFactory;\n   25| import spark.ssl.SslStores;\n   26| import spark.utils.Assert;\n   31| public class SocketConnectorFactory {\n   41|     public static ServerConnector createSocketConnector(Server server, String host, int port) {\n   42|         Assert.notNull(server, \"'server' must not be null\");\n   43|         Assert.notNull(host, \"'host' must not be null\");\n   45|         ServerConnector connector = new ServerConnector(server);\n   46|         initializeConnector(connector, host, port);\n   47|         return connector;\n   48|     }\n   60|     public static ServerConnector createSecureSocketConnector(Server server,\n   61|                                                               String host,\n   62|                                                               int port,\n   63|                                                               SslStores sslStores) {\n   64|         Assert.notNull(server, \"'server' must not be null\");\n   65|         Assert.notNull(host, \"'host' must not be null\");\n   66|         Assert.notNull(sslStores, \"'sslStores' must not be null\");\n   68|         SslContextFactory sslContextFactory = new SslContextFactory(sslStores.keystoreFile());\n   70|         if (sslStores.keystorePassword() != null) {\n   71|             sslContextFactory.setKeyStorePassword(sslStores.keystorePassword());\n   72|         }\n   74|         if (sslStores.trustStoreFile() != null) {\n   75|             sslContextFactory.setTrustStorePath(sslStores.trustStoreFile());\n   76|         }\n   78|         if (sslStores.trustStorePassword() != null) {\n   79|             sslContextFactory.setTrustStorePassword(sslStores.trustStorePassword());\n   80|         }\n   82|         ServerConnector connector = new ServerConnector(server, sslContextFactory);\n   83|         initializeConnector(connector, host, port);\n   84|         return connector;\n   85|     }\n   87|     private static void initializeConnector(ServerConnector connector, String host, int port) {\n   89|         connector.setIdleTimeout(TimeUnit.HOURS.toMillis(1));\n   90|         connector.setSoLingerTime(-1);\n   91|         connector.setHost(host);\n   92|         connector.setPort(port);\n   93|     }\n   95| }\n\nReport every method in this file that contains a CWE-22 vulnerability: a statement where attacker-controlled data reaches a CWE-22 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-15T16:25:22"
+}

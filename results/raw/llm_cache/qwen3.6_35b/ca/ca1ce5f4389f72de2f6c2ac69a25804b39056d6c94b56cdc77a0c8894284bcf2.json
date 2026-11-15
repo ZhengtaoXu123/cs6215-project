@@ -1,0 +1,30 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1596,
+  "total_tokens": 1607,
+  "completion_tokens": 11,
+  "prompt_tokens_details": null
+ },
+ "latency_s": 0.629,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/detector/ServerHandle.java",
+ "sample": 0,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/detector/ServerHandle.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.detector;\n   19| import java.util.Map;\n   21| import javax.management.*;\n   23| import org.jolokia.backend.executor.MBeanServerExecutor;\n   24| import org.jolokia.config.ConfigKey;\n   25| import org.jolokia.config.Configuration;\n   26| import org.jolokia.request.JmxRequest;\n   27| import org.jolokia.util.LogHandler;\n   28| import org.json.simple.JSONObject;\n   29| import org.json.simple.parser.JSONParser;\n   30| import org.json.simple.parser.ParseException;\n   38| public class ServerHandle {\n   41|     private String product;\n   44|     private String version;\n   47|     private Map<String,String> extraInfo;\n   50|     private String vendor;\n   60|     public ServerHandle(String vendor, String product, String version, Map<String, String> extraInfo) {\n   61|         this.product = product;\n   62|         this.version = version;\n   63|         this.extraInfo = extraInfo;\n   64|         this.vendor = vendor;\n   65|     }\n   70|     public String getVendor() {\n   71|         return vendor;\n   72|     }\n   79|     public String getProduct() {\n   80|         return product;\n   81|     }\n   87|     public String getVersion() {\n   88|         return version;\n   89|     }\n  101|     public Map<String,String> getExtraInfo(MBeanServerExecutor pServerManager) {\n  102|         return extraInfo;\n  103|     }\n  112|     public void preDispatch(MBeanServerExecutor pMBeanServerExecutor, JmxRequest pJmxReq) {\n  114|     }\n  126|     public void postDetect(MBeanServerExecutor pServerManager, Configuration pConfig, LogHandler pLoghandler) {\n  128|     }\n  144|     public ObjectName registerMBeanAtServer(MBeanServer pServer, Object pMBean, String pName)\n  145|             throws MBeanRegistrationException, InstanceAlreadyExistsException, NotCompliantMBeanException, MalformedObjectNameException {\n  146|         if (pName != null) {\n  147|             ObjectName oName = new ObjectName(pName);\n  148|             return pServer.registerMBean(pMBean,oName).getObjectName();\n  149|         } else {\n  151|             return pServer.registerMBean(pMBean,null).getObjectName();\n  152|         }\n  153|     }\n  163|     public JSONObject toJSONObject(MBeanServerExecutor pServerManager) {\n  164|         JSONObject ret = new JSONObject();\n  165|         addNullSafe(ret, \"vendor\", vendor);\n  166|         addNullSafe(ret, \"product\", product);\n  167|         addNullSafe(ret, \"version\", version);\n  168|         Map<String,String> extra = getExtraInfo(pServerManager);\n  169|         if (extra != null) {\n  170|             JSONObject jsonExtra = new JSONObject();\n  171|             for (Map.Entry<String,String> entry : extra.entrySet()) {\n  172|                 jsonExtra.put(entry.getKey(),entry.getValue());\n  173|             }\n  174|             ret.put(\"extraInfo\", jsonExtra);\n  175|         }\n  176|         return ret;\n  177|     }\n  179|     private void addNullSafe(JSONObject pRet, String pKey, Object pValue) {\n  180|         if (pValue != null) {\n  181|             pRet.put(pKey,pValue);\n  182|         }\n  183|     }\n  201|     protected JSONObject getDetectorOptions(Configuration pConfig, LogHandler pLogHandler) {\n  202|         String options = pConfig.get(ConfigKey.DETECTOR_OPTIONS);\n  203|         try {\n  204|             if (options != null) {\n  205|                     JSONObject opts = (JSONObject) new JSONParser().parse(options);\n  206|                     return (JSONObject) opts.get(getProduct());\n  207|             }\n  208|             return null;\n  209|         } catch (ParseException e) {\n  210|             pLogHandler.error(\"Could not parse detector options '\" + options + \"' as JSON object: \" + e,e);\n  211|         }\n  212|         return null;\n  213|     }\n  214| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-15T16:26:23"
+}

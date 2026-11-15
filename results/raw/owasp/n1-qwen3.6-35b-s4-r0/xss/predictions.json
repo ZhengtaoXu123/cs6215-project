@@ -1,0 +1,64 @@
+{
+ "BenchmarkTest00651": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest00651' at line 28. The variable 'param' is assigned to 'bar' at line 34 because the condition (500 / 42) + 196 > 200 evaluates to true (11 + 196 = 207 > 200). The value of 'bar' is then written directly to the HTTP response body using response.getWriter().write() at line 41 without any HTML encoding or sanitization.",
+  "cached": false,
+  "completion_tokens": 165,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00651.java",
+   "helpers/SeparateClassRequest.java"
+  ],
+  "latency_s": 3.568,
+  "pred": true,
+  "prompt_tokens": 1179,
+  "sink_line": 41,
+  "source_line": 28
+ },
+ "BenchmarkTest01591": {
+  "analysis": "Untrusted input is retrieved from request parameters at line 26. It is passed to Test.doSomething, where it is stored in a StringBuilder and then manipulated (appending ' SafeStuff' and replacing the last 5 chars with 'Chars'). The resulting string is Base64 encoded and then decoded, effectively restoring the original input plus the appended suffix. The string is split by space, taking the first part, which removes the appended suffix if present, leaving the original untrusted input. This value is returned and passed to response.getWriter().printf at line 35. Since printf treats the first argument as a format string, any user-controlled '%' characters or HTML tags in the input will be interpreted or rendered directly into the response without encoding, enabling XSS.",
+  "cached": false,
+  "completion_tokens": 200,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01591.java",
+   "helpers/ThingFactory.java",
+   "resources/thing.properties",
+   "helpers/ThingInterface.java",
+   "helpers/Thing1.java",
+   "helpers/Thing2.java"
+  ],
+  "latency_s": 2.887,
+  "pred": true,
+  "prompt_tokens": 1796,
+  "sink_line": 35,
+  "source_line": 26
+ },
+ "BenchmarkTest01668": {
+  "analysis": "Untrusted input is extracted from the query string at line 26 and processed at line 49. The variable 'param' is passed to Test.doSomething. Inside doSomething, 'param' is stored in a HashMap at line 65, but line 68 overwrites the 'bar' variable with a constant string 'a_Value' retrieved from a different key. Consequently, the sink at line 54 outputs the constant 'a_Value', not the untrusted input.",
+  "cached": false,
+  "completion_tokens": 147,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01668.java"
+  ],
+  "latency_s": 2.601,
+  "pred": false,
+  "prompt_tokens": 1381,
+  "sink_line": 54,
+  "source_line": 26
+ },
+ "BenchmarkTest02598": {
+  "analysis": "Untrusted input originates from the query string (line 26) and is extracted into the variable 'param' (lines 39-48). The 'doSomething' method (line 51) receives this parameter. Inside 'doSomething', the ternary operator on line 64 evaluates a constant expression '(7 * 42) - num > 200' which is false (294 - 106 = 188, which is not > 200). Consequently, the method returns the original 'param' value unchanged. This unencoded, untrusted 'param' is then written directly to the HTTP response body via 'response.getWriter().println(bar)' on line 54.",
+  "cached": false,
+  "completion_tokens": 200,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02598.java"
+  ],
+  "latency_s": 3.731,
+  "pred": true,
+  "prompt_tokens": 1247,
+  "sink_line": 54,
+  "source_line": 26
+ }
+}

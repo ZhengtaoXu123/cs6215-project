@@ -1,0 +1,42 @@
+{
+ "BenchmarkTest00651": {
+  "analysis": "The source `getTheParameter` retrieves untrusted input from the HTTP request. This value is assigned to `param`. The variable `bar` is assigned `param` because the condition `(500 / 42) + num > 200` evaluates to `11 + 196 > 200` (207 > 200), which is always true. Thus, `bar` always contains the untrusted input. The sink `response.getWriter().write(bar, 0, length)` writes this unencoded input directly to the response body, creating a reflected XSS vulnerability.",
+  "cached": false,
+  "completion_tokens": 166,
+  "confidence": 1.0,
+  "latency_s": 2.213,
+  "pred": true,
+  "prompt_tokens": 1288,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01591": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01668": {
+  "analysis": "The taint source is the query string, which is attacker-controlled. The code extracts a parameter value from the query string and decodes it. This value is passed to a helper method where it is stored in a HashMap. However, the helper method immediately overwrites the variable holding the user input with a constant string ('safe!') retrieved from a different key in the same map. Consequently, the value written to the response is always the constant 'safe!', not the user input.",
+  "cached": false,
+  "completion_tokens": 136,
+  "confidence": 1.0,
+  "latency_s": 1.936,
+  "pred": false,
+  "prompt_tokens": 1453,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02598": {
+  "analysis": "The query string is extracted from the request and parsed to isolate the value of the parameter 'BenchmarkTest02598'. This value is URL-decoded and passed to doSomething, which returns it unchanged because the condition (7 * 42) - 106 > 200 is always false. The resulting string is then printed directly to the HTTP response without HTML encoding. Since the attacker controls the query string, they can inject malicious script tags that will be reflected in the page.",
+  "cached": false,
+  "completion_tokens": 141,
+  "confidence": 1.0,
+  "latency_s": 1.972,
+  "pred": true,
+  "prompt_tokens": 1319,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ }
+}

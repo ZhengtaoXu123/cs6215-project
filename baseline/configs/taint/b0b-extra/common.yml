@@ -1,0 +1,25 @@
+# B0b: hand-written specs added on top of Tai-e's commonly-used-taint-config.
+# Written from the Servlet / JDBC / JDK API docs plus a gap review of the official
+# spec set, to model what a careful human analyst would add. NOT tuned against
+# Benchmark scoring results (frozen before the first full OWASP run).
+sources:
+  - { kind: call, method: "<javax.servlet.ServletRequest: java.lang.String getParameter(java.lang.String)>", index: result }
+  - { kind: call, method: "<javax.servlet.ServletRequest: java.lang.String[] getParameterValues(java.lang.String)>", index: result }
+  - { kind: call, method: "<javax.servlet.ServletRequest: java.util.Map getParameterMap()>", index: result }
+  - { kind: call, method: "<javax.servlet.ServletRequest: java.util.Enumeration getParameterNames()>", index: result }
+  - { kind: call, method: "<javax.servlet.ServletRequest: java.io.BufferedReader getReader()>", index: result }
+  - { kind: call, method: "<javax.servlet.ServletRequest: javax.servlet.ServletInputStream getInputStream()>", index: result }
+  - { kind: call, method: "<javax.servlet.http.HttpServletRequest: java.lang.String getHeader(java.lang.String)>", index: result }
+  - { kind: call, method: "<javax.servlet.http.HttpServletRequest: java.util.Enumeration getHeaders(java.lang.String)>", index: result }
+  - { kind: call, method: "<javax.servlet.http.HttpServletRequest: java.util.Enumeration getHeaderNames()>", index: result }
+  - { kind: call, method: "<javax.servlet.http.HttpServletRequest: javax.servlet.http.Cookie[] getCookies()>", index: result }
+  - { kind: call, method: "<javax.servlet.http.HttpServletRequest: java.lang.String getQueryString()>", index: result }
+  - { kind: call, method: "<javax.servlet.http.HttpServletRequest: java.lang.String getPathInfo()>", index: result }
+  - { kind: call, method: "<javax.servlet.http.HttpServletRequest: java.lang.String getRequestURI()>", index: result }
+
+transfers:
+  - { method: "<java.net.URLDecoder: java.lang.String decode(java.lang.String,java.lang.String)>", from: 0, to: result }
+  - { method: "<java.net.URLDecoder: java.lang.String decode(java.lang.String)>", from: 0, to: result }
+  - { method: "<java.util.Enumeration: java.lang.Object nextElement()>", from: base, to: result }
+  - { method: "<java.util.Map: java.lang.Object get(java.lang.Object)>", from: base, to: result }
+  - { method: "<java.io.BufferedReader: java.lang.String readLine()>", from: base, to: result }

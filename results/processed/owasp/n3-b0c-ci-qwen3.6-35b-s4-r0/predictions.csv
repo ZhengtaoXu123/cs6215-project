@@ -1,0 +1,17 @@
+test,category,cwe,label,pred,n_flows
+BenchmarkTest01445,cmdi,78,False,False,0
+BenchmarkTest02156,cmdi,78,False,False,0
+BenchmarkTest02249,cmdi,78,True,False,0
+BenchmarkTest02343,cmdi,78,True,False,0
+BenchmarkTest00592,sqli,89,False,True,1
+BenchmarkTest00770,sqli,89,True,False,0
+BenchmarkTest01085,sqli,89,False,False,0
+BenchmarkTest02653,sqli,89,True,True,1
+BenchmarkTest00362,pathtraver,22,True,True,1
+BenchmarkTest01032,pathtraver,22,True,True,1
+BenchmarkTest02200,pathtraver,22,False,False,0
+BenchmarkTest02301,pathtraver,22,False,True,1
+BenchmarkTest00651,xss,79,True,True,1
+BenchmarkTest01591,xss,79,False,False,0
+BenchmarkTest01668,xss,79,False,False,0
+BenchmarkTest02598,xss,79,True,True,1

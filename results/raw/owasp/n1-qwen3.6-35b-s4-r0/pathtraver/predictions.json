@@ -1,0 +1,58 @@
+{
+ "BenchmarkTest00362": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest00362' at line 26. This value is directly assigned to 'bar' at line 29 without any sanitization or validation. At line 35, 'bar' is concatenated to a base directory path to form 'fileName'. This path is then used to instantiate a FileOutputStream at line 37, allowing an attacker to traverse directories if they supply '../' sequences in the parameter.",
+  "cached": false,
+  "completion_tokens": 144,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00362.java"
+  ],
+  "latency_s": 2.056,
+  "pred": true,
+  "prompt_tokens": 1079,
+  "sink_line": 37,
+  "source_line": 26
+ },
+ "BenchmarkTest01032": {
+  "analysis": "Untrusted input is retrieved from the HTTP header 'BenchmarkTest01032' at line 28. This input is URL-decoded at line 31 and passed to the helper method doSomething. Inside doSomething, the condition (500 / 42) + 196 > 200 evaluates to true (11 + 196 = 207 > 200), so the variable 'bar' is assigned the untrusted 'param' value. This unsanitized 'bar' is concatenated with a base directory at line 39 to form 'fileName'. Finally, 'fileName' is used to create a FileOutputStream at line 41, allowing path traversal if the header contains '../' sequences.",
+  "cached": false,
+  "completion_tokens": 205,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01032.java"
+  ],
+  "latency_s": 2.774,
+  "pred": true,
+  "prompt_tokens": 1307,
+  "sink_line": 41,
+  "source_line": 28
+ },
+ "BenchmarkTest02200": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest02200' at line 30. This input is passed to the doSomething method at line 33. Inside doSomething, the ternary operator at line 59 evaluates a constant expression (7 * 18 + 106 > 200 is true), causing the method to always return the constant string 'This_should_always_happen' instead of the untrusted param. Consequently, the variable bar at line 35 holds this constant value. The File object is created with this constant path at line 35, meaning untrusted input never reaches the file system operation.",
+  "cached": false,
+  "completion_tokens": 187,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02200.java"
+  ],
+  "latency_s": 2.616,
+  "pred": false,
+  "prompt_tokens": 1168,
+  "sink_line": 35,
+  "source_line": 30
+ },
+ "BenchmarkTest02301": {
+  "analysis": "Untrusted input enters via request parameter names/values (line 28-35). The code searches for a parameter whose value equals 'BenchmarkTest02301' and assigns the parameter's name to 'param' (line 36). This 'param' is passed to 'doSomething' (line 43). Inside 'doSomething', 'param' is added to a list at index 1 (line 69) after removing the initial 'safe' string (line 72), effectively passing the attacker-controlled parameter name to 'bar' (line 74). 'bar' is then used to construct a java.io.File object (line 45). Since the parameter name is attacker-controlled and not sanitized before file creation, path traversal is possible.",
+  "cached": false,
+  "completion_tokens": 208,
+  "confidence": 0.9,
+  "context_files": [
+   "testcode/BenchmarkTest02301.java"
+  ],
+  "latency_s": 2.818,
+  "pred": true,
+  "prompt_tokens": 1359,
+  "sink_line": 45,
+  "source_line": 28
+ }
+}

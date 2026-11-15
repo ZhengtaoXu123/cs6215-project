@@ -1,0 +1,9 @@
+test,category,cwe,label,pred,n_flows
+BenchmarkTest00006,cmdi,78,True,False,0
+BenchmarkTest00051,cmdi,78,False,False,0
+BenchmarkTest00008,sqli,89,True,True,1
+BenchmarkTest00052,sqli,89,False,False,0
+BenchmarkTest00001,pathtraver,22,True,True,1
+BenchmarkTest00063,pathtraver,22,False,True,1
+BenchmarkTest00013,xss,79,True,False,0
+BenchmarkTest00147,xss,79,False,False,0

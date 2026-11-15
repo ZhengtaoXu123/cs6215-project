@@ -1,0 +1,4 @@
+# Shared by every Tai-e configuration in this study.
+# The OWASP harness passes null request/response objects, so sources, sinks and
+# transfers must be matched at call sites rather than on resolved call edges.
+call-site-mode: true

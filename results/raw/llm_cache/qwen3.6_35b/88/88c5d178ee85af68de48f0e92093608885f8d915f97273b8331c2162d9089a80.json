@@ -1,0 +1,30 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1087,
+  "total_tokens": 1098,
+  "completion_tokens": 11,
+  "prompt_tokens_details": null
+ },
+ "latency_s": 0.422,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/restrictor/policy/CorsChecker.java",
+ "sample": 0,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/restrictor/policy/CorsChecker.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.restrictor.policy;\n   19| import java.util.ArrayList;\n   20| import java.util.List;\n   21| import java.util.regex.Pattern;\n   23| import org.w3c.dom.*;\n   31| public class CorsChecker extends AbstractChecker<String> {\n   33|     private boolean strictChecking = false;\n   35|     private List<Pattern> patterns;\n   51|     public CorsChecker(Document pDoc) {\n   52|         NodeList corsNodes = pDoc.getElementsByTagName(\"cors\");\n   53|         if (corsNodes.getLength() > 0) {\n   54|             patterns = new ArrayList<Pattern>();\n   55|             for (int i = 0; i < corsNodes.getLength(); i++) {\n   56|                 Node corsNode = corsNodes.item(i);\n   57|                 NodeList nodes = corsNode.getChildNodes();\n   58|                 for (int j = 0;j <nodes.getLength();j++) {\n   59|                     Node node = nodes.item(j);\n   60|                     if (node.getNodeType() != Node.ELEMENT_NODE) {\n   61|                         continue;\n   62|                     }\n   63|                     assertNodeName(node,\"allow-origin\",\"strict-checking\");\n   64|                     if (node.getNodeName().equals(\"allow-origin\")) {\n   65|                         String p = node.getTextContent().trim().toLowerCase();\n   66|                         p = Pattern.quote(p).replace(\"*\", \"\\\\E.*\\\\Q\");\n   67|                         patterns.add(Pattern.compile(\"^\" + p + \"$\"));\n   68|                     } else if (node.getNodeName().equals(\"strict-checking\")) {\n   69|                         strictChecking = true;\n   70|                     }\n   71|                 }\n   72|             }\n   73|         }\n   74|     }\n   77|     @Override\n   78|     public boolean check(String pArg) {\n   79|         return check(pArg,false);\n   80|     }\n   82|     public boolean check(String pOrigin, boolean pIsStrictCheck) {\n   85|         if (pIsStrictCheck && !strictChecking) {\n   86|             return true;\n   87|         }\n   89|         if (patterns == null || patterns.size() == 0) {\n   90|             return true;\n   91|         }\n   92|         for (Pattern pattern : patterns) {\n   93|             if (pattern.matcher(pOrigin).matches()) {\n   94|                 return true;\n   95|             }\n   96|         }\n   97|         return false;\n   98|     }\n   99| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-15T16:26:34"
+}

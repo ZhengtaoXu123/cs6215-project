@@ -1,0 +1,29 @@
+{
+ "method": "N3",
+ "base_run": "b0c-ci",
+ "prompt": "n3_triage.v1",
+ "model": "qwen3.6:35b",
+ "sample": 0,
+ "n_triaged": 3,
+ "taie_wall_seconds": 6.33,
+ "wall_seconds": 8.56,
+ "llm": {
+  "calls": 3,
+  "cache_hits": 0,
+  "prompt_tokens": 4060,
+  "completion_tokens": 443,
+  "latency_s": 6.121000000000002,
+  "errors": 0
+ },
+ "errors": 0,
+ "parse_errors": 0,
+ "timed_out": false,
+ "dry_run": false,
+ "cases": [
+  "BenchmarkTest00651",
+  "BenchmarkTest01591",
+  "BenchmarkTest01668",
+  "BenchmarkTest02598"
+ ],
+ "n_cases": 4
+}
