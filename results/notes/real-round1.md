@@ -76,8 +76,10 @@ method is a fixed method.
   concatenated into the response in the same file, and it finds both front ends). It misses
   the cross-file classpath flow in spark 2.7.1: the request path is read in AbstractResourceHandler,
   while the sink is reached through ClassPathResource in another file. It flags the 2.5.1/2.7.1
-  shared code (ExternalResource, ResourceUtils.getFile) in both versions, so its spark 2.7.1
-  findings are about the wrong (already fixed) code path.
+  shared code (ExternalResource, ResourceUtils.getFile) in both versions. After the label
+  recheck, 2 of its 5 spark 2.7.1 findings lie on the vulnerable classpath flow
+  (AbstractResourceHandler.getResource, ResourceUtils.getFile(URL) via isReadable), but neither
+  is in a method the fix changed, so the strict detection criterion says "no".
 - Memorization caveat as for OWASP: these CVEs are public (2016-2018); the per-file pure LLM
   may recall them. N4 relies less on recall: Tai-e has to find a flow first.
 - Cost: N1-real reads all files, 91-165 calls and 107k-251k prompt tokens per subject. This is
@@ -85,30 +87,54 @@ method is a fixed method.
 - Precision is still unmeasured for every method (only CVE-path alarms are labelled).
   Next: manually label the kept alarms / findings (small: 2-38 per run).
 
-## Manual labels of kept alarms / findings (claude pre-labels, NOT yet verified by the author)
+## Manual labels of kept alarms / findings (pre-labels, rechecked and author-verified 2026-11-28)
 
 scripts/prelabel_real.py -> results/labels/real/labels.json (65 distinct items, rules + evidence
-in the script docstring). The precision column is in results/processed/real/COMPARISON.md.
-Only alarms kept by LLM-based methods are labelled; raw Tai-e runs (27-150 alarms) are not.
+in the script docstring). The precision column and a sensitivity table are in
+results/processed/real/COMPARISON.md. Only alarms kept by LLM-based methods are labelled;
+raw Tai-e runs (27-150 alarms) are not.
 
-| method | kept alarms (3 CVEs) | TP | precision | CVEs detected | low-certainty labels |
+Recheck against the code and the official fix diff (efcb46c, CVE-2016-9177), all 9 former
+"low" labels:
+- jolokia RequestType.getTypeByName: FP -> TP. The error message echoes request text, and
+  the response content type comes from the `mimeType` request parameter
+  (AgentServlet.getMimeType, changed by the fix), so `mimeType=text/html` makes it XSS.
+- spark 2.7.1 ResourceUtils.getFile(URL): FP -> TP. It is reached at request time through
+  consumeWithFileResourceHandlers -> resource.isReadable() -> getFile(), not only at
+  configuration time.
+- spark 2.5.1 getFile(URL) and spark 2.7.1 AbstractResourceHandler.getResource: TP kept, now high.
+- Jar handler (5 labels, category cve-variant): kept TP, certainty medium (author decision).
+  It shares UriPath.canonical and ClassLoader resource lookup with the ClassPath handler, but
+  the official fix added no check to it, and the class is gone in 2.7.1. The report gives both
+  readings (variant as TP / as FP).
+- Cross-handler FP rule re-verified: JarResourceHandler does not extend AbstractResourceHandler
+  and never builds a ClassPathResource. The only shared code is the static helper
+  AbstractResourceHandler.addPaths, whose return value merges both handlers' paths under ci.
+
+| method | kept alarms (3 CVEs) | TP | precision (variant = TP) | precision (variant = FP) | CVEs detected |
 |---|---|---|---|---|---|
-| N1 pure LLM per file | 20 | 13 | 0.65 | 2/3 | 6 |
-| N3 = B0b + triage | 7 | 5 | 0.71 | 1/3 | 0 |
-| N4 = N2 + triage | 45 | 25 | 0.56 | 3/3 | 3 |
+| N1 pure LLM per file | 20 | 15 | 0.75 | 0.65 | 2/3 |
+| N3 = B0b + triage | 7 | 5 | 0.71 | 0.71 | 1/3 |
+| N4 = N2 + triage | 45 | 25 | 0.56 | 0.49 | 3/3 |
 
-Per subject (N4): spark 20/38, spark27 3/5, jolokia 2/2. N1: 7/9, 1/5, 5/6.
+Per subject: N1 spark 7/9, spark27 2/5, jolokia 6/6. N3 spark 5/5, spark27 0/2.
+N4 spark 20/38, spark27 3/5, jolokia 2/2.
 
-- N4 false positives are dominated by one pattern: 17 of 20 are context-insensitive
-  cross-handler merges in spark 2.5.1. The path read by JarResourceHandler is reported at a
-  ClassPathResource sink, and vice versa; both handlers read the same request API, so the
-  code shown to the triage looks plausible and it keeps them. A 1-obj run or a "same value?"
-  check in the triage prompt is the obvious fix (not done).
-- The remaining N4/N3 FPs (4) are spark 2.7.1 flows into ExternalResource that the newly
-  added DirectoryTraversal.protectAgainstForExternal check sanitizes. The check runs after
-  resource construction, so the triage missed it.
-- N1's FPs are speculative "if this parameter were attacker-controlled" findings in utility
-  code (ResourceUtils.getFile variants), and a flow already fixed in 2.7.1.
-- Threat: the labels were written by the same model family that is evaluated (Claude, not
-  qwen, but still an LLM). They must be checked by the author before the report.
-  The "low" certainty labels are the jar-handler variant and the ResourceUtils.getFile(URL) reachability.
+FP causes (27 FPs):
+- N4, 18: 17 context-insensitive cross-handler merges in spark 2.5.1 (through addPaths; the
+  triage sees two handlers that read the same request API and keeps them), plus 1 MatcherFilter
+  routing source (Accept header / method) that is not a path. A 1-obj run, or a
+  "same value?" check in the triage prompt, is the obvious fix (not done).
+- N4 2 and N3 2: spark 2.7.1 flows into ExternalResource that the new
+  DirectoryTraversal.protectAgainstForExternal check sanitizes. The check runs after the
+  resource is constructed, so the triage missed it.
+- N1, 5: 4 speculative findings in utility overloads that never receive request data
+  (ResourceUtils.getFile(String)/getFile(URI), in both versions), plus 1 spark 2.7.1
+  ExternalResource flow that is already sanitized.
+- Pure LLM now has the best precision. N4 is the only LLM method that detects all 3 CVEs,
+  and its precision loss is almost all one fixable analysis artifact (ci merges).
+
+Threats: the labeler is an LLM (Claude, not the evaluated qwen); the rules were rechecked
+against code and fix diffs, and the jar-variant ruling is the author's. One labeler, no
+inter-rater agreement. The author signed off on all 65 labels on 2026-11-28
+(`verified: true` in labels.json).

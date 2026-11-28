@@ -39,6 +39,33 @@ def precision(subj, run_dir):
     return f"{tp}/{len(rows)} = {tp / len(rows):.2f}"
 
 
+def sensitivity():
+    """Pooled manual precision per LLM method, with 'cve-variant' labels (spark 2.5.1 jar
+    handler: same weakness, not covered by the official fix) counted as TP and as FP."""
+    if not LABELS.exists():
+        return []
+    labels = json.loads(LABELS.read_text())
+    agg = {}
+    for d in sorted(ROOT.glob("*/*/alarms.json")):
+        subj, run = d.parts[-3], d.parts[-2]
+        if not run.startswith(("n1-", "n3-")):
+            continue
+        a = agg.setdefault(label(run), [0, 0, 0])
+        for r in json.loads(d.read_text()):
+            lab = labels.get(f"{subj}|{r['source']}|{r['sink']}")
+            if lab is None:
+                continue
+            a[0] += 1
+            a[1] += lab["label"] == "TP"
+            a[2] += lab["category"] == "cve-variant"
+    rows = ["Pooled manual precision over the 3 CVEs (sensitivity: jar-handler variant as TP / as FP)", "",
+            "| method | labelled | precision (variant = TP) | precision (variant = FP) |",
+            "|---|---|---|---|"]
+    for m, (n, tp, var) in sorted(agg.items()):
+        rows.append(f"| {m} | {n} | {tp}/{n} = {tp / n:.2f} | {tp - var}/{n} = {(tp - var) / n:.2f} |")
+    return rows
+
+
 def main():
     out = ["| subject | method | run | alarms | CVE-path alarms | CVE detected | precision (manual) | LLM calls | tokens in+out | time (s) |",
            "|---|---|---|---|---|---|---|---|---|---|"]
@@ -54,6 +81,7 @@ def main():
             out.append(f"| {subj} | {label(s['run'])} | {s['run']} | {s['n_alarms']}{base} | "
                        f"{s['n_cve_alarms']} | {'yes' if s['detected'] else 'no'} | {precision(subj, p)} | {calls or '-'} | "
                        f"{tok} | {s.get('wall_seconds') or 0:.0f} |")
+    out += ["", *sensitivity()]
     text = "\n".join(out)
     (ROOT / "COMPARISON.md").write_text(text + "\n")
     print(text)
