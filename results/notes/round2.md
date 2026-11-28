@@ -69,8 +69,10 @@ Findings:
 100 -> 80, jolokia 32 -> 31, but all 28 cross-handler (different_value) alarms of the ci run
 remain. Likely cause: the merge goes through the StringBuilder allocated in the static helper
 `AbstractResourceHandler.addPaths`; under 1-obj heap contexts are empty, so that one abstract
-object is shared by all callers. 2-obj (with a heap context) is running; spark had not
-finished after 25+ min (ci: 6 s, 1-obj: 17 s). See the note at the end.
+object is shared by all callers. 2-obj (which adds a heap context) does not scale: on spark
+Tai-e ran out of memory at the 8 GB heap limit after 1660 s (exit code 1, no flows;
+ci: 6 s, 1-obj: 17 s; the machine has 16 GB). The spark 2.7.1 2-obj run was stopped. The raw
+log is kept in results/raw/real/spark/n2v1-qwen3.6-35b-2-obj/; it is not scored.
 
 (b) Triage prompt v2 (prompts/n3_real.v2.md): an explicit same-value check (trace the value
 of the source call at the reported line to the sink argument; a shared static helper does not
@@ -126,5 +128,5 @@ Real projects (3 CVEs, 3 samples):
   them), and the triage drops both. Spec-inference variance propagates to detection.
 - N3 precision varies most (0.53 ± 0.19) because it keeps only 7-11 alarms.
 - Labels: items that appear only in repetitions, N5 or triage v2 are labelled by the same
-  rules (scripts/prelabel_real.py, 64 new keys, `verified: false`); the 65 author-verified
-  labels are unchanged.
+  rules plus 8 new ones (scripts/prelabel_real.py, 64 new keys). The author verified all 129
+  labels on 2026-11-28.

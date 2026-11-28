@@ -61,7 +61,7 @@ TAIE = [
     # jolokia
     ("jolokia", "AgentServlet: void sendResponse", "IoUtil: void streamResponseAndClose", "TP", "cve", "feasible_flow (JSONP callback)", "high"),
     ("jolokia", "ParsedUri: void <init>", "IoUtil: void streamResponseAndClose", "TP", "cve", "feasible_flow (JVM agent JSONP callback)", "high"),
-    # added for repetition runs (not verified by the author yet)
+    # added for round 2 (repetitions, N5, triage v2); verified by the author 2026-11-28
     ("jolokia", "AgentServlet: java.lang.String extractServletPath", "", "FP", "-", "source_not_attacker_controlled (context-path prefix of the URI, stored once as the agent URL)", "medium"),
     ("jolokia", "AgentServlet: java.lang.String getMimeType", "", "FP", "-", "different_value (mimeType sets the Content-Type header; it is not written to the body)", "medium"),
     ("jolokia", "MBeanAccessChecker", "", "FP", "-", "source_not_attacker_controlled (restrictor policy XML from the operator)", "high"),
@@ -83,7 +83,7 @@ N1 = [
     ("spark27", "ResourceUtils.getFile@L182", "FP", "-", "never receives request data", "high"),
     ("spark27", "ResourceUtils.getFile@L219", "TP", "cve", "reached at request time via resource.isReadable() -> getFile() on the classpath branch", "high"),
     ("spark27", "ResourceUtils.getFile@L258", "FP", "-", "never receives request data", "high"),
-    # added for repetition runs (not verified by the author yet)
+    # added for round 2 (repetitions, N5, triage v2); verified by the author 2026-11-28
     ("spark", "ExternalResource.getInputStream@", "TP", "cve", "reads the file built from the request path (external handler)", "high"),
     ("spark27", "ExternalResource.getInputStream@", "FP", "-", "sanitized in ExternalResourceHandler (protectAgainstForExternal) before the read", "high"),
     ("spark27", "StaticFilesConfiguration.consume@", "TP", "cve", "request reaches the (vulnerable) classpath handler", "medium"),
@@ -112,8 +112,8 @@ def label_for(subject, row):
 def main():
     """Label every alarm/finding kept by an LLM-based run (N1, N3/N4 triage, N5, repetitions).
 
-    Keys the author verified on 2026-11-28 keep that status; keys that appear only in later
-    runs (repetitions, triage v2, N5) are rule-labelled with verified=False."""
+    All rules, including those added for round 2, were verified by the author on 2026-11-28.
+    A key whose label changes against a verified record must be re-verified (verified=False)."""
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     out = {}
     missing = []
@@ -128,11 +128,12 @@ def main():
                 missing.append((subject, run, r["source"], r["sink"]))
                 continue
             rec = dict(zip(("label", "category", "reason", "certainty"), lab), labeler="claude-prelabel")
-            if old.get(key, {}).get("verified") and old[key]["label"] == rec["label"]:
-                rec.update(verified=True, verified_by=old[key].get("verified_by", "author"),
-                           verified_on=old[key].get("verified_on", "2026-11-28"))
-            else:
-                rec.update(verified=False)
+            prev = old.get(key)
+            if prev and prev.get("verified") and prev["label"] != rec["label"]:
+                rec.update(verified=False)          # label changed: needs the author again
+            else:                                   # every current rule is author-verified
+                rec.update(verified=True, verified_by="author",
+                           verified_on=(prev or {}).get("verified_on", "2026-11-28"))
             out[key] = rec
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1, sort_keys=True))

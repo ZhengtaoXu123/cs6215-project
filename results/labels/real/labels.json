@@ -5,7 +5,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_attacker_controlled (context-path prefix of the URI, stored once as the agent URL)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "jolokia|<org.jolokia.http.AgentServlet: java.lang.String getMimeType(javax.servlet.http.HttpServletRequest)>@L385|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -13,7 +15,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (mimeType sets the Content-Type header; it is not written to the body)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "jolokia|<org.jolokia.http.AgentServlet: void sendResponse(javax.servlet.http.HttpServletResponse,javax.servlet.http.HttpServletRequest,org.json.simple.JSONAware)>@L472|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "cve",
@@ -41,7 +45,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_attacker_controlled (restrictor policy XML from the operator)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "jolokia|The 'callback' parameter is passed into this method. In the context of Jolokia, this method is used to handle JSONP requests where the 'callback' parameter corresponds to the 'callback' query parameter from the HTTP request, which is attacker-controlled.|org.jolokia.util.IoUtil.streamResponseAndClose@L36": {
   "category": "cve",
@@ -49,7 +55,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "writes the callback unescaped",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "jolokia|The 'callback' parameter is passed into this method. In the context of Jolokia, this parameter corresponds to the 'callback' query parameter from the HTTP request, which is used for JSONP support. This value is attacker-controlled.|org.jolokia.util.IoUtil.streamResponseAndClose@L36": {
   "category": "cve",
@@ -67,7 +75,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "JSONP callback concatenated into response",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "jolokia|The 'callback' parameter is retrieved from the HTTP request via pReq.getParameter(ConfigKey.CALLBACK.getKeyValue()) in the calling method sendResponse (line 472).|org.jolokia.http.AgentServlet.sendStreamingResponse@L492": {
   "category": "cve",
@@ -75,7 +85,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "JSONP callback streamed into response",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "jolokia|The parameter pName is attacker-controlled, originating from the HTTP request URI path or query parameters processed by the Jolokia agent's servlet handler before invoking this utility method.|org.jolokia.util.RequestType.getTypeByName@L69": {
   "category": "cve",
@@ -93,7 +105,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "request text echoed in the error; mimeType request parameter can make the response text/html",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "jolokia|pParsedUri.getParameter(ConfigKey.CALLBACK.getKeyValue())|org.jolokia.jvmagent.handler.JolokiaHttpHandler.sendAllJSON@L363": {
   "category": "cve",
@@ -141,7 +155,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (classpath branch)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark27|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L51|<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40": {
   "category": "-",
@@ -159,7 +175,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "sanitized (DirectoryTraversal.protectAgainstForExternal)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark27|<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "cve",
@@ -177,7 +195,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (classpath branch)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark27|<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L139": {
   "category": "cve",
@@ -195,7 +215,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (classpath branch)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark27|<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34|<spark.resource.ClassPathResource: java.net.URL getURL()>@L161": {
   "category": "cve",
@@ -203,7 +225,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (classpath branch)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark27|<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34|<spark.resource.ClassPathResource: java.net.URL getURL()>@L163": {
   "category": "cve",
@@ -231,7 +255,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "sanitized in ExternalResourceHandler (protectAgainstForExternal) before the read",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark27|The 'file' field, which is initialized in the constructor from attacker-controlled input.|spark.resource.ExternalResource.getInputStream@L67": {
   "category": "-",
@@ -239,7 +265,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "sanitized in ExternalResourceHandler (protectAgainstForExternal) before the read",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark27|The 'path' parameter of the constructor is plausibly derived from user input (e.g., a URL path or query parameter) handled by the Spark framework's static file serving or routing logic, which passes request-derived strings to resource constructors.|spark.resource.ExternalResource.ExternalResource@L40": {
   "category": "-",
@@ -247,7 +275,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "sanitized in ExternalResourceHandler (protectAgainstForExternal)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark27|The 'path' parameter passed to the constructor is attacker-controlled, as this class is used by the Spark framework to resolve static resources from HTTP request URIs.|spark.resource.ExternalResource.ExternalResource@L40": {
   "category": "-",
@@ -265,7 +295,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "sanitized in ExternalResourceHandler (protectAgainstForExternal)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark27|The `httpRequest` parameter is passed directly from the servlet container, containing attacker-controlled data (e.g., the URL path). This object is passed to `consumeWithFileResourceHandlers`.|spark.staticfiles.StaticFilesConfiguration.consume@L70": {
   "category": "cve",
@@ -273,7 +305,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "request reaches the (vulnerable) classpath handler",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark27|The `httpRequest` parameter originates from the `consume` method, which receives it from the servlet container (attacker-controlled).|spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers@L91": {
   "category": "cve",
@@ -281,7 +315,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "serves the classpath resource built from the request path",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark27|The `resourceLocation` parameter is a String that typically originates from HTTP request parameters or configuration values provided by the user (e.g., static file serving paths in Spark framework).|spark.utils.ResourceUtils.getFile@L182": {
   "category": "-",
@@ -289,7 +325,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "never receives request data",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark27|The `resourceLocation` parameter of the `getFile(String)` method. In the context of the Spark framework, this method is used to resolve static file resources. If a user can influence the resource path (e.g., via a static file route configuration or a request parameter passed to a handler that uses this utility), this input is attacker-controlled.|spark.utils.ResourceUtils.getFile@L182": {
   "category": "-",
@@ -297,7 +335,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "never receives request data",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark27|The `resourceLocation` parameter of the `getFile(String)` method. In the context of the Spark framework, this method is used to resolve static resources for HTTP requests, meaning the input string typically originates from the URL path provided by the client.|spark.utils.ResourceUtils.getFile@L182": {
   "category": "-",
@@ -315,7 +355,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "never receives request data",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark27|The `resourceUri` parameter of the `getFile(URI, String)` method. This URI is derived from user-controlled input in the `getFile(String)` method (via `toURI`) or directly from request parameters.|spark.utils.ResourceUtils.getFile@L258": {
   "category": "-",
@@ -323,7 +365,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "never receives request data",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark27|The `resourceUri` parameter of the `getFile(URI, String)` method. This URI is typically derived from the initial request path or resource location string passed by the caller, which handles HTTP requests.|spark.utils.ResourceUtils.getFile@L258": {
   "category": "-",
@@ -341,7 +385,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "reached at request time via resource.isReadable() -> getFile() on the classpath branch",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark27|The `resourceUrl` parameter of the `getFile(URL, String)` method. This URL is derived from user-controlled input in the `getFile(String)` method (line 179) or potentially directly from request parameters if the framework exposes this utility.|spark.utils.ResourceUtils.getFile@L219": {
   "category": "cve",
@@ -349,7 +395,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "reached at request time via resource.isReadable() -> getFile() on the classpath branch",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark27|The `resourceUrl` parameter of the `getFile(URL, String)` method. This URL is often derived from the initial request path or resource location string passed by the caller, which handles HTTP requests.|spark.utils.ResourceUtils.getFile@L219": {
   "category": "cve",
@@ -367,7 +415,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "request path reaches the (vulnerable) classpath handler",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark27|request.getServletPath() and request.getPathInfo() (lines 54-55) or request attributes (lines 46-47) which contain attacker-controlled URI components|spark.resource.AbstractResourceHandler.getResource@L59": {
   "category": "cve",
@@ -385,7 +435,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (Accept header / method / URI used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L101|<spark.resource.ClassPathResource: java.net.URL getURL()>@L161": {
   "category": "-",
@@ -393,7 +445,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (Accept header / method / URI used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L101|<spark.resource.ClassPathResource: java.net.URL getURL()>@L163": {
   "category": "-",
@@ -401,7 +455,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (Accept header / method / URI used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L101|<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40": {
   "category": "-",
@@ -409,7 +465,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (Accept header / method / URI used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L101|<spark.resource.JarResourceHandler: java.io.InputStream loadStream(java.lang.String)>@L109": {
   "category": "-",
@@ -427,7 +485,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (Accept header / method / URI used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L101|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "-",
@@ -435,7 +495,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (Accept header / method / URI used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L50|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L139": {
   "category": "cve",
@@ -463,7 +525,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L50|<spark.resource.JarResourceHandler: java.io.InputStream loadStream(java.lang.String)>@L109": {
   "category": "-",
@@ -511,7 +575,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (ClassPathResourceHandler: resource.getFile())",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L51|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "cve",
@@ -529,7 +595,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L54|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L139": {
   "category": "cve",
@@ -587,7 +655,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (ClassPathResourceHandler: resource.getFile())",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L54|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "cve",
@@ -595,7 +665,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (ClassPathResourceHandler: resource.getFile())",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L55|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "cve",
@@ -643,7 +715,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (ClassPathResourceHandler: resource.getFile())",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L55|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "cve",
@@ -661,7 +735,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (ci merge across handlers)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L67|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L139": {
   "category": "-",
@@ -679,7 +755,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (ci merge across handlers)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L67|<spark.resource.ClassPathResource: java.net.URL getURL()>@L161": {
   "category": "-",
@@ -707,7 +785,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (ci merge across handlers; added for repetitions)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L67|<spark.resource.JarResourceHandler: java.io.InputStream loadStream(java.lang.String)>@L109": {
   "category": "cve-variant",
@@ -735,7 +815,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (ci merge across handlers)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L68|<spark.resource.ClassPathResource: java.net.URL getURL()>@L161": {
   "category": "-",
@@ -753,7 +835,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (ci merge across handlers)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L71|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "-",
@@ -761,7 +845,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (ci merge across handlers)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L71|<spark.resource.ClassPathResource: boolean exists()>@L122": {
   "category": "-",
@@ -769,7 +855,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (ci merge across handlers)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L71|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L139": {
   "category": "-",
@@ -837,7 +925,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (ci merge across handlers)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L72|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L139": {
   "category": "-",
@@ -885,7 +975,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (SparkFilter deployment)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L139": {
   "category": "cve",
@@ -903,7 +995,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (SparkFilter deployment)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34|<spark.resource.ClassPathResource: java.net.URL getURL()>@L161": {
   "category": "cve",
@@ -911,7 +1005,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (SparkFilter deployment)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34|<spark.resource.ClassPathResource: java.net.URL getURL()>@L163": {
   "category": "cve",
@@ -959,7 +1055,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "reads the file built from the request path (external handler)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|The 'file' field, which is initialized in the constructor from attacker-controlled input.|spark.resource.ExternalResource.getInputStream@L67": {
   "category": "cve",
@@ -967,7 +1065,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "reads the file built from the request path (external handler)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|The 'path' parameter is passed from the parent class AbstractResourceHandler, which is invoked by the Spark framework to handle HTTP requests for static resources. The 'baseResource' field is also attacker-controlled if the user can influence the initialization of the ExternalResourceHandler (e.g., via configuration or reflection, though less likely in standard usage, the 'path' is definitely from the request URI).|spark.resource.ExternalResourceHandler.getResource@L69": {
   "category": "cve",
@@ -975,7 +1075,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "vulnerable method",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|The 'path' parameter is passed from the parent class AbstractResourceHandler, which is invoked by the Spark framework to resolve static resources from HTTP requests. The 'baseResource' field is also set via the constructor, which can be influenced by application configuration or user input if the handler is instantiated dynamically.|spark.resource.ExternalResourceHandler.getResource@L69": {
   "category": "cve",
@@ -993,7 +1095,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "vulnerable method",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|The 'path' parameter of the constructor is plausibly derived from user input (e.g., a URL path or query parameter) handled by the Spark framework's static file serving or routing logic, which passes request-derived strings to resource constructors.|spark.resource.ExternalResource.ExternalResource@L40": {
   "category": "cve",
@@ -1001,7 +1105,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "sink of the exploitable flow",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|The 'path' parameter passed to the constructor is attacker-controlled, as this class is used by the Spark framework to resolve static resources from HTTP request URIs.|spark.resource.ExternalResource.ExternalResource@L40": {
   "category": "cve",
@@ -1019,7 +1125,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "sink of the exploitable flow",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|The `httpRequest` parameter passed to `consumeWithFileResourceHandlers`, which originates from the HTTP request URI/path handled by the Spark framework.|spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers@L86": {
   "category": "cve",
@@ -1047,7 +1155,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "jar handler, same weakness",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|The `httpRequest` parameter passed to `consume`, which contains the HTTP request URI/path controlled by the attacker.|spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers@L86": {
   "category": "cve",
@@ -1055,7 +1165,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "vulnerable method",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|The `httpRequest` parameter passed to `consume`, which contains the HTTP request URI/path controlled by the attacker.|spark.staticfiles.StaticFilesConfiguration.consumeWithJarResourceHandler@L108": {
   "category": "cve-variant",
@@ -1063,7 +1175,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "jar handler, same weakness",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|The `resourceLocation` parameter is a String that typically originates from HTTP request parameters or configuration values provided by the user (e.g., static file serving paths in Spark framework).|spark.utils.ResourceUtils.getFile@L182": {
   "category": "-",
@@ -1071,7 +1185,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "getFile(String) never receives request data",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|The `resourceLocation` parameter of the `getFile(String)` method. In the context of the Spark framework, this method is used to resolve static file resources. If a user can influence the resource path (e.g., via a static file route configuration or a request parameter passed to a handler that uses this utility), this input is attacker-controlled.|spark.utils.ResourceUtils.getFile@L182": {
   "category": "-",
@@ -1079,7 +1195,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "getFile(String) never receives request data",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|The `resourceLocation` parameter of the `getFile(String)` method. In the context of the Spark framework, this method is used to resolve static resources for HTTP requests, meaning the input string typically originates from the URL path provided by the client.|spark.utils.ResourceUtils.getFile@L182": {
   "category": "-",
@@ -1097,7 +1215,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "getFile(URI) never receives request data",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|The `resourceUri` parameter of the `getFile(URI, String)` method. This URI is derived from user-controlled input in the `getFile(String)` method (via `toURI`) or directly from request parameters.|spark.utils.ResourceUtils.getFile@L258": {
   "category": "-",
@@ -1105,7 +1225,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "getFile(URI) never receives request data",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|The `resourceUri` parameter of the `getFile(URI, String)` method. This URI is typically derived from the initial request path or resource location string passed by the caller, which handles HTTP requests.|spark.utils.ResourceUtils.getFile@L258": {
   "category": "-",
@@ -1123,7 +1245,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "reached via ClassPathResource.getFile()/isReadable() on the request path",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|The `resourceUrl` parameter of the `getFile(URL, String)` method. This URL is derived from user-controlled input in the `getFile(String)` method (line 179) or potentially directly from request parameters if the framework exposes this utility.|spark.utils.ResourceUtils.getFile@L219": {
   "category": "cve",
@@ -1131,7 +1255,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "reached via ClassPathResource.getFile()/isReadable() on the request path",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|The `resourceUrl` parameter of the `getFile(URL, String)` method. This URL is often derived from the initial request path or resource location string passed by the caller, which handles HTTP requests.|spark.utils.ResourceUtils.getFile@L219": {
   "category": "cve",
@@ -1149,7 +1275,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "on the exploitable flow",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-28"
  },
  "spark|request.getServletPath() and request.getPathInfo() (lines 54-55) or request attributes (lines 46-47) which contain attacker-controlled URI components|spark.resource.AbstractResourceHandler.getResource@L59": {
   "category": "cve",
