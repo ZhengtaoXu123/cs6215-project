@@ -1,0 +1,32 @@
+{
+ "content": "{\"specs\": []}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1370,
+  "total_tokens": 1376,
+  "completion_tokens": 6,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.464,
+ "model": "qwen3.6:35b",
+ "tag": "n2:200",
+ "sample": 2,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an expert in Java security static analysis. You write taint specifications for a static taint analyzer that tracks untrusted HTTP input through a Java web application. You label library APIs precisely and conservatively: only label an API when you are confident about its role, and use \"none\" for everything else."
+   },
+   {
+    "role": "user",
+    "content": "The analyzer needs four kinds of specifications for these vulnerability classes:\n- cmdi: CWE-78 OS Command Injection\n- sqli: CWE-89 SQL Injection\n- pathtraver: CWE-22 Path Traversal\n- xss: CWE-79 Cross-site Scripting (reflected)\n\nSpec kinds:\n- \"source\": the call returns untrusted data from the HTTP request (parameters, parameter names/maps/values, headers, header names, cookies and cookie values, query string, request URI/path, request body/reader/stream). Give \"index\": \"result\" (or \"result[*]\" when the method returns an array whose ELEMENTS are untrusted).\n- \"sink\": a call where an untrusted value at the given argument position causes one of the vulnerability classes above. Give \"cwe\" (one of cmdi, sqli, pathtraver, xss) and \"index\" (0-based argument position, or \"base\" for the receiver object).\n- \"transfer\": the call propagates taint from one position to another (e.g. string building/encoding/decoding, collection get/put, Enumeration/Iterator next, StringBuilder append->base, toString base->result). Give \"from\" and \"to\" (each \"base\", \"result\", or a 0-based argument position).\n- \"none\": none of the above (or a sanitizer/encoder: do NOT label encoders as transfers).\n\n\"type\": REQUIRED when the target of a source/transfer (\"result\", or \"base\") is declared as java.lang.Object or a generic interface: give the concrete runtime type that the tainted value has in web code (e.g. \"java.lang.String\", \"java.lang.String[]\"). Otherwise you may omit it.\n\nAPIs (id | declaring-class signature | static?):\n200 | <java.lang.System: java.lang.String getProperty(java.lang.String)> | static\n201 | <java.lang.System: java.lang.String getenv(java.lang.String)> | static\n202 | <java.lang.System: java.lang.String setProperty(java.lang.String,java.lang.String)> | static\n203 | <java.lang.System: java.util.Properties getProperties()> | static\n204 | <java.lang.System: long currentTimeMillis()> | static\n205 | <java.lang.System: void arraycopy(java.lang.Object,int,java.lang.Object,int,int)> | static\n206 | <java.lang.System: void exit(int)> | static\n207 | <java.lang.Thread: boolean isDaemon()> | instance\n208 | <java.lang.Thread: int activeCount()> | static\n209 | <java.lang.Thread: int enumerate(java.lang.Thread[])> | static\n210 | <java.lang.Thread: java.lang.ClassLoader getContextClassLoader()> | instance\n211 | <java.lang.Thread: java.lang.String getName()> | instance\n212 | <java.lang.Thread: java.lang.Thread currentThread()> | static\n213 | <java.lang.Thread: java.lang.ThreadGroup getThreadGroup()> | instance\n214 | <java.lang.Thread: void <init>(java.lang.Runnable)> | instance\n215 | <java.lang.Thread: void <init>(java.lang.String)> | instance\n216 | <java.lang.Thread: void <init>(java.lang.ThreadGroup,java.lang.Runnable)> | instance\n217 | <java.lang.Thread: void join()> | instance\n218 | <java.lang.Thread: void setDaemon(boolean)> | instance\n219 | <java.lang.Thread: void sleep(long)> | static\n220 | <java.lang.Thread: void start()> | instance\n221 | <java.lang.ThreadGroup: void <init>(java.lang.String)> | instance\n222 | <java.lang.ThreadGroup: void setDaemon(boolean)> | instance\n223 | <java.lang.ThreadLocal: java.lang.Object get()> | instance\n224 | <java.lang.ThreadLocal: void <init>()> | instance\n225 | <java.lang.ThreadLocal: void remove()> | instance\n226 | <java.lang.ThreadLocal: void set(java.lang.Object)> | instance\n227 | <java.lang.Throwable: java.lang.String getLocalizedMessage()> | instance\n228 | <java.lang.Throwable: java.lang.String getMessage()> | instance\n229 | <java.lang.Throwable: java.lang.String toString()> | instance\n230 | <java.lang.Throwable: java.lang.Throwable getCause()> | instance\n231 | <java.lang.Throwable: java.lang.Throwable initCause(java.lang.Throwable)> | instance\n232 | <java.lang.Throwable: void printStackTrace()> | instance\n233 | <java.lang.Throwable: void printStackTrace(java.io.PrintStream)> | instance\n234 | <java.lang.Throwable: void printStackTrace(java.io.PrintWriter)> | instance\n235 | <java.lang.UnsupportedOperationException: void <init>(java.lang.String)> | instance\n236 | <java.lang.instrument.Instrumentation: java.lang.Class[] getAllLoadedClasses()> | instance\n237 | <java.lang.management.ManagementFactory: java.lang.management.RuntimeMXBean getRuntimeMXBean()> | static\n238 | <java.lang.management.ManagementFactory: javax.management.MBeanServer getPlatformMBeanServer()> | static\n239 | <java.lang.management.RuntimeMXBean: java.lang.String getName()> | instance\n\nReply with ONLY a JSON object, no other text. List only APIs that are NOT \"none\". An API may have several entries (e.g. two sink arguments).\n{\"specs\": [\n  {\"id\": <api id>, \"kind\": \"source\", \"index\": \"result\", \"type\": \"java.lang.String\"},\n  {\"id\": <api id>, \"kind\": \"sink\", \"cwe\": \"sqli\", \"index\": 0},\n  {\"id\": <api id>, \"kind\": \"transfer\", \"from\": 0, \"to\": \"result\", \"type\": \"java.lang.String\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 8192
+ },
+ "created": "2026-11-28T16:20:46"
+}

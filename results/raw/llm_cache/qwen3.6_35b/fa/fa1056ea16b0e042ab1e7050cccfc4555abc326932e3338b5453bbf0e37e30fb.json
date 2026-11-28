@@ -1,0 +1,32 @@
+{
+ "content": "{\n\"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 916,
+  "total_tokens": 926,
+  "completion_tokens": 10,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.679,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/request/ProxyTargetConfig.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/request/ProxyTargetConfig.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.request;\n   19| import java.util.HashMap;\n   20| import java.util.Map;\n   22| import org.json.simple.JSONObject;\n   30| public class ProxyTargetConfig {\n   31|     private String url;\n   32|     private Map<String,String> env;\n   43|     public ProxyTargetConfig(Map<String,String> pMap) {\n   44|         url = pMap.get(\"url\");\n   45|         if (url == null) {\n   46|             throw new IllegalArgumentException(\"No service url given for JSR-160 target\");\n   47|         }\n   48|         String user = pMap.get(\"user\");\n   49|         if (user != null) {\n   50|             env = new HashMap<String, String>();\n   51|             env.put(\"user\",user);\n   52|             String pwd = pMap.get(\"password\");\n   53|             if (pwd != null) {\n   54|                 env.put(\"password\",pwd);\n   55|             }\n   56|         }\n   57|     }\n   64|     public String getUrl() {\n   65|         return url;\n   66|     }\n   73|     public Map<String, String> getEnv() {\n   74|         return env;\n   75|     }\n   82|     public JSONObject toJSON() {\n   83|         JSONObject ret = new JSONObject();\n   84|         ret.put(\"url\", url);\n   85|         if (env != null) {\n   86|             ret.put(\"env\", env);\n   87|         }\n   88|         return ret;\n   89|     }\n   91|     @Override\n   92|     public String toString() {\n   93|         return \"TargetConfig[\" +\n   94|                 url +\n   95|                 \", \" + env +\n   96|                 \"]\";\n   97|     }\n   98| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:59:21"
+}

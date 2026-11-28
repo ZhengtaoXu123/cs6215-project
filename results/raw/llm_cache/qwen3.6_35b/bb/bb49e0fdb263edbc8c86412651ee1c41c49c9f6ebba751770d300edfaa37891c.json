@@ -1,0 +1,33 @@
+{
+ "content": "{\n\"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 721,
+  "total_tokens": 731,
+  "completion_tokens": 10,
+  "prompt_tokens_details": null,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.949,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:spark27:src/main/java/spark/staticfiles/StaticFilesFolder.java",
+ "sample": 2,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-22 Path Traversal: untrusted input is used to build a file-system path (java.io.File, FileInputStream/FileOutputStream, java.nio.file.Paths/Files, etc.), allowing access to files outside the intended directory.\nProject: perwendel/spark (a Java web micro-framework (serves static files and routes HTTP requests))\nFile: src/main/java/spark/staticfiles/StaticFilesFolder.java (comments removed; line numbers are from the project file)\n\n    1| package spark.staticfiles;\n    3| import org.slf4j.Logger;\n    4| import org.slf4j.LoggerFactory;\n    6| import java.nio.file.Paths;\n    8| import static spark.utils.StringUtils.removeLeadingAndTrailingSlashesFrom;\n   13| public class StaticFilesFolder {\n   14|     private static final Logger LOG = LoggerFactory.getLogger(StaticFilesFolder.class);\n   16|     private static volatile String local;\n   17|     private static volatile String external;\n   19|     public static final void localConfiguredTo(String folder) {\n   21|         local = removeLeadingAndTrailingSlashesFrom(folder);\n   22|     }\n   24|     public static final void externalConfiguredTo(String folder) {\n   26|         String unixLikeFolder = Paths.get(folder).toAbsolutePath().toString().replace(\"\\\\\", \"/\");\n   27|         LOG.warn(\"Registering external static files folder [{}] as [{}].\", folder, unixLikeFolder);\n   28|         external = removeLeadingAndTrailingSlashesFrom(unixLikeFolder);\n   29|     }\n   31|     public static final String local() {\n   32|         return local;\n   33|     }\n   35|     public static final String external() {\n   36|         return external;\n   37|     }\n   39| }\n\nReport every method in this file that contains a CWE-22 vulnerability: a statement where attacker-controlled data reaches a CWE-22 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T16:18:02"
+}

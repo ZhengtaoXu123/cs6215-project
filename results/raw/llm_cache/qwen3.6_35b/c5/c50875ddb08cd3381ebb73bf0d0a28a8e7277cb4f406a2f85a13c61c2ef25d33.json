@@ -1,0 +1,33 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 984,
+  "total_tokens": 995,
+  "completion_tokens": 11,
+  "prompt_tokens_details": null,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.424,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:spark27:src/main/java/spark/utils/GzipUtils.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-22 Path Traversal: untrusted input is used to build a file-system path (java.io.File, FileInputStream/FileOutputStream, java.nio.file.Paths/Files, etc.), allowing access to files outside the intended directory.\nProject: perwendel/spark (a Java web micro-framework (serves static files and routes HTTP requests))\nFile: src/main/java/spark/utils/GzipUtils.java (comments removed; line numbers are from the project file)\n\n   17| package spark.utils;\n   19| import java.io.IOException;\n   20| import java.io.OutputStream;\n   21| import java.util.Collections;\n   22| import java.util.function.Predicate;\n   23| import java.util.zip.GZIPOutputStream;\n   25| import javax.servlet.http.HttpServletRequest;\n   26| import javax.servlet.http.HttpServletResponse;\n   34| public class GzipUtils {\n   36|     private static final String ACCEPT_ENCODING = \"Accept-Encoding\";\n   37|     private static final String CONTENT_ENCODING = \"Content-Encoding\";\n   39|     private static final String GZIP = \"gzip\";\n   41|     private static final StringMatch STRING_MATCH = new StringMatch();\n   44|     private GzipUtils() {\n   46|     }\n   59|     public static OutputStream checkAndWrap(HttpServletRequest httpRequest,\n   60|                                             HttpServletResponse httpResponse,\n   61|                                             boolean requireWantsHeader) throws\n   62|                                                                         IOException {\n   63|         OutputStream responseStream = httpResponse.getOutputStream();\n   66|         boolean acceptsGzip = Collections.list(httpRequest.getHeaders(ACCEPT_ENCODING)).stream().anyMatch(STRING_MATCH);\n   67|         boolean wantGzip = httpResponse.getHeaders(CONTENT_ENCODING).contains(GZIP);\n   69|         if (acceptsGzip) {\n   70|             if (!requireWantsHeader || wantGzip) {\n   71|                 responseStream = new GZIPOutputStream(responseStream, true);\n   72|                 addContentEncodingHeaderIfMissing(httpResponse, wantGzip);\n   73|             }\n   74|         }\n   76|         return responseStream;\n   77|     }\n   79|     private static void addContentEncodingHeaderIfMissing(HttpServletResponse response, boolean wantsGzip) {\n   80|         if (!wantsGzip) {\n   81|             response.setHeader(CONTENT_ENCODING, GZIP);\n   82|         }\n   83|     }\n   88|     private static class StringMatch implements Predicate<String> {\n   89|         @Override\n   90|         public boolean test(String s) {\n   91|             if (s == null) {\n   92|                 return false;\n   93|             }\n   95|             return s.contains(GZIP);\n   96|         }\n   97|     }\n   99| }\n\nReport every method in this file that contains a CWE-22 vulnerability: a statement where attacker-controlled data reaches a CWE-22 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:49:08"
+}

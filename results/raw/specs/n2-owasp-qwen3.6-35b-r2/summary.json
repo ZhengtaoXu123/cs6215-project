@@ -1,0 +1,36 @@
+{
+ "subject": "owasp",
+ "model": "qwen3.6:35b",
+ "prompt": "n2_spec.v1",
+ "sample": 2,
+ "n_candidate_apis": 327,
+ "n_batches": 9,
+ "n_raw_specs": 167,
+ "n_valid_specs": 144,
+ "n_repaired_type": 0,
+ "problems": {
+  "bad_transfer_index": 7,
+  "bad_source_index": 4
+ },
+ "by_kind": {
+  "source": 17,
+  "sink": 64,
+  "transfer": 63
+ },
+ "sinks_by_cwe": {
+  "cmdi": 19,
+  "sqli": 28,
+  "pathtraver": 7,
+  "xss": 10
+ },
+ "llm": {
+  "calls": 9,
+  "cache_hits": 0,
+  "prompt_tokens": 12042,
+  "completion_tokens": 7171,
+  "latency_s": 50.616,
+  "errors": 0
+ },
+ "wall_seconds": 22.99,
+ "dry_run": false
+}

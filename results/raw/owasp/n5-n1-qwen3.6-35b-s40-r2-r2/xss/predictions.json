@@ -1,0 +1,427 @@
+{
+ "BenchmarkTest00014": {
+  "completion_tokens": 142,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 6,
+  "pred": true,
+  "prompt_tokens": 1068,
+  "repaired": false,
+  "sink_value": "[TNT9q<b>~~~~~~~~, [a, b]]",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00149": {
+  "completion_tokens": 158,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 7,
+  "pred": true,
+  "prompt_tokens": 1101,
+  "repaired": false,
+  "sink_value": "[a, TNT9q<b>~~~~~~~~_SafeStuff]",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00153": {
+  "completion_tokens": 233,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 10,
+  "pred": true,
+  "prompt_tokens": 1174,
+  "repaired": false,
+  "sink_value": "TNT9q<b>~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00154": {
+  "completion_tokens": 227,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 21,
+  "pred": true,
+  "prompt_tokens": 1235,
+  "repaired": false,
+  "sink_value": "TNT9q<b>~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00379": {
+  "completion_tokens": 419,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 23,
+  "pred": false,
+  "prompt_tokens": 1831,
+  "repaired": false,
+  "sink_value": "barbarians_at_the_gate",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00472": {
+  "completion_tokens": 190,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 10,
+  "pred": true,
+  "prompt_tokens": 1143,
+  "repaired": false,
+  "sink_value": "[TNT9q<b>~~~~~~~~, b]",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00478": {
+  "completion_tokens": 189,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 12,
+  "pred": true,
+  "prompt_tokens": 1141,
+  "repaired": false,
+  "sink_value": "TNT9q<b>~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00554": {
+  "completion_tokens": 250,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 16,
+  "pred": true,
+  "prompt_tokens": 1238,
+  "repaired": false,
+  "sink_value": "TNT9q<b>~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00651": {
+  "completion_tokens": 215,
+  "exec_status": "ok",
+  "faithfulness": 0.9,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 10,
+  "pred": true,
+  "prompt_tokens": 1351,
+  "repaired": false,
+  "sink_value": "[TNT9q<b>~~~~~~~~, 0, 16]",
+  "status": "verified",
+  "unfaithful_lines": [
+   "SeparateClassRequest scr = new SeparateClassRequest(request);"
+  ]
+ },
+ "BenchmarkTest00718": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00888": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00894": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01054": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01261": {
+  "completion_tokens": 435,
+  "exec_status": "ok",
+  "faithfulness": 0.958,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 24,
+  "pred": true,
+  "prompt_tokens": 1917,
+  "repaired": false,
+  "sink_value": "TNT9q<b>~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01264": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01337": {
+  "completion_tokens": 221,
+  "exec_status": "ok",
+  "faithfulness": 0.909,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 11,
+  "pred": true,
+  "prompt_tokens": 1210,
+  "repaired": false,
+  "sink_value": "[TNT9q<b>~~~~~~~~_SafeStuff, [a, b]]",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01349": {
+  "completion_tokens": 203,
+  "exec_status": "ok",
+  "faithfulness": 0.9,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 10,
+  "pred": true,
+  "prompt_tokens": 1190,
+  "repaired": false,
+  "sink_value": "TNT9q<b>~~~~~~~~_SafeStuff",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01525": {
+  "completion_tokens": 230,
+  "exec_status": "ok",
+  "faithfulness": 0.923,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 13,
+  "pred": true,
+  "prompt_tokens": 1456,
+  "repaired": false,
+  "sink_value": "TNT9q<b>~~~~~~~Z",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01588": {
+  "completion_tokens": 188,
+  "exec_status": "ok",
+  "faithfulness": 0.9,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 10,
+  "pred": false,
+  "prompt_tokens": 1222,
+  "repaired": false,
+  "sink_value": "This_should_always_happen",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01592": {
+  "completion_tokens": 201,
+  "exec_status": "ok",
+  "faithfulness": 0.9,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 10,
+  "pred": true,
+  "prompt_tokens": 1192,
+  "repaired": false,
+  "sink_value": "TNT9q<b>~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01595": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01596": {
+  "completion_tokens": 532,
+  "exec_status": "ok",
+  "faithfulness": 0.917,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 12,
+  "pred": true,
+  "prompt_tokens": 1207,
+  "repaired": false,
+  "sink_value": "TNT9q<b>~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01661": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01664": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01771": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01917": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01922": {
+  "completion_tokens": 287,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 15,
+  "pred": true,
+  "prompt_tokens": 1260,
+  "repaired": false,
+  "sink_value": "[TNT9q<b>~~~~~~~~, [a, b]]",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest01924": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02052": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02128": {
+  "completion_tokens": 166,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 7,
+  "pred": true,
+  "prompt_tokens": 1125,
+  "repaired": false,
+  "sink_value": "TNT9q<b>~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02133": {
+  "completion_tokens": 167,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 7,
+  "pred": true,
+  "prompt_tokens": 1133,
+  "repaired": false,
+  "sink_value": "TNT9q<b>~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02240": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02330": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02402": {
+  "completion_tokens": 296,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 13,
+  "pred": true,
+  "prompt_tokens": 1480,
+  "repaired": false,
+  "sink_value": "[TNT9q<b>~~~~~~~~, [a, b]]",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02485": {
+  "completion_tokens": 239,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 15,
+  "pred": false,
+  "prompt_tokens": 1266,
+  "repaired": false,
+  "sink_value": "[a, moresafe]",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02586": {
+  "completion_tokens": 474,
+  "exec_status": "ok",
+  "faithfulness": 0.971,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 34,
+  "pred": true,
+  "prompt_tokens": 1560,
+  "repaired": false,
+  "sink_value": "TNT9q<b>~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "throw new RuntimeException(\"Parameter not found in query string\");"
+  ]
+ },
+ "BenchmarkTest02598": {
+  "completion_tokens": 420,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 19,
+  "pred": true,
+  "prompt_tokens": 1419,
+  "repaired": false,
+  "sink_value": "TNT9q<b>~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02679": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02680": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02691": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ }
+}

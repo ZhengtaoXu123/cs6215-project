@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"specs\": [\n    {\n      \"id\": 282,\n      \"kind\": \"source\",\n      \"index\": \"result[*]\",\n      \"type\": \"java.lang.String\"\n    },\n    {\n      \"id\": 286,\n      \"kind\": \"sink\",\n      \"cwe\": \"xss\",\n      \"index\": 0\n    },\n    {\n      \"id\": 287,\n      \"kind\": \"sink\",\n      \"cwe\": \"xss\",\n      \"index\": 1\n    },\n    {\n      \"id\": 291,\n      \"kind\": \"source\",\n      \"index\": \"result\",\n      \"type\": \"java.lang.Object\"\n    },\n    {\n      \"id\": 292,\n      \"kind\": \"source\",\n      \"index\": \"result\",\n      \"type\": \"java.lang.String\"\n    },\n    {\n      \"id\": 293,\n      \"kind\": \"source\",\n      \"index\": \"result[*]\",\n      \"type\": \"java.lang.String\"\n    }\n  ]\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 990,
+  "total_tokens": 1255,
+  "completion_tokens": 265,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.356,
+ "model": "qwen3.6:35b",
+ "tag": "n2:280",
+ "sample": 2,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an expert in Java security static analysis. You write taint specifications for a static taint analyzer that tracks untrusted HTTP input through a Java web application. You label library APIs precisely and conservatively: only label an API when you are confident about its role, and use \"none\" for everything else."
+   },
+   {
+    "role": "user",
+    "content": "The analyzer needs four kinds of specifications for these vulnerability classes:\n- cmdi: CWE-78 OS Command Injection\n- sqli: CWE-89 SQL Injection\n- pathtraver: CWE-22 Path Traversal\n- xss: CWE-79 Cross-site Scripting (reflected)\n\nSpec kinds:\n- \"source\": the call returns untrusted data from the HTTP request (parameters, parameter names/maps/values, headers, header names, cookies and cookie values, query string, request URI/path, request body/reader/stream). Give \"index\": \"result\" (or \"result[*]\" when the method returns an array whose ELEMENTS are untrusted).\n- \"sink\": a call where an untrusted value at the given argument position causes one of the vulnerability classes above. Give \"cwe\" (one of cmdi, sqli, pathtraver, xss) and \"index\" (0-based argument position, or \"base\" for the receiver object).\n- \"transfer\": the call propagates taint from one position to another (e.g. string building/encoding/decoding, collection get/put, Enumeration/Iterator next, StringBuilder append->base, toString base->result). Give \"from\" and \"to\" (each \"base\", \"result\", or a 0-based argument position).\n- \"none\": none of the above (or a sanitizer/encoder: do NOT label encoders as transfers).\n\n\"type\": REQUIRED when the target of a source/transfer (\"result\", or \"base\") is declared as java.lang.Object or a generic interface: give the concrete runtime type that the tainted value has in web code (e.g. \"java.lang.String\", \"java.lang.String[]\"). Otherwise you may omit it.\n\nAPIs (id | declaring-class signature | static?):\n280 | <javax.servlet.http.HttpServletRequestWrapper: void <init>(javax.servlet.http.HttpServletRequest)> | instance\n281 | <javax.servlet.http.HttpServletResponse: int getStatus()> | instance\n282 | <javax.servlet.http.HttpServletResponse: java.util.Collection getHeaders(java.lang.String)> | instance\n283 | <javax.servlet.http.HttpServletResponse: void addCookie(javax.servlet.http.Cookie)> | instance\n284 | <javax.servlet.http.HttpServletResponse: void addHeader(java.lang.String,java.lang.String)> | instance\n285 | <javax.servlet.http.HttpServletResponse: void sendError(int)> | instance\n286 | <javax.servlet.http.HttpServletResponse: void sendRedirect(java.lang.String)> | instance\n287 | <javax.servlet.http.HttpServletResponse: void setHeader(java.lang.String,java.lang.String)> | instance\n288 | <javax.servlet.http.HttpServletResponse: void setStatus(int)> | instance\n289 | <javax.servlet.http.HttpSession: boolean isNew()> | instance\n290 | <javax.servlet.http.HttpSession: int getMaxInactiveInterval()> | instance\n291 | <javax.servlet.http.HttpSession: java.lang.Object getAttribute(java.lang.String)> | instance\n292 | <javax.servlet.http.HttpSession: java.lang.String getId()> | instance\n293 | <javax.servlet.http.HttpSession: java.util.Enumeration getAttributeNames()> | instance\n294 | <javax.servlet.http.HttpSession: long getCreationTime()> | instance\n295 | <javax.servlet.http.HttpSession: long getLastAccessedTime()> | instance\n296 | <javax.servlet.http.HttpSession: void invalidate()> | instance\n297 | <javax.servlet.http.HttpSession: void removeAttribute(java.lang.String)> | instance\n298 | <javax.servlet.http.HttpSession: void setAttribute(java.lang.String,java.lang.Object)> | instance\n299 | <javax.servlet.http.HttpSession: void setMaxInactiveInterval(int)> | instance\n\nReply with ONLY a JSON object, no other text. List only APIs that are NOT \"none\". An API may have several entries (e.g. two sink arguments).\n{\"specs\": [\n  {\"id\": <api id>, \"kind\": \"source\", \"index\": \"result\", \"type\": \"java.lang.String\"},\n  {\"id\": <api id>, \"kind\": \"sink\", \"cwe\": \"sqli\", \"index\": 0},\n  {\"id\": <api id>, \"kind\": \"transfer\", \"from\": 0, \"to\": \"result\", \"type\": \"java.lang.String\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 8192
+ },
+ "created": "2026-11-28T16:18:13"
+}

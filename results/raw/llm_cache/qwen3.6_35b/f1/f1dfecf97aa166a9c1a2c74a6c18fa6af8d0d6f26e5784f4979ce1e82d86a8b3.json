@@ -1,0 +1,32 @@
+{
+ "content": "{\n\"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1517,
+  "total_tokens": 1527,
+  "completion_tokens": 10,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.277,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/backend/Config.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/backend/Config.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.backend;\n    3| import javax.management.*;\n    5| import org.jolokia.history.*;\n    6| import org.jolokia.util.DebugStore;\n   32| public class Config implements ConfigMBean,MBeanRegistration {\n   35|     private HistoryStore historyStore;\n   36|     private DebugStore debugStore;\n   39|     private String objectName;\n   48|     public Config(HistoryStore pHistoryStore, DebugStore pDebugStore, String pOName) {\n   49|         historyStore = pHistoryStore;\n   50|         debugStore = pDebugStore;\n   51|         objectName = pOName;\n   52|     }\n   55|     public void setHistoryEntriesForAttribute(String pMBean, String pAttribute, String pPath, String pTarget, int pMaxEntries)\n   56|             throws MalformedObjectNameException {\n   57|         setHistoryLimitForAttribute(pMBean, pAttribute, pPath, pTarget, pMaxEntries, 0L);\n   58|     }\n   61|     public void setHistoryLimitForAttribute(String pMBean, String pAttribute, String pPath, String pTarget, int pMaxEntries, long pMaxDuration) throws MalformedObjectNameException {\n   62|         HistoryKey key = new HistoryKey(pMBean,pAttribute,pPath,pTarget);\n   63|         historyStore.configure(key,limitOrNull(pMaxEntries, pMaxDuration));\n   64|     }\n   67|     public void setHistoryEntriesForOperation(String pMBean, String pOperation, String pTarget, int pMaxEntries) throws MalformedObjectNameException {\n   68|         setHistoryLimitForOperation(pMBean, pOperation, pTarget, pMaxEntries, 0L);\n   69|     }\n   72|     public void setHistoryLimitForOperation(String pMBean, String pOperation, String pTarget, int pMaxEntries, long pMaxDuration) throws MalformedObjectNameException {\n   73|         HistoryKey key = new HistoryKey(pMBean,pOperation,pTarget);\n   74|         historyStore.configure(key, limitOrNull(pMaxEntries,pMaxDuration));\n   75|     }\n   78|     public void resetHistoryEntries() {\n   79|         historyStore.reset();\n   80|     }\n   83|     public String debugInfo() {\n   84|         return debugStore.debugInfo();\n   85|     }\n   88|     public void resetDebugInfo() {\n   89|         debugStore.resetDebugInfo();\n   90|     }\n   93|     public int getHistoryMaxEntries() {\n   94|         return historyStore.getGlobalMaxEntries();\n   95|     }\n   98|     public void setHistoryMaxEntries(int pLimit) {\n   99|         historyStore.setGlobalMaxEntries(pLimit);\n  100|     }\n  103|     public boolean isDebug() {\n  104|         return debugStore.isDebug();\n  105|     }\n  108|     public void setDebug(boolean pSwitch) {\n  109|         debugStore.setDebug(pSwitch);\n  110|     }\n  113|     public int getMaxDebugEntries() {\n  114|         return debugStore.getMaxDebugEntries();\n  115|     }\n  118|     public void setMaxDebugEntries(int pNumber) {\n  119|         debugStore.setMaxDebugEntries(pNumber);\n  120|     }\n  123|     public int getHistorySize() {\n  124|         return historyStore.getSize();\n  125|     }\n  128|     private HistoryLimit limitOrNull(int pMaxEntries, long pMaxDuration) {\n  129|         return pMaxEntries != 0 || pMaxDuration != 0 ? new HistoryLimit(pMaxEntries, pMaxDuration) : null;\n  130|     }\n  137|     public ObjectName preRegister(MBeanServer server, ObjectName name) throws MalformedObjectNameException {\n  138|         return new ObjectName(objectName);\n  139|     }\n  142|     public void postRegister(Boolean registrationDone) {\n  143|     }\n  146|     public void preDeregister() {\n  147|     }\n  150|     public void postDeregister() {\n  151|     }\n  152| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:59:02"
+}

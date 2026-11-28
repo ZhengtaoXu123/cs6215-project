@@ -1,0 +1,78 @@
+[
+ {
+  "source": "<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L51",
+  "sink": "<spark.resource.ClassPathResource: java.net.URL getURL()>@L161",
+  "source_stmt": "$3 = invokeinterface $1.getPathInfo()",
+  "sink_stmt": "$1 = invokevirtual %v4.getResource(%v5)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ClassPathResource.getURL"
+  ]
+ },
+ {
+  "source": "<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L55",
+  "sink": "<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40",
+  "source_stmt": "$3 = invokeinterface $1.getPathInfo()",
+  "sink_stmt": "invokespecial %v2.<init>(%v3)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34",
+  "sink": "<spark.resource.ClassPathResource: boolean exists()>@L120",
+  "source_stmt": "%v5 = invokeinterface $0.getRequestURI()",
+  "sink_stmt": "$1 = invokevirtual %v4.getResource(%v5)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ClassPathResource.exists"
+  ]
+ },
+ {
+  "source": "<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34",
+  "sink": "<spark.resource.ClassPathResource: boolean exists()>@L122",
+  "source_stmt": "%v5 = invokeinterface $0.getRequestURI()",
+  "sink_stmt": "$1 = invokevirtual %v6.getResource(%v7)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ClassPathResource.exists"
+  ]
+ },
+ {
+  "source": "<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34",
+  "sink": "<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L141",
+  "source_stmt": "%v5 = invokeinterface $0.getRequestURI()",
+  "sink_stmt": "$1 = invokevirtual %v6.getResourceAsStream(%v7)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ClassPathResource.getInputStream"
+  ]
+ },
+ {
+  "source": "<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34",
+  "sink": "<spark.resource.ClassPathResource: java.net.URL getURL()>@L161",
+  "source_stmt": "%v5 = invokeinterface $0.getRequestURI()",
+  "sink_stmt": "$1 = invokevirtual %v4.getResource(%v5)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ClassPathResource.getURL"
+  ]
+ },
+ {
+  "source": "<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34",
+  "sink": "<spark.resource.ClassPathResource: java.net.URL getURL()>@L163",
+  "source_stmt": "%v5 = invokeinterface $0.getRequestURI()",
+  "sink_stmt": "$1 = invokevirtual %v6.getResource(%v7)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "spark.resource.ClassPathResource.getURL"
+  ]
+ },
+ {
+  "source": "<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34",
+  "sink": "<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40",
+  "source_stmt": "%v5 = invokeinterface $0.getRequestURI()",
+  "sink_stmt": "invokespecial %v2.<init>(%v3)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ }
+]

@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": [\n    {\n      \"method\": \"getTypeByName\",\n      \"sink_line\": 69,\n      \"source\": \"The parameter pName is derived from the HTTP request URI path (specifically the operation type segment) handled by Jolokia's servlet dispatcher.\",\n      \"confidence\": 0.9,\n      \"explanation\": \"The method throws an IllegalArgumentException containing the raw, unescaped value of pName in the error message. If this exception is caught and its message is written directly to the HTTP response body (e.g., via response.getWriter().print(throwable.getMessage())) without HTML encoding, it results in reflected XSS.\"\n    }\n  ]\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 832,
+  "total_tokens": 983,
+  "completion_tokens": 151,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.946,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/util/RequestType.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/util/RequestType.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.util;\n   19| import java.util.HashMap;\n   20| import java.util.Map;\n   25| public enum RequestType {\n   27|     READ(\"read\"),\n   28|     LIST(\"list\"),\n   29|     WRITE(\"write\"),\n   30|     EXEC(\"exec\"),\n   31|     VERSION(\"version\"),\n   32|     SEARCH(\"search\"),\n   35|     REGNOTIF(\"regnotif\"),\n   36|     REMNOTIF(\"remnotif\");\n   38|     private String name;\n   40|     private static Map<String,RequestType> typesByNameMap = new HashMap<String, RequestType>();\n   42|     static {\n   43|         for (RequestType t : RequestType.values()) {\n   44|             typesByNameMap.put(t.getName(),t);\n   45|         }\n   46|     }\n   48|     RequestType(String pName) {\n   49|         name = pName;\n   50|     }\n   52|     public String getName() {\n   53|         return name;\n   54|     }\n   63|     public static RequestType getTypeByName(String pName) {\n   64|         if (pName == null) {\n   65|             throw new IllegalArgumentException(\"No type given\");\n   66|         }\n   67|         RequestType type = typesByNameMap.get(pName.toLowerCase());\n   68|         if (type == null) {\n   69|             throw new IllegalArgumentException(\"No type with name '\" + pName + \"' exists\");\n   70|         }\n   71|         return type;\n   72|     }\n   73| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:59:36"
+}

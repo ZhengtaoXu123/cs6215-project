@@ -1,0 +1,160 @@
+[
+ {
+  "source": "request.getServletPath() and request.getPathInfo() (lines 54-55) or request attributes (lines 46-47) which contain attacker-controlled URI components",
+  "sink": "spark.resource.AbstractResourceHandler.getResource (line 59): `return getResource(pathInContext);`",
+  "faithfulness": 0.875,
+  "n_checked_stmts": 16,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [
+   "if (servletPath == null) {",
+   "if (pathInfo == null) {"
+  ],
+  "repaired": false,
+  "prompt_tokens": 3671,
+  "completion_tokens": 628,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "The 'path' parameter passed to the constructor is attacker-controlled, as this class is used by the Spark framework to resolve static resources from HTTP request URIs.",
+  "sink": "spark.resource.ExternalResource.ExternalResource (line 40): `file = new File(StringUtils.cleanPath(path));`",
+  "faithfulness": 0.808,
+  "n_checked_stmts": 26,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "String path = pathInContext;",
+   "if (base == null || base.isEmpty()) {",
+   "if (path == null || path.isEmpty()) {",
+   "String normalizedBase = base.endsWith(\"/\") ? base : base + \"/\";",
+   "String normalizedPath = path.startsWith(\"/\") ? path : \"/\" + path;"
+  ],
+  "repaired": true,
+  "prompt_tokens": 12711,
+  "completion_tokens": 4598,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark27/n5-n1-qwen3.6-35b-r0-r0/_60_0_/Slice.java:7: error: cannot find symbol\nimport spark.utils.UriPath;\n                  ^\n  symbol:   class UriPath\n  location: package spark.utils\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark27/n5-n1-qwen3.6-35b-r0-r0/_60_0_/Slice.java:40: error: cannot find symbol\n            path = UriPath.canonical(path);\n                   ^\n  symbol:   variable UriPath\n  location: class Slice\n2 errors\n"
+ },
+ {
+  "source": "The `resourceLocation` parameter of the `getFile(String)` method. In the context of the Spark framework, this method is used to resolve static resources for HTTP requests, meaning the input string typically originates from the URL path provided by the client.",
+  "sink": "spark.utils.ResourceUtils.getFile (line 182): `return new File(resourceLocation);`",
+  "faithfulness": 0.385,
+  "n_checked_stmts": 13,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "private static final java.util.List<AbstractResourceHandler> staticResourceHandlers = new java.util.ArrayList<>();",
+   "static {",
+   "staticResourceHandlers.add(new ClassPathResourceHandler(STATIC_FILES_LOCATION, WELCOME_FILE));",
+   "staticResourceHandlers.add(new ExternalResourceHandler(EXTERNAL_LOCATION, WELCOME_FILE));",
+   "URL url = resource.getURL();",
+   "String schemeSpecificPart;",
+   "schemeSpecificPart = toURI(url).getSchemeSpecificPart();",
+   "schemeSpecificPart = url.getFile();"
+  ],
+  "repaired": false,
+  "prompt_tokens": 3794,
+  "completion_tokens": 696,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "null"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "null"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": false,
+  "keep": true
+ },
+ {
+  "source": "The `resourceUrl` parameter of the `getFile(URL, String)` method. This URL is often derived from the initial request path or resource location string passed by the caller, which handles HTTP requests.",
+  "sink": "spark.utils.ResourceUtils.getFile (line 219): `return new File(toURI(resourceUrl).getSchemeSpecificPart());`",
+  "faithfulness": 0.35,
+  "n_checked_stmts": 20,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "private static final List<AbstractResourceHandler> staticResourceHandlers = new ArrayList<>();",
+   "static {",
+   "staticResourceHandlers.add(new ExternalResourceHandler(EXTERNAL_LOCATION, WELCOME_FILE));",
+   "} catch (Exception e) {",
+   "e.printStackTrace();",
+   "HttpServletResponse response = null; // Not used for the return value computation",
+   "if (resource != null) {",
+   "boolean readable = resource.isReadable();",
+   "if (readable) {",
+   "URL url = resource.getURL();"
+  ],
+  "repaired": false,
+  "prompt_tokens": 3792,
+  "completion_tokens": 1763,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "null"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "null"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": false,
+  "keep": true
+ },
+ {
+  "source": "The `resourceUri` parameter of the `getFile(URI, String)` method. This URI is typically derived from the initial request path or resource location string passed by the caller, which handles HTTP requests.",
+  "sink": "spark.utils.ResourceUtils.getFile (line 258): `return new File(resourceUri.getSchemeSpecificPart());`",
+  "faithfulness": 0.2,
+  "n_checked_stmts": 20,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "private static final List<AbstractResourceHandler> staticResourceHandlers = new ArrayList<>();",
+   "static {",
+   "ExternalResourceHandler externalHandler = new ExternalResourceHandler(EXTERNAL_LOCATION, WELCOME_FILE);",
+   "staticResourceHandlers.add(externalHandler);",
+   "} catch (Exception e) {",
+   "e.printStackTrace();",
+   "AbstractFileResolvingResource resource = null;",
+   "resource = staticResourceHandler.getResource(request);",
+   "if (resource != null) {",
+   "break;"
+  ],
+  "repaired": true,
+  "prompt_tokens": 8638,
+  "completion_tokens": 1581,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "null"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "null"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": false,
+  "keep": true
+ }
+]

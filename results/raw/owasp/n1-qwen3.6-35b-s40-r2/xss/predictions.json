@@ -1,0 +1,586 @@
+{
+ "BenchmarkTest00014": {
+  "analysis": "Untrusted input is read from the 'Referer' HTTP header (line 28-31) and assigned to the variable 'param'. The value is URL-decoded (line 34) but not HTML-encoded or sanitized. The variable 'param' is then passed as the format string to response.getWriter().format() (line 38). Since the format string is user-controlled and written directly to the response body, an attacker can inject malicious script tags.",
+  "cached": false,
+  "completion_tokens": 143,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00014.java"
+  ],
+  "latency_s": 1.912,
+  "pred": true,
+  "prompt_tokens": 896,
+  "sink_line": 38,
+  "source_line": 31
+ },
+ "BenchmarkTest00149": {
+  "analysis": "Untrusted input is read from the 'Referer' header (line 28) and assigned to 'param'. The code decodes this parameter using URLDecoder (line 31), which can restore special characters like '<' and '>' if they were encoded in the request. The decoded 'param' is then used to initialize a StringBuilder (line 33) and appended with a constant string (line 34). The resulting 'bar' variable, containing the raw untrusted input, is passed as an argument to response.getWriter().printf (line 38). Since printf uses %s for string formatting, it inserts the value of 'bar' directly into the HTML response body without any HTML encoding or escaping. Therefore, an attacker can inject malicious scripts via the Referer header.",
+  "cached": false,
+  "completion_tokens": 208,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00149.java"
+  ],
+  "latency_s": 2.404,
+  "pred": true,
+  "prompt_tokens": 929,
+  "sink_line": 38,
+  "source_line": 28
+ },
+ "BenchmarkTest00153": {
+  "analysis": "Untrusted input is read from the 'Referer' header at line 28 and assigned to 'param'. This value is URL-decoded at line 31 and stored in a HashMap at line 36. It is retrieved from the map at line 38 into 'bar'. Finally, 'bar' is written directly to the response body via println at line 41 without HTML encoding. The path is feasible and no sanitization occurs.",
+  "cached": false,
+  "completion_tokens": 138,
+  "confidence": 1,
+  "context_files": [
+   "testcode/BenchmarkTest00153.java"
+  ],
+  "latency_s": 1.488,
+  "pred": true,
+  "prompt_tokens": 1002,
+  "sink_line": 41,
+  "source_line": 28
+ },
+ "BenchmarkTest00154": {
+  "analysis": "Untrusted input is read from the 'Referer' header at line 28 and assigned to 'param'. After URL decoding, 'param' flows into a switch statement where 'switchTarget' is fixed to 'C' (from 'ABC'.charAt(2)). Consequently, the case 'C' at line 45 executes, assigning the user-controlled 'param' value to 'bar'. Finally, 'bar' is written directly to the response body via response.getWriter().println(bar) at line 54 without HTML encoding.",
+  "cached": false,
+  "completion_tokens": 156,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00154.java"
+  ],
+  "latency_s": 0.981,
+  "pred": true,
+  "prompt_tokens": 1063,
+  "sink_line": 54,
+  "source_line": 28
+ },
+ "BenchmarkTest00379": {
+  "analysis": "Untrusted input is read from request parameter 'BenchmarkTest00379' at line 26. The variable 'param' is assigned to 'a75704' and used to initialize a StringBuilder at line 30. The StringBuilder appends ' SafeStuff' and then replaces the last 5 characters with 'Chars', resulting in a string containing the user input followed by ' SafeChars'. This string is stored in a HashMap and retrieved, then truncated by one character at line 39. The string is Base64 encoded and decoded at lines 42-44, which preserves the content. The string is split by space at line 45, taking the first part, which still contains the user input (assuming no spaces in input). Finally, the result 'bar' is written to the response at line 52 without HTML encoding.",
+  "cached": false,
+  "completion_tokens": 227,
+  "confidence": 0.9,
+  "context_files": [
+   "testcode/BenchmarkTest00379.java",
+   "helpers/ThingFactory.java",
+   "resources/thing.properties",
+   "helpers/ThingInterface.java",
+   "helpers/Thing1.java",
+   "helpers/Thing2.java"
+  ],
+  "latency_s": 1.463,
+  "pred": true,
+  "prompt_tokens": 1659,
+  "sink_line": 52,
+  "source_line": 26
+ },
+ "BenchmarkTest00472": {
+  "analysis": "Untrusted input is retrieved from the request parameter map at line 29-30. The condition at line 36 evaluates to true (500/42 + 196 = 11 + 196 = 207 > 200), so the variable 'bar' is assigned the value of 'param'. The value of 'bar' is then passed to response.getWriter().printf at line 41 without any HTML encoding or sanitization. This allows an attacker to inject malicious script content into the HTTP response body.",
+  "cached": false,
+  "completion_tokens": 164,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00472.java"
+  ],
+  "latency_s": 1.626,
+  "pred": true,
+  "prompt_tokens": 971,
+  "sink_line": 41,
+  "source_line": 29
+ },
+ "BenchmarkTest00478": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest00478' at line 30. The value is passed through a Base64 encode-then-decode cycle (lines 36-40), which effectively restores the original string content without modification. The resulting string 'bar' is written directly to the HTTP response body using response.getWriter().write() at line 43. No HTML encoding or escaping is applied to the output, allowing any injected script tags to be executed by the browser.",
+  "cached": false,
+  "completion_tokens": 154,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00478.java"
+  ],
+  "latency_s": 1.476,
+  "pred": true,
+  "prompt_tokens": 969,
+  "sink_line": 43,
+  "source_line": 30
+ },
+ "BenchmarkTest00554": {
+  "analysis": "The servlet iterates over all request parameter names and values. If a parameter value equals the literal string 'BenchmarkTest00554', the variable 'param' is assigned the corresponding parameter name (line 36). The condition on line 46 ((500 / 42) + 196 > 200) evaluates to true (11 + 196 = 207 > 200), so 'bar' is assigned the value of 'param'. The value of 'bar' is then written directly to the response output stream on line 50 without any HTML encoding. Since an attacker can control request parameter names, they can inject a malicious name that triggers the condition, leading to reflected XSS.",
+  "cached": false,
+  "completion_tokens": 204,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00554.java"
+  ],
+  "latency_s": 1.043,
+  "pred": true,
+  "prompt_tokens": 1066,
+  "sink_line": 50,
+  "source_line": 30
+ },
+ "BenchmarkTest00651": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest00651' at line 28. The variable 'param' is assigned to 'bar' at line 34 because the condition (500 / 42) + 196 > 200 evaluates to true (11 + 196 = 207 > 200). The value of 'bar' is then written directly to the HTTP response body using response.getWriter().write() at line 41 without any HTML encoding or sanitization.",
+  "cached": false,
+  "completion_tokens": 165,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00651.java",
+   "helpers/SeparateClassRequest.java"
+  ],
+  "latency_s": 1.668,
+  "pred": true,
+  "prompt_tokens": 1179,
+  "sink_line": 41,
+  "source_line": 28
+ },
+ "BenchmarkTest00718": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest00718' at line 26. The value is assigned to 'param' at line 28. At line 31, 'param' is passed to StringEscapeUtils.escapeHtml, which HTML-encodes the content. The encoded result 'bar' is then used in a printf statement at line 35. Since the input is properly HTML-encoded before being written to the response, the XSS vector is neutralized.",
+  "cached": false,
+  "completion_tokens": 151,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00718.java"
+  ],
+  "latency_s": 1.552,
+  "pred": false,
+  "prompt_tokens": 895,
+  "sink_line": 35,
+  "source_line": 26
+ },
+ "BenchmarkTest00888": {
+  "analysis": "The variable 'param' is retrieved via SeparateClassRequest.getTheValue(\"BenchmarkTest00888\") on line 28. However, the implementation of getTheValue in SeparateClassRequest.java (line 18) unconditionally returns the constant string \"bar\", ignoring any actual request data. Consequently, 'param' is not untrusted input but a constant. This constant is then HTML-escaped on line 30 and written to the response on line 33. Since the value is a hardcoded constant and not derived from the request, no untrusted input reaches the sink.",
+  "cached": false,
+  "completion_tokens": 167,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00888.java",
+   "helpers/SeparateClassRequest.java"
+  ],
+  "latency_s": 1.018,
+  "pred": false,
+  "prompt_tokens": 1056,
+  "sink_line": 33,
+  "source_line": null
+ },
+ "BenchmarkTest00894": {
+  "analysis": "The variable 'param' is assigned the result of scr.getTheValue(\"BenchmarkTest00894\"). The helper method getTheValue always returns the constant string \"bar\", regardless of any HTTP request data. Consequently, 'param' is never untrusted input. The variable 'bar' is derived from 'param' (either 'param' or a substring), so it also holds only the constant value \"bar\". This constant value is written to the response body. Since no untrusted input reaches the sink, the vulnerability is not exploitable.",
+  "cached": false,
+  "completion_tokens": 159,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00894.java",
+   "helpers/SeparateClassRequest.java"
+  ],
+  "latency_s": 2.007,
+  "pred": false,
+  "prompt_tokens": 1149,
+  "sink_line": 39,
+  "source_line": null
+ },
+ "BenchmarkTest01054": {
+  "analysis": "Untrusted input is read from the 'Referer' header at line 28. This value is passed to the helper method doSomething at line 33. Inside doSomething, the input is passed to org.springframework.web.util.HtmlUtils.htmlEscape at line 44, which properly HTML-encodes the string. The encoded result is returned and written to the response at line 36. Since the input is HTML-encoded before being written to the response body, the XSS payload is neutralized.",
+  "cached": false,
+  "completion_tokens": 150,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01054.java"
+  ],
+  "latency_s": 1.441,
+  "pred": false,
+  "prompt_tokens": 981,
+  "sink_line": 36,
+  "source_line": 28
+ },
+ "BenchmarkTest01261": {
+  "analysis": "Untrusted input is read from the request parameter 'BenchmarkTest01261' at line 26. It is passed to doSomething, where it is appended with ' SafeStuff' and then partially replaced, but the original user input remains part of the string. The string undergoes Base64 encode/decode which preserves the content, and is split by space, retaining the user input portion. Finally, the result is written directly to the response body via response.getWriter().println at line 32 without HTML encoding.",
+  "cached": false,
+  "completion_tokens": 155,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01261.java",
+   "helpers/ThingFactory.java",
+   "resources/thing.properties",
+   "helpers/ThingInterface.java",
+   "helpers/Thing1.java",
+   "helpers/Thing2.java"
+  ],
+  "latency_s": 1.03,
+  "pred": true,
+  "prompt_tokens": 1745,
+  "sink_line": 32,
+  "source_line": 26
+ },
+ "BenchmarkTest01264": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest01264' at line 26. This input is passed to the helper method doSomething at line 29. Inside doSomething, the input is passed to ESAPI's encodeForHTML method at line 40, which properly HTML-encodes the value. The encoded result is returned and written to the response at line 32. Since the input is encoded before being written to the response, it is neutralized against XSS.",
+  "cached": false,
+  "completion_tokens": 153,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01264.java"
+  ],
+  "latency_s": 1.868,
+  "pred": false,
+  "prompt_tokens": 944,
+  "sink_line": 32,
+  "source_line": 26
+ },
+ "BenchmarkTest01337": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest01337' at line 30. This input is passed to Test.doSomething, which appends a constant string '_SafeStuff' to it, resulting in a string containing the raw user input. The resulting string 'bar' is passed to response.getWriter().format() at line 37. Since 'bar' is used as the format string and contains untrusted data, an attacker can inject format specifiers (like %s) or HTML/JS if the output is interpreted as HTML, but more critically, CWE-79 specifically concerns writing untrusted data into the response body. Here, the untrusted data is part of the format string. If the attacker controls the format string, they can potentially inject content. However, standard XSS sinks involve writing the payload directly. In this case, the payload is embedded in the format string. If the format string is printed, the payload is printed. There is no HTML encoding. Thus, untrusted input reaches the sink without neutralization.",
+  "cached": false,
+  "completion_tokens": 263,
+  "confidence": 0.9,
+  "context_files": [
+   "testcode/BenchmarkTest01337.java"
+  ],
+  "latency_s": 3.839,
+  "pred": true,
+  "prompt_tokens": 1038,
+  "sink_line": 37,
+  "source_line": 30
+ },
+ "BenchmarkTest01349": {
+  "analysis": "Untrusted input is retrieved from the request parameter map at line 30 (source). This value is passed to the inner class method at line 33. Inside the method, the input is used to initialize a StringBuilder at line 44 and then appended with a constant string '_SafeStuff' at line 45. The resulting string, which contains the raw user input, is returned. Finally, this string is written directly to the HTTP response body using response.getWriter().println() at line 36 (sink) without any HTML encoding or sanitization.",
+  "cached": false,
+  "completion_tokens": 162,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01349.java"
+  ],
+  "latency_s": 1.713,
+  "pred": true,
+  "prompt_tokens": 1018,
+  "sink_line": 36,
+  "source_line": 30
+ },
+ "BenchmarkTest01525": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest01525' at line 28. This value is passed to the helper method doSomething at line 31. Inside doSomething, the input is assigned to 'bar' at line 42. If the input length is greater than 1, the last character is replaced with 'Z' (lines 44-48), but the rest of the string remains unmodified and unencoded. The resulting string 'bar' is written directly to the HTTP response body via response.getWriter().write() at line 34 without HTML encoding. Since the attacker controls the prefix of the parameter, they can inject malicious script tags.",
+  "cached": false,
+  "completion_tokens": 192,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01525.java",
+   "helpers/SeparateClassRequest.java"
+  ],
+  "latency_s": 1.84,
+  "pred": true,
+  "prompt_tokens": 1284,
+  "sink_line": 34,
+  "source_line": 28
+ },
+ "BenchmarkTest01588": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest01588' at line 26. This input is passed to the helper method 'doSomething' at line 31. Inside the helper, the condition at line 46 is always false (292 - 86 = 206, which is not > 200), so the 'else' branch at line 47 executes, assigning the original untrusted 'param' to 'bar'. The method returns this unmodified untrusted input. At line 35, the servlet writes 'bar' into the response using printf. Since 'bar' contains raw user input and no HTML encoding is applied, the input is reflected directly into the response body.",
+  "cached": false,
+  "completion_tokens": 204,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01588.java"
+  ],
+  "latency_s": 1.224,
+  "pred": true,
+  "prompt_tokens": 1050,
+  "sink_line": 35,
+  "source_line": 26
+ },
+ "BenchmarkTest01592": {
+  "analysis": "Untrusted input is read from the request parameter 'BenchmarkTest01592' at line 26. The value is passed to Test.doSomething, where the ternary operator at line 46 evaluates a constant expression (7 * 42 - 106 = 188, which is not > 200), resulting in the branch returning the original 'param' value. This unmodified input is then written directly to the response body via response.getWriter().println at line 34 without any HTML encoding or sanitization.",
+  "cached": false,
+  "completion_tokens": 162,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01592.java"
+  ],
+  "latency_s": 1.895,
+  "pred": true,
+  "prompt_tokens": 1020,
+  "sink_line": 34,
+  "source_line": 26
+ },
+ "BenchmarkTest01595": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest01595' at line 26. This input is passed to the helper method doSomething at line 31. Inside doSomething, the input is HTML-escaped using StringEscapeUtils.escapeHtml at line 42, which neutralizes any script tags or special characters. The escaped string is then written to the response at line 34. Since the input is properly encoded before being written to the response body, the XSS vector is neutralized.",
+  "cached": false,
+  "completion_tokens": 155,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01595.java"
+  ],
+  "latency_s": 1.671,
+  "pred": false,
+  "prompt_tokens": 972,
+  "sink_line": 34,
+  "source_line": 26
+ },
+ "BenchmarkTest01596": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest01596' at line 26. This value is passed to the helper method 'doSomething' at line 31. Inside the helper, the input is split by space and the first part is returned at line 47, preserving any unencoded characters. The resulting string 'bar' is written directly to the HTTP response writer at line 37 without HTML encoding. Since the input is not sanitized or encoded, an attacker can inject malicious scripts.",
+  "cached": false,
+  "completion_tokens": 156,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01596.java"
+  ],
+  "latency_s": 1.694,
+  "pred": true,
+  "prompt_tokens": 1035,
+  "sink_line": 37,
+  "source_line": 26
+ },
+ "BenchmarkTest01661": {
+  "analysis": "Untrusted input is extracted from the query string (line 26-49) and passed to the helper method doSomething (line 51). Inside doSomething, the input is passed to org.springframework.web.util.HtmlUtils.htmlEscape (line 63), which properly HTML-encodes the value. The encoded result is returned and stored in 'bar' (line 65). Finally, 'bar' is used in a printf statement (line 55). Since the input is HTML-encoded before being written to the response, the XSS payload is neutralized.",
+  "cached": false,
+  "completion_tokens": 165,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01661.java"
+  ],
+  "latency_s": 1.6,
+  "pred": false,
+  "prompt_tokens": 1257,
+  "sink_line": 55,
+  "source_line": 26
+ },
+ "BenchmarkTest01664": {
+  "analysis": "Untrusted input is extracted from the query string (line 26-49) and passed to the helper method doSomething (line 51). Inside doSomething, the input is passed to ESAPI's encodeForHTML method (line 62), which properly escapes HTML special characters. The encoded result is returned and written to the response (line 54). Since the input is HTML-encoded before being written to the response body, the XSS payload is neutralized.",
+  "cached": false,
+  "completion_tokens": 145,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01664.java"
+  ],
+  "latency_s": 2.313,
+  "pred": false,
+  "prompt_tokens": 1231,
+  "sink_line": 54,
+  "source_line": 26
+ },
+ "BenchmarkTest01771": {
+  "analysis": "The untrusted input is retrieved via SeparateClassRequest.getTheValue() at line 28. However, the implementation of getTheValue() in SeparateClassRequest.java (line 20) strictly returns the constant string 'bar', ignoring the input parameter entirely. Consequently, the variable 'param' is always 'bar'. This constant value flows through the helper methods and is eventually written to the response at line 33. Since the actual value written is a hardcoded constant and not the attacker's input, the vulnerability is not exploitable.",
+  "cached": false,
+  "completion_tokens": 155,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01771.java",
+   "helpers/SeparateClassRequest.java",
+   "helpers/ThingFactory.java",
+   "resources/thing.properties",
+   "helpers/ThingInterface.java",
+   "helpers/Thing1.java",
+   "helpers/Thing2.java"
+  ],
+  "latency_s": 2.029,
+  "pred": false,
+  "prompt_tokens": 1970,
+  "sink_line": 33,
+  "source_line": null
+ },
+ "BenchmarkTest01917": {
+  "analysis": "Untrusted input is retrieved from the 'Referer' header at line 28. It is decoded at line 31 and passed to the helper method doSomething at line 33. Inside doSomething, the input is passed to ESAPI's encodeForHTML method at line 42, which properly escapes HTML special characters. The encoded result is returned and printed to the response at line 36. Since the input is HTML-encoded before being written to the response, the XSS vector is neutralized.",
+  "cached": false,
+  "completion_tokens": 152,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01917.java"
+  ],
+  "latency_s": 2.488,
+  "pred": false,
+  "prompt_tokens": 960,
+  "sink_line": 36,
+  "source_line": 28
+ },
+ "BenchmarkTest01922": {
+  "analysis": "Untrusted input originates from the 'Referer' header (line 28) and is URL-decoded (line 31). In doSomething, the input is added to a list at index 1 (line 47), while index 0 is a constant 'safe' (line 46). The element at index 0 is removed (line 50), shifting the untrusted input to index 0. The method returns this untrusted input (line 52). Finally, the untrusted input is passed as the format string to response.getWriter().printf (line 37), allowing arbitrary content injection including HTML/JS.",
+  "cached": false,
+  "completion_tokens": 181,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01922.java"
+  ],
+  "latency_s": 1.978,
+  "pred": true,
+  "prompt_tokens": 1088,
+  "sink_line": 37,
+  "source_line": 28
+ },
+ "BenchmarkTest01924": {
+  "analysis": "Untrusted input is read from the 'Referer' header at line 28. It is passed to the doSomething method at line 33. Inside doSomething, the input is HTML-escaped using HtmlUtils.htmlEscape at line 43, neutralizing any script tags. The escaped string is returned and used as the format string argument in response.getWriter().printf at line 37. Since the input is properly encoded before reaching the sink, XSS is prevented.",
+  "cached": false,
+  "completion_tokens": 144,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01924.java"
+  ],
+  "latency_s": 0.901,
+  "pred": false,
+  "prompt_tokens": 974,
+  "sink_line": 37,
+  "source_line": 28
+ },
+ "BenchmarkTest02052": {
+  "analysis": "Untrusted input is read from the 'Referer' header (line 27-30) and stored in 'param'. This 'param' is passed to 'doSomething', where it is placed into a HashMap (line 48). However, the variable 'bar' is subsequently overwritten by retrieving a constant string 'a_Value' from the same map (line 51). Finally, 'bar' (which is now the constant 'safe!') is written to the response via printf (line 39). Since the attacker-controlled data is replaced by a constant before reaching the sink, no XSS is possible.",
+  "cached": false,
+  "completion_tokens": 175,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02052.java"
+  ],
+  "latency_s": 2.971,
+  "pred": false,
+  "prompt_tokens": 1165,
+  "sink_line": 39,
+  "source_line": 30
+ },
+ "BenchmarkTest02128": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest02128' at line 26. This value is passed to doSomething, which returns a substring of the input (or the input itself if short), preserving the attacker's control. The resulting string 'bar' is written directly to the HTTP response body via response.getWriter().print at line 32 without any HTML encoding or sanitization. Since the input is reflected into the response without escaping, it constitutes a reflected XSS vulnerability.",
+  "cached": false,
+  "completion_tokens": 150,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02128.java"
+  ],
+  "latency_s": 1.956,
+  "pred": true,
+  "prompt_tokens": 953,
+  "sink_line": 32,
+  "source_line": 26
+ },
+ "BenchmarkTest02133": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest02133' at line 26. This value is passed to the helper method doSomething at line 29. Inside doSomething, the ternary operator at line 42 evaluates a constant expression (7 * 42 - 106 > 200 is false), so the result is always the input param. The resulting string bar is returned and written directly to the response body via response.getWriter().println(bar) at line 32 without any HTML encoding or sanitization.",
+  "cached": false,
+  "completion_tokens": 165,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02133.java"
+  ],
+  "latency_s": 2.104,
+  "pred": true,
+  "prompt_tokens": 961,
+  "sink_line": 32,
+  "source_line": 26
+ },
+ "BenchmarkTest02240": {
+  "analysis": "Untrusted input is retrieved from the request parameter map at line 30 (source). This value is passed to doSomething, where switchTarget is derived from the constant 'ABC' (charAt(1) is 'B'). The switch statement at line 46 matches case 'B', assigning the constant string 'bob' to bar, effectively discarding the untrusted param. The constant 'bob' is written to the response at line 36 (sink). Since the output is a hardcoded constant and not the user input, no XSS is possible.",
+  "cached": false,
+  "completion_tokens": 160,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02240.java"
+  ],
+  "latency_s": 1.613,
+  "pred": false,
+  "prompt_tokens": 1151,
+  "sink_line": 36,
+  "source_line": 30
+ },
+ "BenchmarkTest02330": {
+  "analysis": "The servlet iterates over request parameter names to find one whose value equals the literal string 'BenchmarkTest02330'. If found, the parameter name is assigned to 'param'. This 'param' (an attacker-controlled header or parameter name) is passed to 'doSomething'. Inside 'doSomething', the ternary operator evaluates to a constant string because (7 * 18) + 106 > 200 is true, so 'bar' becomes 'This_should_always_happen' regardless of 'param'. The constant string is then written to the response. Since the untrusted input is effectively discarded by the constant assignment, it does not reach the sink.",
+  "cached": false,
+  "completion_tokens": 188,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02330.java"
+  ],
+  "latency_s": 1.605,
+  "pred": false,
+  "prompt_tokens": 1197,
+  "sink_line": 49,
+  "source_line": 30
+ },
+ "BenchmarkTest02402": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest02402' at line 28. This value is passed to doSomething, where it is stored in a HashMap and immediately retrieved back into the variable 'bar' at line 46, preserving the original untrusted content. The variable 'bar' is then passed as an argument to response.getWriter().printf at line 35. Since printf interprets the first argument as a format string, any user-controlled content in 'bar' containing format specifiers (like %s) or HTML/JS will be processed and written to the response without encoding, enabling XSS.",
+  "cached": false,
+  "completion_tokens": 178,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02402.java",
+   "helpers/SeparateClassRequest.java"
+  ],
+  "latency_s": 1.902,
+  "pred": true,
+  "prompt_tokens": 1308,
+  "sink_line": 35,
+  "source_line": 28
+ },
+ "BenchmarkTest02485": {
+  "analysis": "Untrusted input is read from the request parameter 'BenchmarkTest02485' at line 26. This input is passed to doSomething, where it is added to a list at index 1 (after removing index 0) and retrieved as 'bar' at line 50. The variable 'bar' retains the exact value of the untrusted input. At line 35, 'bar' is passed to response.getWriter().printf, which writes it directly into the HTML response body without any HTML encoding or sanitization.",
+  "cached": false,
+  "completion_tokens": 158,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02485.java"
+  ],
+  "latency_s": 1.789,
+  "pred": true,
+  "prompt_tokens": 1094,
+  "sink_line": 35,
+  "source_line": 26
+ },
+ "BenchmarkTest02586": {
+  "analysis": "Untrusted input is read from the query string at line 26 and extracted into the variable 'param' at lines 39-48. The 'param' value is passed to 'doSomething', where it is assigned to 'bar' because the switch target is 'C' (from 'ABC'.charAt(2)), making the path to 'bar = param' feasible. The variable 'bar' is then written directly to the HTTP response body via response.getWriter().print(bar) at line 54 without any HTML encoding or sanitization.",
+  "cached": false,
+  "completion_tokens": 160,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02586.java"
+  ],
+  "latency_s": 1.553,
+  "pred": true,
+  "prompt_tokens": 1388,
+  "sink_line": 54,
+  "source_line": 26
+ },
+ "BenchmarkTest02598": {
+  "analysis": "Untrusted input originates from the query string (line 26) and is extracted into the variable 'param' (lines 39-48). The 'doSomething' method (line 51) evaluates a constant expression '(7 * 42) - 106 > 200' which is false, so it returns the 'param' value unchanged (line 64). The resulting 'bar' variable is written directly to the response body via 'response.getWriter().println(bar)' (line 54) without any HTML encoding or sanitization.",
+  "cached": false,
+  "completion_tokens": 167,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02598.java"
+  ],
+  "latency_s": 2.095,
+  "pred": true,
+  "prompt_tokens": 1247,
+  "sink_line": 54,
+  "source_line": 26
+ },
+ "BenchmarkTest02679": {
+  "analysis": "The untrusted input source is the request parameter 'BenchmarkTest02679' accessed via SeparateClassRequest.getTheValue. However, the implementation of SeparateClassRequest.getTheValue always returns the hardcoded string 'bar', completely ignoring the actual request data. Consequently, the variable 'param' in the servlet is always 'bar', and 'bar' in doSomething is also 'bar' (since the ternary condition is false). The value 'bar' is written to the response via out.format. Since the actual untrusted input is never retrieved or used, it cannot reach the sink.",
+  "cached": false,
+  "completion_tokens": 166,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02679.java",
+   "helpers/SeparateClassRequest.java"
+  ],
+  "latency_s": 1.64,
+  "pred": false,
+  "prompt_tokens": 1280,
+  "sink_line": 36,
+  "source_line": null
+ },
+ "BenchmarkTest02680": {
+  "analysis": "The untrusted input is retrieved via SeparateClassRequest.getTheValue(\"BenchmarkTest02680\") on line 28. However, the implementation of getTheValue in SeparateClassRequest.java (line 20) always returns the hardcoded string \"bar\", completely ignoring the request parameter. Consequently, the variable 'param' holds the constant \"bar\", and 'bar' in the servlet also holds \"bar\". This constant is passed to response.getWriter().format on line 34. Since the value is a constant and not derived from untrusted input, no XSS vulnerability exists.",
+  "cached": false,
+  "completion_tokens": 166,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02680.java",
+   "helpers/SeparateClassRequest.java"
+  ],
+  "latency_s": 1.854,
+  "pred": false,
+  "prompt_tokens": 1217,
+  "sink_line": 34,
+  "source_line": null
+ },
+ "BenchmarkTest02691": {
+  "analysis": "The variable 'param' is assigned the result of scr.getTheValue(\"BenchmarkTest02691\") on line 28. The helper method getTheValue always returns the constant string \"bar\", regardless of any untrusted input. Consequently, 'param' is never untrusted. The variable 'bar' is assigned 'param' in doSomething (line 39) and remains the constant \"bar\". This constant is written to the response on line 33. Since the value is a hardcoded constant and not derived from request data, no untrusted input reaches the sink.",
+  "cached": false,
+  "completion_tokens": 167,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02691.java",
+   "helpers/SeparateClassRequest.java"
+  ],
+  "latency_s": 1.528,
+  "pred": false,
+  "prompt_tokens": 1130,
+  "sink_line": 33,
+  "source_line": null
+ }
+}

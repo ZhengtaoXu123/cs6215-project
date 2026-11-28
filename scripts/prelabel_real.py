@@ -49,6 +49,7 @@ TAIE = [
     ("spark", "AbstractResourceHandler: ", "JarResourceHandler: java.io.InputStream loadStream", "FP", "-", "different_value (jar handler reads its own request path)", "high"),
     ("spark", "JarResourceHandler: ", "JarResourceHandler: java.io.InputStream loadStream", "TP", "cve-variant", "feasible_flow (jar handler, same weak canonicalization)", "medium"),
     ("spark", "JarResourceHandler: ", "ClassPathResource: ", "FP", "-", "different_value (ci merge across handlers)", "high"),
+    ("spark", "JarResourceHandler: ", "ExternalResource: void <init>", "FP", "-", "different_value (ci merge across handlers; added for repetitions)", "high"),
     ("spark", "FilterTools: ", "ExternalResource: void <init>", "TP", "cve", "feasible_flow (SparkFilter deployment)", "high"),
     ("spark", "FilterTools: ", "ClassPathResource: ", "TP", "cve", "feasible_flow (SparkFilter deployment)", "high"),
     ("spark", "FilterTools: ", "JarResourceHandler: java.io.InputStream loadStream", "TP", "cve-variant", "feasible_flow (SparkFilter deployment, jar handler)", "medium"),
@@ -60,6 +61,10 @@ TAIE = [
     # jolokia
     ("jolokia", "AgentServlet: void sendResponse", "IoUtil: void streamResponseAndClose", "TP", "cve", "feasible_flow (JSONP callback)", "high"),
     ("jolokia", "ParsedUri: void <init>", "IoUtil: void streamResponseAndClose", "TP", "cve", "feasible_flow (JVM agent JSONP callback)", "high"),
+    # added for repetition runs (not verified by the author yet)
+    ("jolokia", "AgentServlet: java.lang.String extractServletPath", "", "FP", "-", "source_not_attacker_controlled (context-path prefix of the URI, stored once as the agent URL)", "medium"),
+    ("jolokia", "AgentServlet: java.lang.String getMimeType", "", "FP", "-", "different_value (mimeType sets the Content-Type header; it is not written to the body)", "medium"),
+    ("jolokia", "MBeanAccessChecker", "", "FP", "-", "source_not_attacker_controlled (restrictor policy XML from the operator)", "high"),
 ]
 
 # pure-LLM findings: (subject, "<class>.<method>@L<line>" substring) -> label
@@ -78,6 +83,11 @@ N1 = [
     ("spark27", "ResourceUtils.getFile@L182", "FP", "-", "never receives request data", "high"),
     ("spark27", "ResourceUtils.getFile@L219", "TP", "cve", "reached at request time via resource.isReadable() -> getFile() on the classpath branch", "high"),
     ("spark27", "ResourceUtils.getFile@L258", "FP", "-", "never receives request data", "high"),
+    # added for repetition runs (not verified by the author yet)
+    ("spark", "ExternalResource.getInputStream@", "TP", "cve", "reads the file built from the request path (external handler)", "high"),
+    ("spark27", "ExternalResource.getInputStream@", "FP", "-", "sanitized in ExternalResourceHandler (protectAgainstForExternal) before the read", "high"),
+    ("spark27", "StaticFilesConfiguration.consume@", "TP", "cve", "request reaches the (vulnerable) classpath handler", "medium"),
+    ("spark27", "consumeWithFileResourceHandlers@", "TP", "cve", "serves the classpath resource built from the request path", "medium"),
     ("jolokia", "AgentServlet.sendAllJSON@", "TP", "cve", "JSONP callback concatenated into response", "high"),
     ("jolokia", "AgentServlet.sendStreamingResponse@", "TP", "cve", "JSONP callback streamed into response", "high"),
     ("jolokia", "IoUtil.streamResponseAndClose@", "TP", "cve", "writes the callback unescaped", "high"),
@@ -100,11 +110,16 @@ def label_for(subject, row):
 
 
 def main():
+    """Label every alarm/finding kept by an LLM-based run (N1, N3/N4 triage, N5, repetitions).
+
+    Keys the author verified on 2026-11-28 keep that status; keys that appear only in later
+    runs (repetitions, triage v2, N5) are rule-labelled with verified=False."""
+    old = json.loads(OUT.read_text()) if OUT.exists() else {}
     out = {}
     missing = []
     for d in sorted((REPO / "results/processed/real").glob("*/*/alarms.json")):
         subject, run = d.parts[-3], d.parts[-2]
-        if not (run.startswith("n1-") or run.startswith("n3-")):
+        if not run.startswith(("n1-", "n3-", "n5-")):
             continue
         for r in json.loads(d.read_text()):
             lab = label_for(subject, r)
@@ -112,13 +127,18 @@ def main():
             if lab is None:
                 missing.append((subject, run, r["source"], r["sink"]))
                 continue
-            out[key] = dict(zip(("label", "category", "reason", "certainty"), lab),
-                            labeler="claude-prelabel", verified=True,
-                            verified_by="author", verified_on="2026-11-28")
+            rec = dict(zip(("label", "category", "reason", "certainty"), lab), labeler="claude-prelabel")
+            if old.get(key, {}).get("verified") and old[key]["label"] == rec["label"]:
+                rec.update(verified=True, verified_by=old[key].get("verified_by", "author"),
+                           verified_on=old[key].get("verified_on", "2026-11-28"))
+            else:
+                rec.update(verified=False)
+            out[key] = rec
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1, sort_keys=True))
-    print(f"{len(out)} labels -> {OUT}; unlabelled: {len(missing)}")
-    for m in missing:
+    nv = sum(not v["verified"] for v in out.values())
+    print(f"{len(out)} labels -> {OUT} ({nv} new, not yet verified); unlabelled: {len(missing)}")
+    for m in sorted(set(missing)):
         print("  MISSING", m)
 
 

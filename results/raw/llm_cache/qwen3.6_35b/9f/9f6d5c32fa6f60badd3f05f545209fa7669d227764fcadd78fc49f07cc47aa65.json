@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1387,
+  "total_tokens": 1398,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.211,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/handler/JsonRequestHandler.java",
+ "sample": 2,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/handler/JsonRequestHandler.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.handler;\n    3| import java.io.IOException;\n    5| import javax.management.*;\n    7| import org.jolokia.backend.executor.MBeanServerExecutor;\n    8| import org.jolokia.backend.executor.NotChangedException;\n    9| import org.jolokia.config.ConfigKey;\n   10| import org.jolokia.request.JmxRequest;\n   11| import org.jolokia.restrictor.Restrictor;\n   12| import org.jolokia.util.RequestType;\n   35| public abstract class JsonRequestHandler<R extends JmxRequest> {\n   39|     private final Restrictor restrictor;\n   41|     protected JsonRequestHandler(Restrictor pRestrictor) {\n   42|         restrictor = pRestrictor;\n   43|     }\n   50|     public abstract RequestType getType();\n   64|     public boolean handleAllServersAtOnce(R pRequest) {\n   65|         return false;\n   66|     }\n   85|     public Object handleRequest(MBeanServerConnection pServer, R pRequest)\n   86|             throws InstanceNotFoundException, AttributeNotFoundException, ReflectionException, MBeanException, IOException, NotChangedException {\n   87|         checkForRestriction(pRequest);\n   88|         checkHttpMethod(pRequest);\n   89|         return doHandleRequest(pServer, pRequest);\n   90|     }\n   98|     protected abstract void checkForRestriction(R pRequest);\n  103|     protected void checkType() {\n  104|         if (!restrictor.isTypeAllowed(getType())) {\n  105|             throw new SecurityException(\"Command type \" +\n  106|                     getType() + \" not allowed due to policy used\");\n  107|         }\n  108|     }\n  117|     private void checkHttpMethod(R pRequest) {\n  118|         if (!restrictor.isHttpMethodAllowed(pRequest.getHttpMethod())) {\n  119|             throw new SecurityException(\"HTTP method \" + pRequest.getHttpMethod().getMethod() +\n  120|                     \" is not allowed according to the installed security policy\");\n  121|         }\n  122|     }\n  139|     protected abstract Object doHandleRequest(MBeanServerConnection server, R request)\n  140|             throws InstanceNotFoundException, AttributeNotFoundException, ReflectionException, MBeanException, IOException, NotChangedException;\n  157|     public Object handleRequest(MBeanServerExecutor pServerManager, R request)\n  158|             throws ReflectionException, InstanceNotFoundException, MBeanException, AttributeNotFoundException, IOException, NotChangedException {\n  159|         checkForRestriction(request);\n  160|         checkHttpMethod(request);\n  161|         return doHandleRequest(pServerManager,request);\n  162|     }\n  178|     public Object doHandleRequest(MBeanServerExecutor serverManager, R request)\n  179|                 throws InstanceNotFoundException, AttributeNotFoundException, ReflectionException, MBeanException, IOException, NotChangedException {\n  180|         return null;\n  181|     }\n  188|     public boolean useReturnValueWithPath() {\n  189|         return true;\n  190|     }\n  197|     protected Restrictor getRestrictor() {\n  198|         return restrictor;\n  199|     }\n  208|     protected void checkForModifiedSince(MBeanServerExecutor pServerManager, JmxRequest pRequest)\n  209|             throws NotChangedException {\n  210|         int ifModifiedSince = pRequest.getParameterAsInt(ConfigKey.IF_MODIFIED_SINCE);\n  211|         if (!pServerManager.hasMBeansListChangedSince(ifModifiedSince)) {\n  212|             throw new NotChangedException(pRequest);\n  213|         }\n  214|     }\n  215| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T16:20:05"
+}

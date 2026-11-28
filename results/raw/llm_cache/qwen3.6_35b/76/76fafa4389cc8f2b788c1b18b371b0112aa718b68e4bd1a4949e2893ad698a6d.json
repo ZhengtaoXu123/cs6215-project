@@ -1,0 +1,32 @@
+{
+ "content": "```json\n{\"findings\": []}\n```",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 634,
+  "total_tokens": 646,
+  "completion_tokens": 12,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.584,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/handler/list/DataKeys.java",
+ "sample": 2,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/handler/list/DataKeys.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.handler.list;\n   25| public enum DataKeys {\n   27|     DESCRIPTION(\"desc\"),\n   28|     CLASSNAME(\"class\"),\n   29|     ERROR(\"error\"),\n   30|     NAME(\"name\"),\n   31|     TYPES(\"types\"),\n   32|     ARGS(\"args\"),\n   33|     RETURN_TYPE(\"ret\"),\n   34|     OPERATIONS(\"op\"),\n   35|     ATTRIBUTES(\"attr\"),\n   36|     NOTIFICATIONS(\"not\"),\n   37|     TYPE(\"type\"),\n   38|     READ_WRITE(\"rw\");\n   40|     private String key;\n   46|     private DataKeys(String pKey) {\n   47|         key = pKey;\n   48|     }\n   54|     public String getKey() {\n   55|         return key;\n   56|     }\n   57| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T16:20:06"
+}

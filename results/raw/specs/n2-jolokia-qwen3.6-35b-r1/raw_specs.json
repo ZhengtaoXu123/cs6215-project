@@ -1,0 +1,1097 @@
+[
+ {
+  "id": 6,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 12,
+  "kind": "source",
+  "index": "result",
+  "type": "java.io.InputStream"
+ },
+ {
+  "id": 14,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 15,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 17,
+  "kind": "source",
+  "index": "result",
+  "type": "java.net.URI"
+ },
+ {
+  "id": 35,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 45,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 46,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 47,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 51,
+  "kind": "sink",
+  "cwe": "pathtraver",
+  "index": 0
+ },
+ {
+  "id": 53,
+  "kind": "sink",
+  "cwe": "pathtraver",
+  "index": 0
+ },
+ {
+  "id": 55,
+  "kind": "sink",
+  "cwe": "pathtraver",
+  "index": 0
+ },
+ {
+  "id": 68,
+  "kind": "sink",
+  "cwe": "xss",
+  "index": 1
+ },
+ {
+  "id": 69,
+  "kind": "sink",
+  "cwe": "xss",
+  "index": 0
+ },
+ {
+  "id": 71,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 73,
+  "kind": "sink",
+  "cwe": "xss",
+  "index": 0
+ },
+ {
+  "id": 74,
+  "kind": "sink",
+  "cwe": "xss",
+  "index": 0
+ },
+ {
+  "id": 127,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 128,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 133,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 144,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 159,
+  "kind": "transfer",
+  "from": 1,
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 169,
+  "kind": "transfer",
+  "from": "result",
+  "to": "result[*]",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 170,
+  "kind": "transfer",
+  "from": "result",
+  "to": "result[*]",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 177,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 178,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 179,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 180,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 181,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 183,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 187,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 188,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 189,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 190,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 191,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 192,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 193,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 196,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 243,
+  "kind": "transfer",
+  "from": 1,
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 245,
+  "kind": "transfer",
+  "from": 2,
+  "to": "base"
+ },
+ {
+  "id": 247,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 252,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 253,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 260,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "byte[]"
+ },
+ {
+  "id": 278,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 279,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 280,
+  "kind": "sink",
+  "cwe": "cmdi",
+  "index": 0
+ },
+ {
+  "id": 280,
+  "kind": "sink",
+  "cwe": "pathtraver",
+  "index": 0
+ },
+ {
+  "id": 285,
+  "kind": "sink",
+  "cwe": "pathtraver",
+  "index": 0
+ },
+ {
+  "id": 303,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 304,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 305,
+  "kind": "sink",
+  "cwe": "xss",
+  "index": "base"
+ },
+ {
+  "id": 309,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 312,
+  "kind": "sink",
+  "cwe": "xss",
+  "index": "base"
+ },
+ {
+  "id": 315,
+  "kind": "sink",
+  "cwe": "pathtraver",
+  "index": 0
+ },
+ {
+  "id": 316,
+  "kind": "sink",
+  "cwe": "pathtraver",
+  "index": 3
+ },
+ {
+  "id": 319,
+  "kind": "sink",
+  "cwe": "xss",
+  "index": 1
+ },
+ {
+  "id": 322,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 338,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 348,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 349,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 358,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 363,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.util.List"
+ },
+ {
+  "id": 365,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.util.Date"
+ },
+ {
+  "id": 368,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.util.Iterator"
+ },
+ {
+  "id": 370,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.util.Map"
+ },
+ {
+  "id": 370,
+  "kind": "transfer",
+  "from": 1,
+  "to": "result",
+  "type": "java.util.Map"
+ },
+ {
+  "id": 371,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.util.Set"
+ },
+ {
+  "id": 372,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "long"
+ },
+ {
+  "id": 374,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.util.Date"
+ },
+ {
+  "id": 375,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.util.Date"
+ },
+ {
+  "id": 376,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "boolean"
+ },
+ {
+  "id": 377,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 378,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 379,
+  "kind": "transfer",
+  "from": 1,
+  "to": "base",
+  "type": "java.util.Formatter"
+ },
+ {
+  "id": 381,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "boolean"
+ },
+ {
+  "id": 384,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 385,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.util.HashMap"
+ },
+ {
+  "id": 385,
+  "kind": "transfer",
+  "from": 1,
+  "to": "base",
+  "type": "java.util.HashMap"
+ },
+ {
+  "id": 386,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 387,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.util.Collection"
+ },
+ {
+  "id": 388,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.util.Set"
+ },
+ {
+  "id": 390,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.util.HashMap"
+ },
+ {
+  "id": 394,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "boolean"
+ },
+ {
+  "id": 395,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 399,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 406,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 407,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 412,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 414,
+  "kind": "transfer",
+  "from": 1,
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 415,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Object[]"
+ },
+ {
+  "id": 416,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.util.Iterator"
+ },
+ {
+  "id": 417,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.util.List"
+ },
+ {
+  "id": 419,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 420,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 424,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 425,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 425,
+  "kind": "transfer",
+  "from": 1,
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 426,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 427,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.util.Collection"
+ },
+ {
+  "id": 428,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.util.Set"
+ },
+ {
+  "id": 429,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.util.Set"
+ },
+ {
+  "id": 430,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 431,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 436,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 437,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 445,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 446,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 450,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.util.Collection"
+ },
+ {
+  "id": 455,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 457,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.util.concurrent.Callable"
+ },
+ {
+  "id": 462,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 470,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 471,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 472,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 472,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 473,
+  "kind": "transfer",
+  "from": "base",
+  "to": 0,
+  "type": "java.lang.StringBuffer"
+ },
+ {
+  "id": 474,
+  "kind": "transfer",
+  "from": "base",
+  "to": 0,
+  "type": "java.lang.StringBuffer"
+ },
+ {
+  "id": 474,
+  "kind": "transfer",
+  "from": 1,
+  "to": 0,
+  "type": "java.lang.String"
+ },
+ {
+  "id": 475,
+  "kind": "transfer",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 476,
+  "kind": "transfer",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 477,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.CharSequence"
+ },
+ {
+  "id": 478,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 479,
+  "kind": "transfer",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 528,
+  "kind": "sink",
+  "cwe": "pathtraver",
+  "index": 0
+ },
+ {
+  "id": 552,
+  "kind": "sink",
+  "cwe": "pathtraver",
+  "index": 0
+ },
+ {
+  "id": 555,
+  "kind": "sink",
+  "cwe": "pathtraver",
+  "index": 0
+ },
+ {
+  "id": 589,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 590,
+  "kind": "source",
+  "index": "result[*]",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 591,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 592,
+  "kind": "source",
+  "index": "result[*]",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 593,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "id": 594,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 595,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 596,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 597,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 598,
+  "kind": "source",
+  "index": "result[*]",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 599,
+  "kind": "source",
+  "index": "result[*]",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 600,
+  "kind": "source",
+  "index": "result",
+  "type": "java.util.Map"
+ },
+ {
+  "id": 601,
+  "kind": "source",
+  "index": "result",
+  "type": "java.io.InputStream"
+ },
+ {
+  "id": 607,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 608,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 609,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 610,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 611,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 612,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.StringBuffer"
+ },
+ {
+  "id": 619,
+  "kind": "source",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "id": 619,
+  "kind": "source",
+  "index": 0,
+  "cwe": "cmdi"
+ },
+ {
+  "id": 619,
+  "kind": "source",
+  "index": 0,
+  "cwe": "pathtraver"
+ },
+ {
+  "id": 627,
+  "kind": "source",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "id": 627,
+  "kind": "source",
+  "index": 0,
+  "cwe": "cmdi"
+ },
+ {
+  "id": 627,
+  "kind": "source",
+  "index": 0,
+  "cwe": "pathtraver"
+ },
+ {
+  "id": 628,
+  "kind": "source",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "id": 628,
+  "kind": "source",
+  "index": 0,
+  "cwe": "cmdi"
+ },
+ {
+  "id": 628,
+  "kind": "source",
+  "index": 0,
+  "cwe": "pathtraver"
+ },
+ {
+  "id": 630,
+  "kind": "source",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "id": 630,
+  "kind": "source",
+  "index": 0,
+  "cwe": "cmdi"
+ },
+ {
+  "id": 630,
+  "kind": "source",
+  "index": 0,
+  "cwe": "pathtraver"
+ },
+ {
+  "id": 631,
+  "kind": "source",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "id": 631,
+  "kind": "source",
+  "index": 0,
+  "cwe": "cmdi"
+ },
+ {
+  "id": 631,
+  "kind": "source",
+  "index": 0,
+  "cwe": "pathtraver"
+ },
+ {
+  "id": 633,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 634,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 635,
+  "kind": "source",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "id": 636,
+  "kind": "source",
+  "index": "result",
+  "type": "org.w3c.dom.NamedNodeMap"
+ },
+ {
+  "id": 637,
+  "kind": "source",
+  "index": "result",
+  "type": "org.w3c.dom.NodeList"
+ }
+]

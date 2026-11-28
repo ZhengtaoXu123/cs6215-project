@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1106,
+  "total_tokens": 1117,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.527,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/util/JmxUtil.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/util/JmxUtil.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.util;\n    3| import java.io.IOException;\n    5| import javax.management.*;\n    6| import javax.management.relation.MBeanServerNotificationFilter;\n   14| public final class JmxUtil {\n   17|     private JmxUtil() {}\n   25|     public static ObjectName newObjectName(String pName) {\n   26|         try {\n   27|             return new ObjectName(pName);\n   28|         } catch (MalformedObjectNameException e) {\n   29|             throw new IllegalArgumentException(\"Invalid object name \" + pName,e);\n   30|         }\n   31|     }\n   40|     public static void addMBeanRegistrationListener(MBeanServerConnection pServer, NotificationListener pListener,\n   41|                                                     ObjectName pObjectNameToFilter) {\n   42|         MBeanServerNotificationFilter filter = new MBeanServerNotificationFilter();\n   43|         if (pObjectNameToFilter == null) {\n   44|             filter.enableAllObjectNames();\n   45|         } else {\n   46|             filter.enableObjectName(pObjectNameToFilter);\n   47|         }\n   48|         try {\n   49|             pServer.addNotificationListener(getMBeanServerDelegateName(), pListener, filter, null);\n   50|         } catch (InstanceNotFoundException e) {\n   51|             throw new IllegalStateException(\"Cannot find \" + getMBeanServerDelegateName() + \" in server \" + pServer,e);\n   52|         } catch (IOException e) {\n   53|             throw new IllegalStateException(\"IOException while registering notification listener for \" + getMBeanServerDelegateName(),e);\n   54|         }\n   55|     }\n   62|     public static void removeMBeanRegistrationListener(MBeanServerConnection pServer,NotificationListener pListener) {\n   63|         try {\n   64|             pServer.removeNotificationListener(JmxUtil.getMBeanServerDelegateName(), pListener);\n   65|         } catch (ListenerNotFoundException e) {\n   67|         } catch (InstanceNotFoundException e) {\n   68|             throw new IllegalStateException(\"Cannot find \" + getMBeanServerDelegateName() + \" in server \" + pServer,e);\n   69|         } catch (IOException e) {\n   70|             throw new IllegalStateException(\"IOException while registering notification listener for \" + getMBeanServerDelegateName(),e);\n   71|         }\n   73|     }\n   80|     private static ObjectName getMBeanServerDelegateName() {\n   81|         try {\n   82|             return MBeanServerDelegate.DELEGATE_NAME;\n   83|         } catch (NoSuchFieldError error) {\n   85|             return newObjectName(\"JMImplementation:type=MBeanServerDelegate\");\n   86|         }\n   87|     }\n   88| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:59:31"
+}

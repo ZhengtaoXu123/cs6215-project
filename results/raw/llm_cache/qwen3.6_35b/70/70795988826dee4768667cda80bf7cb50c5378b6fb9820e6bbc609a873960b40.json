@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1244,
+  "total_tokens": 1255,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.238,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/discovery/AbstractDiscoveryMessage.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/discovery/AbstractDiscoveryMessage.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.discovery;\n    4| import java.io.UnsupportedEncodingException;\n    6| import org.json.simple.JSONObject;\n   15| abstract class AbstractDiscoveryMessage {\n   18|     public static final int MAX_MSG_SIZE = 8972;\n   21|     private MessageType type;\n   24|     private AgentDetails agentDetails;\n   26|     protected final void setType(MessageType pType) {\n   27|         type = pType;\n   28|     }\n   30|     protected final void setAgentDetails(AgentDetails pAgentDetails) {\n   31|         agentDetails = pAgentDetails;\n   32|     }\n   34|     public boolean isQuery() {\n   35|         return type == MessageType.QUERY;\n   36|     }\n   38|     public boolean isResponse() {\n   39|         return type == MessageType.RESPONSE;\n   40|     }\n   42|     public byte[] getData() {\n   43|         JSONObject respond = new JSONObject();\n   44|         respond.put(Payload.TYPE.asKey(), type.toString().toLowerCase());\n   45|         if (agentDetails != null) {\n   46|             respond.putAll(agentDetails.toJSONObject());\n   47|         }\n   48|         byte[] ret = getBytes(respond.toJSONString());\n   49|         if (ret.length > MAX_MSG_SIZE) {\n   50|             throw new IllegalArgumentException(\"Message to send is larger (\" + ret.length + \" bytes) than maximum size of \" + MAX_MSG_SIZE + \" bytes.\");\n   51|         }\n   52|         return ret;\n   53|     }\n   55|     public AgentDetails getAgentDetails() {\n   56|         return agentDetails;\n   57|     }\n   59|     protected byte[] getBytes(String pRespond) {\n   60|         try {\n   61|             return pRespond.getBytes(\"UTF8\");\n   62|         } catch (UnsupportedEncodingException e) {\n   63|             return pRespond.getBytes();\n   64|         }\n   65|     }\n   71|     public enum Payload {\n   73|             TYPE,\n   75|             URL,\n   77|             SECURED,\n   79|             SERVER_VENDOR,\n   81|             SERVER_PRODUCT,\n   83|             SERVER_VERSION,\n   85|             AGENT_VERSION,\n   87|             AGENT_ID,\n   89|             AGENT_DESCRIPTION;\n   91|             String asKey() {\n   92|                 return this.name().toLowerCase();\n   93|             }\n   95|             public static Payload fromKey(String pKey) {\n   96|                 return Payload.valueOf(pKey.toUpperCase());\n   97|             }\n   98|     }\n  103|     enum MessageType {\n  105|         QUERY,\n  107|         RESPONSE\n  108|     }\n  110|     @Override\n  111|     public String toString() {\n  112|         return \"{\" +\n  113|                \"type=\" + type +\n  114|                \", agentDetails=\" + agentDetails +\n  115|                '}';\n  116|     }\n  117| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:59:11"
+}

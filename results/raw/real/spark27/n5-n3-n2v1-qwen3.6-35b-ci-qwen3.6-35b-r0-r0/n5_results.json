@@ -1,0 +1,150 @@
+[
+ {
+  "source": "spark.resource.AbstractResourceHandler.getResource (line 51): `$3 = invokeinterface $1.getPathInfo()`",
+  "sink": "spark.resource.ExternalResource.<init> (line 40): `invokespecial %v2.<init>(%v3)`",
+  "faithfulness": 0.421,
+  "n_checked_stmts": 19,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "String servletPath = request.getServletPath();",
+   "String pathInfo = request.getPathInfo();",
+   "String path = pathInContext;",
+   "final String addedPath = addPaths(BASE_RESOURCE, path);",
+   "StringBuilder sb = new StringBuilder();",
+   "for (String path : paths) {",
+   "if (path != null) {",
+   "sb.append(path);",
+   "String result = sb.toString();",
+   "if (result.endsWith(\"/\")) {"
+  ],
+  "repaired": true,
+  "prompt_tokens": 11253,
+  "completion_tokens": 3105,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/var/www/x~~~~~~~~/x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/var/www/TNT9q\\..\\x~~~~~~~~/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.servlet.FilterTools.getRelativePath (line 34): `%v5 = invokeinterface $0.getRequestURI()`",
+  "sink": "spark.resource.ClassPathResource.exists (line 120): `$1 = invokevirtual %v4.getResource(%v5)`",
+  "faithfulness": 0.933,
+  "n_checked_stmts": 15,
+  "n_methods_shown": 3,
+  "unfaithful_lines": [
+   "String filterPath = \"\";"
+  ],
+  "repaired": false,
+  "prompt_tokens": 2002,
+  "completion_tokens": 364,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.servlet.FilterTools.getRelativePath (line 34): `%v5 = invokeinterface $0.getRequestURI()`",
+  "sink": "spark.resource.ClassPathResource.getInputStream (line 139): `$1 = invokevirtual %v4.getResourceAsStream(%v5)`",
+  "faithfulness": 0.933,
+  "n_checked_stmts": 15,
+  "n_methods_shown": 3,
+  "unfaithful_lines": [
+   "String filterPath = \"\";"
+  ],
+  "repaired": false,
+  "prompt_tokens": 2054,
+  "completion_tokens": 239,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.servlet.FilterTools.getRelativePath (line 34): `%v5 = invokeinterface $0.getRequestURI()`",
+  "sink": "spark.resource.ClassPathResource.getURL (line 163): `$1 = invokevirtual %v6.getResource(%v7)`",
+  "faithfulness": 0.875,
+  "n_checked_stmts": 16,
+  "n_methods_shown": 3,
+  "unfaithful_lines": [
+   "private static final ClassLoader classLoader = Slice.class.getClassLoader();",
+   "String resourcePath = baseResource + path;"
+  ],
+  "repaired": false,
+  "prompt_tokens": 2055,
+  "completion_tokens": 715,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/public/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/public/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.servlet.FilterTools.getRelativePath (line 34): `%v5 = invokeinterface $0.getRequestURI()`",
+  "sink": "spark.resource.ExternalResource.<init> (line 40): `invokespecial %v2.<init>(%v3)`",
+  "faithfulness": 1.0,
+  "n_checked_stmts": 14,
+  "n_methods_shown": 3,
+  "unfaithful_lines": [],
+  "repaired": false,
+  "prompt_tokens": 1907,
+  "completion_tokens": 285,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ }
+]

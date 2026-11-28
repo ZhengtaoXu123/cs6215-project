@@ -1,0 +1,18 @@
+{
+ "method": "N1-real",
+ "prompt": "n1_real.v1",
+ "model": "qwen3.6:35b",
+ "sample": 1,
+ "n_files": 91,
+ "wall_seconds": 9.17,
+ "llm": {
+  "calls": 40,
+  "cache_hits": 51,
+  "prompt_tokens": 106668,
+  "completion_tokens": 2344,
+  "latency_s": 60.759,
+  "errors": 0
+ },
+ "parse_errors": 0,
+ "dry_run": false
+}

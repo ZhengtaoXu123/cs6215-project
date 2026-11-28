@@ -1,0 +1,22 @@
+[
+ {
+  "source": "<org.jolokia.jvmagent.handler.JolokiaHttpHandler: void doHandle(com.sun.net.httpserver.HttpExchange)>@L217",
+  "sink": "<org.jolokia.jvmagent.ParsedUri: java.lang.String toString()>@L156",
+  "source_stmt": "%v12 = invokevirtual $1.getRequestURI()",
+  "sink_stmt": "%v2 = invokevirtual %v1.toString()",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.jvmagent.handler.JolokiaHttpHandler.doHandle"
+  ]
+ },
+ {
+  "source": "<org.jolokia.jvmagent.handler.JolokiaHttpHandler: void doHandle(com.sun.net.httpserver.HttpExchange)>@L217",
+  "sink": "<org.jolokia.jvmagent.handler.JolokiaHttpHandler: org.json.simple.JSONAware executeGetRequest(org.jolokia.jvmagent.ParsedUri)>@L265",
+  "source_stmt": "%v12 = invokevirtual $1.getRequestURI()",
+  "sink_stmt": "%v4 = invokevirtual %v3.toString()",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.jvmagent.handler.JolokiaHttpHandler.doHandle"
+  ]
+ }
+]

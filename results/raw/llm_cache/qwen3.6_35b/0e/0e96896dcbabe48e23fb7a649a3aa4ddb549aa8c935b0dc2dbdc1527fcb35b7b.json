@@ -1,0 +1,33 @@
+{
+ "content": "{\n  \"specs\": [\n    {\n      \"id\": 73,\n      \"kind\": \"sink\",\n      \"cwe\": \"cmdi\",\n      \"index\": \"base\"\n    },\n    {\n      \"id\": 74,\n      \"kind\": \"sink\",\n      \"cwe\": \"cmdi\",\n      \"index\": 0\n    },\n    {\n      \"id\": 75,\n      \"kind\": \"sink\",\n      \"cwe\": \"cmdi\",\n      \"index\": 0\n    },\n    {\n      \"id\": 76,\n      \"kind\": \"sink\",\n      \"cwe\": \"cmdi\",\n      \"index\": 0\n    },\n    {\n      \"id\": 77,\n      \"kind\": \"sink\",\n      \"cwe\": \"cmdi\",\n      \"index\": 0\n    },\n    {\n      \"id\": 78,\n      \"kind\": \"sink\",\n      \"cwe\": \"cmdi\",\n      \"index\": 0\n    },\n    {\n      \"id\": 79,\n      \"kind\": \"sink\",\n      \"cwe\": \"cmdi\",\n      \"index\": 0\n    }\n  ]\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1337,
+  "total_tokens": 1631,
+  "completion_tokens": 294,
+  "prompt_tokens_details": null,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 3.251,
+ "model": "qwen3.6:35b",
+ "tag": "n2:40",
+ "sample": 2,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an expert in Java security static analysis. You write taint specifications for a static taint analyzer that tracks untrusted HTTP input through a Java web application. You label library APIs precisely and conservatively: only label an API when you are confident about its role, and use \"none\" for everything else."
+   },
+   {
+    "role": "user",
+    "content": "The analyzer needs four kinds of specifications for these vulnerability classes:\n- cmdi: CWE-78 OS Command Injection\n- sqli: CWE-89 SQL Injection\n- pathtraver: CWE-22 Path Traversal\n- xss: CWE-79 Cross-site Scripting (reflected)\n\nSpec kinds:\n- \"source\": the call returns untrusted data from the HTTP request (parameters, parameter names/maps/values, headers, header names, cookies and cookie values, query string, request URI/path, request body/reader/stream). Give \"index\": \"result\" (or \"result[*]\" when the method returns an array whose ELEMENTS are untrusted).\n- \"sink\": a call where an untrusted value at the given argument position causes one of the vulnerability classes above. Give \"cwe\" (one of cmdi, sqli, pathtraver, xss) and \"index\" (0-based argument position, or \"base\" for the receiver object).\n- \"transfer\": the call propagates taint from one position to another (e.g. string building/encoding/decoding, collection get/put, Enumeration/Iterator next, StringBuilder append->base, toString base->result). Give \"from\" and \"to\" (each \"base\", \"result\", or a 0-based argument position).\n- \"none\": none of the above (or a sanitizer/encoder: do NOT label encoders as transfers).\n\n\"type\": REQUIRED when the target of a source/transfer (\"result\", or \"base\") is declared as java.lang.Object or a generic interface: give the concrete runtime type that the tainted value has in web code (e.g. \"java.lang.String\", \"java.lang.String[]\"). Otherwise you may omit it.\n\nAPIs (id | declaring-class signature | static?):\n40 | <java.io.PrintWriter: java.io.PrintWriter printf(java.lang.String,java.lang.Object[])> | instance\n41 | <java.io.PrintWriter: java.io.PrintWriter printf(java.util.Locale,java.lang.String,java.lang.Object[])> | instance\n42 | <java.io.PrintWriter: void <init>(java.io.File)> | instance\n43 | <java.io.PrintWriter: void print(char[])> | instance\n44 | <java.io.PrintWriter: void print(java.lang.String)> | instance\n45 | <java.io.PrintWriter: void println(char[])> | instance\n46 | <java.io.PrintWriter: void println(java.lang.String)> | instance\n47 | <java.io.PrintWriter: void write(char[])> | instance\n48 | <java.io.PrintWriter: void write(char[],int,int)> | instance\n49 | <java.io.PrintWriter: void write(java.lang.String)> | instance\n50 | <java.io.PrintWriter: void write(java.lang.String,int,int)> | instance\n51 | <java.io.Writer: void write(java.lang.String)> | instance\n52 | <java.lang.Class: java.lang.Class forName(java.lang.String)> | static\n53 | <java.lang.Class: java.lang.ClassLoader getClassLoader()> | instance\n54 | <java.lang.Class: java.lang.Package getPackage()> | instance\n55 | <java.lang.Class: java.lang.String getName()> | instance\n56 | <java.lang.Class: java.lang.reflect.Constructor getConstructor(java.lang.Class[])> | instance\n57 | <java.lang.Class: java.security.ProtectionDomain getProtectionDomain()> | instance\n58 | <java.lang.ClassLoader: java.io.InputStream getResourceAsStream(java.lang.String)> | instance\n59 | <java.lang.ClassLoader: java.net.URL getResource(java.lang.String)> | instance\n60 | <java.lang.Double: java.lang.String toString(double)> | static\n61 | <java.lang.Float: java.lang.String toString(float)> | static\n62 | <java.lang.Integer: int parseInt(java.lang.String)> | static\n63 | <java.lang.Integer: java.lang.String toString(int)> | static\n64 | <java.lang.Long: java.lang.String toString(long)> | static\n65 | <java.lang.Math: double random()> | static\n66 | <java.lang.Object: java.lang.String toString()> | instance\n67 | <java.lang.Object: void <init>()> | instance\n68 | <java.lang.Package: java.lang.String getImplementationVendor()> | instance\n69 | <java.lang.Package: java.lang.String getImplementationVersion()> | instance\n70 | <java.lang.Package: java.lang.String getSpecificationVersion()> | instance\n71 | <java.lang.Process: java.io.InputStream getErrorStream()> | instance\n72 | <java.lang.Process: java.io.InputStream getInputStream()> | instance\n73 | <java.lang.ProcessBuilder: java.lang.Process start()> | instance\n74 | <java.lang.ProcessBuilder: java.lang.ProcessBuilder command(java.lang.String[])> | instance\n75 | <java.lang.ProcessBuilder: java.lang.ProcessBuilder command(java.util.List)> | instance\n76 | <java.lang.ProcessBuilder: void <init>(java.lang.String[])> | instance\n77 | <java.lang.ProcessBuilder: void <init>(java.util.List)> | instance\n78 | <java.lang.Runtime: java.lang.Process exec(java.lang.String)> | instance\n79 | <java.lang.Runtime: java.lang.Process exec(java.lang.String,java.lang.String[])> | instance\n\nReply with ONLY a JSON object, no other text. List only APIs that are NOT \"none\". An API may have several entries (e.g. two sink arguments).\n{\"specs\": [\n  {\"id\": <api id>, \"kind\": \"source\", \"index\": \"result\", \"type\": \"java.lang.String\"},\n  {\"id\": <api id>, \"kind\": \"sink\", \"cwe\": \"sqli\", \"index\": 0},\n  {\"id\": <api id>, \"kind\": \"transfer\", \"from\": 0, \"to\": \"result\", \"type\": \"java.lang.String\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 8192
+ },
+ "created": "2026-11-28T16:07:41"
+}

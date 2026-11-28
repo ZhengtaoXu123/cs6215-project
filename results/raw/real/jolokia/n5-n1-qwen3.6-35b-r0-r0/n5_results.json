@@ -1,0 +1,147 @@
+[
+ {
+  "source": "pReq.getParameter(ConfigKey.CALLBACK.getKeyValue()) in sendResponse (line 472), which reads the 'callback' query parameter from the HTTP request.",
+  "sink": "org.jolokia.http.AgentServlet.sendAllJSON (line 499): `String content = callback == null ? json : callback + \"(\" + json + \");\";`",
+  "faithfulness": 1.0,
+  "n_checked_stmts": 1,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [],
+  "repaired": false,
+  "prompt_tokens": 2220,
+  "completion_tokens": 1559,
+  "runs": [
+   {
+    "marker": "TNT9q<b>",
+    "exec_status": "ok",
+    "sink_value": "TNT9q<b>~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "pReq.getParameter(ConfigKey.CALLBACK.getKeyValue()) in sendResponse (line 472), which reads the 'callback' query parameter from the HTTP request.",
+  "sink": "org.jolokia.http.AgentServlet.sendStreamingResponse (line 492): `IoUtil.streamResponseAndClose(writer, pJson, pCallback);`",
+  "faithfulness": 1.0,
+  "n_checked_stmts": 1,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [],
+  "repaired": false,
+  "prompt_tokens": 2055,
+  "completion_tokens": 603,
+  "runs": [
+   {
+    "marker": "TNT9q<b>",
+    "exec_status": "ok",
+    "sink_value": "TNT9q<b>~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "The 'callback' parameter is passed into this method. In the context of Jolokia, this parameter corresponds to the 'callback' query parameter from the HTTP request, which is used for JSONP support. This value is attacker-controlled.",
+  "sink": "org.jolokia.util.IoUtil.streamResponseAndClose (line 36): `pWriter.write(callback);`",
+  "faithfulness": 1.0,
+  "n_checked_stmts": 1,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [],
+  "repaired": false,
+  "prompt_tokens": 3530,
+  "completion_tokens": 256,
+  "runs": [
+   {
+    "marker": "TNT9q<b>",
+    "exec_status": "ok",
+    "sink_value": "TNT9q<b>~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "The parameter pName is attacker-controlled, originating from the HTTP request URI path or query parameters processed by the Jolokia agent's servlet handler before invoking this utility method.",
+  "sink": "org.jolokia.util.RequestType.getTypeByName (line 69): `throw new IllegalArgumentException(\"No type with name '\" + pName + \"' exists\");`",
+  "faithfulness": 0.167,
+  "n_checked_stmts": 12,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "String pathInfo = request.getRequestURI();",
+   "Map<ConfigKey, String> configMap = new HashMap<ConfigKey, String>();",
+   "ProcessingParameters pProcessingParameters = new ProcessingParameters(configMap, null);",
+   "String extractedPath = extractPathInfo(pathInfo, pProcessingParameters);",
+   "Stack<String> elements = EscapeUtil.extractElementsFromPath(extractedPath);",
+   "if (elements.size() != 0) {",
+   "String pName = elements.pop();",
+   "} else {",
+   "} catch (Exception e) {",
+   "throw e;"
+  ],
+  "repaired": true,
+  "prompt_tokens": 7068,
+  "completion_tokens": 3058,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/jolokia/n5-n1-qwen3.6-35b-r0-r0/_131_0_/Slice.java:17: error: ProcessingParameters(Map<ConfigKey,String>,String) is not public in ProcessingParameters; cannot be accessed from outside package\n        ProcessingParameters pProcessingParameters = new ProcessingParameters(configMap, null);\n                                                     ^\n1 error\n"
+ },
+ {
+  "source": "pParsedUri.getParameter(ConfigKey.CALLBACK.getKeyValue())",
+  "sink": "org.jolokia.jvmagent.handler.JolokiaHttpHandler.sendAllJSON (line 363): `String content = callback == null ? json : callback + \"(\" + json + \");\";`",
+  "faithfulness": 0.167,
+  "n_checked_stmts": 12,
+  "n_methods_shown": 6,
+  "unfaithful_lines": [
+   "String uriString = request.getRequestURI();",
+   "String queryString = request.getQueryString();",
+   "URI uri;",
+   "if (queryString != null) {",
+   "uri = new URI(uriString + \"?\" + queryString);",
+   "uri = new URI(uriString);",
+   "String callback = parsedUri.getParameter(ConfigKey.CALLBACK.getKeyValue());",
+   "JSONAware json = new JSONAware() {",
+   "@Override",
+   "String content = callback == null ? json.toJSONString() : callback + \"(\" + json.toJSONString() + \");\";"
+  ],
+  "repaired": false,
+  "prompt_tokens": 2943,
+  "completion_tokens": 1743,
+  "runs": [
+   {
+    "marker": "TNT9q<b>",
+    "exec_status": "ok",
+    "sink_value": "TNT9q<b>~~~~~~~~({\"status\":200});"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "pParsedUri.getParameter(ConfigKey.CALLBACK.getKeyValue())",
+  "sink": "org.jolokia.jvmagent.handler.JolokiaHttpHandler.sendStreamingResponse (line 348): `IoUtil.streamResponseAndClose(writer, pJson, callback);`",
+  "faithfulness": 0.25,
+  "n_checked_stmts": 4,
+  "n_methods_shown": 6,
+  "unfaithful_lines": [
+   "String context = \"\"; // Default context, often empty for root or handled by servlet mapping",
+   "URI uri = URI.create(request.getRequestURI() + (request.getQueryString() != null ? \"?\" + request.getQueryString() : \"\"));",
+   "String callback = parsedUri.getParameter(ConfigKey.CALLBACK.getKeyValue());"
+  ],
+  "repaired": false,
+  "prompt_tokens": 2791,
+  "completion_tokens": 670,
+  "runs": [
+   {
+    "marker": "TNT9q<b>",
+    "exec_status": "ok",
+    "sink_value": "TNT9q<b>~~~~~~~~"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": true,
+  "keep": true
+ }
+]

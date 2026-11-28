@@ -1,0 +1,477 @@
+{
+ "BenchmarkTest00190": {
+  "completion_tokens": 223,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 13,
+  "pred": false,
+  "prompt_tokens": 2904,
+  "repaired": false,
+  "sink_value": "{call moresafe}",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00197": {
+  "completion_tokens": 235,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 13,
+  "pred": false,
+  "prompt_tokens": 1639,
+  "repaired": false,
+  "sink_value": "SELECT * from USERS where USERNAME='foo' and PASSWORD='moresafe'",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00335": {
+  "completion_tokens": 200,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 10,
+  "pred": true,
+  "prompt_tokens": 2848,
+  "repaired": false,
+  "sink_value": "SELECT * from USERS where USERNAME=? and PASSWORD='TNT9q' OR 1=1~~~~~~~~'",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00337": {
+  "completion_tokens": 243,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 15,
+  "pred": true,
+  "prompt_tokens": 1464,
+  "repaired": false,
+  "sink_value": "SELECT TOP 1 USERNAME from USERS where USERNAME='foo' and PASSWORD='TNT9q' OR 1=1~~~~~~~~'",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00509": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00589": {
+  "completion_tokens": 303,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 21,
+  "pred": false,
+  "prompt_tokens": 3050,
+  "repaired": false,
+  "sink_value": "{call moresafe}",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00601": {
+  "completion_tokens": 268,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 16,
+  "pred": false,
+  "prompt_tokens": 2893,
+  "repaired": false,
+  "sink_value": "SELECT * from USERS where USERNAME='foo' and PASSWORD='This_should_always_happen'",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00765": {
+  "completion_tokens": 170,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 8,
+  "pred": true,
+  "prompt_tokens": 1710,
+  "repaired": false,
+  "sink_value": "SELECT userid from USERS where USERNAME='foo' and PASSWORD='TNT9q' OR 1=1~~~~~~~~'",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00769": {
+  "completion_tokens": 251,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 11,
+  "pred": true,
+  "prompt_tokens": 1365,
+  "repaired": false,
+  "sink_value": "SELECT * from USERS where USERNAME='foo' and PASSWORD='TNT9q' OR 1=1~~~~~~~~'",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00770": {
+  "completion_tokens": 216,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 13,
+  "pred": true,
+  "prompt_tokens": 2806,
+  "repaired": false,
+  "sink_value": "SELECT * from USERS where USERNAME='foo' and PASSWORD='TNT9q' OR 1=1~~~~~~~~'",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00839": {
+  "completion_tokens": 696,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 18,
+  "pred": true,
+  "prompt_tokens": 3059,
+  "repaired": false,
+  "sink_value": "SELECT * from USERS where USERNAME=? and PASSWORD='TNT9q' OR 1=1~~~~~~~~'",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00996": {
+  "completion_tokens": 513,
+  "exec_status": "ok",
+  "faithfulness": 0.941,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 17,
+  "pred": true,
+  "prompt_tokens": 3225,
+  "repaired": false,
+  "sink_value": "{call TNT9q' OR 1=1~~~~~~~~}",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01001": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01214": {
+  "completion_tokens": 269,
+  "exec_status": "ok",
+  "faithfulness": 0.938,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 16,
+  "pred": true,
+  "prompt_tokens": 1504,
+  "repaired": false,
+  "sink_value": "SELECT * from USERS where USERNAME='foo' and PASSWORD='TNT9q' OR 1=1~~~~~~~~'",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01220": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01222": {
+  "completion_tokens": 311,
+  "exec_status": "ok",
+  "faithfulness": 0.929,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 14,
+  "pred": true,
+  "prompt_tokens": 1741,
+  "repaired": false,
+  "sink_value": "INSERT INTO users (username, password) VALUES ('foo','TNT9q' OR 1=1~~~~~~~~')",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01459": {
+  "completion_tokens": 334,
+  "exec_status": "ok",
+  "faithfulness": 0.957,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 23,
+  "pred": false,
+  "prompt_tokens": 3103,
+  "repaired": false,
+  "sink_value": "{call moresafe}",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01621": {
+  "completion_tokens": 214,
+  "exec_status": "ok",
+  "faithfulness": 0.909,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 11,
+  "pred": true,
+  "prompt_tokens": 2924,
+  "repaired": false,
+  "sink_value": "{call TNT9q' OR 1=1~~~~~~~~}",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01719": {
+  "completion_tokens": 817,
+  "exec_status": "ok",
+  "faithfulness": 0.962,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 26,
+  "pred": false,
+  "prompt_tokens": 3236,
+  "repaired": false,
+  "sink_value": "SELECT * from USERS where USERNAME=? and PASSWORD='moresafe'",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01729": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01733": {
+  "completion_tokens": 768,
+  "exec_status": "ok",
+  "faithfulness": 0.857,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 42,
+  "pred": true,
+  "prompt_tokens": 2271,
+  "repaired": false,
+  "sink_value": "INSERT INTO users (username, password) VALUES ('foo','TNT9q' OR 1=1~~~~~~~~')",
+  "status": "verified",
+  "unfaithful_lines": [
+   "throw new RuntimeException(\"Parameter not found in query string\");",
+   "String bar = doSomething(request, param);",
+   "ThingInterface thing = createThing();",
+   "Slice.class.getClassLoader().getResourceAsStream(\"thing.properties\")) {",
+   "public static class Thing1 implements ThingInterface {",
+   "public static class Thing2 implements ThingInterface {"
+  ]
+ },
+ "BenchmarkTest01803": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01811": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01819": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01820": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01879": {
+  "completion_tokens": 319,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 18,
+  "pred": false,
+  "prompt_tokens": 3253,
+  "repaired": false,
+  "sink_value": "SELECT * from USERS where USERNAME=? and PASSWORD='moresafe'",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest01963": {
+  "completion_tokens": 184,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 8,
+  "pred": true,
+  "prompt_tokens": 1336,
+  "repaired": false,
+  "sink_value": "SELECT * from USERS where USERNAME='foo' and PASSWORD='TNT9q' OR 1=1~~~~~~~~'",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02171": {
+  "completion_tokens": 202,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 12,
+  "pred": true,
+  "prompt_tokens": 2913,
+  "repaired": false,
+  "sink_value": "SELECT * from USERS where USERNAME=? and PASSWORD='TNT9q' OR 1=1~~~~~~~~'",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02182": {
+  "completion_tokens": 210,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 13,
+  "pred": true,
+  "prompt_tokens": 1435,
+  "repaired": false,
+  "sink_value": "SELECT TOP 1 userid from USERS where USERNAME='foo' and PASSWORD='TNT9q' OR 1=1~~~~~~~~'",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02285": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02287": {
+  "completion_tokens": 226,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 11,
+  "pred": true,
+  "prompt_tokens": 1619,
+  "repaired": false,
+  "sink_value": "INSERT INTO users (username, password) VALUES ('foo','TNT9q' OR 1=1~~~~~~~~')",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02288": {
+  "completion_tokens": 233,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 12,
+  "pred": true,
+  "prompt_tokens": 1625,
+  "repaired": false,
+  "sink_value": "INSERT INTO users (username, password) VALUES ('foo','TNT9q' OR 1=1~~~~~~~~')",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02454": {
+  "completion_tokens": 182,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 8,
+  "pred": true,
+  "prompt_tokens": 2976,
+  "repaired": false,
+  "sink_value": "SELECT * from USERS where USERNAME='foo' and PASSWORD='TNT9q' OR 1=1~~~~~~~~'",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02534": {
+  "completion_tokens": 167,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 8,
+  "pred": true,
+  "prompt_tokens": 2872,
+  "repaired": false,
+  "sink_value": "SELECT * from USERS where USERNAME=? and PASSWORD='TNT9q' OR 1=1~~~~~~~~'",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02639": {
+  "completion_tokens": 769,
+  "exec_status": "ok",
+  "faithfulness": 0.974,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 39,
+  "pred": false,
+  "prompt_tokens": 2404,
+  "repaired": false,
+  "sink_value": "SELECT * from USERS where USERNAME='foo' and PASSWORD='barbarians_at_the_gate'",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "throw new RuntimeException(\"Parameter not found\");"
+  ]
+ },
+ "BenchmarkTest02646": {
+  "completion_tokens": 2499,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 20,
+  "pred": true,
+  "prompt_tokens": 2016,
+  "repaired": false,
+  "sink_value": "SELECT * from USERS where USERNAME='foo' and PASSWORD='TNT9q' OR 1=1~~~~~~~~'",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02653": {
+  "completion_tokens": 491,
+  "exec_status": "ok",
+  "faithfulness": 0.955,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 22,
+  "pred": true,
+  "prompt_tokens": 3073,
+  "repaired": false,
+  "sink_value": "SELECT * from USERS where USERNAME='foo' and PASSWORD='TNT9q' OR 1=1~~~~~~~~'",
+  "status": "verified",
+  "unfaithful_lines": [
+   "throw new RuntimeException(\"Parameter not found in query string\");"
+  ]
+ },
+ "BenchmarkTest02731": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02737": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02740": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ }
+}

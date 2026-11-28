@@ -1,0 +1,36 @@
+{
+ "subject": "spark27",
+ "model": "qwen3.6:35b",
+ "prompt": "n2_spec.v1",
+ "sample": 1,
+ "n_candidate_apis": 300,
+ "n_batches": 8,
+ "n_raw_specs": 117,
+ "n_valid_specs": 107,
+ "n_repaired_type": 0,
+ "problems": {
+  "bad_transfer_index": 6,
+  "bad_source_index": 2
+ },
+ "by_kind": {
+  "source": 18,
+  "sink": 11,
+  "transfer": 78
+ },
+ "sinks_by_cwe": {
+  "cmdi": 3,
+  "sqli": 0,
+  "pathtraver": 6,
+  "xss": 2
+ },
+ "llm": {
+  "calls": 8,
+  "cache_hits": 0,
+  "prompt_tokens": 10503,
+  "completion_tokens": 5441,
+  "latency_s": 57.458,
+  "errors": 0
+ },
+ "wall_seconds": 19.69,
+ "dry_run": false
+}

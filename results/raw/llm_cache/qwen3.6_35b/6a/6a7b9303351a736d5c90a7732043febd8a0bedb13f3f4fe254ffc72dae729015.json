@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1456,
+  "total_tokens": 1467,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.438,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/util/IpChecker.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/util/IpChecker.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.util;\n   28| public final class IpChecker {\n   30|     private IpChecker() { }\n   41|     public static boolean matches(String pExpected, String pToCheck) {\n   42|         String[] parts = pExpected.split(\"/\",2);\n   43|         if (parts.length == 1) {\n   46|             convertToIntTuple(pExpected);\n   47|             convertToIntTuple(pToCheck);\n   48|             return pExpected.equals(pToCheck);\n   49|         } else if (parts.length == 2) {\n   50|             int ipToCheck[] = convertToIntTuple(pToCheck);\n   51|             int ipPattern[] = convertToIntTuple(parts[0]);\n   52|             int netmask[];\n   53|             if (parts[1].length() <= 2) {\n   54|                 netmask = transformCidrToNetmask(parts[1]);\n   55|             } else {\n   56|                 netmask = convertToIntTuple(parts[1]);\n   57|             }\n   58|             for (int i = 0; i<ipToCheck.length; i++) {\n   59|                 if ((ipPattern[i] & netmask[i]) != (ipToCheck[i] & netmask[i])) {\n   60|                     return false;\n   61|                 }\n   62|             }\n   63|             return true;\n   64|         } else {\n   65|             throw new IllegalArgumentException(\"Invalid IP adress specification \" + pExpected);\n   66|         }\n   67| \t}\n   69| \tprivate static int[] transformCidrToNetmask(String pCidrString) {\n   70|         try {\n   71|             int pCidr = Integer.parseInt(pCidrString);\n   72|             if (pCidr < 0 || pCidr > 32) {\n   73|                 throw new IllegalArgumentException(\"Invalid netmask specification \" + pCidr);\n   74|             }\n   75|             StringBuffer buf = new StringBuffer();\n   76|             for (int i=0;i<pCidr;i++) {\n   77|                 buf.append(\"1\");\n   78|             }\n   79|             for (int i=pCidr;i<32;i++) {\n   80|                 buf.append(\"0\");\n   81|             }\n   82|             int[] ret = new int[4];\n   83|             int start = 0,end = 8;\n   85|             for (int j=0;j<4;j++) {\n   86|                 ret[j] = (Integer.parseInt(buf.substring(start,end), 2));\n   87|                 start += 8; end += 8;\n   88|             }\n   89|             return ret;\n   90|         } catch (NumberFormatException exp) {\n   91|             throw new IllegalArgumentException(\"Invalid netmask specification \" + pCidrString,exp);\n   92|         }\n   93|     }\n   96|     private static int[] convertToIntTuple(String pAddress) {\n   97|         String[] parts = pAddress.split(\"\\\\.\");\n   98|         if (parts.length != 4) {\n   99|             throw new IllegalArgumentException(\"Invalid IP-Adresse \" + pAddress);\n  100|         }\n  101|         int ret[] = new int[4];\n  102|         for (int i = 0; i < 4; i++) {\n  103|             try {\n  104|                 ret[i] = Integer.parseInt(parts[i]);\n  105|                 if (ret[i] < 0 || ret[i] > 255) {\n  106|                     throw new IllegalArgumentException(\"Invalid IP-Adresse \" + pAddress);\n  107|                 }\n  108|             } catch (NumberFormatException exp) {\n  109|                 throw new IllegalArgumentException(\"Invalid IP-Adresse \" + pAddress,exp);\n  110|             }\n  111|         }\n  112|         return ret;\n  113|     }\n  114| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:59:25"
+}

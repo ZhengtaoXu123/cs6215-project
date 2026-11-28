@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1229,
+  "total_tokens": 1240,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.974,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/discovery/DiscoveryMulticastResponder.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/discovery/DiscoveryMulticastResponder.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.discovery;\n    3| import java.io.IOException;\n    4| import java.net.InetAddress;\n    5| import java.net.UnknownHostException;\n    6| import java.util.*;\n    8| import org.jolokia.restrictor.Restrictor;\n    9| import org.jolokia.util.LogHandler;\n   10| import org.jolokia.util.NetworkUtil;\n   19| public class DiscoveryMulticastResponder {\n   21|     private final AgentDetailsHolder detailsHolder;\n   22|     private final Restrictor restrictor;\n   23|     private final LogHandler logHandler;\n   25|     private InetAddress hostAddress;\n   29|     private List<MulticastSocketListenerThread> listenerThreads;\n   39|     public DiscoveryMulticastResponder(AgentDetailsHolder pDetailsHolder,\n   40|                                        Restrictor pRestrictor,\n   41|                                        LogHandler pLogHandler) throws UnknownHostException {\n   42|         this(null, pDetailsHolder, pRestrictor, pLogHandler);\n   43|     }\n   53|     public DiscoveryMulticastResponder(InetAddress pHostAddress,\n   54|                                        AgentDetailsHolder pDetailsHolder,\n   55|                                        Restrictor pRestrictor,\n   56|                                        LogHandler pLogHandler) {\n   57|         hostAddress = pHostAddress;\n   58|         detailsHolder = pDetailsHolder;\n   59|         restrictor = pRestrictor;\n   60|         logHandler = pLogHandler;\n   61|         listenerThreads = new ArrayList<MulticastSocketListenerThread>();\n   62|     }\n   67|     public synchronized void start() throws IOException {\n   68|         if (listenerThreads.size() == 0) {\n   69|             List<InetAddress> addresses = hostAddress == null ? NetworkUtil.getMulticastAddresses() : Arrays.asList(hostAddress);\n   70|             if (addresses.size() == 0) {\n   71|                 logHandler.info(\"No suitable address found for listening on multicast discovery requests\");\n   72|                 return;\n   73|             }\n   75|             for (InetAddress addr : addresses) {\n   76|                 try {\n   77|                     MulticastSocketListenerThread thread = new MulticastSocketListenerThread(\"JolokiaDiscoveryListenerThread-\" + addr.getHostAddress(),\n   78|                                                                                             addr,\n   79|                                                                                              detailsHolder,\n   80|                                                                                              restrictor,\n   81|                                                                                              logHandler);\n   82|                     thread.start();\n   83|                     listenerThreads.add(thread);\n   84|                 } catch (IOException exp) {\n   85|                     logHandler.info(\"Couldn't start discovery thread for \" + addr + \": \" + exp);\n   86|                 }\n   87|             }\n   88|         }\n   89|     }\n   94|     public synchronized void stop() {\n   95|         if (listenerThreads.size() > 0) {\n   96|             for (MulticastSocketListenerThread thread : listenerThreads) {\n   97|                 thread.shutdown();\n   98|             }\n   99|         }\n  101|         listenerThreads.clear();\n  102|     }\n  103| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:59:12"
+}

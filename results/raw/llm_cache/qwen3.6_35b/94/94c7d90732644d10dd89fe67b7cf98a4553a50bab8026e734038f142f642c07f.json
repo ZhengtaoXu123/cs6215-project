@@ -1,0 +1,32 @@
+{
+ "content": "{\n\"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1360,
+  "total_tokens": 1370,
+  "completion_tokens": 10,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.215,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:spark:src/main/java/spark/http/matching/RouteContext.java",
+ "sample": 2,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-22 Path Traversal: untrusted input is used to build a file-system path (java.io.File, FileInputStream/FileOutputStream, java.nio.file.Paths/Files, etc.), allowing access to files outside the intended directory.\nProject: perwendel/spark (a Java web micro-framework (serves static files and routes HTTP requests))\nFile: src/main/java/spark/http/matching/RouteContext.java (comments removed; line numbers are from the project file)\n\n   17| package spark.http.matching;\n   19| import javax.servlet.http.HttpServletRequest;\n   21| import spark.Response;\n   22| import spark.route.*;\n   23| import spark.route.Routes;\n   28| final class RouteContext {\n   33|     static RouteContext create() {\n   34|         return new RouteContext();\n   35|     }\n   37|     private Routes routeMatcher;\n   38|     private HttpServletRequest httpRequest;\n   39|     private String uri;\n   40|     private String acceptType;\n   41|     private Body body;\n   42|     private RequestWrapper requestWrapper;\n   43|     private ResponseWrapper responseWrapper;\n   44|     private Response response;\n   45|     private HttpMethod httpMethod;\n   47|     private RouteContext() {\n   49|     }\n   51|     public Routes routeMatcher() {\n   52|         return routeMatcher;\n   53|     }\n   55|     public RouteContext withMatcher(spark.route.Routes routeMatcher) {\n   56|         this.routeMatcher = routeMatcher;\n   57|         return this;\n   58|     }\n   60|     public RouteContext withHttpRequest(HttpServletRequest httpRequest) {\n   61|         this.httpRequest = httpRequest;\n   62|         return this;\n   63|     }\n   65|     public RouteContext withAcceptType(String acceptType) {\n   66|         this.acceptType = acceptType;\n   67|         return this;\n   68|     }\n   70|     public RouteContext withBody(Body body) {\n   71|         this.body = body;\n   72|         return this;\n   73|     }\n   75|     public RouteContext withRequestWrapper(RequestWrapper requestWrapper) {\n   76|         this.requestWrapper = requestWrapper;\n   77|         return this;\n   78|     }\n   80|     public RouteContext withUri(String uri) {\n   81|         this.uri = uri;\n   82|         return this;\n   83|     }\n   85|     public RouteContext withResponseWrapper(ResponseWrapper responseWrapper) {\n   86|         this.responseWrapper = responseWrapper;\n   87|         return this;\n   88|     }\n   90|     public RouteContext withResponse(Response response) {\n   91|         this.response = response;\n   92|         return this;\n   93|     }\n   95|     public RouteContext withHttpMethod(HttpMethod httpMethod) {\n   96|         this.httpMethod = httpMethod;\n   97|         return this;\n   98|     }\n  100|     public HttpServletRequest httpRequest() {\n  101|         return httpRequest;\n  102|     }\n  104|     public String uri() {\n  105|         return uri;\n  106|     }\n  108|     public String acceptType() {\n  109|         return acceptType;\n  110|     }\n  112|     public Body body() {\n  113|         return body;\n  114|     }\n  116|     public RequestWrapper requestWrapper() {\n  117|         return requestWrapper;\n  118|     }\n  120|     public ResponseWrapper responseWrapper() {\n  121|         return responseWrapper;\n  122|     }\n  124|     public Response response() {\n  125|         return response;\n  126|     }\n  128|     public HttpMethod httpMethod() {\n  129|         return httpMethod;\n  130|     }\n  132| }\n\nReport every method in this file that contains a CWE-22 vulnerability: a statement where attacker-controlled data reaches a CWE-22 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T16:15:14"
+}

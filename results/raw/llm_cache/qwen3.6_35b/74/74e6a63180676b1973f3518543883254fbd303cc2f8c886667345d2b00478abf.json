@@ -1,0 +1,32 @@
+{
+ "content": "{\n\"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 691,
+  "total_tokens": 701,
+  "completion_tokens": 10,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.723,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:spark:src/main/java/spark/embeddedserver/jetty/websocket/WebSocketCreatorFactory.java",
+ "sample": 2,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-22 Path Traversal: untrusted input is used to build a file-system path (java.io.File, FileInputStream/FileOutputStream, java.nio.file.Paths/Files, etc.), allowing access to files outside the intended directory.\nProject: perwendel/spark (a Java web micro-framework (serves static files and routes HTTP requests))\nFile: src/main/java/spark/embeddedserver/jetty/websocket/WebSocketCreatorFactory.java (comments removed; line numbers are from the project file)\n\n   16| package spark.embeddedserver.jetty.websocket;\n   18| import org.eclipse.jetty.websocket.servlet.ServletUpgradeRequest;\n   19| import org.eclipse.jetty.websocket.servlet.ServletUpgradeResponse;\n   20| import org.eclipse.jetty.websocket.servlet.WebSocketCreator;\n   22| import static java.util.Objects.requireNonNull;\n   30| public class WebSocketCreatorFactory {\n   39|     public static WebSocketCreator create(WebSocketHandlerWrapper handlerWrapper) {\n   40|         return new SparkWebSocketCreator(handlerWrapper.getHandler());\n   41|     }\n   44|     static class SparkWebSocketCreator implements WebSocketCreator {\n   45|         private final Object handler;\n   47|         private SparkWebSocketCreator(Object handler) {\n   48|             this.handler = requireNonNull(handler, \"handler cannot be null\");\n   49|         }\n   51|         @Override\n   52|         public Object createWebSocket(ServletUpgradeRequest request,\n   53|                                       ServletUpgradeResponse response) {\n   54|             return handler;\n   55|         }\n   57|         Object getHandler() {\n   58|             return handler;\n   59|         }\n   60|     }\n   61| }\n\nReport every method in this file that contains a CWE-22 vulnerability: a statement where attacker-controlled data reaches a CWE-22 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T16:15:13"
+}

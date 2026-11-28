@@ -1,0 +1,18 @@
+{
+ "method": "N3-real",
+ "base_run": "n2v1-qwen3.6-35b-ci",
+ "prompt": "n3_real.v2",
+ "model": "qwen3.6:35b",
+ "sample": 0,
+ "n_triaged": 150,
+ "wall_seconds": 143.81,
+ "llm": {
+  "calls": 153,
+  "cache_hits": 0,
+  "prompt_tokens": 461354,
+  "completion_tokens": 60671,
+  "latency_s": 536.4650000000003,
+  "errors": 0
+ },
+ "dry_run": false
+}

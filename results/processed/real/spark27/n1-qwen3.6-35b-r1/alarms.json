@@ -1,0 +1,66 @@
+[
+ {
+  "source": "request.getPathInfo() and request.getServletPath() on line 51 or 55",
+  "sink": "spark.resource.AbstractResourceHandler.getResource@L59",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.9,
+  "explanation": "The method extracts path components directly from the HTTP request (getPathInfo/getServletPath) and passes them to the abstract getResource method. Since the abstract implementation typically resolves these paths to file system resources (as implied by the class name AbstractFileResolvingResource and the project context of serving static files), this constitutes a path traversal vulnerability if the abstract implementation does not sanitize the input."
+ },
+ {
+  "source": "The 'path' parameter passed to the constructor. In the context of the Spark framework, this class is typically instantiated with user-supplied paths (e.g., for serving static resources) derived from HTTP request URIs.",
+  "sink": "spark.resource.ExternalResource.ExternalResource@L40",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.9,
+  "explanation": "The constructor accepts a 'path' string and uses it to create a java.io.File object. Although StringUtils.cleanPath is called, it primarily normalizes separators and removes '.'/'..' sequences but does not strictly validate against absolute paths or ensure the path remains within a specific base directory. This allows an attacker to provide a path like '../../../etc/passwd' to access files outside the intended directory."
+ },
+ {
+  "source": "The 'file' field, which is initialized in the constructor from attacker-controlled input.",
+  "sink": "spark.resource.ExternalResource.getInputStream@L67",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.9,
+  "explanation": "This method creates a FileInputStream using the 'file' object. Since the 'file' object was constructed from untrusted input in the constructor without adequate path validation, this sink allows reading arbitrary files from the file system."
+ },
+ {
+  "source": "The `httpRequest` parameter is passed directly from the servlet container, containing attacker-controlled data (e.g., the URL path). This object is passed to `consumeWithFileResourceHandlers`.",
+  "sink": "spark.staticfiles.StaticFilesConfiguration.consume@L70",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.9,
+  "explanation": "The `httpRequest` object, which contains the untrusted URI path, is passed to `staticResourceHandler.getResource(httpRequest)`. Although the code catches `DirectoryTraversalDetection`, the vulnerability exists in the logic flow where untrusted input drives resource resolution. If the handler implementation fails to properly neutralize the path before file access, or if the detection logic is bypassed, path traversal could occur. The presence of the catch block suggests the framework attempts to mitigate this, but the sink (resource resolution) is directly driven by untrusted input."
+ },
+ {
+  "source": "The `httpRequest` parameter originates from the `consume` method, which receives it from the servlet container (attacker-controlled).",
+  "sink": "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers@L91",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.9,
+  "explanation": "This method iterates over resource handlers and calls `staticResourceHandler.getResource(httpRequest)`. The `httpRequest` contains the user-supplied path. The actual file system access happens inside `getResource` (likely in `ClassPathResourceHandler` or `ExternalResourceHandler`), which uses this input to locate files. Without strict validation inside the handler, this is a path traversal sink."
+ },
+ {
+  "source": "The `resourceLocation` parameter is a String that typically originates from HTTP request parameters or configuration values provided by the user (e.g., static file serving paths in Spark framework).",
+  "sink": "spark.utils.ResourceUtils.getFile@L182",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.9,
+  "explanation": "If `resourceLocation` is not a valid URL, the code falls back to `new File(resourceLocation)`. This directly instantiates a File object using untrusted input without validating or sanitizing the path, allowing an attacker to specify paths like `../../etc/passwd` to access files outside the intended directory."
+ },
+ {
+  "source": "The `resourceUrl` parameter is derived from `resourceLocation` (which comes from HTTP requests) via `new URL(resourceLocation)` at line 179.",
+  "sink": "spark.utils.ResourceUtils.getFile@L219",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.8,
+  "explanation": "While the protocol is checked to be 'file', the `getSchemeSpecificPart()` or `getFile()` methods on the URL object are used to construct the path. If the URL is crafted as `file:///etc/passwd`, the resulting File object points to an arbitrary location on the filesystem, bypassing intended directory restrictions."
+ },
+ {
+  "source": "The `resourceUri` parameter is derived from `resourceLocation` (which comes from HTTP requests) via `new URI(...)` at line 339 or passed directly.",
+  "sink": "spark.utils.ResourceUtils.getFile@L258",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.8,
+  "explanation": "The code checks the scheme is 'file' but then uses `getSchemeSpecificPart()` to create a new File. An attacker can provide a URI like `file:///etc/passwd`, which results in a File object pointing to an arbitrary system file, enabling path traversal."
+ }
+]

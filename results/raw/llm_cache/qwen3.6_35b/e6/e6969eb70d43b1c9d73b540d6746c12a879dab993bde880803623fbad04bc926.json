@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 836,
+  "total_tokens": 847,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.366,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:spark27:src/main/java/spark/http/matching/AfterFilters.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-22 Path Traversal: untrusted input is used to build a file-system path (java.io.File, FileInputStream/FileOutputStream, java.nio.file.Paths/Files, etc.), allowing access to files outside the intended directory.\nProject: perwendel/spark (a Java web micro-framework (serves static files and routes HTTP requests))\nFile: src/main/java/spark/http/matching/AfterFilters.java (comments removed; line numbers are from the project file)\n\n   17| package spark.http.matching;\n   19| import java.util.List;\n   21| import spark.FilterImpl;\n   22| import spark.Request;\n   23| import spark.RequestResponseFactory;\n   24| import spark.route.HttpMethod;\n   25| import spark.routematch.RouteMatch;\n   30| final class AfterFilters {\n   32|     static void execute(RouteContext context) throws Exception {\n   34|         Object content = context.body().get();\n   36|         List<RouteMatch> matchSet = context.routeMatcher().findMultiple(HttpMethod.after,\n   37|                                                                         context.uri(),\n   38|                                                                         context.acceptType());\n   40|         for (RouteMatch filterMatch : matchSet) {\n   41|             Object filterTarget = filterMatch.getTarget();\n   43|             if (filterTarget instanceof FilterImpl) {\n   45|                 if (context.requestWrapper().getDelegate() == null) {\n   46|                     Request request = RequestResponseFactory.create(filterMatch, context.httpRequest());\n   47|                     context.requestWrapper().setDelegate(request);\n   48|                 } else {\n   49|                     context.requestWrapper().changeMatch(filterMatch);\n   50|                 }\n   52|                 context.responseWrapper().setDelegate(context.response());\n   54|                 FilterImpl filter = (FilterImpl) filterTarget;\n   55|                 filter.handle(context.requestWrapper(), context.responseWrapper());\n   57|                 String bodyAfterFilter = context.response().body();\n   59|                 if (bodyAfterFilter != null) {\n   60|                     content = bodyAfterFilter;\n   61|                 }\n   62|             }\n   63|         }\n   65|         context.body().set(content);\n   66|     }\n   68| }\n\nReport every method in this file that contains a CWE-22 vulnerability: a statement where attacker-controlled data reaches a CWE-22 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:49:02"
+}

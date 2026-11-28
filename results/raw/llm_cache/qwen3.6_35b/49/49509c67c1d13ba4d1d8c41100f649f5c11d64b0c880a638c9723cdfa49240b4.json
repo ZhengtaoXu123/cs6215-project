@@ -1,0 +1,32 @@
+{
+ "content": "{\n\"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 698,
+  "total_tokens": 708,
+  "completion_tokens": 10,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.556,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:spark:src/main/java/spark/http/matching/GeneralError.java",
+ "sample": 2,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-22 Path Traversal: untrusted input is used to build a file-system path (java.io.File, FileInputStream/FileOutputStream, java.nio.file.Paths/Files, etc.), allowing access to files outside the intended directory.\nProject: perwendel/spark (a Java web micro-framework (serves static files and routes HTTP requests))\nFile: src/main/java/spark/http/matching/GeneralError.java (comments removed; line numbers are from the project file)\n\n   17| package spark.http.matching;\n   19| import javax.servlet.http.HttpServletResponse;\n   21| import spark.ExceptionHandlerImpl;\n   22| import spark.ExceptionMapper;\n   27| final class GeneralError {\n   29|     private static final String INTERNAL_ERROR = \"<html><body><h2>500 Internal Error</h2></body></html>\";\n   34|     static void modify(HttpServletResponse httpResponse,\n   35|                        Body body,\n   36|                        RequestWrapper requestWrapper,\n   37|                        ResponseWrapper responseWrapper,\n   38|                        Exception e) {\n   40|         ExceptionHandlerImpl handler = ExceptionMapper.getInstance().getHandler(e);\n   42|         if (handler != null) {\n   43|             handler.handle(e, requestWrapper, responseWrapper);\n   44|             String bodyAfterFilter = responseWrapper.getDelegate().body();\n   46|             if (bodyAfterFilter != null) {\n   47|                 body.set(bodyAfterFilter);\n   48|             }\n   49|         } else {\n   50|             httpResponse.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);\n   51|             body.set(INTERNAL_ERROR);\n   52|         }\n   53|     }\n   55| }\n\nReport every method in this file that contains a CWE-22 vulnerability: a statement where attacker-controlled data reaches a CWE-22 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T16:15:14"
+}

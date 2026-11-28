@@ -1,0 +1,266 @@
+{
+ "BenchmarkTest00190": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00197": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00335": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00337": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00509": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00589": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00601": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00765": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00769": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00770": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00839": {
+  "analysis": "The taint source is `request.getQueryString()`, which is untrusted user input. This input is extracted into `param` and then assigned to `bar` via a ternary operator. The condition `(7 * 42) - num > 200` evaluates to `(294 - 106) > 200`, which is `188 > 200`, i.e., false. Therefore, `bar` always takes the value of `param`. The variable `bar` is concatenated directly into the SQL string `sql` on line 57. This dynamic SQL string is passed to `connection.prepareStatement(sql, ...)`. Since the user-controlled input is embedded in the SQL string literal rather than passed as a bound parameter, the application is vulnerable to SQL injection.",
+  "cached": true,
+  "completion_tokens": 205,
+  "confidence": 1.0,
+  "latency_s": 3.081,
+  "pred": true,
+  "prompt_tokens": 2986,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest00996": {
+  "analysis": "The attacker controls the cookie value, which is decoded at line 44 and passed to `doSomething`. The `doSomething` method performs a redundant Base64 encode/decode, returning the original decoded string unchanged. This tainted string is concatenated into the SQL string `sql` at line 52 and passed to `prepareCall` at line 57. Since the value is part of the SQL command text (not a bound parameter) and no sanitization occurs, the injection is feasible.",
+  "cached": true,
+  "completion_tokens": 140,
+  "confidence": 1.0,
+  "latency_s": 1.394,
+  "pred": true,
+  "prompt_tokens": 3157,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01001": {
+  "analysis": "The taint source is a cookie value, which is untrusted input. The value is passed through `Test.doSomething`, where the ternary condition `(7 * 18) + num > 200` evaluates to `126 + 106 > 200` (232 > 200), which is always true. Consequently, the variable `bar` is assigned the constant string \"This_should_always_happen\" and never takes the value of the tainted `param`. The SQL string is constructed using this constant, so no user input reaches the SQL engine. Although the code uses string concatenation (which is generally unsafe), the specific value concatenated is constant.",
+  "cached": true,
+  "completion_tokens": 185,
+  "confidence": 1.0,
+  "latency_s": 1.843,
+  "pred": false,
+  "prompt_tokens": 3099,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01214": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01220": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01222": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01459": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01621": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01719": {
+  "analysis": "The taint source is request.getQueryString() which is untrusted. The value is extracted into param and passed to Test.doSomething. Inside doSomething, param is added to a list and returned as bar. Bar is concatenated into the SQL string on line 53. The SQL string is passed to prepareStatement, but the injection occurs in the query text itself, not via parameters. This is a real SQL injection vulnerability.",
+  "cached": true,
+  "completion_tokens": 124,
+  "confidence": 1.0,
+  "latency_s": 0.846,
+  "pred": true,
+  "prompt_tokens": 3369,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01729": {
+  "analysis": "The query string is extracted from the HTTP request and decoded, making it untrusted input. This input is passed to `Test.doSomething`, which returns it unchanged in the 'A' and 'D' switch cases (since `guess.charAt(1)` is 'B', the default case returns 'bob', but the switch target is constant 'B', so `bar` becomes 'bob'... wait, let's re-evaluate the switch). The switch target is `guess.charAt(1)` which is 'B'. The case for 'B' sets `bar = \"bob\"`. Therefore, `bar` is always the constant string \"bob\". The SQL string is constructed using this constant `bar`. Since the attacker-controlled input does not reach the SQL statement (it is replaced by a constant), there is no injection vulnerability.",
+  "cached": true,
+  "completion_tokens": 208,
+  "confidence": 1.0,
+  "latency_s": 1.972,
+  "pred": false,
+  "prompt_tokens": 3155,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01733": {
+  "analysis": "The query string is extracted from the HTTP request (untrusted source) and parsed to isolate a specific parameter value. This value is passed through a helper method that returns the input unchanged (Thing2 uses StringBuilder, which preserves content). The resulting string is concatenated directly into an SQL INSERT statement string. This dynamic SQL string is then executed via Statement.executeUpdate, which is a vulnerable sink for SQL injection.",
+  "cached": true,
+  "completion_tokens": 117,
+  "confidence": 1.0,
+  "latency_s": 0.748,
+  "pred": true,
+  "prompt_tokens": 2199,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01803": {
+  "analysis": "The analyzer reports a flow from `getTheParameter` (untrusted input) to `prepareCall`. However, the code uses `scr.getTheValue(\"BenchmarkTest01803\")` on line 28, not `scr.getTheParameter`. The implementation of `getTheValue` in `SeparateClassRequest.java` returns the hardcoded string \"bar\", completely ignoring the input parameter. Consequently, the variable `param` is always \"bar\", `bar` is always \"bar\", and the SQL string is always \"{call bar}\". No untrusted data reaches the SQL sink.",
+  "cached": true,
+  "completion_tokens": 162,
+  "confidence": 1.0,
+  "latency_s": 1.672,
+  "pred": false,
+  "prompt_tokens": 3176,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01811": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01819": {
+  "analysis": "The analyzer reports a flow from `getTheParameter` to the SQL sink. However, the actual code calls `scr.getTheValue(\"BenchmarkTest01819\")`, not `getTheParameter`. The `getTheValue` method in `SeparateClassRequest` is hardcoded to return the constant string \"bar\". Consequently, the variable `param` is always \"bar\", and the resulting SQL string is constant. The taint from `getParameter` does not reach the sink because the code path uses a different method that does not read from the request.",
+  "cached": true,
+  "completion_tokens": 155,
+  "confidence": 1.0,
+  "latency_s": 1.409,
+  "pred": false,
+  "prompt_tokens": 1836,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01820": {
+  "analysis": "The analyzer reports a flow from `getTheParameter` to the SQL sink. However, the actual code calls `scr.getTheValue(\"BenchmarkTest01820\")`, not `getTheParameter`. The `getTheValue` method in `SeparateClassRequest` is hardcoded to return the constant string \"bar\". Consequently, the variable `param` is always \"bar\", and the resulting SQL string is constant and does not contain any user-controlled input. The reported flow is based on a mismatch between the analyzer's trace and the actual method call.",
+  "cached": true,
+  "completion_tokens": 154,
+  "confidence": 1.0,
+  "latency_s": 1.816,
+  "pred": false,
+  "prompt_tokens": 1844,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01879": {
+  "analysis": "The taint source is a cookie value, which is untrusted. The value is passed to `doSomething`, which places it into a list and retrieves it at index 1. Since the list is populated with 'safe', the tainted param, and 'moresafe', and then the first element is removed, the retrieved value is indeed the tainted input. This tainted value is concatenated into the SQL string `sql` on line 51. Although `connection.prepareStatement` is called, the SQL string itself is dynamically constructed with the untrusted input embedded in the query text, not passed as a bound parameter. Therefore, the injection is possible.",
+  "cached": true,
+  "completion_tokens": 169,
+  "confidence": 1.0,
+  "latency_s": 2.081,
+  "pred": true,
+  "prompt_tokens": 3175,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01963": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02171": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02182": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02285": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02287": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02288": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02454": {
+  "analysis": "The taint source is `request.getParameter(\"BenchmarkTest02454\")`, which retrieves untrusted user input. This value is passed to `doSomething`, which returns it unchanged as `bar`. The variable `bar` is then concatenated directly into the SQL string `sql` on line 33. Finally, this unsanitized SQL string is added to the batch via `statement.addBatch(sql)` on line 38. No parameterized queries or sanitization are applied to the input before it enters the SQL string.",
+  "cached": true,
+  "completion_tokens": 147,
+  "confidence": 1.0,
+  "latency_s": 1.799,
+  "pred": true,
+  "prompt_tokens": 2924,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02534": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02639": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02646": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02653": {
+  "analysis": "The query string is extracted from the HTTP request and decoded, making it untrusted input. This value is passed to doSomething, which returns it unchanged because the condition (500/42 + 196 > 200) evaluates to true. The resulting string is concatenated directly into the SQL query string on line 53. The query is executed via Statement.executeQuery, which is vulnerable to SQL injection.",
+  "cached": true,
+  "completion_tokens": 125,
+  "confidence": 1.0,
+  "latency_s": 0.783,
+  "pred": true,
+  "prompt_tokens": 2993,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02731": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02737": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02740": {
+  "analysis": "The analyzer reports a flow from getTheParameter, but the code calls getTheValue which returns the constant string 'bar'. The variable 'param' is thus always 'bar', making the SQL string constant and free of user input. The reported taint source is not actually used in the execution path leading to the sink.",
+  "cached": true,
+  "completion_tokens": 104,
+  "confidence": 1.0,
+  "latency_s": 1.569,
+  "pred": false,
+  "prompt_tokens": 1914,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ }
+}

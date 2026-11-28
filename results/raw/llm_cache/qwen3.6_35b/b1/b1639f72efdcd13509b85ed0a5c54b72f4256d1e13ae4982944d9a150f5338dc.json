@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1454,
+  "total_tokens": 1465,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.858,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/request/JmxExecRequest.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/request/JmxExecRequest.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.request;\n   19| import java.util.*;\n   21| import javax.management.MalformedObjectNameException;\n   23| import org.jolokia.config.ProcessingParameters;\n   24| import org.jolokia.converter.object.StringToObjectConverter;\n   25| import org.jolokia.util.RequestType;\n   26| import org.json.simple.JSONObject;\n   35| public class JmxExecRequest extends JmxObjectNameRequest {\n   38|     private String operation;\n   42|     private List arguments;\n   53|     JmxExecRequest(String pObjectName,String pOperation,List pArguments,\n   54|                    ProcessingParameters pParams) throws MalformedObjectNameException {\n   55|         super(RequestType.EXEC, pObjectName, null , pParams);\n   56|         operation = pOperation;\n   57|         arguments = pArguments;\n   58|     }\n   67|     JmxExecRequest(Map<String, ?> pRequestMap, ProcessingParameters pParams) throws MalformedObjectNameException {\n   68|         super(pRequestMap, pParams);\n   69|         arguments = (List) pRequestMap.get(\"arguments\");\n   70|         operation = (String) pRequestMap.get(\"operation\");\n   71|     }\n   78|     public String getOperation() {\n   79|         return operation;\n   80|     }\n   87|     public List getArguments() {\n   88|         return arguments;\n   89|     }\n   95|     public JSONObject toJSON() {\n   96|         JSONObject ret = super.toJSON();\n   97|         if (arguments != null && arguments.size() > 0) {\n   98|             ret.put(\"arguments\", arguments);\n   99|         }\n  100|         ret.put(\"operation\", operation);\n  101|         return ret;\n  102|     }\n  111|     static RequestCreator<JmxExecRequest> newCreator() {\n  112|         return new RequestCreator<JmxExecRequest>() {\n  114|             public JmxExecRequest create(Stack<String> pStack, ProcessingParameters pParams) throws MalformedObjectNameException {\n  115|                 return new JmxExecRequest(\n  116|                         pStack.pop(), \n  117|                         pStack.pop(), \n  118|                         convertSpecialStringTags(prepareExtraArgs(pStack)), \n  119|                         pParams);\n  120|             }\n  123|             public JmxExecRequest create(Map<String, ?> requestMap, ProcessingParameters pParams)\n  124|                     throws MalformedObjectNameException {\n  125|                 return new JmxExecRequest(requestMap,pParams);\n  126|             }\n  127|         };\n  128|     }\n  131|     private static List<String> convertSpecialStringTags(List<String> extraArgs) {\n  132|         if (extraArgs == null) {\n  133|             return null;\n  134|         }\n  135|         List<String> args = new ArrayList<String>();\n  136|         for (String arg : extraArgs) {\n  137|             args.add(StringToObjectConverter.convertSpecialStringTags(arg));\n  138|         }\n  139|         return args;\n  140|     }\n  143|     @Override\n  144|     public String toString() {\n  145|         StringBuffer ret = new StringBuffer(\"JmxExecRequest[\");\n  146|         ret.append(\"operation=\").append(getOperation());\n  147|         if (arguments != null && arguments.size() > 0) {\n  148|             ret.append(\", arguments=\").append(getArguments());\n  149|         }\n  150|         String baseInfo = getInfo();\n  151|         if (baseInfo != null) {\n  152|             ret.append(\", \").append(baseInfo);\n  153|         }\n  154|         ret.append(\"]\");\n  155|         return ret.toString();\n  156|     }\n  157| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:59:19"
+}

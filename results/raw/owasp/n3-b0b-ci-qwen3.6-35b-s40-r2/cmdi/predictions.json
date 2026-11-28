@@ -1,0 +1,194 @@
+{
+ "BenchmarkTest00159": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00173": {
+  "analysis": "The attacker controls the HTTP header 'BenchmarkTest00173', which is read into 'param' at line 28. This value is URL-decoded and stored in a HashMap at line 36. It is retrieved from the same HashMap key at line 38 into 'bar'. The variable 'bar' is then passed as an argument to Runtime.exec at line 48. Since the HashMap retrieval uses a constant key that maps directly to the tainted input, the attacker's data reaches the OS command execution sink without sanitization.",
+  "cached": false,
+  "completion_tokens": 150,
+  "confidence": 1.0,
+  "latency_s": 1.526,
+  "pred": true,
+  "prompt_tokens": 1962,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest00303": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00308": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00409": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00480": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00495": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00657": {
+  "analysis": "The taint source is request.getParameter, which is untrusted. The value is stored in a HashMap and retrieved via map.get(\"keyB-27260\"), keeping the taint in bar. However, on line 37, bar is immediately overwritten by map.get(\"keyA-27260\"), which retrieves the constant string \"a_Value\". Consequently, bar is always \"safe!\" at the sink. The command executed is cmd + \"safe!\", which does not contain attacker-controlled input.",
+  "cached": false,
+  "completion_tokens": 149,
+  "confidence": 1.0,
+  "latency_s": 0.9,
+  "pred": false,
+  "prompt_tokens": 2392,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest00740": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00741": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00814": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00827": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00895": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00897": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00969": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01064": {
+  "analysis": "The attacker controls the HTTP header 'BenchmarkTest01064', which is read into 'param' at line 28. This value is URL-decoded and passed to 'doSomething', which retrieves it from a HashMap and returns it as 'bar'. The sink at line 44 executes 'r.exec(cmd + bar)', concatenating the tainted 'bar' directly into the command string. No sanitization or encoding is applied to 'bar' before execution, allowing arbitrary command injection.",
+  "cached": false,
+  "completion_tokens": 139,
+  "confidence": 1.0,
+  "latency_s": 1.568,
+  "pred": true,
+  "prompt_tokens": 2069,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01068": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01194": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01269": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01285": {
+  "analysis": "The attacker-controlled input 'param' is added to a list at index 1. The code then removes the element at index 0 (the constant 'safe'). Consequently, the element at index 0 becomes the original 'param'. This tainted value is returned as 'bar' and concatenated with the OS command string in Runtime.exec(). Since the attacker controls 'param', they can inject OS commands.",
+  "cached": false,
+  "completion_tokens": 118,
+  "confidence": 1.0,
+  "latency_s": 1.577,
+  "pred": true,
+  "prompt_tokens": 2001,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01286": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01529": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01532": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01533": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01692": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01779": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01793": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01942": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02070": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02153": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02249": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02252": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02253": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02334": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02335": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02340": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02343": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02431": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02516": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02611": {
+  "pred": false,
+  "taie_flows": 0
+ }
+}

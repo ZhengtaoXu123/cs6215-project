@@ -1,0 +1,618 @@
+{
+ "BenchmarkTest00190": {
+  "analysis": "Untrusted input is read from the HTTP header 'BenchmarkTest00190' at line 28. This value is added to a list at line 37, but the first element (index 0) is removed at line 40. Consequently, the variable 'bar' at line 42 retrieves the value originally at index 1, which is the untrusted input. This input is concatenated into the SQL string at line 45 and passed to prepareCall at line 51. Since the input is not sanitized or used as a bound parameter, it is directly injected into the SQL command text.",
+  "cached": false,
+  "completion_tokens": 176,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00190.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 2.685,
+  "pred": true,
+  "prompt_tokens": 2749,
+  "sink_line": 51,
+  "source_line": 28
+ },
+ "BenchmarkTest00197": {
+  "analysis": "Untrusted input is retrieved from the HTTP header 'BenchmarkTest00197' at line 28. This value is URL-decoded at line 31 and added to a list at line 37. The list operation at line 40 removes the first element ('safe'), shifting the user-controlled input to index 1. At line 42, this untrusted value is assigned to 'bar'. Finally, 'bar' is concatenated directly into the SQL string at line 45, which is executed via JDBCtemplate at line 48. No sanitization or parameterization prevents injection.",
+  "cached": false,
+  "completion_tokens": 173,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00197.java"
+  ],
+  "latency_s": 1.869,
+  "pred": true,
+  "prompt_tokens": 1484,
+  "sink_line": 48,
+  "source_line": 28
+ },
+ "BenchmarkTest00335": {
+  "analysis": "Untrusted input is retrieved from the 'BenchmarkTest00335' HTTP header (line 27-30) and stored in 'param'. The variable 'bar' is assigned the value of 'param' because the condition (500/42)+196 > 200 evaluates to true (11+196=207 > 200). The SQL string is constructed by concatenating 'bar' directly into the query string at line 41. Although a PreparedStatement is used, the injected value is part of the SQL string literal, not a bound parameter, allowing SQL injection.",
+  "cached": false,
+  "completion_tokens": 180,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00335.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 1.445,
+  "pred": true,
+  "prompt_tokens": 2693,
+  "sink_line": 49,
+  "source_line": 30
+ },
+ "BenchmarkTest00337": {
+  "analysis": "Untrusted input is retrieved from the HTTP header 'BenchmarkTest00337' at line 30 and stored in 'param'. The value of 'param' is added to a list at line 39, and the first element ('safe') is removed at line 42, causing 'bar' to be assigned the value of 'param' at line 44. The variable 'bar' is then directly concatenated into the SQL string at line 48. This SQL string is passed to the JDBC template at line 51, where it is executed as a dynamic query, allowing for SQL injection.",
+  "cached": false,
+  "completion_tokens": 175,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00337.java"
+  ],
+  "latency_s": 1.111,
+  "pred": true,
+  "prompt_tokens": 1309,
+  "sink_line": 51,
+  "source_line": 30
+ },
+ "BenchmarkTest00509": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest00509' at line 30 and stored in variable 'param'. This value is placed into a HashMap at line 36 but is immediately overwritten by the retrieval of a hardcoded constant 'a_Value' at line 39, which is assigned to 'bar'. Consequently, 'bar' holds the constant string 'safe!' when constructing the SQL string at line 41. Since the attacker-controlled input is effectively dropped and replaced by a constant before reaching the SQL execution sink, no injection is possible.",
+  "cached": false,
+  "completion_tokens": 165,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00509.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 1.541,
+  "pred": false,
+  "prompt_tokens": 2791,
+  "sink_line": 47,
+  "source_line": 30
+ },
+ "BenchmarkTest00589": {
+  "analysis": "Untrusted input is retrieved from request parameter names/values (line 28-35). If a parameter value equals 'BenchmarkTest00589', its name is stored in 'param' (line 36). 'param' is added to a list and then retrieved as 'bar' (lines 47-52), meaning 'bar' contains the attacker-controlled parameter name. 'bar' is concatenated into the SQL string '{call ' + bar + '}' (line 55). This dynamic SQL is passed to prepareCall (line 61), allowing the attacker to inject arbitrary SQL via the parameter name.",
+  "cached": false,
+  "completion_tokens": 178,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00589.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 2.076,
+  "pred": true,
+  "prompt_tokens": 2895,
+  "sink_line": 61,
+  "source_line": 28
+ },
+ "BenchmarkTest00601": {
+  "analysis": "Untrusted input is obtained via request parameter names and values (lines 28-41). The variable 'param' is set to a parameter name if a parameter value equals 'BenchmarkTest00601'. The variable 'bar' is assigned 'param' because the condition (7 * 18) + 106 > 200 is always true, making the ternary operator select the else branch (line 47). The SQL string is constructed by concatenating 'bar' directly into the query string (line 49). This SQL string is executed via Statement.addBatch (line 54), which is a vulnerable sink for SQL injection.",
+  "cached": false,
+  "completion_tokens": 185,
+  "confidence": 1,
+  "context_files": [
+   "testcode/BenchmarkTest00601.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 1.038,
+  "pred": true,
+  "prompt_tokens": 2738,
+  "sink_line": 54,
+  "source_line": 28
+ },
+ "BenchmarkTest00765": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest00765' at line 26. This input is passed to thing.doSomething() at line 33, which returns the input unchanged (Thing2 uses StringBuilder, Thing1 returns directly). The resulting string 'bar' is concatenated directly into the SQL query string at line 35. This dynamic SQL string is executed via JdbcTemplate at line 39, allowing SQL injection.",
+  "cached": false,
+  "completion_tokens": 141,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00765.java",
+   "helpers/ThingFactory.java",
+   "resources/thing.properties",
+   "helpers/ThingInterface.java",
+   "helpers/Thing1.java",
+   "helpers/Thing2.java"
+  ],
+  "latency_s": 2.079,
+  "pred": true,
+  "prompt_tokens": 1555,
+  "sink_line": 39,
+  "source_line": 26
+ },
+ "BenchmarkTest00769": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest00769' at line 26. The value is stored in a HashMap at line 34 and retrieved back into variable 'bar' at line 36. At line 39, 'bar' is directly concatenated into the SQL string literal. This SQL string is then passed to DatabaseHelper.JDBCtemplate.batchUpdate at line 41, which executes the dynamic query. No sanitization or parameterization is applied to 'bar' before concatenation.",
+  "cached": false,
+  "completion_tokens": 157,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00769.java"
+  ],
+  "latency_s": 2.049,
+  "pred": true,
+  "prompt_tokens": 1210,
+  "sink_line": 41,
+  "source_line": 26
+ },
+ "BenchmarkTest00770": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest00770' at line 26. The input is added to a list at line 35, and the first element (a constant 'safe') is removed at line 38. Consequently, the variable 'bar' at line 40 holds the untrusted input value. This value is directly concatenated into the SQL string at line 43. The SQL string is executed via Statement.addBatch at line 48, which constitutes a SQL injection sink without parameterization.",
+  "cached": false,
+  "completion_tokens": 159,
+  "confidence": 1,
+  "context_files": [
+   "testcode/BenchmarkTest00770.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 1.001,
+  "pred": true,
+  "prompt_tokens": 2651,
+  "sink_line": 48,
+  "source_line": 26
+ },
+ "BenchmarkTest00839": {
+  "analysis": "Untrusted input is extracted from the query string at line 39-49 and stored in the variable 'param'. At line 55, the ternary operator evaluates to 'param' because the constant expression (7 * 42) - 106 equals 188, which is not greater than 200. Consequently, 'bar' holds the untrusted user input. At line 57, 'bar' is concatenated directly into the SQL string literal, bypassing the PreparedStatement's parameter binding mechanism which only binds the first parameter (USERNAME). The resulting SQL string is executed at line 65, allowing SQL injection via the PASSWORD clause.",
+  "cached": false,
+  "completion_tokens": 186,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00839.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 1.444,
+  "pred": true,
+  "prompt_tokens": 2904,
+  "sink_line": 65,
+  "source_line": 26
+ },
+ "BenchmarkTest00996": {
+  "analysis": "Untrusted input originates from the HTTP request cookie 'BenchmarkTest00996' (line 44). This value is decoded and passed to Test.doSomething, which performs a redundant Base64 encode/decode cycle, effectively passing the original cookie value through unchanged (lines 70-82). The resulting string 'bar' is concatenated directly into the SQL string '{call ' + bar + '}' (line 52). This dynamic SQL string is then executed via CallableStatement.executeQuery (lines 57-58). Since the input is not sanitized or used as a bound parameter, it is vulnerable to SQL injection.",
+  "cached": false,
+  "completion_tokens": 178,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest00996.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 1.732,
+  "pred": true,
+  "prompt_tokens": 3070,
+  "sink_line": 58,
+  "source_line": 44
+ },
+ "BenchmarkTest01001": {
+  "analysis": "Untrusted input originates from the cookie value in doPost (line 43). The value is passed to Test.doSomething, which returns the parameter because the condition (7 * 18) + 106 > 200 is always true, making the ternary operator select the constant 'This_should_always_happen' (line 76). Consequently, the variable 'bar' in the servlet is always the constant string 'This_should_always_happen' and never contains user input. This constant is concatenated into the SQL string (line 51), so no untrusted data reaches the SQL sink.",
+  "cached": false,
+  "completion_tokens": 175,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01001.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 1.833,
+  "pred": false,
+  "prompt_tokens": 3015,
+  "sink_line": 56,
+  "source_line": 43
+ },
+ "BenchmarkTest01214": {
+  "analysis": "Untrusted input is retrieved from the HTTP header 'BenchmarkTest01214' at line 27-30. This value is passed to Test.doSomething, where it is added to a list and then retrieved as the first element after removing the initial constant, effectively passing the raw input through at line 69. The resulting string 'bar' is concatenated directly into the SQL query string at line 38. This dynamic SQL string is then executed via JDBCtemplate.batchUpdate at line 40, constituting a SQL injection vulnerability.",
+  "cached": false,
+  "completion_tokens": 160,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01214.java"
+  ],
+  "latency_s": 2.164,
+  "pred": true,
+  "prompt_tokens": 1349,
+  "sink_line": 40,
+  "source_line": 30
+ },
+ "BenchmarkTest01220": {
+  "analysis": "Untrusted input is retrieved from the HTTP header 'BenchmarkTest01220' at line 30. This value is URL-decoded at line 33 and passed to Test.doSomething. In doSomething, the ternary operator at line 60 evaluates to 'param' because the condition (7 * 18) + 106 > 200 is false (232 > 200 is true, wait: 126 + 106 = 232, 232 > 200 is true, so it returns 'This_should_always_happen'). Correction: 7*18=126, 126+106=232. 232 > 200 is true. Thus bar is assigned the constant 'This_should_always_happen'. Since the input is replaced by a constant, it cannot be injected. However, let's re-read carefully: bar = (7 * 18) + num > 200 ? ... : param. 126 + 106 = 232. 232 > 200 is TRUE. So bar becomes 'This_should_always_happen'. The input is NOT used in the SQL query. Therefore, no injection is possible.",
+  "cached": false,
+  "completion_tokens": 330,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01220.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 3.701,
+  "pred": false,
+  "prompt_tokens": 1499,
+  "sink_line": 42,
+  "source_line": 30
+ },
+ "BenchmarkTest01222": {
+  "analysis": "Untrusted input is retrieved from the HTTP header 'BenchmarkTest01222' at line 27-30. This value is passed to Test.doSomething, which retrieves it from a HashMap at line 61 without modification. The resulting string 'bar' is concatenated directly into the SQL string at line 37. The SQL string is executed via Statement.executeUpdate at line 42, which is a vulnerable sink for SQL injection.",
+  "cached": false,
+  "completion_tokens": 139,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01222.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 1.055,
+  "pred": true,
+  "prompt_tokens": 1586,
+  "sink_line": 42,
+  "source_line": 27
+ },
+ "BenchmarkTest01459": {
+  "analysis": "Untrusted input is retrieved from request parameter names/values (lines 28-41) and passed to Test.doSomething. Inside doSomething, the input is added to a list at index 1 after removing index 0 (lines 68-75), effectively passing the raw untrusted value through to the variable 'bar'. This 'bar' value is then concatenated into the SQL string '{call ' + bar + '}' (line 45) and executed via prepareCall (line 50). Since the input is not sanitized or bound as a parameter, it is directly injectable.",
+  "cached": false,
+  "completion_tokens": 171,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01459.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 2.223,
+  "pred": true,
+  "prompt_tokens": 2948,
+  "sink_line": 50,
+  "source_line": 30
+ },
+ "BenchmarkTest01621": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest01621' at line 26. This value is passed to Test.doSomething, which returns the input directly because the conditional expression at line 61 always evaluates to false (7*42-106 = 188, which is not > 200). The resulting string 'bar' is concatenated into the SQL string '{call ' + bar + '}' at line 33. This dynamic SQL string is passed to connection.prepareCall at line 39, allowing the attacker-controlled input to be executed as part of the stored procedure call name, constituting a SQL injection vulnerability.",
+  "cached": false,
+  "completion_tokens": 188,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01621.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 1.07,
+  "pred": true,
+  "prompt_tokens": 2769,
+  "sink_line": 39,
+  "source_line": 26
+ },
+ "BenchmarkTest01719": {
+  "analysis": "Untrusted input is extracted from the query string (line 26-49) and passed to Test.doSomething. Inside doSomething, the input is added to a list and then retrieved at index 1 (line 84), effectively passing the raw user input as 'bar'. This 'bar' value is concatenated directly into the SQL string literal on line 53 ('...PASSWORD=' + bar + \"'\"). Although a PreparedStatement is used, the user-controlled data is embedded in the SQL string itself rather than being passed as a bound parameter (setString), making it vulnerable to SQL injection.",
+  "cached": false,
+  "completion_tokens": 168,
+  "confidence": 1,
+  "context_files": [
+   "testcode/BenchmarkTest01719.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 1.916,
+  "pred": true,
+  "prompt_tokens": 3081,
+  "sink_line": 53,
+  "source_line": 26
+ },
+ "BenchmarkTest01729": {
+  "analysis": "Untrusted input is extracted from the query string at line 26 and decoded at line 49. This value is passed to Test.doSomething. Inside doSomething, guess is 'ABC', so switchTarget is 'B'. The switch statement selects case 'B' (line 81), which sets bar to the constant string 'bob'. The user input is effectively discarded. The SQL string at line 53 concatenates bar ('bob'), so no untrusted data reaches the SQL sink at line 58.",
+  "cached": false,
+  "completion_tokens": 154,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01729.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 1.634,
+  "pred": false,
+  "prompt_tokens": 3385,
+  "sink_line": 58,
+  "source_line": 26
+ },
+ "BenchmarkTest01733": {
+  "analysis": "Untrusted input is extracted from the query string at line 26 and processed through URLDecoder at line 49. This value is passed to Thing2.doSomething (line 74), which returns the input unchanged (line 76). The resulting string 'bar' is concatenated directly into the SQL string at line 53. This SQL string is executed via Statement.executeUpdate at line 58, which does not use parameterized queries, allowing injection.",
+  "cached": false,
+  "completion_tokens": 140,
+  "confidence": 1,
+  "context_files": [
+   "testcode/BenchmarkTest01733.java",
+   "helpers/DatabaseHelper.java (excerpt)",
+   "helpers/ThingFactory.java",
+   "resources/thing.properties",
+   "helpers/ThingInterface.java",
+   "helpers/Thing1.java",
+   "helpers/Thing2.java"
+  ],
+  "latency_s": 1.393,
+  "pred": true,
+  "prompt_tokens": 2116,
+  "sink_line": 58,
+  "source_line": 26
+ },
+ "BenchmarkTest01803": {
+  "analysis": "The untrusted input is retrieved via SeparateClassRequest.getTheValue() at line 28. However, the implementation of getTheValue() in SeparateClassRequest.java (line 22) always returns the hardcoded string 'bar', completely ignoring the actual request parameter. Consequently, the variable 'param' is never attacker-controlled. The value 'bar' flows into Test.doSomething(), where it is assigned to 'bar' in the switch cases for 'A' and 'D' (lines 59, 66). Finally, this constant string 'bar' is concatenated into the SQL string at line 32 and executed. Since the input is replaced by a constant before reaching the SQL sink, no injection is possible.",
+  "cached": false,
+  "completion_tokens": 196,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01803.java",
+   "helpers/DatabaseHelper.java (excerpt)",
+   "helpers/SeparateClassRequest.java"
+  ],
+  "latency_s": 2.614,
+  "pred": false,
+  "prompt_tokens": 3066,
+  "sink_line": 37,
+  "source_line": 28
+ },
+ "BenchmarkTest01811": {
+  "analysis": "The untrusted input is retrieved via SeparateClassRequest.getTheValue() at line 28. However, the implementation of getTheValue() in the helper class (line 18 of SeparateClassRequest.java) always returns the constant string 'bar', ignoring the input parameter. Consequently, the variable 'param' at line 28 is always 'bar'. This value is passed to Test.doSomething(), which further overwrites 'bar' with constants from a HashMap (lines 60-64), resulting in 'bar' being 'a_Value' at line 64. The SQL string at line 33 is constructed using this constant 'a_Value'. Since the value reaching the SQL sink is a hardcoded constant and not the original untrusted input, injection is not possible.",
+  "cached": false,
+  "completion_tokens": 206,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01811.java",
+   "helpers/SeparateClassRequest.java"
+  ],
+  "latency_s": 2.322,
+  "pred": false,
+  "prompt_tokens": 1607,
+  "sink_line": 36,
+  "source_line": null
+ },
+ "BenchmarkTest01819": {
+  "analysis": "The untrusted input is retrieved via SeparateClassRequest.getTheValue(\"BenchmarkTest01819\") at line 28. However, the implementation of getTheValue in SeparateClassRequest.java (line 20) always returns the hardcoded string \"bar\", completely ignoring the request data. Consequently, the variable 'param' is never attacker-controlled. The value 'bar' is passed to doSomething, which returns it as 'bar'. Finally, 'bar' is concatenated into the SQL string at line 32. Since the value is a constant and not derived from user input, no injection is possible.",
+  "cached": false,
+  "completion_tokens": 171,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01819.java",
+   "helpers/DatabaseHelper.java (excerpt)",
+   "helpers/SeparateClassRequest.java"
+  ],
+  "latency_s": 1.121,
+  "pred": false,
+  "prompt_tokens": 1731,
+  "sink_line": 37,
+  "source_line": null
+ },
+ "BenchmarkTest01820": {
+  "analysis": "The untrusted input is retrieved via SeparateClassRequest.getTheValue() at line 28. However, the implementation of getTheValue() in SeparateClassRequest.java (line 22) always returns the constant string 'bar', completely ignoring the request parameter. Consequently, the variable 'param' in the servlet is always 'bar'. This value flows into Test.doSomething(), which uses it to populate a list, but the final 'bar' variable used in the SQL string construction (line 32) is derived from the list. Since the input source is effectively neutralized by returning a constant, no untrusted data reaches the SQL injection sink.",
+  "cached": false,
+  "completion_tokens": 180,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01820.java",
+   "helpers/DatabaseHelper.java (excerpt)",
+   "helpers/SeparateClassRequest.java"
+  ],
+  "latency_s": 1.266,
+  "pred": false,
+  "prompt_tokens": 1729,
+  "sink_line": 37,
+  "source_line": 28
+ },
+ "BenchmarkTest01879": {
+  "analysis": "Untrusted input originates from the cookie value in doPost (line 43). The value is passed to doSomething, where it is added to a list and then retrieved at index 1 (line 83), effectively passing the user-controlled value through. This value is assigned to 'bar' and concatenated directly into the SQL string literal on line 51. Although a PreparedStatement is used, the injection point is in the SQL string construction itself, not in a bound parameter, making the query vulnerable to SQL injection.",
+  "cached": false,
+  "completion_tokens": 152,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest01879.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 2.306,
+  "pred": true,
+  "prompt_tokens": 3098,
+  "sink_line": 51,
+  "source_line": 43
+ },
+ "BenchmarkTest01963": {
+  "analysis": "Untrusted input is retrieved from the HTTP header 'BenchmarkTest01963' at line 28. This value is URL-decoded at line 31 and passed to doSomething, which returns it unchanged at line 58. The resulting string 'bar' is directly concatenated into the SQL query string at line 36. This dynamic SQL string is then executed via JDBCtemplate.batchUpdate at line 38. No sanitization or parameterization prevents injection.",
+  "cached": false,
+  "completion_tokens": 143,
+  "confidence": 1,
+  "context_files": [
+   "testcode/BenchmarkTest01963.java"
+  ],
+  "latency_s": 1.668,
+  "pred": true,
+  "prompt_tokens": 1181,
+  "sink_line": 38,
+  "source_line": 28
+ },
+ "BenchmarkTest02171": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest02171' at line 26. It is passed to doSomething, which performs a Base64 encode/decode cycle, effectively returning the original input string unchanged at line 29. At line 31, this unsanitized string 'bar' is concatenated directly into the SQL query string literal for the PASSWORD field. Although a PreparedStatement is used, the first parameter is bound correctly, but the second part of the WHERE clause is constructed via string concatenation, allowing the attacker's input to be interpreted as SQL code rather than a literal value.",
+  "cached": false,
+  "completion_tokens": 175,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02171.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 2.201,
+  "pred": true,
+  "prompt_tokens": 2758,
+  "sink_line": 31,
+  "source_line": 26
+ },
+ "BenchmarkTest02182": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest02182' at line 26. It is passed to doSomething, which decodes it from Base64 and re-encodes it, effectively returning the original string value (line 57-61). This value is assigned to 'bar' at line 29. At line 32, 'bar' is directly concatenated into the SQL string literal. The resulting SQL string is executed via JdbcTemplate.queryForMap at line 35. Since the input is not sanitized or used as a bound parameter, it is vulnerable to SQL injection.",
+  "cached": false,
+  "completion_tokens": 178,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02182.java"
+  ],
+  "latency_s": 1.093,
+  "pred": true,
+  "prompt_tokens": 1280,
+  "sink_line": 35,
+  "source_line": 26
+ },
+ "BenchmarkTest02285": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest02285' at line 30. This value is passed to doSomething, where the ternary operator evaluates a constant expression (7 * 18 + 106 > 200 is true), causing the method to always return the constant string 'This_should_always_happen' instead of the input param. Consequently, the variable 'bar' at line 35 is a constant, not user-controlled data. The SQL string is constructed using this constant, so no injection is possible.",
+  "cached": false,
+  "completion_tokens": 166,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02285.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 1.85,
+  "pred": false,
+  "prompt_tokens": 2689,
+  "sink_line": 40,
+  "source_line": 30
+ },
+ "BenchmarkTest02287": {
+  "analysis": "Untrusted input is retrieved from the request parameter map at line 29-30. This value is passed to doSomething, which returns it unchanged because the ternary condition at line 56 is constant and evaluates to false (7*42-106 = 188, which is not > 200). The resulting string 'bar' is directly concatenated into the SQL string at line 35. This SQL string is executed via Statement.executeUpdate at line 40, which is a vulnerable sink for SQL injection.",
+  "cached": false,
+  "completion_tokens": 160,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02287.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 0.86,
+  "pred": true,
+  "prompt_tokens": 1464,
+  "sink_line": 40,
+  "source_line": 29
+ },
+ "BenchmarkTest02288": {
+  "analysis": "Untrusted input is retrieved from the request parameter map at line 29-30. The value is passed to doSomething, where the condition (500/42)+196 > 200 evaluates to true (11+196=207 > 200), so the input is assigned to 'bar' without modification. At line 35, 'bar' is directly concatenated into the SQL string 'sql'. This string is executed via Statement.executeUpdate at line 40, which is a vulnerable sink for SQL injection.",
+  "cached": false,
+  "completion_tokens": 166,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02288.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 1.943,
+  "pred": true,
+  "prompt_tokens": 1470,
+  "sink_line": 40,
+  "source_line": 29
+ },
+ "BenchmarkTest02454": {
+  "analysis": "Untrusted input is retrieved from the HTTP request parameter 'BenchmarkTest02454' at line 28. This value is passed to doSomething, which returns it unchanged at line 51. The raw input is then concatenated directly into the SQL string at line 33. Finally, this unsanitized SQL string is executed via Statement.addBatch at line 38, creating a direct SQL injection vulnerability.",
+  "cached": false,
+  "completion_tokens": 134,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02454.java",
+   "helpers/DatabaseHelper.java (excerpt)",
+   "helpers/SeparateClassRequest.java"
+  ],
+  "latency_s": 1.898,
+  "pred": true,
+  "prompt_tokens": 2821,
+  "sink_line": 38,
+  "source_line": 28
+ },
+ "BenchmarkTest02534": {
+  "analysis": "Untrusted input is retrieved from the request parameter 'BenchmarkTest02534' at line 26. This value is passed to doSomething, which returns it unchanged at line 57. At line 33, the variable 'bar' (containing the untrusted input) is concatenated directly into the SQL string literal. Although a PreparedStatement is used, the input is embedded in the query text itself rather than being passed as a bound parameter (setString), making it vulnerable to SQL injection.",
+  "cached": false,
+  "completion_tokens": 151,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02534.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 2.282,
+  "pred": true,
+  "prompt_tokens": 2717,
+  "sink_line": 33,
+  "source_line": 26
+ },
+ "BenchmarkTest02639": {
+  "analysis": "Untrusted input is extracted from the query string at line 26 and processed through doSomething. Inside doSomething, the input is Base64 encoded and then immediately decoded back to its original value (lines 87-89), effectively acting as a no-op for the content. The variable 'bar' returned from doSomething contains the raw, unescaped user input. This 'bar' variable is directly concatenated into the SQL string at line 54. The resulting SQL string is executed via JDBCtemplate.execute at line 56, which is a vulnerable sink for SQL injection.",
+  "cached": false,
+  "completion_tokens": 165,
+  "confidence": 1,
+  "context_files": [
+   "testcode/BenchmarkTest02639.java",
+   "helpers/ThingFactory.java",
+   "resources/thing.properties",
+   "helpers/ThingInterface.java",
+   "helpers/Thing1.java",
+   "helpers/Thing2.java"
+  ],
+  "latency_s": 0.989,
+  "pred": true,
+  "prompt_tokens": 2249,
+  "sink_line": 56,
+  "source_line": 26
+ },
+ "BenchmarkTest02646": {
+  "analysis": "Untrusted input is extracted from the query string at line 26 and processed through URLDecoder at line 49. This value is passed to doSomething, which delegates to Thing2.doSomething (configured in thing.properties), returning the input unchanged as a String. The variable 'bar' is then concatenated directly into the SQL string at line 54. Finally, this unsanitized SQL string is executed via JDBCtemplate.batchUpdate at line 56, constituting a direct SQL injection vulnerability.",
+  "cached": false,
+  "completion_tokens": 149,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02646.java",
+   "helpers/ThingFactory.java",
+   "resources/thing.properties",
+   "helpers/ThingInterface.java",
+   "helpers/Thing1.java",
+   "helpers/Thing2.java"
+  ],
+  "latency_s": 1.268,
+  "pred": true,
+  "prompt_tokens": 1861,
+  "sink_line": 56,
+  "source_line": 26
+ },
+ "BenchmarkTest02653": {
+  "analysis": "Untrusted input is extracted from the query string at line 26 and processed through URLDecoder at line 49. The variable 'param' is passed to 'doSomething', which returns it unchanged because the condition at line 73 evaluates to true (500/42 + 196 > 200). The resulting 'bar' variable is directly concatenated into the SQL string at line 53. This SQL string is executed via Statement.executeQuery at line 58, creating a direct SQL injection path.",
+  "cached": false,
+  "completion_tokens": 157,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02653.java",
+   "helpers/DatabaseHelper.java (excerpt)"
+  ],
+  "latency_s": 1.473,
+  "pred": true,
+  "prompt_tokens": 2918,
+  "sink_line": 58,
+  "source_line": 26
+ },
+ "BenchmarkTest02731": {
+  "analysis": "The untrusted input is retrieved via SeparateClassRequest.getTheValue(\"BenchmarkTest02731\") at line 28. However, the implementation of getTheValue in SeparateClassRequest.java (line 22) always returns the hardcoded string \"bar\", ignoring the input parameter entirely. Consequently, the variable 'param' is always \"bar\", and 'bar' (from doSomething) is also \"bar\". The SQL string constructed at line 33 becomes a constant: \"SELECT * from USERS where USERNAME='foo' and PASSWORD='bar'\". Since the value is a constant and not derived from user input, no injection is possible.",
+  "cached": false,
+  "completion_tokens": 181,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02731.java",
+   "helpers/SeparateClassRequest.java"
+  ],
+  "latency_s": 1.455,
+  "pred": false,
+  "prompt_tokens": 1354,
+  "sink_line": 35,
+  "source_line": null
+ },
+ "BenchmarkTest02737": {
+  "analysis": "The untrusted input is retrieved via SeparateClassRequest.getTheValue() at line 28. However, the implementation of getTheValue() in SeparateClassRequest.java (line 18) always returns the hardcoded string 'bar', completely ignoring the request parameter. Consequently, the variable 'param' is never attacker-controlled. The variable 'bar' in the servlet (line 30) is assigned this constant 'bar'. The SQL string at line 32 concatenates this constant, resulting in a static query. Since no untrusted data reaches the SQL execution sink, injection is not possible.",
+  "cached": false,
+  "completion_tokens": 167,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02737.java",
+   "helpers/SeparateClassRequest.java"
+  ],
+  "latency_s": 1.585,
+  "pred": false,
+  "prompt_tokens": 1543,
+  "sink_line": 35,
+  "source_line": null
+ },
+ "BenchmarkTest02740": {
+  "analysis": "The untrusted input is retrieved via SeparateClassRequest.getTheValue(\"BenchmarkTest02740\") at line 28. However, the implementation of getTheValue in SeparateClassRequest.java (line 22) always returns the hardcoded constant string \"bar\", regardless of the input parameter. Consequently, the variable 'param' holds the constant value \"bar\". This constant is passed to doSomething, which returns it as 'bar'. Finally, 'bar' is concatenated into the SQL string at line 32. Since the value is a constant and not derived from the actual HTTP request data, no untrusted input reaches the SQL sink.",
+  "cached": false,
+  "completion_tokens": 179,
+  "confidence": 1.0,
+  "context_files": [
+   "testcode/BenchmarkTest02740.java",
+   "helpers/DatabaseHelper.java (excerpt)",
+   "helpers/SeparateClassRequest.java"
+  ],
+  "latency_s": 1.198,
+  "pred": false,
+  "prompt_tokens": 1630,
+  "sink_line": 37,
+  "source_line": null
+ }
+}

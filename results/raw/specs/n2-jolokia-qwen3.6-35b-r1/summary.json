@@ -1,0 +1,36 @@
+{
+ "subject": "jolokia",
+ "model": "qwen3.6:35b",
+ "prompt": "n2_spec.v1",
+ "sample": 1,
+ "n_candidate_apis": 641,
+ "n_batches": 17,
+ "n_raw_specs": 166,
+ "n_valid_specs": 142,
+ "n_repaired_type": 0,
+ "problems": {
+  "bad_transfer_index": 6,
+  "bad_source_index": 18
+ },
+ "by_kind": {
+  "source": 30,
+  "sink": 18,
+  "transfer": 94
+ },
+ "sinks_by_cwe": {
+  "cmdi": 1,
+  "sqli": 0,
+  "pathtraver": 10,
+  "xss": 7
+ },
+ "llm": {
+  "calls": 17,
+  "cache_hits": 0,
+  "prompt_tokens": 23508,
+  "completion_tokens": 7945,
+  "latency_s": 81.20400000000001,
+  "errors": 0
+ },
+ "wall_seconds": 27.92,
+ "dry_run": false
+}

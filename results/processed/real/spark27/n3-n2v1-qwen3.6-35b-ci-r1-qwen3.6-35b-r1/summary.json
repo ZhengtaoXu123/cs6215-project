@@ -1,0 +1,19 @@
+{
+ "subject": "spark27",
+ "run": "n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1",
+ "base_run": "n2v1-qwen3.6-35b-ci-r1",
+ "n_base_alarms": 50,
+ "n_alarms": 5,
+ "n_cve_alarms": 4,
+ "detected": true,
+ "n_fixed_methods": 6,
+ "wall_seconds": 28.73,
+ "llm": {
+  "calls": 42,
+  "cache_hits": 8,
+  "prompt_tokens": 119323,
+  "completion_tokens": 8841,
+  "latency_s": 106.19199999999996,
+  "errors": 0
+ }
+}

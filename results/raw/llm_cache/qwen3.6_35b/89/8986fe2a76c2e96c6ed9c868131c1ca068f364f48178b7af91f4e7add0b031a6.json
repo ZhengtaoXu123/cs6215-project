@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"specs\": [\n    {\n      \"id\": 9,\n      \"kind\": \"transfer\",\n      \"from\": \"base\",\n      \"to\": \"result\",\n      \"type\": \"java.lang.String\"\n    },\n    {\n      \"id\": 10,\n      \"kind\": \"transfer\",\n      \"from\": \"base\",\n      \"to\": \"result\",\n      \"type\": \"java.lang.String\"\n    },\n    {\n      \"id\": 14,\n      \"kind\": \"sink\",\n      \"cwe\": \"pathtraver\",\n      \"index\": 0\n    },\n    {\n      \"id\": 15,\n      \"kind\": \"sink\",\n      \"cwe\": \"pathtraver\",\n      \"index\": 0\n    },\n    {\n      \"id\": 26,\n      \"kind\": \"transfer\",\n      \"from\": \"base\",\n      \"to\": \"result\",\n      \"type\": \"java.lang.String\"\n    },\n    {\n      \"id\": 37,\n      \"kind\": \"sink\",\n      \"cwe\": \"cmdi\",\n      \"index\": 0\n    }\n  ]\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1278,
+  "total_tokens": 1559,
+  "completion_tokens": 281,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 3.517,
+ "model": "qwen3.6:35b",
+ "tag": "n2:0",
+ "sample": 2,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an expert in Java security static analysis. You write taint specifications for a static taint analyzer that tracks untrusted HTTP input through a Java web application. You label library APIs precisely and conservatively: only label an API when you are confident about its role, and use \"none\" for everything else."
+   },
+   {
+    "role": "user",
+    "content": "The analyzer needs four kinds of specifications for these vulnerability classes:\n- cmdi: CWE-78 OS Command Injection\n- sqli: CWE-89 SQL Injection\n- pathtraver: CWE-22 Path Traversal\n- xss: CWE-79 Cross-site Scripting (reflected)\n\nSpec kinds:\n- \"source\": the call returns untrusted data from the HTTP request (parameters, parameter names/maps/values, headers, header names, cookies and cookie values, query string, request URI/path, request body/reader/stream). Give \"index\": \"result\" (or \"result[*]\" when the method returns an array whose ELEMENTS are untrusted).\n- \"sink\": a call where an untrusted value at the given argument position causes one of the vulnerability classes above. Give \"cwe\" (one of cmdi, sqli, pathtraver, xss) and \"index\" (0-based argument position, or \"base\" for the receiver object).\n- \"transfer\": the call propagates taint from one position to another (e.g. string building/encoding/decoding, collection get/put, Enumeration/Iterator next, StringBuilder append->base, toString base->result). Give \"from\" and \"to\" (each \"base\", \"result\", or a 0-based argument position).\n- \"none\": none of the above (or a sanitizer/encoder: do NOT label encoders as transfers).\n\n\"type\": REQUIRED when the target of a source/transfer (\"result\", or \"base\") is declared as java.lang.Object or a generic interface: give the concrete runtime type that the tainted value has in web code (e.g. \"java.lang.String\", \"java.lang.String[]\"). Otherwise you may omit it.\n\nAPIs (id | declaring-class signature | static?):\n0 | <java.io.ByteArrayInputStream: int available()> | instance\n1 | <java.io.ByteArrayInputStream: int read()> | instance\n2 | <java.io.ByteArrayInputStream: void <init>(byte[])> | instance\n3 | <java.io.ByteArrayOutputStream: byte[] toByteArray()> | instance\n4 | <java.io.ByteArrayOutputStream: void <init>()> | instance\n5 | <java.io.ByteArrayOutputStream: void write(byte[],int,int)> | instance\n6 | <java.io.File: boolean canRead()> | instance\n7 | <java.io.File: boolean exists()> | instance\n8 | <java.io.File: boolean isDirectory()> | instance\n9 | <java.io.File: java.lang.String getAbsolutePath()> | instance\n10 | <java.io.File: java.lang.String getPath()> | instance\n11 | <java.io.File: java.net.URI toURI()> | instance\n12 | <java.io.File: long lastModified()> | instance\n13 | <java.io.File: long length()> | instance\n14 | <java.io.File: void <init>(java.lang.String)> | instance\n15 | <java.io.FileInputStream: void <init>(java.io.File)> | instance\n16 | <java.io.FileNotFoundException: void <init>(java.lang.String)> | instance\n17 | <java.io.IOException: void <init>(java.lang.String,java.lang.Throwable)> | instance\n18 | <java.io.IOException: void <init>(java.lang.Throwable)> | instance\n19 | <java.io.InputStream: int read(byte[])> | instance\n20 | <java.io.InputStreamReader: void <init>(java.io.InputStream)> | instance\n21 | <java.io.OutputStream: void write(byte[])> | instance\n22 | <java.io.OutputStream: void write(byte[],int,int)> | instance\n23 | <java.io.PrintWriter: void <init>(java.io.Writer)> | instance\n24 | <java.io.PrintWriter: void println()> | instance\n25 | <java.io.Reader: int read(char[])> | instance\n26 | <java.io.StringWriter: java.lang.String toString()> | instance\n27 | <java.io.StringWriter: void <init>()> | instance\n28 | <java.io.StringWriter: void <init>(int)> | instance\n29 | <java.io.Writer: void write(char[],int,int)> | instance\n30 | <java.lang.Boolean: java.lang.Boolean valueOf(java.lang.String)> | static\n31 | <java.lang.CharSequence: char charAt(int)> | instance\n32 | <java.lang.CharSequence: int length()> | instance\n33 | <java.lang.Character: boolean isWhitespace(char)> | static\n34 | <java.lang.Class: boolean isAnnotationPresent(java.lang.Class)> | instance\n35 | <java.lang.Class: boolean isAssignableFrom(java.lang.Class)> | instance\n36 | <java.lang.Class: java.io.InputStream getResourceAsStream(java.lang.String)> | instance\n37 | <java.lang.Class: java.lang.Class forName(java.lang.String)> | static\n38 | <java.lang.Class: java.lang.Class getSuperclass()> | instance\n39 | <java.lang.Class: java.lang.ClassLoader getClassLoader()> | instance\n\nReply with ONLY a JSON object, no other text. List only APIs that are NOT \"none\". An API may have several entries (e.g. two sink arguments).\n{\"specs\": [\n  {\"id\": <api id>, \"kind\": \"source\", \"index\": \"result\", \"type\": \"java.lang.String\"},\n  {\"id\": <api id>, \"kind\": \"sink\", \"cwe\": \"sqli\", \"index\": 0},\n  {\"id\": <api id>, \"kind\": \"transfer\", \"from\": 0, \"to\": \"result\", \"type\": \"java.lang.String\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 8192
+ },
+ "created": "2026-11-28T16:15:44"
+}

@@ -1,0 +1,33 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1130,
+  "total_tokens": 1141,
+  "completion_tokens": 11,
+  "prompt_tokens_details": null,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.854,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:spark27:src/main/java/spark/ssl/SslStores.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-22 Path Traversal: untrusted input is used to build a file-system path (java.io.File, FileInputStream/FileOutputStream, java.nio.file.Paths/Files, etc.), allowing access to files outside the intended directory.\nProject: perwendel/spark (a Java web micro-framework (serves static files and routes HTTP requests))\nFile: src/main/java/spark/ssl/SslStores.java (comments removed; line numbers are from the project file)\n\n   17| package spark.ssl;\n   22| public class SslStores {\n   24|     protected String keystoreFile;\n   25|     protected String keystorePassword;\n   26|     protected String truststoreFile;\n   27|     protected String truststorePassword;\n   28|     protected boolean needsClientCert;\n   39|     public static SslStores create(String keystoreFile,\n   40|                                 String keystorePassword,\n   41|                                 String truststoreFile,\n   42|                                 String truststorePassword) {\n   44|         return new SslStores(keystoreFile, keystorePassword, truststoreFile, truststorePassword);\n   45|     }\n   47|     public static SslStores create(String keystoreFile,\n   48|                                    String keystorePassword,\n   49|                                    String truststoreFile,\n   50|                                    String truststorePassword,\n   51|                                    boolean needsClientCert) {\n   53|         return new SslStores(keystoreFile, keystorePassword, truststoreFile, truststorePassword, needsClientCert);\n   54|     }\n   56|     private SslStores(String keystoreFile,\n   57|                       String keystorePassword,\n   58|                       String truststoreFile,\n   59|                       String truststorePassword) {\n   60|         this.keystoreFile = keystoreFile;\n   61|         this.keystorePassword = keystorePassword;\n   62|         this.truststoreFile = truststoreFile;\n   63|         this.truststorePassword = truststorePassword;\n   64|     }\n   66|     private SslStores(String keystoreFile,\n   67|                       String keystorePassword,\n   68|                       String truststoreFile,\n   69|                       String truststorePassword,\n   70|                       boolean needsClientCert) {\n   71|         this.keystoreFile = keystoreFile;\n   72|         this.keystorePassword = keystorePassword;\n   73|         this.truststoreFile = truststoreFile;\n   74|         this.truststorePassword = truststorePassword;\n   75|         this.needsClientCert = needsClientCert;\n   76|     }\n   81|     public String keystoreFile() {\n   82|         return keystoreFile;\n   83|     }\n   88|     public String keystorePassword() {\n   89|         return keystorePassword;\n   90|     }\n   95|     public String trustStoreFile() {\n   96|         return truststoreFile;\n   97|     }\n  102|     public String trustStorePassword() {\n  103|         return truststorePassword;\n  104|     }\n  109|     public boolean needsClientCert() {\n  110|         return needsClientCert;\n  111|     }\n  112| }\n\nReport every method in this file that contains a CWE-22 vulnerability: a statement where attacker-controlled data reaches a CWE-22 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:49:07"
+}

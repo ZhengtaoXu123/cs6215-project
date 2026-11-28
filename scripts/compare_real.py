@@ -11,16 +11,26 @@ ROOT = REPO / "results/processed/real"
 
 
 def label(run):
-    if run.startswith("n1-"):
-        return "N1 pure LLM, file by file"
-    if run.startswith("n3-n2"):
-        return "N4 = N2 + LLM triage"
-    if run.startswith("n3-"):
-        return f"N3 = {run.split('-')[1].upper()} + LLM triage"
-    if run.startswith("n2"):
-        return "N2 (official + LLM specs) -> Tai-e"
-    return {"b0a": "B0a official specs", "b0b": "B0b + a-priori specs",
-            "b0c": "B0c + tuned specs"}.get(run.split("-")[0], run)
+    """Method name of a run id (repetitions keep the method name; the run column shows -r<k>)."""
+    r = run
+    n5 = r.startswith("n5-")
+    if n5:
+        r = r[3:]
+    if r.startswith("n1-"):
+        name = "N1 pure LLM, file by file"
+    elif r.startswith("n3-v2-n2v1"):
+        name = "N4v2 = N2 + triage v2 (same-value check)"
+    elif r.startswith("n3-n2v1"):
+        name = "N4 = N2 + LLM triage" + (" (1-obj)" if "-1-obj-" in r else "")
+    elif r.startswith("n3-"):
+        name = f"N3 = {r.split('-')[1].upper()} + LLM triage"
+    elif r.startswith("n2"):
+        cs = "2-obj" if "2-obj" in r else "1-obj" if "1-obj" in r else "ci"
+        name = f"N2 (official + LLM specs) -> Tai-e {cs}"
+    else:
+        name = {"b0a": "B0a official specs", "b0b": "B0b + a-priori specs",
+                "b0c": "B0c + tuned specs"}.get(r.split("-")[0], r)
+    return name + (" + N5 exec-verify" if n5 else "")
 
 
 LABELS = REPO / "results/labels/real/labels.json"
@@ -48,7 +58,7 @@ def sensitivity():
     agg = {}
     for d in sorted(ROOT.glob("*/*/alarms.json")):
         subj, run = d.parts[-3], d.parts[-2]
-        if not run.startswith(("n1-", "n3-")):
+        if not run.startswith(("n1-", "n3-", "n5-")) or not run.endswith("-r0"):
             continue
         a = agg.setdefault(label(run), [0, 0, 0])
         for r in json.loads(d.read_text()):
@@ -58,7 +68,7 @@ def sensitivity():
             a[0] += 1
             a[1] += lab["label"] == "TP"
             a[2] += lab["category"] == "cve-variant"
-    rows = ["Pooled manual precision over the 3 CVEs (sensitivity: jar-handler variant as TP / as FP)", "",
+    rows = ["Pooled manual precision over the 3 CVEs, sample 0 (sensitivity: jar-handler variant as TP / as FP)", "",
             "| method | labelled | precision (variant = TP) | precision (variant = FP) |",
             "|---|---|---|---|"]
     for m, (n, tp, var) in sorted(agg.items()):

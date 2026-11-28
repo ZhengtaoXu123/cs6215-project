@@ -1,0 +1,19 @@
+{
+ "subject": "jolokia",
+ "run": "n5-n3-n2v1-qwen3.6-35b-ci-qwen3.6-35b-r0-r0",
+ "base_run": "n2v1-qwen3.6-35b-ci",
+ "n_base_alarms": 32,
+ "n_alarms": 2,
+ "n_cve_alarms": 2,
+ "detected": true,
+ "n_fixed_methods": 10,
+ "wall_seconds": 69.99,
+ "llm": {
+  "calls": 32,
+  "cache_hits": 3,
+  "prompt_tokens": 63957,
+  "completion_tokens": 12792,
+  "latency_s": 55.925,
+  "errors": 0
+ }
+}

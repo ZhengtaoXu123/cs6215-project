@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1061,
+  "total_tokens": 1072,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.364,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/handler/list/OperationDataUpdater.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/handler/list/OperationDataUpdater.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.handler.list;\n   19| import java.util.*;\n   21| import javax.management.*;\n   23| import org.json.simple.JSONArray;\n   24| import org.json.simple.JSONObject;\n   26| import static org.jolokia.handler.list.DataKeys.*;\n   33| class OperationDataUpdater extends DataUpdater {\n   36|     @Override\n   37|     String getKey() {\n   38|         return OPERATIONS.getKey();\n   39|     }\n   42|     @Override\n   43|     protected JSONObject extractData(MBeanInfo pMBeanInfo, String pOperation) {\n   44|         JSONObject opMap = new JSONObject();\n   46|         for (MBeanOperationInfo opInfo : pMBeanInfo.getOperations()) {\n   47|             if (pOperation == null || opInfo.getName().equals(pOperation)) {\n   48|                 JSONObject map = new JSONObject();\n   49|                 JSONArray argList = new JSONArray();\n   50|                 for (MBeanParameterInfo paramInfo : opInfo.getSignature()) {\n   51|                     JSONObject args = new JSONObject();\n   52|                     args.put(DESCRIPTION.getKey(), paramInfo.getDescription());\n   53|                     args.put(NAME.getKey(), paramInfo.getName());\n   54|                     args.put(TYPE.getKey(), paramInfo.getType());\n   55|                     argList.add(args);\n   56|                 }\n   57|                 map.put(ARGS.getKey(), argList);\n   58|                 map.put(RETURN_TYPE.getKey(), opInfo.getReturnType());\n   59|                 map.put(DESCRIPTION.getKey(), opInfo.getDescription());\n   60|                 Object ops = opMap.get(opInfo.getName());\n   61|                 if (ops != null) {\n   62|                     if (ops instanceof List) {\n   64|                         ((List) ops).add(map);\n   65|                     } else if (ops instanceof Map) {\n   68|                         JSONArray opList = new JSONArray();\n   69|                         opList.add(ops);\n   70|                         opList.add(map);\n   71|                         opMap.put(opInfo.getName(), opList);\n   72|                     } else {\n   73|                         throw new IllegalArgumentException(\"Internal: list, addOperations: Expected Map or List, not \"\n   74|                                                            + ops.getClass());\n   75|                     }\n   76|                 } else {\n   78|                     opMap.put(opInfo.getName(), map);\n   79|                 }\n   80|             }\n   81|         }\n   82|         return opMap;\n   83|     }\n   84| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:59:15"
+}

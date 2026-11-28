@@ -1,0 +1,32 @@
+{
+ "content": "{\n\"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1077,
+  "total_tokens": 1087,
+  "completion_tokens": 10,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.349,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:spark27:src/main/java/spark/Session.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-22 Path Traversal: untrusted input is used to build a file-system path (java.io.File, FileInputStream/FileOutputStream, java.nio.file.Paths/Files, etc.), allowing access to files outside the intended directory.\nProject: perwendel/spark (a Java web micro-framework (serves static files and routes HTTP requests))\nFile: src/main/java/spark/Session.java (comments removed; line numbers are from the project file)\n\n    1| package spark;\n    3| import java.util.Enumeration;\n    4| import java.util.Set;\n    5| import java.util.TreeSet;\n    7| import javax.servlet.http.HttpSession;\n    9| import spark.utils.Assert;\n   14| public class Session {\n   16|     private final Request request;\n   17|     private final HttpSession session;\n   26|     Session(HttpSession session, Request request) {\n   27|         Assert.notNull(session, \"session cannot be null\");\n   28|         Assert.notNull(request, \"request cannot be null\");\n   29|         this.session = session;\n   30|         this.request = request;\n   31|     }\n   36|     public HttpSession raw() {\n   37|         return session;\n   38|     }\n   47|     @SuppressWarnings(\"unchecked\")\n   48|     public <T> T attribute(String name) {\n   49|         return (T) session.getAttribute(name);\n   50|     }\n   58|     public void attribute(String name, Object value) {\n   59|         session.setAttribute(name, value);\n   60|     }\n   66|     public Set<String> attributes() {\n   67|         TreeSet<String> attributes = new TreeSet<>();\n   68|         Enumeration<String> enumeration = session.getAttributeNames();\n   69|         while (enumeration.hasMoreElements()) {\n   70|             attributes.add(enumeration.nextElement());\n   71|         }\n   72|         return attributes;\n   73|     }\n   78|     public long creationTime() {\n   79|         return session.getCreationTime();\n   80|     }\n   85|     public String id() {\n   86|         return session.getId();\n   87|     }\n   94|     public long lastAccessedTime() {\n   95|         return session.getLastAccessedTime();\n   96|     }\n  102|     public int maxInactiveInterval() {\n  103|         return session.getMaxInactiveInterval();\n  104|     }\n  111|     public void maxInactiveInterval(int interval) {\n  112|         session.setMaxInactiveInterval(interval);\n  113|     }\n  118|     public void invalidate() {\n  119|         request.validSession(false);\n  120|         session.invalidate();\n  121|     }\n  126|     public boolean isNew() {\n  127|         return session.isNew();\n  128|     }\n  135|     public void removeAttribute(String name) {\n  136|         session.removeAttribute(name);\n  137|     }\n  138| }\n\nReport every method in this file that contains a CWE-22 vulnerability: a statement where attacker-controlled data reaches a CWE-22 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:48:59"
+}

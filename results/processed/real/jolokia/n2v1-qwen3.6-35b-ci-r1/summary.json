@@ -1,0 +1,11 @@
+{
+ "subject": "jolokia",
+ "run": "n2v1-qwen3.6-35b-ci-r1",
+ "n_raw_flows": 3553,
+ "n_alarms": 40,
+ "n_cve_alarms": 12,
+ "detected": true,
+ "n_fixed_methods": 10,
+ "wall_seconds": 52.38,
+ "llm": null
+}

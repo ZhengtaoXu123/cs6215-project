@@ -1,0 +1,55 @@
+[
+ {
+  "source": "org.jolokia.http.AgentServlet.sendResponse (line 472): `%v7 = invokeinterface $2.getParameter(%v6)`",
+  "sink": "org.jolokia.util.IoUtil.streamResponseAndClose (line 36): `invokevirtual $0.write($2)`",
+  "faithfulness": 1.0,
+  "n_checked_stmts": 1,
+  "n_methods_shown": 6,
+  "unfaithful_lines": [],
+  "repaired": false,
+  "prompt_tokens": 2355,
+  "completion_tokens": 1934,
+  "runs": [
+   {
+    "marker": "TNT9q<b>",
+    "exec_status": "ok",
+    "sink_value": "TNT9q<b>~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "org.jolokia.jvmagent.ParsedUri.<init> (line 62): `%v23 = invokevirtual $1.getQuery()`",
+  "sink": "org.jolokia.util.IoUtil.streamResponseAndClose (line 36): `invokevirtual $0.write($2)`",
+  "faithfulness": 0.091,
+  "n_checked_stmts": 66,
+  "n_methods_shown": 6,
+  "unfaithful_lines": [
+   "String requestUriStr = request.getRequestURI();",
+   "String queryString = request.getQueryString();",
+   "StringBuilder uriBuilder = new StringBuilder();",
+   "uriBuilder.append(requestUriStr);",
+   "if (queryString != null) {",
+   "uriBuilder.append('?');",
+   "uriBuilder.append(queryString);",
+   "URI uri = new URI(uriBuilder.toString());",
+   "ParsedUri parsedUri = new ParsedUri(uri, CONTEXT);",
+   "Map<String, String[]> parameters = parseQuery(queryString);"
+  ],
+  "repaired": true,
+  "prompt_tokens": 10444,
+  "completion_tokens": 5429,
+  "runs": [
+   {
+    "marker": "TNT9q<b>",
+    "exec_status": "ok",
+    "sink_value": "TNT9q<b>~~~~~~~~"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": true,
+  "keep": true
+ }
+]

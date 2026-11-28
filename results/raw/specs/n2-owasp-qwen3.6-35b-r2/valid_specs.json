@@ -1,0 +1,929 @@
+[
+ {
+  "kind": "source",
+  "method": "<java.io.BufferedReader: java.lang.String readLine()>",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.io.ByteArrayOutputStream: java.lang.String toString()>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.io.File: java.io.File getCanonicalFile()>",
+  "from": "base",
+  "to": "result",
+  "type": "java.io.File"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.io.File: java.lang.String getAbsolutePath()>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.io.File: java.lang.String getParent()>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.io.File: java.lang.String getPath()>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.io.File: java.lang.String toString()>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.io.File: java.nio.file.Path toPath()>",
+  "from": "base",
+  "to": "result",
+  "type": "java.nio.file.Path"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.io.File: void <init>(java.io.File,java.lang.String)>",
+  "from": 1,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.io.File: void <init>(java.lang.String)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.io.File: void <init>(java.lang.String,java.lang.String)>",
+  "from": 1,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.io.FileInputStream: void <init>(java.io.File)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.io.File"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.io.FileInputStream: void <init>(java.lang.String)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.io.FileOutputStream: void <init>(java.io.File)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.io.File"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.io.FileOutputStream: void <init>(java.io.File,boolean)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.io.File"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.io.FileOutputStream: void <init>(java.lang.String)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.io.FileOutputStream: void <init>(java.lang.String,boolean)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.io.FileReader: void <init>(java.io.File)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.io.File"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.io.FileWriter: void <init>(java.io.File,boolean)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.io.File"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.io.PrintStream: void println(java.lang.String)>",
+  "index": 0,
+  "cwe": "xss"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.io.PrintWriter: java.io.PrintWriter format(java.lang.String,java.lang.Object[])>",
+  "index": 0,
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.io.PrintWriter: java.io.PrintWriter format(java.lang.String,java.lang.Object[])>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.io.PrintWriter: java.io.PrintWriter format(java.lang.String,java.lang.Object[])>",
+  "index": 0,
+  "cwe": "xss"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.io.PrintWriter: java.io.PrintWriter format(java.util.Locale,java.lang.String,java.lang.Object[])>",
+  "index": 1,
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.io.PrintWriter: java.io.PrintWriter format(java.util.Locale,java.lang.String,java.lang.Object[])>",
+  "index": 1,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.io.PrintWriter: java.io.PrintWriter format(java.util.Locale,java.lang.String,java.lang.Object[])>",
+  "index": 1,
+  "cwe": "xss"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.lang.ProcessBuilder: java.lang.Process start()>",
+  "index": "base",
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.lang.ProcessBuilder: java.lang.ProcessBuilder command(java.lang.String[])>",
+  "index": 0,
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.lang.ProcessBuilder: java.lang.ProcessBuilder command(java.util.List)>",
+  "index": 0,
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.lang.ProcessBuilder: void <init>(java.lang.String[])>",
+  "index": 0,
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.lang.ProcessBuilder: void <init>(java.util.List)>",
+  "index": 0,
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.lang.Runtime: java.lang.Process exec(java.lang.String)>",
+  "index": 0,
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.lang.Runtime: java.lang.Process exec(java.lang.String,java.lang.String[])>",
+  "index": 0,
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.lang.Runtime: java.lang.Process exec(java.lang.String,java.lang.String[],java.io.File)>",
+  "index": 0,
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.lang.Runtime: java.lang.Process exec(java.lang.String[])>",
+  "index": 0,
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.lang.Runtime: java.lang.Process exec(java.lang.String[],java.lang.String[])>",
+  "index": 0,
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.lang.Runtime: java.lang.Process exec(java.lang.String[],java.lang.String[],java.io.File)>",
+  "index": 0,
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "source",
+  "method": "<java.lang.Runtime: java.lang.Runtime getRuntime()>",
+  "index": "result",
+  "type": "java.lang.Runtime"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.RuntimeException: void <init>(java.lang.String)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.String: byte[] getBytes()>",
+  "from": "base",
+  "to": "result",
+  "type": "byte[]"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.String: char[] toCharArray()>",
+  "from": "base",
+  "to": "result",
+  "type": "char[]"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.String: java.lang.String join(java.lang.CharSequence,java.lang.Iterable)>",
+  "from": 1,
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.String: java.lang.String replace(char,char)>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.String: java.lang.String substring(int)>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.String: java.lang.String substring(int,int)>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.String: java.lang.String valueOf(java.lang.Object)>",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.String: void <init>(byte[])>",
+  "from": 0,
+  "to": "base",
+  "type": "byte[]"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.String: void <init>(byte[],int,int)>",
+  "from": 0,
+  "to": "base",
+  "type": "byte[]"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.StringBuffer: java.lang.String toString()>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.StringBuffer: java.lang.StringBuffer append(java.lang.String)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.StringBuilder: java.lang.String toString()>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.StringBuilder: java.lang.StringBuilder append(int)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.Object)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.StringBuilder: java.lang.StringBuilder append(long)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.StringBuilder: java.lang.StringBuilder replace(int,int,java.lang.String)>",
+  "from": 2,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.StringBuilder: void <init>(java.lang.String)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "source",
+  "method": "<java.lang.System: java.lang.String getProperty(java.lang.String)>",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.lang.Throwable: java.lang.String getMessage()>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "source",
+  "method": "<java.net.URI: java.lang.String getPath()>",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "source",
+  "method": "<java.net.URL: java.lang.String getHost()>",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.net.URLDecoder: java.lang.String decode(java.lang.String,java.lang.String)>",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.nio.file.Paths: java.nio.file.Path get(java.lang.String,java.lang.String[])>",
+  "index": 0,
+  "cwe": "pathtraver"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.Connection: java.sql.CallableStatement prepareCall(java.lang.String)>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.Connection: java.sql.PreparedStatement prepareStatement(java.lang.String)>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.Connection: java.sql.PreparedStatement prepareStatement(java.lang.String,int)>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.Connection: java.sql.PreparedStatement prepareStatement(java.lang.String,int,int)>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.Connection: java.sql.PreparedStatement prepareStatement(java.lang.String,int,int,int)>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.Connection: java.sql.PreparedStatement prepareStatement(java.lang.String,int[])>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.Connection: java.sql.PreparedStatement prepareStatement(java.lang.String,java.lang.String[])>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.PreparedStatement: boolean execute()>",
+  "index": "base",
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.PreparedStatement: java.sql.ResultSet executeQuery()>",
+  "index": "base",
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.Statement: boolean execute(java.lang.String)>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.Statement: boolean execute(java.lang.String,int)>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.Statement: boolean execute(java.lang.String,int[])>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.Statement: boolean execute(java.lang.String,java.lang.String[])>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.Statement: int executeUpdate(java.lang.String)>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.Statement: int executeUpdate(java.lang.String,int)>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.Statement: int executeUpdate(java.lang.String,int[])>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.Statement: int executeUpdate(java.lang.String,java.lang.String[])>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.Statement: java.sql.ResultSet executeQuery(java.lang.String)>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<java.sql.Statement: void addBatch(java.lang.String)>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.Enumeration: boolean hasMoreElements()>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Boolean"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.Enumeration: java.lang.Object nextElement()>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.HashMap: java.lang.Object get(java.lang.Object)>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.HashMap: java.lang.Object put(java.lang.Object,java.lang.Object)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.Object"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.HashMap: java.lang.Object put(java.lang.Object,java.lang.Object)>",
+  "from": 1,
+  "to": "base",
+  "type": "java.lang.Object"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.HashSet: boolean add(java.lang.Object)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.Object"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.HashSet: void <init>(java.util.Collection)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.util.Collection"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.Hashtable: java.lang.Object put(java.lang.Object,java.lang.Object)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.Object"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.Hashtable: java.lang.Object put(java.lang.Object,java.lang.Object)>",
+  "from": 1,
+  "to": "base",
+  "type": "java.lang.Object"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.Hashtable: java.lang.Object remove(java.lang.Object)>",
+  "from": 0,
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.Iterator: boolean hasNext()>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Boolean"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.Iterator: java.lang.Object next()>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.List: boolean add(java.lang.Object)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.Object"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.List: boolean addAll(java.util.Collection)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.util.Collection"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.List: java.lang.Object get(int)>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.List: java.lang.Object remove(int)>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.Map: java.lang.Object get(java.lang.Object)>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.Map: java.lang.Object put(java.lang.Object,java.lang.Object)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.Object"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.Map: java.lang.Object put(java.lang.Object,java.lang.Object)>",
+  "from": 1,
+  "to": "base",
+  "type": "java.lang.Object"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.Properties: java.lang.Object setProperty(java.lang.String,java.lang.String)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.Properties: java.lang.Object setProperty(java.lang.String,java.lang.String)>",
+  "from": 1,
+  "to": "base",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.Properties: java.lang.String getProperty(java.lang.String)>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.Properties: java.lang.String getProperty(java.lang.String,java.lang.String)>",
+  "from": "base",
+  "to": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "transfer",
+  "method": "<java.util.Properties: void load(java.io.InputStream)>",
+  "from": 0,
+  "to": "base",
+  "type": "java.io.InputStream"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.InitialContext: java.lang.Object lookup(java.lang.String)>",
+  "index": 0,
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.InitialContext: java.lang.Object lookup(java.lang.String)>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.InitialContext: java.lang.Object lookup(java.lang.String)>",
+  "index": 0,
+  "cwe": "pathtraver"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.InitialContext: java.lang.Object lookup(java.lang.String)>",
+  "index": 0,
+  "cwe": "xss"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.DirContext: javax.naming.NamingEnumeration search(java.lang.String,java.lang.String,java.lang.Object[],javax.naming.directory.SearchControls)>",
+  "index": 1,
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.DirContext: javax.naming.NamingEnumeration search(java.lang.String,java.lang.String,java.lang.Object[],javax.naming.directory.SearchControls)>",
+  "index": 1,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.DirContext: javax.naming.NamingEnumeration search(java.lang.String,java.lang.String,java.lang.Object[],javax.naming.directory.SearchControls)>",
+  "index": 1,
+  "cwe": "pathtraver"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.DirContext: javax.naming.NamingEnumeration search(java.lang.String,java.lang.String,java.lang.Object[],javax.naming.directory.SearchControls)>",
+  "index": 1,
+  "cwe": "xss"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.DirContext: javax.naming.NamingEnumeration search(java.lang.String,java.lang.String,javax.naming.directory.SearchControls)>",
+  "index": 1,
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.DirContext: javax.naming.NamingEnumeration search(java.lang.String,java.lang.String,javax.naming.directory.SearchControls)>",
+  "index": 1,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.DirContext: javax.naming.NamingEnumeration search(java.lang.String,java.lang.String,javax.naming.directory.SearchControls)>",
+  "index": 1,
+  "cwe": "pathtraver"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.DirContext: javax.naming.NamingEnumeration search(java.lang.String,java.lang.String,javax.naming.directory.SearchControls)>",
+  "index": 1,
+  "cwe": "xss"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.InitialDirContext: javax.naming.NamingEnumeration search(java.lang.String,java.lang.String,java.lang.Object[],javax.naming.directory.SearchControls)>",
+  "index": 1,
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.InitialDirContext: javax.naming.NamingEnumeration search(java.lang.String,java.lang.String,java.lang.Object[],javax.naming.directory.SearchControls)>",
+  "index": 1,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.InitialDirContext: javax.naming.NamingEnumeration search(java.lang.String,java.lang.String,java.lang.Object[],javax.naming.directory.SearchControls)>",
+  "index": 1,
+  "cwe": "pathtraver"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.InitialDirContext: javax.naming.NamingEnumeration search(java.lang.String,java.lang.String,java.lang.Object[],javax.naming.directory.SearchControls)>",
+  "index": 1,
+  "cwe": "xss"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.InitialDirContext: javax.naming.NamingEnumeration search(java.lang.String,java.lang.String,javax.naming.directory.SearchControls)>",
+  "index": 1,
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.InitialDirContext: javax.naming.NamingEnumeration search(java.lang.String,java.lang.String,javax.naming.directory.SearchControls)>",
+  "index": 1,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.InitialDirContext: javax.naming.NamingEnumeration search(java.lang.String,java.lang.String,javax.naming.directory.SearchControls)>",
+  "index": 1,
+  "cwe": "pathtraver"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.InitialDirContext: javax.naming.NamingEnumeration search(java.lang.String,java.lang.String,javax.naming.directory.SearchControls)>",
+  "index": 1,
+  "cwe": "xss"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.InitialDirContext: void bind(java.lang.String,java.lang.Object,javax.naming.directory.Attributes)>",
+  "index": 0,
+  "cwe": "cmdi"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.InitialDirContext: void bind(java.lang.String,java.lang.Object,javax.naming.directory.Attributes)>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.InitialDirContext: void bind(java.lang.String,java.lang.Object,javax.naming.directory.Attributes)>",
+  "index": 0,
+  "cwe": "pathtraver"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.naming.directory.InitialDirContext: void bind(java.lang.String,java.lang.Object,javax.naming.directory.Attributes)>",
+  "index": 0,
+  "cwe": "xss"
+ },
+ {
+  "kind": "source",
+  "method": "<javax.servlet.ServletRequest: java.lang.String getParameter(java.lang.String)>",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "source",
+  "method": "<javax.servlet.ServletRequest: java.lang.String[] getParameterValues(java.lang.String)>",
+  "index": "result[*]",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "source",
+  "method": "<javax.servlet.ServletRequest: javax.servlet.ServletInputStream getInputStream()>",
+  "index": "result",
+  "type": "java.io.InputStream"
+ },
+ {
+  "kind": "source",
+  "method": "<javax.servlet.http.Cookie: java.lang.String getName()>",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "source",
+  "method": "<javax.servlet.http.Cookie: java.lang.String getValue()>",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "source",
+  "method": "<javax.servlet.http.HttpServletRequest: java.lang.String getHeader(java.lang.String)>",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "source",
+  "method": "<javax.servlet.http.HttpServletRequest: java.lang.String getQueryString()>",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "source",
+  "method": "<javax.servlet.http.HttpServletRequest: java.lang.String getRequestURI()>",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "source",
+  "method": "<javax.servlet.http.HttpServletRequest: javax.servlet.http.Cookie[] getCookies()>",
+  "index": "result[*]",
+  "type": "javax.servlet.http.Cookie"
+ },
+ {
+  "kind": "source",
+  "method": "<javax.servlet.http.HttpSession: java.lang.Object getAttribute(java.lang.String)>",
+  "index": "result",
+  "type": "java.lang.Object"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.xml.xpath.XPath: java.lang.String evaluate(java.lang.String,java.lang.Object)>",
+  "index": 0,
+  "cwe": "sqli"
+ },
+ {
+  "kind": "sink",
+  "method": "<javax.xml.xpath.XPath: java.lang.String evaluate(java.lang.String,java.lang.Object)>",
+  "index": 0,
+  "cwe": "xss"
+ },
+ {
+  "kind": "source",
+  "method": "<javax.xml.xpath.XPathExpression: java.lang.Object evaluate(java.lang.Object,javax.xml.namespace.QName)>",
+  "index": "result",
+  "type": "java.lang.String"
+ },
+ {
+  "kind": "source",
+  "method": "<org.w3c.dom.Node: java.lang.String getTextContent()>",
+  "index": "result",
+  "type": "java.lang.String"
+ }
+]

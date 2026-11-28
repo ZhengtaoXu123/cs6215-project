@@ -1,0 +1,17 @@
+{
+ "subject": "spark",
+ "slug": "perwendel__spark_CVE-2016-9177_2.5.1",
+ "category": "pathtraver",
+ "variant": "b0a",
+ "cs": "ci",
+ "extra_layers": [
+  "build/specs/n2-spark-qwen3.6-35b-r1"
+ ],
+ "n_spec_files": 23,
+ "exit_code": 0,
+ "wall_seconds": 5.53,
+ "detected": 3360,
+ "parsed_flows": 3360,
+ "timed_out": false,
+ "reachable_methods": "(sens)"
+}

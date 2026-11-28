@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1337,
+  "total_tokens": 1348,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.866,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/config/Configuration.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/config/Configuration.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.config;\n   19| import java.util.*;\n   27| public class Configuration {\n   30|     public static final String PATH_QUERY_PARAM = \"p\";\n   33|     private Map<ConfigKey, String> globalConfig;\n   41|     public Configuration(Object ... keyAndValues) {\n   42|         globalConfig = new HashMap<ConfigKey, String>();\n   43|         for (int i = 0;i < keyAndValues.length; i+= 2) {\n   44|             globalConfig.put( (ConfigKey) keyAndValues[i], (String) keyAndValues[i+1]);\n   45|         }\n   46|     }\n   53|     public void updateGlobalConfiguration(ConfigExtractor pExtractor) {\n   54|         Enumeration e = pExtractor.getNames();\n   55|         while (e.hasMoreElements()) {\n   56|             String keyS = (String) e.nextElement();\n   57|             ConfigKey key = ConfigKey.getGlobalConfigKey(keyS);\n   58|             if (key != null) {\n   59|                 globalConfig.put(key,pExtractor.getParameter(keyS));\n   60|             }\n   61|         }\n   63|     }\n   71|     public void updateGlobalConfiguration(Map<String, String> pConfig) {\n   72|         for (ConfigKey c : ConfigKey.values()) {\n   73|             if (c.isGlobalConfig()) {\n   74|                 String value = pConfig.get(c.getKeyValue());\n   75|                 if (value != null) {\n   76|                     globalConfig.put(c,value);\n   77|                 }\n   78|             }\n   79|         }\n   80|     }\n   90|     public String get(ConfigKey pKey) {\n   91|         String value = globalConfig.get(pKey);\n   92|         if (value == null) {\n   93|             value = pKey.getDefaultValue();\n   94|         }\n   95|         return value;\n   96|     }\n  103|     public int getAsInt(ConfigKey pKey) {\n  104|         int ret;\n  105|         try {\n  106|             ret = Integer.parseInt(get(pKey));\n  107|         } catch (NumberFormatException exp) {\n  108|             ret = Integer.parseInt(pKey.getDefaultValue());\n  109|         }\n  110|         return ret;\n  111|     }\n  119|     public ProcessingParameters getProcessingParameters(Map<String,String> pParams) {\n  120|         Map<ConfigKey,String> procParams = ProcessingParameters.convertToConfigMap(pParams);\n  121|         for (Map.Entry<ConfigKey,String> entry : globalConfig.entrySet()) {\n  122|             ConfigKey key = entry.getKey();\n  123|             if (key.isRequestConfig() && !procParams.containsKey(key)) {\n  124|                 procParams.put(key,entry.getValue());\n  125|             }\n  126|         }\n  127|         return new ProcessingParameters(procParams,pParams.get(PATH_QUERY_PARAM));\n  128|     }\n  138|     public boolean getAsBoolean(ConfigKey pKey) {\n  139|         return Boolean.valueOf(get(pKey));\n  140|     }\n  147|     public int size() {\n  148|         return globalConfig.size();\n  149|     }\n  156|     public boolean containsKey(ConfigKey pKey) {\n  157|         return globalConfig.containsKey(pKey);\n  158|     }\n  159| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:59:05"
+}

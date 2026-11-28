@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"analysis\": \"The source `CorsChecker` is initialized with a `Document` parsed from the Jolokia configuration file (XML), not from the HTTP request. The `getTextContent()` call extracts configuration data (CORS allow-origin patterns) which is controlled by the server administrator, not a remote attacker. This configuration data is compiled into regex patterns and stored in a field, never flowing to the HTTP response sink `streamResponseAndClose`. The sink receives JSON data and a callback name from the request, which are distinct from the configuration source.\",\n  \"true_positive\": false,\n  \"confidence\": 1.0,\n  \"reason\": \"source_not_attacker_controlled\"\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1191,
+  "total_tokens": 1339,
+  "completion_tokens": 148,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.062,
+ "model": "qwen3.6:35b",
+ "tag": "n3r:jolokia:<org.jolokia.restrictor.policy.CorsChecker: void <init>(org.w3c.dom.Document)>@L65-><org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor reviewing one alarm from a static taint analyzer on a real-world project. The analyzer is imprecise: it is context-insensitive (it merges values from different calls of the same method), ignores branch conditions, does not understand most sanitizers or validation, and treats some APIs as sources or sinks that are not security-relevant. Decide whether the alarm is a TRUE vulnerability: data that a remote attacker controls through the HTTP request really reaches the sink on a feasible path, un-neutralized, enabling the vulnerability class. Judge the code, not the analyzer."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\n\nReported flow:\n- source: org.jolokia.restrictor.policy.CorsChecker.<init> (line 65): `%v28 = invokeinterface %v18.getTextContent()`\n- sink:   org.jolokia.util.IoUtil.streamResponseAndClose (line 36): `invokevirtual $0.write($2)`\n\nCode of the methods involved (source method, sink method, and methods on call paths between them; file:line numbers are from the project):\n\n=== agent/core/src/main/java/org/jolokia/restrictor/policy/CorsChecker.java :: CorsChecker.<init> ===\n   51|     public CorsChecker(Document pDoc) {\n   52|         NodeList corsNodes = pDoc.getElementsByTagName(\"cors\");\n   53|         if (corsNodes.getLength() > 0) {\n   54|             patterns = new ArrayList<Pattern>();\n   55|             for (int i = 0; i < corsNodes.getLength(); i++) {\n   56|                 Node corsNode = corsNodes.item(i);\n   57|                 NodeList nodes = corsNode.getChildNodes();\n   58|                 for (int j = 0;j <nodes.getLength();j++) {\n   59|                     Node node = nodes.item(j);\n   60|                     if (node.getNodeType() != Node.ELEMENT_NODE) {\n   61|                         continue;\n   62|                     }\n   63|                     assertNodeName(node,\"allow-origin\",\"strict-checking\");\n   64|                     if (node.getNodeName().equals(\"allow-origin\")) {\n   65|                         String p = node.getTextContent().trim().toLowerCase();\n   66|                         p = Pattern.quote(p).replace(\"*\", \"\\\\E.*\\\\Q\");\n   67|                         patterns.add(Pattern.compile(\"^\" + p + \"$\"));\n   68|                     } else if (node.getNodeName().equals(\"strict-checking\")) {\n   69|                         strictChecking = true;\n   70|                     }\n   71|                 }\n   72|             }\n   73|         }\n   74|     }\n\n=== agent/core/src/main/java/org/jolokia/util/IoUtil.java :: IoUtil.streamResponseAndClose ===\n   30|     public static void streamResponseAndClose(Writer pWriter, JSONStreamAware pJson, String callback)\n   31|         throws IOException {\n   32|         try {\n   33|             if (callback == null) {\n   34|                 pJson.writeJSONString(pWriter);\n   35|             } else {\n   36|                 pWriter.write(callback);\n   37|                 pWriter.write(\"(\");\n   38|                 pJson.writeJSONString(pWriter);\n   39|                 pWriter.write(\");\");\n   40|             }\n   41|             // Writer end marker for chunked responses\n   42|             pWriter.write(STREAM_END_MARKER);\n   43|         } finally {\n   44|             // Flush and close, even on an exception to avoid locks in the thread\n   45|             pWriter.flush();\n   46|             pWriter.close();\n   47|         }\n   48|     }\n\nTypical reasons for a false alarm on real projects: the source is not attacker-controlled (e.g. server configuration, remote address, init parameters, files the operator controls); the sink is not dangerous for this class (e.g. a value only used for logging or an internal lookup, a URI.toString() call); the value flowing to the sink is a different one than the tainted value (context-insensitive merge); the value is validated, normalized, or encoded before the sink; the path is infeasible.\n\nReply with ONLY a JSON object, no other text:\n{\n  \"analysis\": \"<at most 6 short sentences tracing the attacker-controlled value from source to sink>\",\n  \"true_positive\": true or false,\n  \"confidence\": <number between 0 and 1>,\n  \"reason\": \"<one of: feasible_flow, source_not_attacker_controlled, not_a_sink, different_value, sanitized_or_validated, infeasible_path, other>\"\n}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T16:01:26"
+}

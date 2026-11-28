@@ -1,0 +1,298 @@
+{
+ "BenchmarkTest00014": {
+  "analysis": "The 'Referer' header is retrieved from the request (line 28) and assigned to 'param' (line 31). The value is URL-decoded (line 34) but not HTML-encoded. It is passed as the format string to response.getWriter().format() (line 38). Since the format string is interpreted by the server, any HTML/JS in the Referer header will be rendered in the response, creating a reflected XSS vulnerability.",
+  "cached": false,
+  "completion_tokens": 135,
+  "confidence": 1.0,
+  "latency_s": 1.517,
+  "pred": true,
+  "prompt_tokens": 978,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest00149": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00153": {
+  "analysis": "The taint source is the 'Referer' header, which is attacker-controlled. The value is assigned to 'param' if the header is not null. Although 'param' is URL-decoded, this does not sanitize HTML content. The value is stored in a HashMap and retrieved back into 'bar'. Finally, 'bar' is printed directly to the response writer without HTML encoding. The path is feasible if the Referer header is present.",
+  "cached": true,
+  "completion_tokens": 129,
+  "confidence": 0.95,
+  "latency_s": 1.941,
+  "pred": true,
+  "prompt_tokens": 1075,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest00154": {
+  "analysis": "The taint source is the 'Referer' header, which is attacker-controlled. The value is assigned to 'param' if the header is not null. 'param' is then URL-decoded. A switch statement uses a constant string 'ABC' to determine the path. The character at index 2 is 'C'. The switch case for 'C' (and 'D') assigns 'param' to 'bar'. Since 'C' is a constant, this path is always taken. 'bar' (containing the untrusted, decoded Referer header) is printed directly to the response without HTML encoding.",
+  "cached": true,
+  "completion_tokens": 163,
+  "confidence": 1.0,
+  "latency_s": 2.023,
+  "pred": true,
+  "prompt_tokens": 1136,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest00379": {
+  "analysis": "The taint source is `request.getParameter(\"BenchmarkTest00379\")` at line 26. The value is stored in `param` and passed through several transformations: appended to a StringBuilder, put into a HashMap, retrieved, substringed, and Base64 encoded/decoded. Crucially, at line 49, the variable `g75704` is assigned a hardcoded string literal `\"barbarians_at_the_gate\"`. At line 49, `thing.doSomething(g75704)` is called, meaning the input `bar` at line 52 is derived entirely from the constant `g75704`, not from the tainted `param`. The analyzer likely failed to track that `g75704` is a constant and incorrectly assumed `bar` might be tainted. Since `bar` is constant, no user input reaches the sink.",
+  "cached": true,
+  "completion_tokens": 229,
+  "confidence": 1.0,
+  "latency_s": 3.263,
+  "pred": false,
+  "prompt_tokens": 1739,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest00472": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00478": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00554": {
+  "analysis": "The source is `request.getParameterNames()`, which yields parameter names (untrusted). The code iterates through names and checks if the corresponding parameter value equals the constant string 'BenchmarkTest00554'. If a match is found, the parameter name is assigned to `param`. The subsequent branch `if ((500 / 42) + num > 200)` evaluates to `if (11 + 196 > 200)`, which is `207 > 200` (true). Thus, `bar` is assigned `param`. Since `param` holds an attacker-controlled parameter name, and `bar` is printed directly to the response without encoding, this is a valid XSS vector.",
+  "cached": false,
+  "completion_tokens": 193,
+  "confidence": 1.0,
+  "latency_s": 2.478,
+  "pred": true,
+  "prompt_tokens": 1143,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest00651": {
+  "analysis": "The source `getTheParameter` retrieves an untrusted HTTP request parameter. The variable `param` is assigned this value. The subsequent conditional `if ((500 / 42) + num > 200)` evaluates to `if (11 + 196 > 200)`, which is `if (197 > 200)`, resulting in false. Consequently, `bar` is assigned the constant string \"This should never happen\". The sink writes `bar` to the response, which contains only the constant string, not the user input.",
+  "cached": false,
+  "completion_tokens": 163,
+  "confidence": 1.0,
+  "latency_s": 2.273,
+  "pred": false,
+  "prompt_tokens": 1288,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest00718": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00888": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00894": {
+  "analysis": "The analyzer reports a flow from getParameter to the response writer. However, the actual source used in the servlet is getTheValue, which is defined in SeparateClassRequest.java to always return the constant string 'bar'. Since the value written to the response is a hardcoded constant and not derived from user input, there is no taint from an untrusted source. The reported flow is based on a different method (getTheParameter) that is not called in this servlet.",
+  "cached": false,
+  "completion_tokens": 134,
+  "confidence": 1.0,
+  "latency_s": 2.144,
+  "pred": false,
+  "prompt_tokens": 1258,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01054": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01261": {
+  "analysis": "The untrusted input from request.getParameter is passed to doSomething, where it is stored in a StringBuilder and appended with a constant string. The resulting string is placed into a HashMap and retrieved, then truncated and base64 encoded/decoded, which preserves the original tainted content. Finally, it is passed to ThingFactory.createThing(). The configuration file thing.properties explicitly sets the class to Thing2. In Thing2.doSomething, the input is simply converted to a string via StringBuilder and returned without any HTML encoding. This unencoded, attacker-controlled string is then written directly to the HTTP response via response.getWriter().println.",
+  "cached": true,
+  "completion_tokens": 161,
+  "confidence": 1.0,
+  "latency_s": 2.221,
+  "pred": true,
+  "prompt_tokens": 1825,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01264": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01337": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01349": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01525": {
+  "analysis": "The taint source is `request.getParameter`, which is untrusted input. This value is passed to `Test.doSomething`, where it is assigned to `bar`. The logic in `doSomething` only modifies `bar` if `param` is not null and has length > 1, replacing the last character with 'Z'. If the condition is false, `bar` remains the original untrusted input. In both cases, `bar` contains user-controlled data. This data is concatenated into a string and written directly to the HTTP response via `response.getWriter().write` without HTML encoding. Therefore, an attacker can inject malicious scripts.",
+  "cached": true,
+  "completion_tokens": 167,
+  "confidence": 1.0,
+  "latency_s": 2.8,
+  "pred": true,
+  "prompt_tokens": 1394,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01588": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01592": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01595": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01596": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01661": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01664": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01771": {
+  "analysis": "The analyzer reports a flow from `request.getParameter` to the response. However, the actual source used in the servlet is `scr.getTheValue(\"BenchmarkTest01771\")`. The implementation of `getTheValue` in `SeparateClassRequest.java` unconditionally returns the constant string \"bar\". Since the value written to the response is a hardcoded constant and not derived from any user input, there is no taint flow from an untrusted source to the sink.",
+  "cached": true,
+  "completion_tokens": 138,
+  "confidence": 1.0,
+  "latency_s": 1.73,
+  "pred": false,
+  "prompt_tokens": 2074,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01917": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01922": {
+  "analysis": "The taint source is the 'Referer' header, which is untrusted user input. This value is assigned to 'param' and passed to 'doSomething'. Inside 'doSomething', 'param' is added to a list at index 1. The code then removes the element at index 0 (the constant 'safe'). Consequently, 'valuesList.get(0)' retrieves the element that was originally at index 1, which is the tainted 'param'. This tainted value is returned as 'bar' and passed to 'response.getWriter().printf'. Since 'printf' interprets the first argument as a format string, the attacker-controlled 'Referer' header is executed as a format string, leading to a vulnerability (though technically CWE-134, it falls under the broad XSS/Injection umbrella in this context due to outputting untrusted data into the response via a format sink).",
+  "cached": true,
+  "completion_tokens": 221,
+  "confidence": 0.9,
+  "latency_s": 2.566,
+  "pred": true,
+  "prompt_tokens": 1163,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest01924": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02052": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02128": {
+  "analysis": "The source `request.getParameter` retrieves untrusted input. This value is passed to `doSomething`, which assigns it to `bar`. The logic in `doSomething` only modifies the string via `substring` if the input is non-null and has length > 1; otherwise, it returns the original input. Since `substring` does not sanitize or encode the content, the attacker-controlled data remains in `bar`. Finally, `bar` is printed directly to the HTTP response using `response.getWriter().print`, which constitutes a reflected XSS sink without HTML encoding.",
+  "cached": true,
+  "completion_tokens": 151,
+  "confidence": 1.0,
+  "latency_s": 2.052,
+  "pred": true,
+  "prompt_tokens": 1032,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02133": {
+  "analysis": "The source `request.getParameter` retrieves untrusted input. This value is passed to `doSomething`, where it is assigned to `bar` because the condition `(7 * 42) - 106 > 200` evaluates to `294 - 106 > 200` (188 > 200), which is false. Thus, `bar` always holds the user-controlled `param` value. The sink `response.getWriter().println(bar)` writes this unencoded value directly to the HTTP response body, allowing XSS.",
+  "cached": true,
+  "completion_tokens": 157,
+  "confidence": 1.0,
+  "latency_s": 1.812,
+  "pred": true,
+  "prompt_tokens": 1040,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02240": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02330": {
+  "analysis": "The source is `request.getParameterNames()`, which yields parameter names (strings). The code iterates through these names and assigns one to `param` if its corresponding value equals 'BenchmarkTest02330'. The `doSomething` method contains a condition `(7 * 18) + num > 200` which evaluates to `126 + 106 > 200` (232 > 200), which is always true. Consequently, `bar` is always assigned the constant string 'This_should_always_happen', regardless of the value of `param`. The sink writes this constant string to the response. Since the attacker-controlled input never reaches the sink, this is a false alarm.",
+  "cached": false,
+  "completion_tokens": 193,
+  "confidence": 1.0,
+  "latency_s": 2.618,
+  "pred": false,
+  "prompt_tokens": 1280,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02402": {
+  "analysis": "The source `getTheParameter` retrieves an untrusted HTTP request parameter. This value is passed to `doSomething`, where it is stored in a HashMap under a fixed key. The method then retrieves the value associated with that same fixed key, returning the original untrusted input. This tainted string is passed to `response.getWriter().printf`, which writes it directly into the HTML response body without encoding. Since the attacker controls the input parameter, they can inject malicious script tags into the response.",
+  "cached": true,
+  "completion_tokens": 136,
+  "confidence": 1.0,
+  "latency_s": 1.897,
+  "pred": true,
+  "prompt_tokens": 1419,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02485": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02586": {
+  "analysis": "The query string is extracted and parsed to isolate the value of the parameter 'BenchmarkTest02586'. This value is URL-decoded and passed to doSomething. Inside doSomething, the switch target is derived from the constant string 'ABC' (specifically 'C'), so the code path always assigns the tainted 'param' to 'bar'. The resulting 'bar' is printed directly to the response without HTML encoding, allowing XSS injection.",
+  "cached": true,
+  "completion_tokens": 129,
+  "confidence": 1.0,
+  "latency_s": 1.519,
+  "pred": true,
+  "prompt_tokens": 1460,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02598": {
+  "analysis": "The query string is extracted from the request and parsed to isolate the value of the parameter 'BenchmarkTest02598'. This value is URL-decoded and passed to doSomething, which returns it unchanged because the condition (7 * 42) - 106 > 200 is false (188 > 200 is false). The resulting string is written directly to the response body via println without HTML encoding. An attacker can inject malicious script via the query parameter, which will be reflected in the page.",
+  "cached": true,
+  "completion_tokens": 149,
+  "confidence": 1.0,
+  "latency_s": 2.602,
+  "pred": true,
+  "prompt_tokens": 1319,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 1,
+  "taie_flows": 1
+ },
+ "BenchmarkTest02679": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02680": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02691": {
+  "pred": false,
+  "taie_flows": 0
+ }
+}

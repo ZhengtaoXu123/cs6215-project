@@ -1,0 +1,839 @@
+[
+ {
+  "file": "src/main/java/spark/Access.java",
+  "class": "spark.Access",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 474,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/CustomErrorPages.java",
+  "class": "spark.CustomErrorPages",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1172,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/ExceptionHandler.java",
+  "class": "spark.ExceptionHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 428,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/ExceptionHandlerImpl.java",
+  "class": "spark.ExceptionHandlerImpl",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 567,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/ExceptionMapper.java",
+  "class": "spark.ExceptionMapper",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 911,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/Experimental.java",
+  "class": "spark.Experimental",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 493,
+  "completion_tokens": 7
+ },
+ {
+  "file": "src/main/java/spark/Filter.java",
+  "class": "spark.Filter",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 423,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/FilterImpl.java",
+  "class": "spark.FilterImpl",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 946,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/HaltException.java",
+  "class": "spark.HaltException",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 724,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/ModelAndView.java",
+  "class": "spark.ModelAndView",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 545,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/QueryParamsMap.java",
+  "class": "spark.QueryParamsMap",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2097,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/Redirect.java",
+  "class": "spark.Redirect",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1368,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/Request.java",
+  "class": "spark.Request",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 4040,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/RequestResponseFactory.java",
+  "class": "spark.RequestResponseFactory",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 576,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/Response.java",
+  "class": "spark.Response",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1750,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/ResponseTransformer.java",
+  "class": "spark.ResponseTransformer",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 425,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/ResponseTransformerRouteImpl.java",
+  "class": "spark.ResponseTransformerRouteImpl",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 707,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/Routable.java",
+  "class": "spark.Routable",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 4362,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/Route.java",
+  "class": "spark.Route",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 423,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/RouteGroup.java",
+  "class": "spark.RouteGroup",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 416,
+  "completion_tokens": 7
+ },
+ {
+  "file": "src/main/java/spark/RouteImpl.java",
+  "class": "spark.RouteImpl",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1076,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/Service.java",
+  "class": "spark.Service",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 5126,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/Session.java",
+  "class": "spark.Session",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1077,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/Spark.java",
+  "class": "spark.Spark",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 5720,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/TemplateEngine.java",
+  "class": "spark.TemplateEngine",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 507,
+  "completion_tokens": 7
+ },
+ {
+  "file": "src/main/java/spark/TemplateViewRoute.java",
+  "class": "spark.TemplateViewRoute",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 430,
+  "completion_tokens": 12
+ },
+ {
+  "file": "src/main/java/spark/TemplateViewRouteImpl.java",
+  "class": "spark.TemplateViewRouteImpl",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 827,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/embeddedserver/EmbeddedServer.java",
+  "class": "spark.embeddedserver.EmbeddedServer",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 637,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/embeddedserver/EmbeddedServerFactory.java",
+  "class": "spark.embeddedserver.EmbeddedServerFactory",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 463,
+  "completion_tokens": 12
+ },
+ {
+  "file": "src/main/java/spark/embeddedserver/EmbeddedServers.java",
+  "class": "spark.embeddedserver.EmbeddedServers",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 820,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/embeddedserver/NotSupportedException.java",
+  "class": "spark.embeddedserver.NotSupportedException",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 510,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/embeddedserver/jetty/EmbeddedJettyFactory.java",
+  "class": "spark.embeddedserver.jetty.EmbeddedJettyFactory",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 786,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/embeddedserver/jetty/EmbeddedJettyServer.java",
+  "class": "spark.embeddedserver.jetty.EmbeddedJettyServer",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2203,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/embeddedserver/jetty/HttpRequestWrapper.java",
+  "class": "spark.embeddedserver.jetty.HttpRequestWrapper",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1164,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/embeddedserver/jetty/JettyHandler.java",
+  "class": "spark.embeddedserver.jetty.JettyHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 714,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/embeddedserver/jetty/JettyServer.java",
+  "class": "spark.embeddedserver.jetty.JettyServer",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 707,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/embeddedserver/jetty/JettyServerFactory.java",
+  "class": "spark.embeddedserver.jetty.JettyServerFactory",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 477,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/embeddedserver/jetty/SocketConnectorFactory.java",
+  "class": "spark.embeddedserver.jetty.SocketConnectorFactory",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1284,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/embeddedserver/jetty/websocket/WebSocketCreatorFactory.java",
+  "class": "spark.embeddedserver.jetty.websocket.WebSocketCreatorFactory",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 691,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/embeddedserver/jetty/websocket/WebSocketHandlerClassWrapper.java",
+  "class": "spark.embeddedserver.jetty.websocket.WebSocketHandlerClassWrapper",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 614,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/embeddedserver/jetty/websocket/WebSocketHandlerInstanceWrapper.java",
+  "class": "spark.embeddedserver.jetty.websocket.WebSocketHandlerInstanceWrapper",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 552,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/embeddedserver/jetty/websocket/WebSocketHandlerWrapper.java",
+  "class": "spark.embeddedserver.jetty.websocket.WebSocketHandlerWrapper",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 573,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/embeddedserver/jetty/websocket/WebSocketServletContextHandlerFactory.java",
+  "class": "spark.embeddedserver.jetty.websocket.WebSocketServletContextHandlerFactory",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 954,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/globalstate/ServletFlag.java",
+  "class": "spark.globalstate.ServletFlag",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 515,
+  "completion_tokens": 7
+ },
+ {
+  "file": "src/main/java/spark/http/matching/AfterAfterFilters.java",
+  "class": "spark.http.matching.AfterAfterFilters",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 839,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/http/matching/AfterFilters.java",
+  "class": "spark.http.matching.AfterFilters",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 836,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/http/matching/BeforeFilters.java",
+  "class": "spark.http.matching.BeforeFilters",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 768,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/http/matching/Body.java",
+  "class": "spark.http.matching.Body",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 845,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/http/matching/GeneralError.java",
+  "class": "spark.http.matching.GeneralError",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 849,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/http/matching/Halt.java",
+  "class": "spark.http.matching.Halt",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 530,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/http/matching/MatcherFilter.java",
+  "class": "spark.http.matching.MatcherFilter",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2251,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/http/matching/RequestWrapper.java",
+  "class": "spark.http.matching.RequestWrapper",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2391,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/http/matching/ResponseWrapper.java",
+  "class": "spark.http.matching.ResponseWrapper",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1686,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/http/matching/RouteContext.java",
+  "class": "spark.http.matching.RouteContext",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1360,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/http/matching/Routes.java",
+  "class": "spark.http.matching.Routes",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1008,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/resource/AbstractFileResolvingResource.java",
+  "class": "spark.resource.AbstractFileResolvingResource",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1681,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/resource/AbstractResource.java",
+  "class": "spark.resource.AbstractResource",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1641,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/resource/AbstractResourceHandler.java",
+  "class": "spark.resource.AbstractResourceHandler",
+  "findings": [
+   {
+    "method": "getResource",
+    "sink_line": 59,
+    "source": "request.getServletPath() and request.getPathInfo() (lines 54-55) or request attributes (lines 46-47) which contain attacker-controlled URI components",
+    "confidence": 0.9,
+    "explanation": "The method extracts path components directly from the HTTP request without validating or sanitizing for path traversal sequences (e.g., '../'). These components are concatenated into a path string passed to the abstract getResource method, which likely resolves this path to a file system resource, potentially allowing access to files outside the intended directory."
+   }
+  ],
+  "parse_error": false,
+  "prompt_tokens": 1295,
+  "completion_tokens": 160
+ },
+ {
+  "file": "src/main/java/spark/resource/ClassPathResource.java",
+  "class": "spark.resource.ClassPathResource",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1906,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/resource/ClassPathResourceHandler.java",
+  "class": "spark.resource.ClassPathResourceHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1045,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/resource/ExternalResource.java",
+  "class": "spark.resource.ExternalResource",
+  "findings": [
+   {
+    "method": "ExternalResource",
+    "sink_line": 40,
+    "source": "The 'path' parameter of the constructor is plausibly derived from user input (e.g., a URL path or query parameter) handled by the Spark framework's static file serving or routing logic, which passes request-derived strings to resource constructors.",
+    "confidence": 0.9,
+    "explanation": "The constructor accepts a raw string 'path' and uses it to instantiate a java.io.File. Although StringUtils.cleanPath is called, it typically only normalizes separators and removes '.'/'..' segments but does not strictly validate against absolute paths or traversal outside a base directory. This allows an attacker to potentially access files outside the intended scope if the base directory restriction is not enforced elsewhere."
+   },
+   {
+    "method": "getInputStream",
+    "sink_line": 67,
+    "source": "The 'file' field is initialized in the constructor from the attacker-controlled 'path' parameter.",
+    "confidence": 0.9,
+    "explanation": "This method creates a FileInputStream using the 'file' object. Since the 'file' object was constructed from untrusted input in the constructor without sufficient path validation, this sink is vulnerable to path traversal, allowing reading of arbitrary files on the system."
+   }
+  ],
+  "parse_error": false,
+  "prompt_tokens": 814,
+  "completion_tokens": 302
+ },
+ {
+  "file": "src/main/java/spark/resource/ExternalResourceHandler.java",
+  "class": "spark.resource.ExternalResourceHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1036,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/resource/InputStreamResource.java",
+  "class": "spark.resource.InputStreamResource",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 439,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/resource/Resource.java",
+  "class": "spark.resource.Resource",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 592,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/resource/UriPath.java",
+  "class": "spark.resource.UriPath",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1893,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/route/HttpMethod.java",
+  "class": "spark.route.HttpMethod",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 578,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/route/RouteEntry.java",
+  "class": "spark.route.RouteEntry",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1557,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/route/Routes.java",
+  "class": "spark.route.Routes",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2664,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/route/ServletRoutes.java",
+  "class": "spark.route.ServletRoutes",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 505,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/route/SimpleRouteMatcher.java",
+  "class": "spark.route.SimpleRouteMatcher",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 695,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/routematch/RouteMatch.java",
+  "class": "spark.routematch.RouteMatch",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 682,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/serialization/BytesSerializer.java",
+  "class": "spark.serialization.BytesSerializer",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 640,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/serialization/DefaultSerializer.java",
+  "class": "spark.serialization.DefaultSerializer",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 580,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/serialization/InputStreamSerializer.java",
+  "class": "spark.serialization.InputStreamSerializer",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 555,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/serialization/Serializer.java",
+  "class": "spark.serialization.Serializer",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 620,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/serialization/SerializerChain.java",
+  "class": "spark.serialization.SerializerChain",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 591,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/servlet/FilterTools.java",
+  "class": "spark.servlet.FilterTools",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1018,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/servlet/SparkApplication.java",
+  "class": "spark.servlet.SparkApplication",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 426,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/servlet/SparkFilter.java",
+  "class": "spark.servlet.SparkFilter",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1714,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/ssl/SslStores.java",
+  "class": "spark.ssl.SslStores",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1130,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/staticfiles/DirectoryTraversal.java",
+  "class": "spark.staticfiles.DirectoryTraversal",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 692,
+  "completion_tokens": 12
+ },
+ {
+  "file": "src/main/java/spark/staticfiles/MimeType.java",
+  "class": "spark.staticfiles.MimeType",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2040,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/staticfiles/StaticFilesConfiguration.java",
+  "class": "spark.staticfiles.StaticFilesConfiguration",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2149,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/staticfiles/StaticFilesFolder.java",
+  "class": "spark.staticfiles.StaticFilesFolder",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 721,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/utils/Assert.java",
+  "class": "spark.utils.Assert",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 767,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/utils/ClassUtils.java",
+  "class": "spark.utils.ClassUtils",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2323,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/utils/CollectionUtils.java",
+  "class": "spark.utils.CollectionUtils",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 455,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/utils/GzipUtils.java",
+  "class": "spark.utils.GzipUtils",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 984,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/utils/IOUtils.java",
+  "class": "spark.utils.IOUtils",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1402,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/utils/MimeParse.java",
+  "class": "spark.utils.MimeParse",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2322,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/utils/ObjectUtils.java",
+  "class": "spark.utils.ObjectUtils",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 446,
+  "completion_tokens": 7
+ },
+ {
+  "file": "src/main/java/spark/utils/ResourceUtils.java",
+  "class": "spark.utils.ResourceUtils",
+  "findings": [
+   {
+    "method": "getFile",
+    "sink_line": 182,
+    "source": "The `resourceLocation` parameter of the `getFile(String)` method. In the context of the Spark framework, this method is used to resolve static file resources. If a user can influence the resource path (e.g., via a static file route configuration or a request parameter passed to a handler that uses this utility), this input is attacker-controlled.",
+    "confidence": 0.9,
+    "explanation": "The method accepts a string `resourceLocation` and directly constructs a `java.io.File` object using `new File(resourceLocation)` if it is not a valid URL. This allows an attacker to provide a path containing `../` sequences to traverse outside the intended directory, leading to arbitrary file read access."
+   },
+   {
+    "method": "getFile",
+    "sink_line": 219,
+    "source": "The `resourceUrl` parameter of the `getFile(URL, String)` method. This URL is derived from user-controlled input in the `getFile(String)` method (line 179) or potentially directly from request parameters if the framework exposes this utility.",
+    "confidence": 0.8,
+    "explanation": "The method extracts the scheme-specific part of a file URL and passes it to `new File()`. While the URL protocol is checked, the `schemeSpecificPart` (the path) is not sanitized. If the URL was constructed from untrusted input (e.g., `file:///etc/passwd`), this results in a path traversal vulnerability."
+   },
+   {
+    "method": "getFile",
+    "sink_line": 258,
+    "source": "The `resourceUri` parameter of the `getFile(URI, String)` method. This URI is derived from user-controlled input in the `getFile(String)` method (via `toURI`) or directly from request parameters.",
+    "confidence": 0.8,
+    "explanation": "The method extracts the scheme-specific part of a file URI and passes it to `new File()`. Similar to the URL variant, if the URI scheme is `file` and the path contains traversal sequences, it allows access to arbitrary files on the system."
+   }
+  ],
+  "parse_error": false,
+  "prompt_tokens": 2465,
+  "completion_tokens": 504
+ },
+ {
+  "file": "src/main/java/spark/utils/SparkUtils.java",
+  "class": "spark.utils.SparkUtils",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 671,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/utils/StringUtils.java",
+  "class": "spark.utils.StringUtils",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 3277,
+  "completion_tokens": 10
+ },
+ {
+  "file": "src/main/java/spark/utils/Wrapper.java",
+  "class": "spark.utils.Wrapper",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 408,
+  "completion_tokens": 7
+ },
+ {
+  "file": "src/main/java/spark/utils/urldecoding/TypeUtil.java",
+  "class": "spark.utils.urldecoding.TypeUtil",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 3367,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/utils/urldecoding/UrlDecode.java",
+  "class": "spark.utils.urldecoding.UrlDecode",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1913,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/utils/urldecoding/Utf8Appendable.java",
+  "class": "spark.utils.urldecoding.Utf8Appendable",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 3150,
+  "completion_tokens": 11
+ },
+ {
+  "file": "src/main/java/spark/utils/urldecoding/Utf8StringBuilder.java",
+  "class": "spark.utils.urldecoding.Utf8StringBuilder",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 658,
+  "completion_tokens": 11
+ }
+]

@@ -1,0 +1,24 @@
+{
+ "n_files": 99,
+ "method": "N5-real",
+ "n5_base": "n1-qwen3.6-35b-r0",
+ "prompt": "n5_real.v1",
+ "model": "qwen3.6:35b",
+ "sample": 0,
+ "n_checked": 5,
+ "status_counts": {
+  "verified": 1,
+  "compile_error": 1,
+  "unfaithful": 3
+ },
+ "wall_seconds": 52.73,
+ "llm": {
+  "calls": 55,
+  "cache_hits": 0,
+  "prompt_tokens": 153750,
+  "completion_tokens": 11023,
+  "latency_s": 76.456,
+  "errors": 0
+ },
+ "dry_run": false
+}

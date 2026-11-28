@@ -1,0 +1,50 @@
+[
+ {
+  "source": "request.getServletPath() and request.getPathInfo() (lines 54-55) or request attributes (lines 46-47) which contain attacker-controlled URI components",
+  "sink": "spark.resource.AbstractResourceHandler.getResource@L59",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.9,
+  "explanation": "The method extracts path components directly from the HTTP request without validating or sanitizing for path traversal sequences (e.g., '../'). These components are concatenated into a path string passed to the abstract getResource method, which likely resolves this path to a file system resource, potentially allowing access to files outside the intended directory."
+ },
+ {
+  "source": "The 'path' parameter of the constructor is plausibly derived from user input (e.g., a URL path or query parameter) handled by the Spark framework's static file serving or routing logic, which passes request-derived strings to resource constructors.",
+  "sink": "spark.resource.ExternalResource.ExternalResource@L40",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.9,
+  "explanation": "The constructor accepts a raw string 'path' and uses it to instantiate a java.io.File. Although StringUtils.cleanPath is called, it typically only normalizes separators and removes '.'/'..' segments but does not strictly validate against absolute paths or traversal outside a base directory. This allows an attacker to potentially access files outside the intended scope if the base directory restriction is not enforced elsewhere."
+ },
+ {
+  "source": "The 'file' field is initialized in the constructor from the attacker-controlled 'path' parameter.",
+  "sink": "spark.resource.ExternalResource.getInputStream@L67",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.9,
+  "explanation": "This method creates a FileInputStream using the 'file' object. Since the 'file' object was constructed from untrusted input in the constructor without sufficient path validation, this sink is vulnerable to path traversal, allowing reading of arbitrary files on the system."
+ },
+ {
+  "source": "The `resourceLocation` parameter of the `getFile(String)` method. In the context of the Spark framework, this method is used to resolve static file resources. If a user can influence the resource path (e.g., via a static file route configuration or a request parameter passed to a handler that uses this utility), this input is attacker-controlled.",
+  "sink": "spark.utils.ResourceUtils.getFile@L182",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.9,
+  "explanation": "The method accepts a string `resourceLocation` and directly constructs a `java.io.File` object using `new File(resourceLocation)` if it is not a valid URL. This allows an attacker to provide a path containing `../` sequences to traverse outside the intended directory, leading to arbitrary file read access."
+ },
+ {
+  "source": "The `resourceUrl` parameter of the `getFile(URL, String)` method. This URL is derived from user-controlled input in the `getFile(String)` method (line 179) or potentially directly from request parameters if the framework exposes this utility.",
+  "sink": "spark.utils.ResourceUtils.getFile@L219",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.8,
+  "explanation": "The method extracts the scheme-specific part of a file URL and passes it to `new File()`. While the URL protocol is checked, the `schemeSpecificPart` (the path) is not sanitized. If the URL was constructed from untrusted input (e.g., `file:///etc/passwd`), this results in a path traversal vulnerability."
+ },
+ {
+  "source": "The `resourceUri` parameter of the `getFile(URI, String)` method. This URI is derived from user-controlled input in the `getFile(String)` method (via `toURI`) or directly from request parameters.",
+  "sink": "spark.utils.ResourceUtils.getFile@L258",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.8,
+  "explanation": "The method extracts the scheme-specific part of a file URI and passes it to `new File()`. Similar to the URL variant, if the URI scheme is `file` and the path contains traversal sequences, it allows access to arbitrary files on the system."
+ }
+]

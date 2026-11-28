@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 724,
+  "total_tokens": 735,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.31,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:spark27:src/main/java/spark/HaltException.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-22 Path Traversal: untrusted input is used to build a file-system path (java.io.File, FileInputStream/FileOutputStream, java.nio.file.Paths/Files, etc.), allowing access to files outside the intended directory.\nProject: perwendel/spark (a Java web micro-framework (serves static files and routes HTTP requests))\nFile: src/main/java/spark/HaltException.java (comments removed; line numbers are from the project file)\n\n   17| package spark;\n   19| import javax.servlet.http.HttpServletResponse;\n   26| public class HaltException extends RuntimeException {\n   27|     private static final long serialVersionUID = 1L;\n   29|     private int statusCode = HttpServletResponse.SC_OK;\n   30|     private String body = null;\n   32|     HaltException() {\n   33|         super();\n   34|     }\n   36|     HaltException(int statusCode) {\n   37|         this.statusCode = statusCode;\n   38|     }\n   40|     HaltException(String body) {\n   41|         this.body = body;\n   42|     }\n   44|     HaltException(int statusCode, String body) {\n   45|         this.statusCode = statusCode;\n   46|         this.body = body;\n   47|     }\n   53|     public int getStatusCode() {\n   54|         return statusCode;\n   55|     }\n   60|     public int statusCode() {\n   61|         return statusCode;\n   62|     }\n   68|     public String getBody() {\n   69|         return body;\n   70|     }\n   75|     public String body() {\n   76|         return body;\n   77|     }\n   79| }\n\nReport every method in this file that contains a CWE-22 vulnerability: a statement where attacker-controlled data reaches a CWE-22 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:48:58"
+}

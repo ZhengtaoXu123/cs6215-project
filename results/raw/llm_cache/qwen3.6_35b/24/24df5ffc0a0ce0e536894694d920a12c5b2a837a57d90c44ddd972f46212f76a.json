@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1073,
+  "total_tokens": 1084,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.391,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/converter/object/ArrayTypeConverter.java",
+ "sample": 2,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/converter/object/ArrayTypeConverter.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.converter.object;\n   19| import java.lang.reflect.Array;\n   21| import javax.management.openmbean.*;\n   23| import org.json.simple.JSONArray;\n   24| import org.json.simple.JSONAware;\n   32| class ArrayTypeConverter extends OpenTypeConverter<ArrayType> {\n   38|     ArrayTypeConverter(OpenTypeConverter pDispatcher) {\n   39|         super(pDispatcher);\n   40|     }\n   43|     @Override\n   44|     public boolean canConvert(OpenType pType) {\n   45|         return pType instanceof ArrayType<?>;\n   46|     }\n   49|     @Override\n   50|     public Object convertToObject(ArrayType type, Object pFrom) {\n   51|         JSONAware value = toJSON(pFrom);\n   53|         if (!(value instanceof JSONArray)) {\n   54|             throw new IllegalArgumentException(\n   55|                     \"Can not convert \" + value + \" to type \" +\n   56|                     type + \" because JSON object type \" + value.getClass() + \" is not a JSONArray\");\n   58|         }\n   60|         JSONArray jsonArray = (JSONArray) value;\n   61|         OpenType elementOpenType = type.getElementOpenType();\n   62|         Object[] valueArray = createTargetArray(elementOpenType, jsonArray.size());\n   64|         int i = 0;\n   65|         for (Object element : jsonArray) {\n   66|             valueArray[i++] = getDispatcher().convertToObject(elementOpenType, element);\n   67|         }\n   69|         return valueArray;\n   70|     }\n   74|     private Object[] createTargetArray(OpenType pElementType, int pLength) {\n   75|         if (pElementType instanceof SimpleType) {\n   76|             try {\n   77|                 SimpleType simpleType = (SimpleType) pElementType;\n   78| \t\t\t    Class elementClass = Class.forName(simpleType.getClassName());\n   79|                 return (Object[]) Array.newInstance(elementClass, pLength);\n   81|             } catch (ClassNotFoundException e) {\n   82|                 throw new IllegalArgumentException(\"Can't find class \" + pElementType.getClassName() +\n   83|                                                    \" for instantiating array: \" + e.getMessage(),e);\n   84|             }\n   85|         } else if (pElementType instanceof CompositeType) {\n   86|             return new CompositeData[pLength];\n   87| \t\t} else {\n   88| \t\t\tthrow new UnsupportedOperationException(\"Unsupported array element type: \" + pElementType);\n   89| \t\t}\n   90|     }\n   91| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T16:19:58"
+}

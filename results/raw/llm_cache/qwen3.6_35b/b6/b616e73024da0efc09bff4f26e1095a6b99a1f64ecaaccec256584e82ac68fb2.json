@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1479,
+  "total_tokens": 1490,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.074,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/jvm/src/main/java/org/jolokia/jvmagent/ParsedUri.java",
+ "sample": 2,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/jvm/src/main/java/org/jolokia/jvmagent/ParsedUri.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.jvmagent;\n   19| import java.io.UnsupportedEncodingException;\n   20| import java.net.URI;\n   21| import java.net.URLDecoder;\n   22| import java.util.*;\n   31| public class ParsedUri {\n   34|     private Map<String, String[]> parameters;\n   37|     private String pathInfo;\n   40|     private URI uri;\n   48|     public ParsedUri(URI pUri,String ... pContext) {\n   49|         uri = pUri;\n   50|         pathInfo = pUri.getPath();\n   52|         if (pContext != null && pContext.length > 0 &&\n   53|                 pathInfo.startsWith(pContext[0])) {\n   54|             pathInfo = pathInfo.substring(pContext[0].length());\n   55|         }\n   57|         while (pathInfo.startsWith(\"/\") && pathInfo.length() > 1) {\n   58|             pathInfo = pathInfo.substring(1);\n   59|         }\n   61|         if (pUri.getQuery() != null) {\n   62|             parameters = parseQuery(pUri.getQuery());\n   63|         } else {\n   64|             parameters = new HashMap<String, String[]>();\n   65|         }\n   66|     }\n   73|     public String getPathInfo() {\n   74|         return pathInfo;\n   75|     }\n   82|     public URI getUri() {\n   83|         return uri;\n   84|     }\n   93|     public String getParameter(String name) {\n   94|         String[] values = parameters.get(name);\n   95|         if (values == null) {\n   96|             return null;\n   97|         }\n   99|         if (values.length == 0) {\n  100|             return \"\";\n  101|         }\n  102|         return values[0];\n  103|     }\n  111|     public Map<String, String[]> getParameterMap() {\n  112|         return parameters;\n  113|     }\n  116|     private Map<String, String[]> parseQuery(String qs) {\n  117|         Map<String, String[]> ret = new TreeMap<String, String[]>();\n  119|         try {\n  120|             String pairs[] = qs.split(\"&\");\n  121|             for (String pair : pairs) {\n  122|                 String name;\n  123|                 String value;\n  124|                 int pos = pair.indexOf('=');\n  126|                 if (pos == -1) {\n  127|                     name = pair;\n  128|                     value = null;\n  129|                 } else {\n  130|                     name = URLDecoder.decode(pair.substring(0, pos), \"UTF-8\");\n  131|                     value = URLDecoder.decode(pair.substring(pos + 1, pair.length()), \"UTF-8\");\n  132|                 }\n  133|                 String[] values = ret.get(name);\n  134|                 if (values == null) {\n  135|                     values = new String[]{value};\n  136|                     ret.put(name, values);\n  137|                 } else {\n  141|                     String[] newValues = new String[values.length + 1];\n  142|                     System.arraycopy(values,0,newValues,0,values.length);\n  143|                     newValues[values.length] = value;\n  144|                     ret.put(name, newValues);\n  145|                 }\n  146|             }\n  147|             return ret;\n  148|         } catch (UnsupportedEncodingException e) {\n  149|             throw new IllegalArgumentException(\"Cannot decode to UTF-8. Should not happen, though.\",e);\n  150|         }\n  151|     }\n  153|     @Override\n  155|     public String toString() {\n  156|         return uri.toString();\n  157|     }\n  158| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T16:20:26"
+}

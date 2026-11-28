@@ -1,0 +1,17 @@
+{
+ "subject": "jolokia",
+ "slug": "rhuss__jolokia_CVE-2018-1000129_1.4.0",
+ "category": "xss",
+ "variant": "b0a",
+ "cs": "ci",
+ "extra_layers": [
+  "build/specs/n2-jolokia-qwen3.6-35b-r1"
+ ],
+ "n_spec_files": 26,
+ "exit_code": 0,
+ "wall_seconds": 52.38,
+ "detected": 3553,
+ "parsed_flows": 3553,
+ "timed_out": false,
+ "reachable_methods": "(sens)"
+}

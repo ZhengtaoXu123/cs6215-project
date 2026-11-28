@@ -1,0 +1,19 @@
+{
+ "subject": "spark27",
+ "run": "n1-qwen3.6-35b-r1",
+ "n_files": 99,
+ "n_files_flagged": 4,
+ "n_alarms": 8,
+ "n_cve_alarms": 0,
+ "detected": false,
+ "n_fixed_methods": 6,
+ "wall_seconds": 0.16,
+ "llm": {
+  "calls": 0,
+  "cache_hits": 99,
+  "prompt_tokens": 121144,
+  "completion_tokens": 2254,
+  "latency_s": 56.84600000000001,
+  "errors": 0
+ }
+}

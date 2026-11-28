@@ -1,0 +1,7869 @@
+[
+ {
+  "id": 0,
+  "sig": "<com.sun.net.httpserver.Authenticator$Failure: void <init>(int)>",
+  "refs": 2,
+  "class": "com.sun.net.httpserver.Authenticator$Failure",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.Authenticator$Failure"
+ },
+ {
+  "id": 1,
+  "sig": "<com.sun.net.httpserver.Authenticator$Success: void <init>(com.sun.net.httpserver.HttpPrincipal)>",
+  "refs": 2,
+  "class": "com.sun.net.httpserver.Authenticator$Success",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "com.sun.net.httpserver.HttpPrincipal"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.Authenticator$Success"
+ },
+ {
+  "id": 2,
+  "sig": "<com.sun.net.httpserver.Authenticator: com.sun.net.httpserver.Authenticator$Result authenticate(com.sun.net.httpserver.HttpExchange)>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.Authenticator",
+  "name": "authenticate",
+  "ret": "com.sun.net.httpserver.Authenticator$Result",
+  "params": [
+   "com.sun.net.httpserver.HttpExchange"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.Authenticator"
+ },
+ {
+  "id": 3,
+  "sig": "<com.sun.net.httpserver.Authenticator: void <init>()>",
+  "refs": 3,
+  "class": "com.sun.net.httpserver.Authenticator",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.Authenticator"
+ },
+ {
+  "id": 4,
+  "sig": "<com.sun.net.httpserver.BasicAuthenticator: com.sun.net.httpserver.Authenticator$Result authenticate(com.sun.net.httpserver.HttpExchange)>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.BasicAuthenticator",
+  "name": "authenticate",
+  "ret": "com.sun.net.httpserver.Authenticator$Result",
+  "params": [
+   "com.sun.net.httpserver.HttpExchange"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.BasicAuthenticator"
+ },
+ {
+  "id": 5,
+  "sig": "<com.sun.net.httpserver.BasicAuthenticator: void <init>(java.lang.String)>",
+  "refs": 2,
+  "class": "com.sun.net.httpserver.BasicAuthenticator",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.BasicAuthenticator"
+ },
+ {
+  "id": 6,
+  "sig": "<com.sun.net.httpserver.Headers: java.lang.String getFirst(java.lang.String)>",
+  "refs": 2,
+  "class": "com.sun.net.httpserver.Headers",
+  "name": "getFirst",
+  "ret": "java.lang.String",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.Headers"
+ },
+ {
+  "id": 7,
+  "sig": "<com.sun.net.httpserver.Headers: void add(java.lang.String,java.lang.String)>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.Headers",
+  "name": "add",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.Headers"
+ },
+ {
+  "id": 8,
+  "sig": "<com.sun.net.httpserver.Headers: void set(java.lang.String,java.lang.String)>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.Headers",
+  "name": "set",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.Headers"
+ },
+ {
+  "id": 9,
+  "sig": "<com.sun.net.httpserver.HttpContext: com.sun.net.httpserver.Authenticator setAuthenticator(com.sun.net.httpserver.Authenticator)>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpContext",
+  "name": "setAuthenticator",
+  "ret": "com.sun.net.httpserver.Authenticator",
+  "params": [
+   "com.sun.net.httpserver.Authenticator"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpContext"
+ },
+ {
+  "id": 10,
+  "sig": "<com.sun.net.httpserver.HttpExchange: com.sun.net.httpserver.Headers getRequestHeaders()>",
+  "refs": 2,
+  "class": "com.sun.net.httpserver.HttpExchange",
+  "name": "getRequestHeaders",
+  "ret": "com.sun.net.httpserver.Headers",
+  "params": [],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpExchange"
+ },
+ {
+  "id": 11,
+  "sig": "<com.sun.net.httpserver.HttpExchange: com.sun.net.httpserver.Headers getResponseHeaders()>",
+  "refs": 2,
+  "class": "com.sun.net.httpserver.HttpExchange",
+  "name": "getResponseHeaders",
+  "ret": "com.sun.net.httpserver.Headers",
+  "params": [],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpExchange"
+ },
+ {
+  "id": 12,
+  "sig": "<com.sun.net.httpserver.HttpExchange: java.io.InputStream getRequestBody()>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpExchange",
+  "name": "getRequestBody",
+  "ret": "java.io.InputStream",
+  "params": [],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpExchange"
+ },
+ {
+  "id": 13,
+  "sig": "<com.sun.net.httpserver.HttpExchange: java.io.OutputStream getResponseBody()>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpExchange",
+  "name": "getResponseBody",
+  "ret": "java.io.OutputStream",
+  "params": [],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpExchange"
+ },
+ {
+  "id": 14,
+  "sig": "<com.sun.net.httpserver.HttpExchange: java.lang.Object getAttribute(java.lang.String)>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpExchange",
+  "name": "getAttribute",
+  "ret": "java.lang.Object",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpExchange"
+ },
+ {
+  "id": 15,
+  "sig": "<com.sun.net.httpserver.HttpExchange: java.lang.String getRequestMethod()>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpExchange",
+  "name": "getRequestMethod",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpExchange"
+ },
+ {
+  "id": 16,
+  "sig": "<com.sun.net.httpserver.HttpExchange: java.net.InetSocketAddress getRemoteAddress()>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpExchange",
+  "name": "getRemoteAddress",
+  "ret": "java.net.InetSocketAddress",
+  "params": [],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpExchange"
+ },
+ {
+  "id": 17,
+  "sig": "<com.sun.net.httpserver.HttpExchange: java.net.URI getRequestURI()>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpExchange",
+  "name": "getRequestURI",
+  "ret": "java.net.URI",
+  "params": [],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpExchange"
+ },
+ {
+  "id": 18,
+  "sig": "<com.sun.net.httpserver.HttpExchange: void sendResponseHeaders(int,long)>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpExchange",
+  "name": "sendResponseHeaders",
+  "ret": "void",
+  "params": [
+   "int",
+   "long"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpExchange"
+ },
+ {
+  "id": 19,
+  "sig": "<com.sun.net.httpserver.HttpExchange: void setAttribute(java.lang.String,java.lang.Object)>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpExchange",
+  "name": "setAttribute",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpExchange"
+ },
+ {
+  "id": 20,
+  "sig": "<com.sun.net.httpserver.HttpPrincipal: void <init>(java.lang.String,java.lang.String)>",
+  "refs": 3,
+  "class": "com.sun.net.httpserver.HttpPrincipal",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpPrincipal"
+ },
+ {
+  "id": 21,
+  "sig": "<com.sun.net.httpserver.HttpServer: com.sun.net.httpserver.HttpContext createContext(java.lang.String,com.sun.net.httpserver.HttpHandler)>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpServer",
+  "name": "createContext",
+  "ret": "com.sun.net.httpserver.HttpContext",
+  "params": [
+   "java.lang.String",
+   "com.sun.net.httpserver.HttpHandler"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpServer"
+ },
+ {
+  "id": 22,
+  "sig": "<com.sun.net.httpserver.HttpServer: com.sun.net.httpserver.HttpServer create(java.net.InetSocketAddress,int)>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpServer",
+  "name": "create",
+  "ret": "com.sun.net.httpserver.HttpServer",
+  "params": [
+   "java.net.InetSocketAddress",
+   "int"
+  ],
+  "static": true,
+  "referenced_as": "com.sun.net.httpserver.HttpServer"
+ },
+ {
+  "id": 23,
+  "sig": "<com.sun.net.httpserver.HttpServer: java.net.InetSocketAddress getAddress()>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpServer",
+  "name": "getAddress",
+  "ret": "java.net.InetSocketAddress",
+  "params": [],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpServer"
+ },
+ {
+  "id": 24,
+  "sig": "<com.sun.net.httpserver.HttpServer: void setExecutor(java.util.concurrent.Executor)>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpServer",
+  "name": "setExecutor",
+  "ret": "void",
+  "params": [
+   "java.util.concurrent.Executor"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpServer"
+ },
+ {
+  "id": 25,
+  "sig": "<com.sun.net.httpserver.HttpServer: void start()>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpServer",
+  "name": "start",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpServer"
+ },
+ {
+  "id": 26,
+  "sig": "<com.sun.net.httpserver.HttpServer: void stop(int)>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpServer",
+  "name": "stop",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpServer"
+ },
+ {
+  "id": 27,
+  "sig": "<com.sun.net.httpserver.HttpsConfigurator: void <init>(javax.net.ssl.SSLContext)>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpsConfigurator",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "javax.net.ssl.SSLContext"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpsConfigurator"
+ },
+ {
+  "id": 28,
+  "sig": "<com.sun.net.httpserver.HttpsExchange: javax.net.ssl.SSLSession getSSLSession()>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpsExchange",
+  "name": "getSSLSession",
+  "ret": "javax.net.ssl.SSLSession",
+  "params": [],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpsExchange"
+ },
+ {
+  "id": 29,
+  "sig": "<com.sun.net.httpserver.HttpsParameters: void setCipherSuites(java.lang.String[])>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpsParameters",
+  "name": "setCipherSuites",
+  "ret": "void",
+  "params": [
+   "java.lang.String[]"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpsParameters"
+ },
+ {
+  "id": 30,
+  "sig": "<com.sun.net.httpserver.HttpsParameters: void setProtocols(java.lang.String[])>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpsParameters",
+  "name": "setProtocols",
+  "ret": "void",
+  "params": [
+   "java.lang.String[]"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpsParameters"
+ },
+ {
+  "id": 31,
+  "sig": "<com.sun.net.httpserver.HttpsParameters: void setSSLParameters(javax.net.ssl.SSLParameters)>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpsParameters",
+  "name": "setSSLParameters",
+  "ret": "void",
+  "params": [
+   "javax.net.ssl.SSLParameters"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpsParameters"
+ },
+ {
+  "id": 32,
+  "sig": "<com.sun.net.httpserver.HttpsParameters: void setWantClientAuth(boolean)>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpsParameters",
+  "name": "setWantClientAuth",
+  "ret": "void",
+  "params": [
+   "boolean"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpsParameters"
+ },
+ {
+  "id": 33,
+  "sig": "<com.sun.net.httpserver.HttpsServer: com.sun.net.httpserver.HttpsServer create(java.net.InetSocketAddress,int)>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpsServer",
+  "name": "create",
+  "ret": "com.sun.net.httpserver.HttpsServer",
+  "params": [
+   "java.net.InetSocketAddress",
+   "int"
+  ],
+  "static": true,
+  "referenced_as": "com.sun.net.httpserver.HttpsServer"
+ },
+ {
+  "id": 34,
+  "sig": "<com.sun.net.httpserver.HttpsServer: void setHttpsConfigurator(com.sun.net.httpserver.HttpsConfigurator)>",
+  "refs": 1,
+  "class": "com.sun.net.httpserver.HttpsServer",
+  "name": "setHttpsConfigurator",
+  "ret": "void",
+  "params": [
+   "com.sun.net.httpserver.HttpsConfigurator"
+  ],
+  "static": false,
+  "referenced_as": "com.sun.net.httpserver.HttpsServer"
+ },
+ {
+  "id": 35,
+  "sig": "<java.io.BufferedReader: java.lang.String readLine()>",
+  "refs": 3,
+  "class": "java.io.BufferedReader",
+  "name": "readLine",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.io.BufferedReader"
+ },
+ {
+  "id": 36,
+  "sig": "<java.io.BufferedReader: void <init>(java.io.Reader)>",
+  "refs": 3,
+  "class": "java.io.BufferedReader",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.io.Reader"
+  ],
+  "static": false,
+  "referenced_as": "java.io.BufferedReader"
+ },
+ {
+  "id": 37,
+  "sig": "<java.io.ByteArrayInputStream: void <init>(byte[])>",
+  "refs": 1,
+  "class": "java.io.ByteArrayInputStream",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "byte[]"
+  ],
+  "static": false,
+  "referenced_as": "java.io.ByteArrayInputStream"
+ },
+ {
+  "id": 38,
+  "sig": "<java.io.ByteArrayInputStream: void <init>(byte[],int,int)>",
+  "refs": 1,
+  "class": "java.io.ByteArrayInputStream",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "byte[]",
+   "int",
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.io.ByteArrayInputStream"
+ },
+ {
+  "id": 39,
+  "sig": "<java.io.ByteArrayOutputStream: int size()>",
+  "refs": 1,
+  "class": "java.io.ByteArrayOutputStream",
+  "name": "size",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.io.ByteArrayOutputStream"
+ },
+ {
+  "id": 40,
+  "sig": "<java.io.ByteArrayOutputStream: void <init>()>",
+  "refs": 1,
+  "class": "java.io.ByteArrayOutputStream",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.io.ByteArrayOutputStream"
+ },
+ {
+  "id": 41,
+  "sig": "<java.io.Console: char[] readPassword(java.lang.String,java.lang.Object[])>",
+  "refs": 1,
+  "class": "java.io.Console",
+  "name": "readPassword",
+  "ret": "char[]",
+  "params": [
+   "java.lang.String",
+   "java.lang.Object[]"
+  ],
+  "static": false,
+  "referenced_as": "java.io.Console"
+ },
+ {
+  "id": 42,
+  "sig": "<java.io.File: boolean canRead()>",
+  "refs": 1,
+  "class": "java.io.File",
+  "name": "canRead",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.io.File"
+ },
+ {
+  "id": 43,
+  "sig": "<java.io.File: boolean exists()>",
+  "refs": 3,
+  "class": "java.io.File",
+  "name": "exists",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.io.File"
+ },
+ {
+  "id": 44,
+  "sig": "<java.io.File: boolean isDirectory()>",
+  "refs": 1,
+  "class": "java.io.File",
+  "name": "isDirectory",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.io.File"
+ },
+ {
+  "id": 45,
+  "sig": "<java.io.File: java.lang.String getAbsolutePath()>",
+  "refs": 1,
+  "class": "java.io.File",
+  "name": "getAbsolutePath",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.io.File"
+ },
+ {
+  "id": 46,
+  "sig": "<java.io.File: java.lang.String getCanonicalPath()>",
+  "refs": 1,
+  "class": "java.io.File",
+  "name": "getCanonicalPath",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.io.File"
+ },
+ {
+  "id": 47,
+  "sig": "<java.io.File: java.lang.String getName()>",
+  "refs": 3,
+  "class": "java.io.File",
+  "name": "getName",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.io.File"
+ },
+ {
+  "id": 48,
+  "sig": "<java.io.File: java.net.URI toURI()>",
+  "refs": 1,
+  "class": "java.io.File",
+  "name": "toURI",
+  "ret": "java.net.URI",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.io.File"
+ },
+ {
+  "id": 49,
+  "sig": "<java.io.File: long lastModified()>",
+  "refs": 1,
+  "class": "java.io.File",
+  "name": "lastModified",
+  "ret": "long",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.io.File"
+ },
+ {
+  "id": 50,
+  "sig": "<java.io.File: long length()>",
+  "refs": 1,
+  "class": "java.io.File",
+  "name": "length",
+  "ret": "long",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.io.File"
+ },
+ {
+  "id": 51,
+  "sig": "<java.io.File: void <init>(java.lang.String)>",
+  "refs": 3,
+  "class": "java.io.File",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.io.File"
+ },
+ {
+  "id": 52,
+  "sig": "<java.io.File: void <init>(java.net.URI)>",
+  "refs": 1,
+  "class": "java.io.File",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.net.URI"
+  ],
+  "static": false,
+  "referenced_as": "java.io.File"
+ },
+ {
+  "id": 53,
+  "sig": "<java.io.FileInputStream: void <init>(java.io.File)>",
+  "refs": 3,
+  "class": "java.io.FileInputStream",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.io.File"
+  ],
+  "static": false,
+  "referenced_as": "java.io.FileInputStream"
+ },
+ {
+  "id": 54,
+  "sig": "<java.io.FileNotFoundException: void <init>(java.lang.String)>",
+  "refs": 1,
+  "class": "java.io.FileNotFoundException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.io.FileNotFoundException"
+ },
+ {
+  "id": 55,
+  "sig": "<java.io.FileReader: void <init>(java.io.File)>",
+  "refs": 1,
+  "class": "java.io.FileReader",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.io.File"
+  ],
+  "static": false,
+  "referenced_as": "java.io.FileReader"
+ },
+ {
+  "id": 56,
+  "sig": "<java.io.IOException: void <init>(java.lang.String)>",
+  "refs": 6,
+  "class": "java.io.IOException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.io.IOException"
+ },
+ {
+  "id": 57,
+  "sig": "<java.io.IOException: void <init>(java.lang.String,java.lang.Throwable)>",
+  "refs": 4,
+  "class": "java.io.IOException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "java.lang.Throwable"
+  ],
+  "static": false,
+  "referenced_as": "java.io.IOException"
+ },
+ {
+  "id": 58,
+  "sig": "<java.io.InputStream: int read()>",
+  "refs": 1,
+  "class": "java.io.InputStream",
+  "name": "read",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.io.InputStream"
+ },
+ {
+  "id": 59,
+  "sig": "<java.io.InputStream: int read(byte[])>",
+  "refs": 1,
+  "class": "java.io.InputStream",
+  "name": "read",
+  "ret": "int",
+  "params": [
+   "byte[]"
+  ],
+  "static": false,
+  "referenced_as": "java.io.InputStream"
+ },
+ {
+  "id": 60,
+  "sig": "<java.io.InputStreamReader: void <init>(java.io.InputStream)>",
+  "refs": 4,
+  "class": "java.io.InputStreamReader",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.io.InputStream"
+  ],
+  "static": false,
+  "referenced_as": "java.io.InputStreamReader"
+ },
+ {
+  "id": 61,
+  "sig": "<java.io.InputStreamReader: void <init>(java.io.InputStream,java.lang.String)>",
+  "refs": 3,
+  "class": "java.io.InputStreamReader",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.io.InputStream",
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.io.InputStreamReader"
+ },
+ {
+  "id": 62,
+  "sig": "<java.io.LineNumberReader: java.lang.String readLine()>",
+  "refs": 1,
+  "class": "java.io.LineNumberReader",
+  "name": "readLine",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.io.LineNumberReader"
+ },
+ {
+  "id": 63,
+  "sig": "<java.io.LineNumberReader: void <init>(java.io.Reader)>",
+  "refs": 1,
+  "class": "java.io.LineNumberReader",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.io.Reader"
+  ],
+  "static": false,
+  "referenced_as": "java.io.LineNumberReader"
+ },
+ {
+  "id": 64,
+  "sig": "<java.io.ObjectOutputStream: void <init>(java.io.OutputStream)>",
+  "refs": 1,
+  "class": "java.io.ObjectOutputStream",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.io.OutputStream"
+  ],
+  "static": false,
+  "referenced_as": "java.io.ObjectOutputStream"
+ },
+ {
+  "id": 65,
+  "sig": "<java.io.ObjectOutputStream: void writeObject(java.lang.Object)>",
+  "refs": 1,
+  "class": "java.io.ObjectOutputStream",
+  "name": "writeObject",
+  "ret": "void",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "java.io.ObjectOutputStream"
+ },
+ {
+  "id": 66,
+  "sig": "<java.io.OutputStream: void write(byte[])>",
+  "refs": 2,
+  "class": "java.io.OutputStream",
+  "name": "write",
+  "ret": "void",
+  "params": [
+   "byte[]"
+  ],
+  "static": false,
+  "referenced_as": "java.io.OutputStream"
+ },
+ {
+  "id": 67,
+  "sig": "<java.io.OutputStreamWriter: void <init>(java.io.OutputStream,java.lang.String)>",
+  "refs": 2,
+  "class": "java.io.OutputStreamWriter",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.io.OutputStream",
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.io.OutputStreamWriter"
+ },
+ {
+  "id": 68,
+  "sig": "<java.io.PrintStream: java.io.PrintStream printf(java.lang.String,java.lang.Object[])>",
+  "refs": 1,
+  "class": "java.io.PrintStream",
+  "name": "printf",
+  "ret": "java.io.PrintStream",
+  "params": [
+   "java.lang.String",
+   "java.lang.Object[]"
+  ],
+  "static": false,
+  "referenced_as": "java.io.PrintStream"
+ },
+ {
+  "id": 69,
+  "sig": "<java.io.PrintStream: void println(java.lang.String)>",
+  "refs": 13,
+  "class": "java.io.PrintStream",
+  "name": "println",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.io.PrintStream"
+ },
+ {
+  "id": 70,
+  "sig": "<java.io.PrintWriter: void <init>(java.io.Writer)>",
+  "refs": 2,
+  "class": "java.io.PrintWriter",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.io.Writer"
+  ],
+  "static": false,
+  "referenced_as": "java.io.PrintWriter"
+ },
+ {
+  "id": 71,
+  "sig": "<java.io.StringWriter: java.lang.String toString()>",
+  "refs": 2,
+  "class": "java.io.StringWriter",
+  "name": "toString",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.io.StringWriter"
+ },
+ {
+  "id": 72,
+  "sig": "<java.io.StringWriter: void <init>()>",
+  "refs": 2,
+  "class": "java.io.StringWriter",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.io.StringWriter"
+ },
+ {
+  "id": 73,
+  "sig": "<java.io.Writer: void write(char[])>",
+  "refs": 1,
+  "class": "java.io.Writer",
+  "name": "write",
+  "ret": "void",
+  "params": [
+   "char[]"
+  ],
+  "static": false,
+  "referenced_as": "java.io.Writer"
+ },
+ {
+  "id": 74,
+  "sig": "<java.io.Writer: void write(java.lang.String)>",
+  "refs": 1,
+  "class": "java.io.Writer",
+  "name": "write",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.io.Writer"
+ },
+ {
+  "id": 75,
+  "sig": "<java.lang.Boolean: boolean booleanValue()>",
+  "refs": 9,
+  "class": "java.lang.Boolean",
+  "name": "booleanValue",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Boolean"
+ },
+ {
+  "id": 76,
+  "sig": "<java.lang.Boolean: boolean parseBoolean(java.lang.String)>",
+  "refs": 4,
+  "class": "java.lang.Boolean",
+  "name": "parseBoolean",
+  "ret": "boolean",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Boolean"
+ },
+ {
+  "id": 77,
+  "sig": "<java.lang.Boolean: java.lang.Boolean valueOf(boolean)>",
+  "refs": 10,
+  "class": "java.lang.Boolean",
+  "name": "valueOf",
+  "ret": "java.lang.Boolean",
+  "params": [
+   "boolean"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Boolean"
+ },
+ {
+  "id": 78,
+  "sig": "<java.lang.Boolean: java.lang.Boolean valueOf(java.lang.String)>",
+  "refs": 4,
+  "class": "java.lang.Boolean",
+  "name": "valueOf",
+  "ret": "java.lang.Boolean",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Boolean"
+ },
+ {
+  "id": 79,
+  "sig": "<java.lang.Boolean: java.lang.String toString(boolean)>",
+  "refs": 1,
+  "class": "java.lang.Boolean",
+  "name": "toString",
+  "ret": "java.lang.String",
+  "params": [
+   "boolean"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Boolean"
+ },
+ {
+  "id": 80,
+  "sig": "<java.lang.Byte: byte parseByte(java.lang.String)>",
+  "refs": 2,
+  "class": "java.lang.Byte",
+  "name": "parseByte",
+  "ret": "byte",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Byte"
+ },
+ {
+  "id": 81,
+  "sig": "<java.lang.Byte: java.lang.Byte valueOf(byte)>",
+  "refs": 4,
+  "class": "java.lang.Byte",
+  "name": "valueOf",
+  "ret": "java.lang.Byte",
+  "params": [
+   "byte"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Byte"
+ },
+ {
+  "id": 82,
+  "sig": "<java.lang.Character: java.lang.Character valueOf(char)>",
+  "refs": 2,
+  "class": "java.lang.Character",
+  "name": "valueOf",
+  "ret": "java.lang.Character",
+  "params": [
+   "char"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Character"
+ },
+ {
+  "id": 83,
+  "sig": "<java.lang.Class: boolean isArray()>",
+  "refs": 3,
+  "class": "java.lang.Class",
+  "name": "isArray",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 84,
+  "sig": "<java.lang.Class: boolean isAssignableFrom(java.lang.Class)>",
+  "refs": 6,
+  "class": "java.lang.Class",
+  "name": "isAssignableFrom",
+  "ret": "boolean",
+  "params": [
+   "java.lang.Class"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 85,
+  "sig": "<java.lang.Class: boolean isInterface()>",
+  "refs": 1,
+  "class": "java.lang.Class",
+  "name": "isInterface",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 86,
+  "sig": "<java.lang.Class: boolean isPrimitive()>",
+  "refs": 3,
+  "class": "java.lang.Class",
+  "name": "isPrimitive",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 87,
+  "sig": "<java.lang.Class: java.io.InputStream getResourceAsStream(java.lang.String)>",
+  "refs": 2,
+  "class": "java.lang.Class",
+  "name": "getResourceAsStream",
+  "ret": "java.io.InputStream",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 88,
+  "sig": "<java.lang.Class: java.lang.Class forName(java.lang.String)>",
+  "refs": 5,
+  "class": "java.lang.Class",
+  "name": "forName",
+  "ret": "java.lang.Class",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 89,
+  "sig": "<java.lang.Class: java.lang.Class forName(java.lang.String,boolean,java.lang.ClassLoader)>",
+  "refs": 1,
+  "class": "java.lang.Class",
+  "name": "forName",
+  "ret": "java.lang.Class",
+  "params": [
+   "java.lang.String",
+   "boolean",
+   "java.lang.ClassLoader"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 90,
+  "sig": "<java.lang.Class: java.lang.Class getComponentType()>",
+  "refs": 2,
+  "class": "java.lang.Class",
+  "name": "getComponentType",
+  "ret": "java.lang.Class",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 91,
+  "sig": "<java.lang.Class: java.lang.ClassLoader getClassLoader()>",
+  "refs": 6,
+  "class": "java.lang.Class",
+  "name": "getClassLoader",
+  "ret": "java.lang.ClassLoader",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 92,
+  "sig": "<java.lang.Class: java.lang.Class[] getInterfaces()>",
+  "refs": 1,
+  "class": "java.lang.Class",
+  "name": "getInterfaces",
+  "ret": "java.lang.Class[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 93,
+  "sig": "<java.lang.Class: java.lang.Object newInstance()>",
+  "refs": 2,
+  "class": "java.lang.Class",
+  "name": "newInstance",
+  "ret": "java.lang.Object",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 94,
+  "sig": "<java.lang.Class: java.lang.String getCanonicalName()>",
+  "refs": 2,
+  "class": "java.lang.Class",
+  "name": "getCanonicalName",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 95,
+  "sig": "<java.lang.Class: java.lang.String getName()>",
+  "refs": 13,
+  "class": "java.lang.Class",
+  "name": "getName",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 96,
+  "sig": "<java.lang.Class: java.lang.String getSimpleName()>",
+  "refs": 2,
+  "class": "java.lang.Class",
+  "name": "getSimpleName",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 97,
+  "sig": "<java.lang.Class: java.lang.reflect.Constructor getConstructor(java.lang.Class[])>",
+  "refs": 5,
+  "class": "java.lang.Class",
+  "name": "getConstructor",
+  "ret": "java.lang.reflect.Constructor",
+  "params": [
+   "java.lang.Class[]"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 98,
+  "sig": "<java.lang.Class: java.lang.reflect.Constructor[] getConstructors()>",
+  "refs": 1,
+  "class": "java.lang.Class",
+  "name": "getConstructors",
+  "ret": "java.lang.reflect.Constructor[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 99,
+  "sig": "<java.lang.Class: java.lang.reflect.Method getDeclaredMethod(java.lang.String,java.lang.Class[])>",
+  "refs": 1,
+  "class": "java.lang.Class",
+  "name": "getDeclaredMethod",
+  "ret": "java.lang.reflect.Method",
+  "params": [
+   "java.lang.String",
+   "java.lang.Class[]"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 100,
+  "sig": "<java.lang.Class: java.lang.reflect.Method getMethod(java.lang.String,java.lang.Class[])>",
+  "refs": 7,
+  "class": "java.lang.Class",
+  "name": "getMethod",
+  "ret": "java.lang.reflect.Method",
+  "params": [
+   "java.lang.String",
+   "java.lang.Class[]"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 101,
+  "sig": "<java.lang.Class: java.lang.reflect.Method[] getMethods()>",
+  "refs": 2,
+  "class": "java.lang.Class",
+  "name": "getMethods",
+  "ret": "java.lang.reflect.Method[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 102,
+  "sig": "<java.lang.Class: java.security.ProtectionDomain getProtectionDomain()>",
+  "refs": 1,
+  "class": "java.lang.Class",
+  "name": "getProtectionDomain",
+  "ret": "java.security.ProtectionDomain",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Class"
+ },
+ {
+  "id": 103,
+  "sig": "<java.lang.ClassLoader: java.io.InputStream getResourceAsStream(java.lang.String)>",
+  "refs": 1,
+  "class": "java.lang.ClassLoader",
+  "name": "getResourceAsStream",
+  "ret": "java.io.InputStream",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.ClassLoader"
+ },
+ {
+  "id": 104,
+  "sig": "<java.lang.ClassLoader: java.lang.Class loadClass(java.lang.String)>",
+  "refs": 1,
+  "class": "java.lang.ClassLoader",
+  "name": "loadClass",
+  "ret": "java.lang.Class",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.ClassLoader"
+ },
+ {
+  "id": 105,
+  "sig": "<java.lang.ClassLoader: java.lang.ClassLoader getParent()>",
+  "refs": 1,
+  "class": "java.lang.ClassLoader",
+  "name": "getParent",
+  "ret": "java.lang.ClassLoader",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.ClassLoader"
+ },
+ {
+  "id": 106,
+  "sig": "<java.lang.ClassLoader: java.lang.ClassLoader getSystemClassLoader()>",
+  "refs": 1,
+  "class": "java.lang.ClassLoader",
+  "name": "getSystemClassLoader",
+  "ret": "java.lang.ClassLoader",
+  "params": [],
+  "static": true,
+  "referenced_as": "java.lang.ClassLoader"
+ },
+ {
+  "id": 107,
+  "sig": "<java.lang.ClassLoader: java.net.URL getResource(java.lang.String)>",
+  "refs": 1,
+  "class": "java.lang.ClassLoader",
+  "name": "getResource",
+  "ret": "java.net.URL",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.ClassLoader"
+ },
+ {
+  "id": 108,
+  "sig": "<java.lang.ClassLoader: java.util.Enumeration getResources(java.lang.String)>",
+  "refs": 1,
+  "class": "java.lang.ClassLoader",
+  "name": "getResources",
+  "ret": "java.util.Enumeration",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.ClassLoader"
+ },
+ {
+  "id": 109,
+  "sig": "<java.lang.ClassLoader: java.util.Enumeration getSystemResources(java.lang.String)>",
+  "refs": 1,
+  "class": "java.lang.ClassLoader",
+  "name": "getSystemResources",
+  "ret": "java.util.Enumeration",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.ClassLoader"
+ },
+ {
+  "id": 110,
+  "sig": "<java.lang.ClassNotFoundException: void <init>(java.lang.String)>",
+  "refs": 2,
+  "class": "java.lang.ClassNotFoundException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.ClassNotFoundException"
+ },
+ {
+  "id": 111,
+  "sig": "<java.lang.Double: double parseDouble(java.lang.String)>",
+  "refs": 1,
+  "class": "java.lang.Double",
+  "name": "parseDouble",
+  "ret": "double",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Double"
+ },
+ {
+  "id": 112,
+  "sig": "<java.lang.Double: java.lang.Double valueOf(double)>",
+  "refs": 2,
+  "class": "java.lang.Double",
+  "name": "valueOf",
+  "ret": "java.lang.Double",
+  "params": [
+   "double"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Double"
+ },
+ {
+  "id": 113,
+  "sig": "<java.lang.Enum: java.lang.Enum valueOf(java.lang.Class,java.lang.String)>",
+  "refs": 8,
+  "class": "java.lang.Enum",
+  "name": "valueOf",
+  "ret": "java.lang.Enum",
+  "params": [
+   "java.lang.Class",
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Enum"
+ },
+ {
+  "id": 114,
+  "sig": "<java.lang.Enum: java.lang.String name()>",
+  "refs": 1,
+  "class": "java.lang.Enum",
+  "name": "name",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Enum"
+ },
+ {
+  "id": 115,
+  "sig": "<java.lang.Enum: void <init>(java.lang.String,int)>",
+  "refs": 7,
+  "class": "java.lang.Enum",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.Enum"
+ },
+ {
+  "id": 116,
+  "sig": "<java.lang.Exception: void <init>()>",
+  "refs": 2,
+  "class": "java.lang.Exception",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Exception"
+ },
+ {
+  "id": 117,
+  "sig": "<java.lang.Exception: void <init>(java.lang.String)>",
+  "refs": 2,
+  "class": "java.lang.Exception",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.Exception"
+ },
+ {
+  "id": 118,
+  "sig": "<java.lang.Float: float parseFloat(java.lang.String)>",
+  "refs": 1,
+  "class": "java.lang.Float",
+  "name": "parseFloat",
+  "ret": "float",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Float"
+ },
+ {
+  "id": 119,
+  "sig": "<java.lang.Float: java.lang.Float valueOf(float)>",
+  "refs": 2,
+  "class": "java.lang.Float",
+  "name": "valueOf",
+  "ret": "java.lang.Float",
+  "params": [
+   "float"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Float"
+ },
+ {
+  "id": 120,
+  "sig": "<java.lang.IllegalArgumentException: void <init>(java.lang.String)>",
+  "refs": 50,
+  "class": "java.lang.IllegalArgumentException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.IllegalArgumentException"
+ },
+ {
+  "id": 121,
+  "sig": "<java.lang.IllegalArgumentException: void <init>(java.lang.String,java.lang.Throwable)>",
+  "refs": 31,
+  "class": "java.lang.IllegalArgumentException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "java.lang.Throwable"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.IllegalArgumentException"
+ },
+ {
+  "id": 122,
+  "sig": "<java.lang.IllegalArgumentException: void <init>(java.lang.Throwable)>",
+  "refs": 1,
+  "class": "java.lang.IllegalArgumentException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.Throwable"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.IllegalArgumentException"
+ },
+ {
+  "id": 123,
+  "sig": "<java.lang.IllegalStateException: void <init>(java.lang.String)>",
+  "refs": 9,
+  "class": "java.lang.IllegalStateException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.IllegalStateException"
+ },
+ {
+  "id": 124,
+  "sig": "<java.lang.IllegalStateException: void <init>(java.lang.String,java.lang.Throwable)>",
+  "refs": 15,
+  "class": "java.lang.IllegalStateException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "java.lang.Throwable"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.IllegalStateException"
+ },
+ {
+  "id": 125,
+  "sig": "<java.lang.IndexOutOfBoundsException: void <init>(java.lang.String)>",
+  "refs": 1,
+  "class": "java.lang.IndexOutOfBoundsException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.IndexOutOfBoundsException"
+ },
+ {
+  "id": 126,
+  "sig": "<java.lang.Integer: int intValue()>",
+  "refs": 1,
+  "class": "java.lang.Integer",
+  "name": "intValue",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Integer"
+ },
+ {
+  "id": 127,
+  "sig": "<java.lang.Integer: int parseInt(java.lang.String)>",
+  "refs": 12,
+  "class": "java.lang.Integer",
+  "name": "parseInt",
+  "ret": "int",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Integer"
+ },
+ {
+  "id": 128,
+  "sig": "<java.lang.Integer: int parseInt(java.lang.String,int)>",
+  "refs": 1,
+  "class": "java.lang.Integer",
+  "name": "parseInt",
+  "ret": "int",
+  "params": [
+   "java.lang.String",
+   "int"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Integer"
+ },
+ {
+  "id": 129,
+  "sig": "<java.lang.Integer: java.lang.Integer valueOf(int)>",
+  "refs": 13,
+  "class": "java.lang.Integer",
+  "name": "valueOf",
+  "ret": "java.lang.Integer",
+  "params": [
+   "int"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Integer"
+ },
+ {
+  "id": 130,
+  "sig": "<java.lang.Integer: java.lang.String toHexString(int)>",
+  "refs": 2,
+  "class": "java.lang.Integer",
+  "name": "toHexString",
+  "ret": "java.lang.String",
+  "params": [
+   "int"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Integer"
+ },
+ {
+  "id": 131,
+  "sig": "<java.lang.Long: java.lang.Long valueOf(long)>",
+  "refs": 10,
+  "class": "java.lang.Long",
+  "name": "valueOf",
+  "ret": "java.lang.Long",
+  "params": [
+   "long"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Long"
+ },
+ {
+  "id": 132,
+  "sig": "<java.lang.Long: long longValue()>",
+  "refs": 1,
+  "class": "java.lang.Long",
+  "name": "longValue",
+  "ret": "long",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Long"
+ },
+ {
+  "id": 133,
+  "sig": "<java.lang.Long: long parseLong(java.lang.String)>",
+  "refs": 4,
+  "class": "java.lang.Long",
+  "name": "parseLong",
+  "ret": "long",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Long"
+ },
+ {
+  "id": 134,
+  "sig": "<java.lang.NoSuchMethodException: void <init>(java.lang.String)>",
+  "refs": 1,
+  "class": "java.lang.NoSuchMethodException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.NoSuchMethodException"
+ },
+ {
+  "id": 135,
+  "sig": "<java.lang.Object: java.lang.String toString()>",
+  "refs": 14,
+  "class": "java.lang.Object",
+  "name": "toString",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Object"
+ },
+ {
+  "id": 136,
+  "sig": "<java.lang.Object: void <init>()>",
+  "refs": 149,
+  "class": "java.lang.Object",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Object"
+ },
+ {
+  "id": 137,
+  "sig": "<java.lang.RuntimeException: void <init>()>",
+  "refs": 1,
+  "class": "java.lang.RuntimeException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.RuntimeException"
+ },
+ {
+  "id": 138,
+  "sig": "<java.lang.RuntimeException: void <init>(java.lang.String)>",
+  "refs": 1,
+  "class": "java.lang.RuntimeException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.RuntimeException"
+ },
+ {
+  "id": 139,
+  "sig": "<java.lang.RuntimeException: void <init>(java.lang.String,java.lang.Throwable)>",
+  "refs": 1,
+  "class": "java.lang.RuntimeException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "java.lang.Throwable"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.RuntimeException"
+ },
+ {
+  "id": 140,
+  "sig": "<java.lang.RuntimeException: void <init>(java.lang.Throwable)>",
+  "refs": 3,
+  "class": "java.lang.RuntimeException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.Throwable"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.RuntimeException"
+ },
+ {
+  "id": 141,
+  "sig": "<java.lang.SecurityException: void <init>(java.lang.String)>",
+  "refs": 10,
+  "class": "java.lang.SecurityException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.SecurityException"
+ },
+ {
+  "id": 142,
+  "sig": "<java.lang.SecurityException: void <init>(java.lang.String,java.lang.Throwable)>",
+  "refs": 2,
+  "class": "java.lang.SecurityException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "java.lang.Throwable"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.SecurityException"
+ },
+ {
+  "id": 143,
+  "sig": "<java.lang.Short: java.lang.Short valueOf(short)>",
+  "refs": 2,
+  "class": "java.lang.Short",
+  "name": "valueOf",
+  "ret": "java.lang.Short",
+  "params": [
+   "short"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Short"
+ },
+ {
+  "id": 144,
+  "sig": "<java.lang.Short: short parseShort(java.lang.String)>",
+  "refs": 2,
+  "class": "java.lang.Short",
+  "name": "parseShort",
+  "ret": "short",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Short"
+ },
+ {
+  "id": 145,
+  "sig": "<java.lang.String: boolean contains(java.lang.CharSequence)>",
+  "refs": 6,
+  "class": "java.lang.String",
+  "name": "contains",
+  "ret": "boolean",
+  "params": [
+   "java.lang.CharSequence"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 146,
+  "sig": "<java.lang.String: boolean endsWith(java.lang.String)>",
+  "refs": 2,
+  "class": "java.lang.String",
+  "name": "endsWith",
+  "ret": "boolean",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 147,
+  "sig": "<java.lang.String: boolean equalsIgnoreCase(java.lang.String)>",
+  "refs": 6,
+  "class": "java.lang.String",
+  "name": "equalsIgnoreCase",
+  "ret": "boolean",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 148,
+  "sig": "<java.lang.String: boolean matches(java.lang.String)>",
+  "refs": 4,
+  "class": "java.lang.String",
+  "name": "matches",
+  "ret": "boolean",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 149,
+  "sig": "<java.lang.String: boolean startsWith(java.lang.String)>",
+  "refs": 11,
+  "class": "java.lang.String",
+  "name": "startsWith",
+  "ret": "boolean",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 150,
+  "sig": "<java.lang.String: byte[] getBytes()>",
+  "refs": 3,
+  "class": "java.lang.String",
+  "name": "getBytes",
+  "ret": "byte[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 151,
+  "sig": "<java.lang.String: byte[] getBytes(java.lang.String)>",
+  "refs": 4,
+  "class": "java.lang.String",
+  "name": "getBytes",
+  "ret": "byte[]",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 152,
+  "sig": "<java.lang.String: byte[] getBytes(java.nio.charset.Charset)>",
+  "refs": 1,
+  "class": "java.lang.String",
+  "name": "getBytes",
+  "ret": "byte[]",
+  "params": [
+   "java.nio.charset.Charset"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 153,
+  "sig": "<java.lang.String: char charAt(int)>",
+  "refs": 1,
+  "class": "java.lang.String",
+  "name": "charAt",
+  "ret": "char",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 154,
+  "sig": "<java.lang.String: char[] toCharArray()>",
+  "refs": 2,
+  "class": "java.lang.String",
+  "name": "toCharArray",
+  "ret": "char[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 155,
+  "sig": "<java.lang.String: int indexOf(int)>",
+  "refs": 4,
+  "class": "java.lang.String",
+  "name": "indexOf",
+  "ret": "int",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 156,
+  "sig": "<java.lang.String: int indexOf(java.lang.String)>",
+  "refs": 1,
+  "class": "java.lang.String",
+  "name": "indexOf",
+  "ret": "int",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 157,
+  "sig": "<java.lang.String: int lastIndexOf(java.lang.String)>",
+  "refs": 1,
+  "class": "java.lang.String",
+  "name": "lastIndexOf",
+  "ret": "int",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 158,
+  "sig": "<java.lang.String: int length()>",
+  "refs": 17,
+  "class": "java.lang.String",
+  "name": "length",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 159,
+  "sig": "<java.lang.String: java.lang.String format(java.lang.String,java.lang.Object[])>",
+  "refs": 6,
+  "class": "java.lang.String",
+  "name": "format",
+  "ret": "java.lang.String",
+  "params": [
+   "java.lang.String",
+   "java.lang.Object[]"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 160,
+  "sig": "<java.lang.String: java.lang.String replace(char,char)>",
+  "refs": 1,
+  "class": "java.lang.String",
+  "name": "replace",
+  "ret": "java.lang.String",
+  "params": [
+   "char",
+   "char"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 161,
+  "sig": "<java.lang.String: java.lang.String replace(java.lang.CharSequence,java.lang.CharSequence)>",
+  "refs": 2,
+  "class": "java.lang.String",
+  "name": "replace",
+  "ret": "java.lang.String",
+  "params": [
+   "java.lang.CharSequence",
+   "java.lang.CharSequence"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 162,
+  "sig": "<java.lang.String: java.lang.String replaceAll(java.lang.String,java.lang.String)>",
+  "refs": 7,
+  "class": "java.lang.String",
+  "name": "replaceAll",
+  "ret": "java.lang.String",
+  "params": [
+   "java.lang.String",
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 163,
+  "sig": "<java.lang.String: java.lang.String replaceFirst(java.lang.String,java.lang.String)>",
+  "refs": 2,
+  "class": "java.lang.String",
+  "name": "replaceFirst",
+  "ret": "java.lang.String",
+  "params": [
+   "java.lang.String",
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 164,
+  "sig": "<java.lang.String: java.lang.String substring(int)>",
+  "refs": 9,
+  "class": "java.lang.String",
+  "name": "substring",
+  "ret": "java.lang.String",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 165,
+  "sig": "<java.lang.String: java.lang.String substring(int,int)>",
+  "refs": 10,
+  "class": "java.lang.String",
+  "name": "substring",
+  "ret": "java.lang.String",
+  "params": [
+   "int",
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 166,
+  "sig": "<java.lang.String: java.lang.String toLowerCase()>",
+  "refs": 10,
+  "class": "java.lang.String",
+  "name": "toLowerCase",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 167,
+  "sig": "<java.lang.String: java.lang.String toUpperCase()>",
+  "refs": 5,
+  "class": "java.lang.String",
+  "name": "toUpperCase",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 168,
+  "sig": "<java.lang.String: java.lang.String trim()>",
+  "refs": 10,
+  "class": "java.lang.String",
+  "name": "trim",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 169,
+  "sig": "<java.lang.String: java.lang.String[] split(java.lang.String)>",
+  "refs": 5,
+  "class": "java.lang.String",
+  "name": "split",
+  "ret": "java.lang.String[]",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 170,
+  "sig": "<java.lang.String: java.lang.String[] split(java.lang.String,int)>",
+  "refs": 2,
+  "class": "java.lang.String",
+  "name": "split",
+  "ret": "java.lang.String[]",
+  "params": [
+   "java.lang.String",
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 171,
+  "sig": "<java.lang.String: void <init>(byte[])>",
+  "refs": 1,
+  "class": "java.lang.String",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "byte[]"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 172,
+  "sig": "<java.lang.String: void <init>(byte[],java.lang.String)>",
+  "refs": 1,
+  "class": "java.lang.String",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "byte[]",
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 173,
+  "sig": "<java.lang.String: void <init>(byte[],java.nio.charset.Charset)>",
+  "refs": 1,
+  "class": "java.lang.String",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "byte[]",
+   "java.nio.charset.Charset"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 174,
+  "sig": "<java.lang.String: void <init>(char[])>",
+  "refs": 1,
+  "class": "java.lang.String",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "char[]"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.String"
+ },
+ {
+  "id": 175,
+  "sig": "<java.lang.StringBuffer: int length()>",
+  "refs": 3,
+  "class": "java.lang.StringBuffer",
+  "name": "length",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.StringBuffer"
+ },
+ {
+  "id": 176,
+  "sig": "<java.lang.StringBuffer: java.lang.String substring(int,int)>",
+  "refs": 1,
+  "class": "java.lang.StringBuffer",
+  "name": "substring",
+  "ret": "java.lang.String",
+  "params": [
+   "int",
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.StringBuffer"
+ },
+ {
+  "id": 177,
+  "sig": "<java.lang.StringBuffer: java.lang.String toString()>",
+  "refs": 16,
+  "class": "java.lang.StringBuffer",
+  "name": "toString",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.StringBuffer"
+ },
+ {
+  "id": 178,
+  "sig": "<java.lang.StringBuffer: java.lang.StringBuffer append(int)>",
+  "refs": 1,
+  "class": "java.lang.StringBuffer",
+  "name": "append",
+  "ret": "java.lang.StringBuffer",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.StringBuffer"
+ },
+ {
+  "id": 179,
+  "sig": "<java.lang.StringBuffer: java.lang.StringBuffer append(java.lang.Object)>",
+  "refs": 4,
+  "class": "java.lang.StringBuffer",
+  "name": "append",
+  "ret": "java.lang.StringBuffer",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.StringBuffer"
+ },
+ {
+  "id": 180,
+  "sig": "<java.lang.StringBuffer: java.lang.StringBuffer append(java.lang.String)>",
+  "refs": 16,
+  "class": "java.lang.StringBuffer",
+  "name": "append",
+  "ret": "java.lang.StringBuffer",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.StringBuffer"
+ },
+ {
+  "id": 181,
+  "sig": "<java.lang.StringBuffer: java.lang.StringBuffer append(long)>",
+  "refs": 1,
+  "class": "java.lang.StringBuffer",
+  "name": "append",
+  "ret": "java.lang.StringBuffer",
+  "params": [
+   "long"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.StringBuffer"
+ },
+ {
+  "id": 182,
+  "sig": "<java.lang.StringBuffer: void <init>()>",
+  "refs": 7,
+  "class": "java.lang.StringBuffer",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.StringBuffer"
+ },
+ {
+  "id": 183,
+  "sig": "<java.lang.StringBuffer: void <init>(java.lang.String)>",
+  "refs": 10,
+  "class": "java.lang.StringBuffer",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.StringBuffer"
+ },
+ {
+  "id": 184,
+  "sig": "<java.lang.StringBuffer: void setLength(int)>",
+  "refs": 1,
+  "class": "java.lang.StringBuffer",
+  "name": "setLength",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.StringBuffer"
+ },
+ {
+  "id": 185,
+  "sig": "<java.lang.StringBuilder: int length()>",
+  "refs": 5,
+  "class": "java.lang.StringBuilder",
+  "name": "length",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.StringBuilder"
+ },
+ {
+  "id": 186,
+  "sig": "<java.lang.StringBuilder: java.lang.String substring(int,int)>",
+  "refs": 4,
+  "class": "java.lang.StringBuilder",
+  "name": "substring",
+  "ret": "java.lang.String",
+  "params": [
+   "int",
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.StringBuilder"
+ },
+ {
+  "id": 187,
+  "sig": "<java.lang.StringBuilder: java.lang.String toString()>",
+  "refs": 101,
+  "class": "java.lang.StringBuilder",
+  "name": "toString",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.StringBuilder"
+ },
+ {
+  "id": 188,
+  "sig": "<java.lang.StringBuilder: java.lang.StringBuilder append(boolean)>",
+  "refs": 1,
+  "class": "java.lang.StringBuilder",
+  "name": "append",
+  "ret": "java.lang.StringBuilder",
+  "params": [
+   "boolean"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.StringBuilder"
+ },
+ {
+  "id": 189,
+  "sig": "<java.lang.StringBuilder: java.lang.StringBuilder append(char)>",
+  "refs": 6,
+  "class": "java.lang.StringBuilder",
+  "name": "append",
+  "ret": "java.lang.StringBuilder",
+  "params": [
+   "char"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.StringBuilder"
+ },
+ {
+  "id": 190,
+  "sig": "<java.lang.StringBuilder: java.lang.StringBuilder append(int)>",
+  "refs": 16,
+  "class": "java.lang.StringBuilder",
+  "name": "append",
+  "ret": "java.lang.StringBuilder",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.StringBuilder"
+ },
+ {
+  "id": 191,
+  "sig": "<java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.Object)>",
+  "refs": 69,
+  "class": "java.lang.StringBuilder",
+  "name": "append",
+  "ret": "java.lang.StringBuilder",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.StringBuilder"
+ },
+ {
+  "id": 192,
+  "sig": "<java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>",
+  "refs": 101,
+  "class": "java.lang.StringBuilder",
+  "name": "append",
+  "ret": "java.lang.StringBuilder",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.StringBuilder"
+ },
+ {
+  "id": 193,
+  "sig": "<java.lang.StringBuilder: java.lang.StringBuilder append(long)>",
+  "refs": 3,
+  "class": "java.lang.StringBuilder",
+  "name": "append",
+  "ret": "java.lang.StringBuilder",
+  "params": [
+   "long"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.StringBuilder"
+ },
+ {
+  "id": 194,
+  "sig": "<java.lang.StringBuilder: void <init>()>",
+  "refs": 100,
+  "class": "java.lang.StringBuilder",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.StringBuilder"
+ },
+ {
+  "id": 195,
+  "sig": "<java.lang.StringBuilder: void <init>(int)>",
+  "refs": 1,
+  "class": "java.lang.StringBuilder",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.StringBuilder"
+ },
+ {
+  "id": 196,
+  "sig": "<java.lang.StringBuilder: void <init>(java.lang.String)>",
+  "refs": 2,
+  "class": "java.lang.StringBuilder",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.StringBuilder"
+ },
+ {
+  "id": 197,
+  "sig": "<java.lang.System: java.io.Console console()>",
+  "refs": 1,
+  "class": "java.lang.System",
+  "name": "console",
+  "ret": "java.io.Console",
+  "params": [],
+  "static": true,
+  "referenced_as": "java.lang.System"
+ },
+ {
+  "id": 198,
+  "sig": "<java.lang.System: java.lang.SecurityManager getSecurityManager()>",
+  "refs": 1,
+  "class": "java.lang.System",
+  "name": "getSecurityManager",
+  "ret": "java.lang.SecurityManager",
+  "params": [],
+  "static": true,
+  "referenced_as": "java.lang.System"
+ },
+ {
+  "id": 199,
+  "sig": "<java.lang.System: java.lang.String clearProperty(java.lang.String)>",
+  "refs": 1,
+  "class": "java.lang.System",
+  "name": "clearProperty",
+  "ret": "java.lang.String",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.System"
+ },
+ {
+  "id": 200,
+  "sig": "<java.lang.System: java.lang.String getProperty(java.lang.String)>",
+  "refs": 5,
+  "class": "java.lang.System",
+  "name": "getProperty",
+  "ret": "java.lang.String",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.System"
+ },
+ {
+  "id": 201,
+  "sig": "<java.lang.System: java.lang.String getenv(java.lang.String)>",
+  "refs": 2,
+  "class": "java.lang.System",
+  "name": "getenv",
+  "ret": "java.lang.String",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.System"
+ },
+ {
+  "id": 202,
+  "sig": "<java.lang.System: java.lang.String setProperty(java.lang.String,java.lang.String)>",
+  "refs": 1,
+  "class": "java.lang.System",
+  "name": "setProperty",
+  "ret": "java.lang.String",
+  "params": [
+   "java.lang.String",
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.System"
+ },
+ {
+  "id": 203,
+  "sig": "<java.lang.System: java.util.Properties getProperties()>",
+  "refs": 2,
+  "class": "java.lang.System",
+  "name": "getProperties",
+  "ret": "java.util.Properties",
+  "params": [],
+  "static": true,
+  "referenced_as": "java.lang.System"
+ },
+ {
+  "id": 204,
+  "sig": "<java.lang.System: long currentTimeMillis()>",
+  "refs": 6,
+  "class": "java.lang.System",
+  "name": "currentTimeMillis",
+  "ret": "long",
+  "params": [],
+  "static": true,
+  "referenced_as": "java.lang.System"
+ },
+ {
+  "id": 205,
+  "sig": "<java.lang.System: void arraycopy(java.lang.Object,int,java.lang.Object,int,int)>",
+  "refs": 4,
+  "class": "java.lang.System",
+  "name": "arraycopy",
+  "ret": "void",
+  "params": [
+   "java.lang.Object",
+   "int",
+   "java.lang.Object",
+   "int",
+   "int"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.System"
+ },
+ {
+  "id": 206,
+  "sig": "<java.lang.System: void exit(int)>",
+  "refs": 1,
+  "class": "java.lang.System",
+  "name": "exit",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.System"
+ },
+ {
+  "id": 207,
+  "sig": "<java.lang.Thread: boolean isDaemon()>",
+  "refs": 1,
+  "class": "java.lang.Thread",
+  "name": "isDaemon",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Thread"
+ },
+ {
+  "id": 208,
+  "sig": "<java.lang.Thread: int activeCount()>",
+  "refs": 1,
+  "class": "java.lang.Thread",
+  "name": "activeCount",
+  "ret": "int",
+  "params": [],
+  "static": true,
+  "referenced_as": "java.lang.Thread"
+ },
+ {
+  "id": 209,
+  "sig": "<java.lang.Thread: int enumerate(java.lang.Thread[])>",
+  "refs": 1,
+  "class": "java.lang.Thread",
+  "name": "enumerate",
+  "ret": "int",
+  "params": [
+   "java.lang.Thread[]"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Thread"
+ },
+ {
+  "id": 210,
+  "sig": "<java.lang.Thread: java.lang.ClassLoader getContextClassLoader()>",
+  "refs": 1,
+  "class": "java.lang.Thread",
+  "name": "getContextClassLoader",
+  "ret": "java.lang.ClassLoader",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Thread"
+ },
+ {
+  "id": 211,
+  "sig": "<java.lang.Thread: java.lang.String getName()>",
+  "refs": 1,
+  "class": "java.lang.Thread",
+  "name": "getName",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Thread"
+ },
+ {
+  "id": 212,
+  "sig": "<java.lang.Thread: java.lang.Thread currentThread()>",
+  "refs": 1,
+  "class": "java.lang.Thread",
+  "name": "currentThread",
+  "ret": "java.lang.Thread",
+  "params": [],
+  "static": true,
+  "referenced_as": "java.lang.Thread"
+ },
+ {
+  "id": 213,
+  "sig": "<java.lang.Thread: java.lang.ThreadGroup getThreadGroup()>",
+  "refs": 1,
+  "class": "java.lang.Thread",
+  "name": "getThreadGroup",
+  "ret": "java.lang.ThreadGroup",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Thread"
+ },
+ {
+  "id": 214,
+  "sig": "<java.lang.Thread: void <init>(java.lang.Runnable)>",
+  "refs": 1,
+  "class": "java.lang.Thread",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.Runnable"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.Thread"
+ },
+ {
+  "id": 215,
+  "sig": "<java.lang.Thread: void <init>(java.lang.String)>",
+  "refs": 3,
+  "class": "java.lang.Thread",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.Thread"
+ },
+ {
+  "id": 216,
+  "sig": "<java.lang.Thread: void <init>(java.lang.ThreadGroup,java.lang.Runnable)>",
+  "refs": 1,
+  "class": "java.lang.Thread",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.ThreadGroup",
+   "java.lang.Runnable"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.Thread"
+ },
+ {
+  "id": 217,
+  "sig": "<java.lang.Thread: void join()>",
+  "refs": 1,
+  "class": "java.lang.Thread",
+  "name": "join",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Thread"
+ },
+ {
+  "id": 218,
+  "sig": "<java.lang.Thread: void setDaemon(boolean)>",
+  "refs": 2,
+  "class": "java.lang.Thread",
+  "name": "setDaemon",
+  "ret": "void",
+  "params": [
+   "boolean"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.Thread"
+ },
+ {
+  "id": 219,
+  "sig": "<java.lang.Thread: void sleep(long)>",
+  "refs": 3,
+  "class": "java.lang.Thread",
+  "name": "sleep",
+  "ret": "void",
+  "params": [
+   "long"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.Thread"
+ },
+ {
+  "id": 220,
+  "sig": "<java.lang.Thread: void start()>",
+  "refs": 2,
+  "class": "java.lang.Thread",
+  "name": "start",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Thread"
+ },
+ {
+  "id": 221,
+  "sig": "<java.lang.ThreadGroup: void <init>(java.lang.String)>",
+  "refs": 1,
+  "class": "java.lang.ThreadGroup",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.ThreadGroup"
+ },
+ {
+  "id": 222,
+  "sig": "<java.lang.ThreadGroup: void setDaemon(boolean)>",
+  "refs": 1,
+  "class": "java.lang.ThreadGroup",
+  "name": "setDaemon",
+  "ret": "void",
+  "params": [
+   "boolean"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.ThreadGroup"
+ },
+ {
+  "id": 223,
+  "sig": "<java.lang.ThreadLocal: java.lang.Object get()>",
+  "refs": 3,
+  "class": "java.lang.ThreadLocal",
+  "name": "get",
+  "ret": "java.lang.Object",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.ThreadLocal"
+ },
+ {
+  "id": 224,
+  "sig": "<java.lang.ThreadLocal: void <init>()>",
+  "refs": 3,
+  "class": "java.lang.ThreadLocal",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.ThreadLocal"
+ },
+ {
+  "id": 225,
+  "sig": "<java.lang.ThreadLocal: void remove()>",
+  "refs": 3,
+  "class": "java.lang.ThreadLocal",
+  "name": "remove",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.ThreadLocal"
+ },
+ {
+  "id": 226,
+  "sig": "<java.lang.ThreadLocal: void set(java.lang.Object)>",
+  "refs": 3,
+  "class": "java.lang.ThreadLocal",
+  "name": "set",
+  "ret": "void",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.ThreadLocal"
+ },
+ {
+  "id": 227,
+  "sig": "<java.lang.Throwable: java.lang.String getLocalizedMessage()>",
+  "refs": 1,
+  "class": "java.lang.Throwable",
+  "name": "getLocalizedMessage",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Throwable"
+ },
+ {
+  "id": 228,
+  "sig": "<java.lang.Throwable: java.lang.String getMessage()>",
+  "refs": 18,
+  "class": "java.lang.Throwable",
+  "name": "getMessage",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Throwable"
+ },
+ {
+  "id": 229,
+  "sig": "<java.lang.Throwable: java.lang.String toString()>",
+  "refs": 1,
+  "class": "java.lang.Throwable",
+  "name": "toString",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Exception"
+ },
+ {
+  "id": 230,
+  "sig": "<java.lang.Throwable: java.lang.Throwable getCause()>",
+  "refs": 4,
+  "class": "java.lang.Throwable",
+  "name": "getCause",
+  "ret": "java.lang.Throwable",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Exception"
+ },
+ {
+  "id": 231,
+  "sig": "<java.lang.Throwable: java.lang.Throwable initCause(java.lang.Throwable)>",
+  "refs": 2,
+  "class": "java.lang.Throwable",
+  "name": "initCause",
+  "ret": "java.lang.Throwable",
+  "params": [
+   "java.lang.Throwable"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.reflect.InvocationTargetException"
+ },
+ {
+  "id": 232,
+  "sig": "<java.lang.Throwable: void printStackTrace()>",
+  "refs": 1,
+  "class": "java.lang.Throwable",
+  "name": "printStackTrace",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.Throwable"
+ },
+ {
+  "id": 233,
+  "sig": "<java.lang.Throwable: void printStackTrace(java.io.PrintStream)>",
+  "refs": 1,
+  "class": "java.lang.Throwable",
+  "name": "printStackTrace",
+  "ret": "void",
+  "params": [
+   "java.io.PrintStream"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.Throwable"
+ },
+ {
+  "id": 234,
+  "sig": "<java.lang.Throwable: void printStackTrace(java.io.PrintWriter)>",
+  "refs": 2,
+  "class": "java.lang.Throwable",
+  "name": "printStackTrace",
+  "ret": "void",
+  "params": [
+   "java.io.PrintWriter"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.Throwable"
+ },
+ {
+  "id": 235,
+  "sig": "<java.lang.UnsupportedOperationException: void <init>(java.lang.String)>",
+  "refs": 7,
+  "class": "java.lang.UnsupportedOperationException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.UnsupportedOperationException"
+ },
+ {
+  "id": 236,
+  "sig": "<java.lang.instrument.Instrumentation: java.lang.Class[] getAllLoadedClasses()>",
+  "refs": 1,
+  "class": "java.lang.instrument.Instrumentation",
+  "name": "getAllLoadedClasses",
+  "ret": "java.lang.Class[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.instrument.Instrumentation"
+ },
+ {
+  "id": 237,
+  "sig": "<java.lang.management.ManagementFactory: java.lang.management.RuntimeMXBean getRuntimeMXBean()>",
+  "refs": 2,
+  "class": "java.lang.management.ManagementFactory",
+  "name": "getRuntimeMXBean",
+  "ret": "java.lang.management.RuntimeMXBean",
+  "params": [],
+  "static": true,
+  "referenced_as": "java.lang.management.ManagementFactory"
+ },
+ {
+  "id": 238,
+  "sig": "<java.lang.management.ManagementFactory: javax.management.MBeanServer getPlatformMBeanServer()>",
+  "refs": 3,
+  "class": "java.lang.management.ManagementFactory",
+  "name": "getPlatformMBeanServer",
+  "ret": "javax.management.MBeanServer",
+  "params": [],
+  "static": true,
+  "referenced_as": "java.lang.management.ManagementFactory"
+ },
+ {
+  "id": 239,
+  "sig": "<java.lang.management.RuntimeMXBean: java.lang.String getName()>",
+  "refs": 2,
+  "class": "java.lang.management.RuntimeMXBean",
+  "name": "getName",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.management.RuntimeMXBean"
+ },
+ {
+  "id": 240,
+  "sig": "<java.lang.reflect.AccessibleObject: boolean isAnnotationPresent(java.lang.Class)>",
+  "refs": 1,
+  "class": "java.lang.reflect.AccessibleObject",
+  "name": "isAnnotationPresent",
+  "ret": "boolean",
+  "params": [
+   "java.lang.Class"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.reflect.Method"
+ },
+ {
+  "id": 241,
+  "sig": "<java.lang.reflect.AccessibleObject: void setAccessible(boolean)>",
+  "refs": 4,
+  "class": "java.lang.reflect.AccessibleObject",
+  "name": "setAccessible",
+  "ret": "void",
+  "params": [
+   "boolean"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.reflect.Method"
+ },
+ {
+  "id": 242,
+  "sig": "<java.lang.reflect.Array: int getLength(java.lang.Object)>",
+  "refs": 1,
+  "class": "java.lang.reflect.Array",
+  "name": "getLength",
+  "ret": "int",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.reflect.Array"
+ },
+ {
+  "id": 243,
+  "sig": "<java.lang.reflect.Array: java.lang.Object get(java.lang.Object,int)>",
+  "refs": 1,
+  "class": "java.lang.reflect.Array",
+  "name": "get",
+  "ret": "java.lang.Object",
+  "params": [
+   "java.lang.Object",
+   "int"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.reflect.Array"
+ },
+ {
+  "id": 244,
+  "sig": "<java.lang.reflect.Array: java.lang.Object newInstance(java.lang.Class,int)>",
+  "refs": 2,
+  "class": "java.lang.reflect.Array",
+  "name": "newInstance",
+  "ret": "java.lang.Object",
+  "params": [
+   "java.lang.Class",
+   "int"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.reflect.Array"
+ },
+ {
+  "id": 245,
+  "sig": "<java.lang.reflect.Array: void set(java.lang.Object,int,java.lang.Object)>",
+  "refs": 2,
+  "class": "java.lang.reflect.Array",
+  "name": "set",
+  "ret": "void",
+  "params": [
+   "java.lang.Object",
+   "int",
+   "java.lang.Object"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.reflect.Array"
+ },
+ {
+  "id": 246,
+  "sig": "<java.lang.reflect.Constructor: java.lang.Class[] getParameterTypes()>",
+  "refs": 1,
+  "class": "java.lang.reflect.Constructor",
+  "name": "getParameterTypes",
+  "ret": "java.lang.Class[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.reflect.Constructor"
+ },
+ {
+  "id": 247,
+  "sig": "<java.lang.reflect.Constructor: java.lang.Object newInstance(java.lang.Object[])>",
+  "refs": 6,
+  "class": "java.lang.reflect.Constructor",
+  "name": "newInstance",
+  "ret": "java.lang.Object",
+  "params": [
+   "java.lang.Object[]"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.reflect.Constructor"
+ },
+ {
+  "id": 248,
+  "sig": "<java.lang.reflect.InvocationTargetException: void <init>(java.lang.Throwable,java.lang.String)>",
+  "refs": 1,
+  "class": "java.lang.reflect.InvocationTargetException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.Throwable",
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.reflect.InvocationTargetException"
+ },
+ {
+  "id": 249,
+  "sig": "<java.lang.reflect.Method: int getModifiers()>",
+  "refs": 2,
+  "class": "java.lang.reflect.Method",
+  "name": "getModifiers",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.reflect.Method"
+ },
+ {
+  "id": 250,
+  "sig": "<java.lang.reflect.Method: java.lang.Class getReturnType()>",
+  "refs": 1,
+  "class": "java.lang.reflect.Method",
+  "name": "getReturnType",
+  "ret": "java.lang.Class",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.reflect.Method"
+ },
+ {
+  "id": 251,
+  "sig": "<java.lang.reflect.Method: java.lang.Class[] getParameterTypes()>",
+  "refs": 2,
+  "class": "java.lang.reflect.Method",
+  "name": "getParameterTypes",
+  "ret": "java.lang.Class[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.reflect.Method"
+ },
+ {
+  "id": 252,
+  "sig": "<java.lang.reflect.Method: java.lang.Object invoke(java.lang.Object,java.lang.Object[])>",
+  "refs": 9,
+  "class": "java.lang.reflect.Method",
+  "name": "invoke",
+  "ret": "java.lang.Object",
+  "params": [
+   "java.lang.Object",
+   "java.lang.Object[]"
+  ],
+  "static": false,
+  "referenced_as": "java.lang.reflect.Method"
+ },
+ {
+  "id": 253,
+  "sig": "<java.lang.reflect.Method: java.lang.String getName()>",
+  "refs": 2,
+  "class": "java.lang.reflect.Method",
+  "name": "getName",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.lang.reflect.Method"
+ },
+ {
+  "id": 254,
+  "sig": "<java.lang.reflect.Modifier: boolean isStatic(int)>",
+  "refs": 2,
+  "class": "java.lang.reflect.Modifier",
+  "name": "isStatic",
+  "ret": "boolean",
+  "params": [
+   "int"
+  ],
+  "static": true,
+  "referenced_as": "java.lang.reflect.Modifier"
+ },
+ {
+  "id": 255,
+  "sig": "<java.math.BigDecimal: void <init>(java.lang.String)>",
+  "refs": 1,
+  "class": "java.math.BigDecimal",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.math.BigDecimal"
+ },
+ {
+  "id": 256,
+  "sig": "<java.math.BigInteger: int intValue()>",
+  "refs": 1,
+  "class": "java.math.BigInteger",
+  "name": "intValue",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.math.BigInteger"
+ },
+ {
+  "id": 257,
+  "sig": "<java.math.BigInteger: void <init>(byte[])>",
+  "refs": 1,
+  "class": "java.math.BigInteger",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "byte[]"
+  ],
+  "static": false,
+  "referenced_as": "java.math.BigInteger"
+ },
+ {
+  "id": 258,
+  "sig": "<java.math.BigInteger: void <init>(int,byte[])>",
+  "refs": 1,
+  "class": "java.math.BigInteger",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "int",
+   "byte[]"
+  ],
+  "static": false,
+  "referenced_as": "java.math.BigInteger"
+ },
+ {
+  "id": 259,
+  "sig": "<java.math.BigInteger: void <init>(java.lang.String)>",
+  "refs": 1,
+  "class": "java.math.BigInteger",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.math.BigInteger"
+ },
+ {
+  "id": 260,
+  "sig": "<java.net.DatagramPacket: byte[] getData()>",
+  "refs": 1,
+  "class": "java.net.DatagramPacket",
+  "name": "getData",
+  "ret": "byte[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.DatagramPacket"
+ },
+ {
+  "id": 261,
+  "sig": "<java.net.DatagramPacket: int getLength()>",
+  "refs": 1,
+  "class": "java.net.DatagramPacket",
+  "name": "getLength",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.DatagramPacket"
+ },
+ {
+  "id": 262,
+  "sig": "<java.net.DatagramPacket: int getPort()>",
+  "refs": 1,
+  "class": "java.net.DatagramPacket",
+  "name": "getPort",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.DatagramPacket"
+ },
+ {
+  "id": 263,
+  "sig": "<java.net.DatagramPacket: java.net.InetAddress getAddress()>",
+  "refs": 3,
+  "class": "java.net.DatagramPacket",
+  "name": "getAddress",
+  "ret": "java.net.InetAddress",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.DatagramPacket"
+ },
+ {
+  "id": 264,
+  "sig": "<java.net.DatagramPacket: void <init>(byte[],int)>",
+  "refs": 2,
+  "class": "java.net.DatagramPacket",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "byte[]",
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.net.DatagramPacket"
+ },
+ {
+  "id": 265,
+  "sig": "<java.net.DatagramPacket: void <init>(byte[],int,java.net.InetAddress,int)>",
+  "refs": 2,
+  "class": "java.net.DatagramPacket",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "byte[]",
+   "int",
+   "java.net.InetAddress",
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.net.DatagramPacket"
+ },
+ {
+  "id": 266,
+  "sig": "<java.net.DatagramPacket: void setLength(int)>",
+  "refs": 1,
+  "class": "java.net.DatagramPacket",
+  "name": "setLength",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.net.DatagramPacket"
+ },
+ {
+  "id": 267,
+  "sig": "<java.net.DatagramSocket: boolean isClosed()>",
+  "refs": 1,
+  "class": "java.net.DatagramSocket",
+  "name": "isClosed",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.MulticastSocket"
+ },
+ {
+  "id": 268,
+  "sig": "<java.net.DatagramSocket: void <init>(int,java.net.InetAddress)>",
+  "refs": 1,
+  "class": "java.net.DatagramSocket",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "int",
+   "java.net.InetAddress"
+  ],
+  "static": false,
+  "referenced_as": "java.net.DatagramSocket"
+ },
+ {
+  "id": 269,
+  "sig": "<java.net.DatagramSocket: void receive(java.net.DatagramPacket)>",
+  "refs": 2,
+  "class": "java.net.DatagramSocket",
+  "name": "receive",
+  "ret": "void",
+  "params": [
+   "java.net.DatagramPacket"
+  ],
+  "static": false,
+  "referenced_as": "java.net.DatagramSocket"
+ },
+ {
+  "id": 270,
+  "sig": "<java.net.DatagramSocket: void send(java.net.DatagramPacket)>",
+  "refs": 2,
+  "class": "java.net.DatagramSocket",
+  "name": "send",
+  "ret": "void",
+  "params": [
+   "java.net.DatagramPacket"
+  ],
+  "static": false,
+  "referenced_as": "java.net.DatagramSocket"
+ },
+ {
+  "id": 271,
+  "sig": "<java.net.DatagramSocket: void setReuseAddress(boolean)>",
+  "refs": 1,
+  "class": "java.net.DatagramSocket",
+  "name": "setReuseAddress",
+  "ret": "void",
+  "params": [
+   "boolean"
+  ],
+  "static": false,
+  "referenced_as": "java.net.MulticastSocket"
+ },
+ {
+  "id": 272,
+  "sig": "<java.net.DatagramSocket: void setSoTimeout(int)>",
+  "refs": 1,
+  "class": "java.net.DatagramSocket",
+  "name": "setSoTimeout",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.net.DatagramSocket"
+ },
+ {
+  "id": 273,
+  "sig": "<java.net.HttpURLConnection: int getResponseCode()>",
+  "refs": 1,
+  "class": "java.net.HttpURLConnection",
+  "name": "getResponseCode",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.HttpURLConnection"
+ },
+ {
+  "id": 274,
+  "sig": "<java.net.InetAddress: boolean isAnyLocalAddress()>",
+  "refs": 1,
+  "class": "java.net.InetAddress",
+  "name": "isAnyLocalAddress",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.InetAddress"
+ },
+ {
+  "id": 275,
+  "sig": "<java.net.InetAddress: boolean isLinkLocalAddress()>",
+  "refs": 1,
+  "class": "java.net.InetAddress",
+  "name": "isLinkLocalAddress",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.InetAddress"
+ },
+ {
+  "id": 276,
+  "sig": "<java.net.InetAddress: boolean isLoopbackAddress()>",
+  "refs": 1,
+  "class": "java.net.InetAddress",
+  "name": "isLoopbackAddress",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.InetAddress"
+ },
+ {
+  "id": 277,
+  "sig": "<java.net.InetAddress: boolean isSiteLocalAddress()>",
+  "refs": 1,
+  "class": "java.net.InetAddress",
+  "name": "isSiteLocalAddress",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.InetAddress"
+ },
+ {
+  "id": 278,
+  "sig": "<java.net.InetAddress: java.lang.String getHostAddress()>",
+  "refs": 6,
+  "class": "java.net.InetAddress",
+  "name": "getHostAddress",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.InetAddress"
+ },
+ {
+  "id": 279,
+  "sig": "<java.net.InetAddress: java.lang.String getHostName()>",
+  "refs": 1,
+  "class": "java.net.InetAddress",
+  "name": "getHostName",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.InetAddress"
+ },
+ {
+  "id": 280,
+  "sig": "<java.net.InetAddress: java.net.InetAddress getByName(java.lang.String)>",
+  "refs": 4,
+  "class": "java.net.InetAddress",
+  "name": "getByName",
+  "ret": "java.net.InetAddress",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.net.InetAddress"
+ },
+ {
+  "id": 281,
+  "sig": "<java.net.InetAddress: java.net.InetAddress getLocalHost()>",
+  "refs": 2,
+  "class": "java.net.InetAddress",
+  "name": "getLocalHost",
+  "ret": "java.net.InetAddress",
+  "params": [],
+  "static": true,
+  "referenced_as": "java.net.InetAddress"
+ },
+ {
+  "id": 282,
+  "sig": "<java.net.InetSocketAddress: int getPort()>",
+  "refs": 1,
+  "class": "java.net.InetSocketAddress",
+  "name": "getPort",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.InetSocketAddress"
+ },
+ {
+  "id": 283,
+  "sig": "<java.net.InetSocketAddress: java.lang.String getHostName()>",
+  "refs": 1,
+  "class": "java.net.InetSocketAddress",
+  "name": "getHostName",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.InetSocketAddress"
+ },
+ {
+  "id": 284,
+  "sig": "<java.net.InetSocketAddress: java.net.InetAddress getAddress()>",
+  "refs": 2,
+  "class": "java.net.InetSocketAddress",
+  "name": "getAddress",
+  "ret": "java.net.InetAddress",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.InetSocketAddress"
+ },
+ {
+  "id": 285,
+  "sig": "<java.net.InetSocketAddress: void <init>(java.lang.String,int)>",
+  "refs": 1,
+  "class": "java.net.InetSocketAddress",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.net.InetSocketAddress"
+ },
+ {
+  "id": 286,
+  "sig": "<java.net.InetSocketAddress: void <init>(java.net.InetAddress,int)>",
+  "refs": 2,
+  "class": "java.net.InetSocketAddress",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.net.InetAddress",
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.net.InetSocketAddress"
+ },
+ {
+  "id": 287,
+  "sig": "<java.net.MulticastSocket: void <init>(int)>",
+  "refs": 1,
+  "class": "java.net.MulticastSocket",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.net.MulticastSocket"
+ },
+ {
+  "id": 288,
+  "sig": "<java.net.MulticastSocket: void joinGroup(java.net.SocketAddress,java.net.NetworkInterface)>",
+  "refs": 1,
+  "class": "java.net.MulticastSocket",
+  "name": "joinGroup",
+  "ret": "void",
+  "params": [
+   "java.net.SocketAddress",
+   "java.net.NetworkInterface"
+  ],
+  "static": false,
+  "referenced_as": "java.net.MulticastSocket"
+ },
+ {
+  "id": 289,
+  "sig": "<java.net.MulticastSocket: void setNetworkInterface(java.net.NetworkInterface)>",
+  "refs": 1,
+  "class": "java.net.MulticastSocket",
+  "name": "setNetworkInterface",
+  "ret": "void",
+  "params": [
+   "java.net.NetworkInterface"
+  ],
+  "static": false,
+  "referenced_as": "java.net.MulticastSocket"
+ },
+ {
+  "id": 290,
+  "sig": "<java.net.MulticastSocket: void setTimeToLive(int)>",
+  "refs": 1,
+  "class": "java.net.MulticastSocket",
+  "name": "setTimeToLive",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.net.MulticastSocket"
+ },
+ {
+  "id": 291,
+  "sig": "<java.net.NetworkInterface: boolean isLoopback()>",
+  "refs": 1,
+  "class": "java.net.NetworkInterface",
+  "name": "isLoopback",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.NetworkInterface"
+ },
+ {
+  "id": 292,
+  "sig": "<java.net.NetworkInterface: boolean isUp()>",
+  "refs": 1,
+  "class": "java.net.NetworkInterface",
+  "name": "isUp",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.NetworkInterface"
+ },
+ {
+  "id": 293,
+  "sig": "<java.net.NetworkInterface: boolean supportsMulticast()>",
+  "refs": 1,
+  "class": "java.net.NetworkInterface",
+  "name": "supportsMulticast",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.NetworkInterface"
+ },
+ {
+  "id": 294,
+  "sig": "<java.net.NetworkInterface: byte[] getHardwareAddress()>",
+  "refs": 1,
+  "class": "java.net.NetworkInterface",
+  "name": "getHardwareAddress",
+  "ret": "byte[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.NetworkInterface"
+ },
+ {
+  "id": 295,
+  "sig": "<java.net.NetworkInterface: java.lang.String getDisplayName()>",
+  "refs": 2,
+  "class": "java.net.NetworkInterface",
+  "name": "getDisplayName",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.NetworkInterface"
+ },
+ {
+  "id": 296,
+  "sig": "<java.net.NetworkInterface: java.net.NetworkInterface getByInetAddress(java.net.InetAddress)>",
+  "refs": 2,
+  "class": "java.net.NetworkInterface",
+  "name": "getByInetAddress",
+  "ret": "java.net.NetworkInterface",
+  "params": [
+   "java.net.InetAddress"
+  ],
+  "static": true,
+  "referenced_as": "java.net.NetworkInterface"
+ },
+ {
+  "id": 297,
+  "sig": "<java.net.NetworkInterface: java.util.Enumeration getInetAddresses()>",
+  "refs": 1,
+  "class": "java.net.NetworkInterface",
+  "name": "getInetAddresses",
+  "ret": "java.util.Enumeration",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.NetworkInterface"
+ },
+ {
+  "id": 298,
+  "sig": "<java.net.NetworkInterface: java.util.Enumeration getNetworkInterfaces()>",
+  "refs": 2,
+  "class": "java.net.NetworkInterface",
+  "name": "getNetworkInterfaces",
+  "ret": "java.util.Enumeration",
+  "params": [],
+  "static": true,
+  "referenced_as": "java.net.NetworkInterface"
+ },
+ {
+  "id": 299,
+  "sig": "<java.net.Socket: boolean isConnected()>",
+  "refs": 1,
+  "class": "java.net.Socket",
+  "name": "isConnected",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.Socket"
+ },
+ {
+  "id": 300,
+  "sig": "<java.net.Socket: void <init>()>",
+  "refs": 1,
+  "class": "java.net.Socket",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.Socket"
+ },
+ {
+  "id": 301,
+  "sig": "<java.net.Socket: void connect(java.net.SocketAddress,int)>",
+  "refs": 1,
+  "class": "java.net.Socket",
+  "name": "connect",
+  "ret": "void",
+  "params": [
+   "java.net.SocketAddress",
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.net.Socket"
+ },
+ {
+  "id": 302,
+  "sig": "<java.net.Socket: void setReuseAddress(boolean)>",
+  "refs": 1,
+  "class": "java.net.Socket",
+  "name": "setReuseAddress",
+  "ret": "void",
+  "params": [
+   "boolean"
+  ],
+  "static": false,
+  "referenced_as": "java.net.Socket"
+ },
+ {
+  "id": 303,
+  "sig": "<java.net.URI: java.lang.String getPath()>",
+  "refs": 1,
+  "class": "java.net.URI",
+  "name": "getPath",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.URI"
+ },
+ {
+  "id": 304,
+  "sig": "<java.net.URI: java.lang.String getQuery()>",
+  "refs": 1,
+  "class": "java.net.URI",
+  "name": "getQuery",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.URI"
+ },
+ {
+  "id": 305,
+  "sig": "<java.net.URI: java.lang.String toString()>",
+  "refs": 2,
+  "class": "java.net.URI",
+  "name": "toString",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.URI"
+ },
+ {
+  "id": 306,
+  "sig": "<java.net.URI: java.net.URL toURL()>",
+  "refs": 1,
+  "class": "java.net.URI",
+  "name": "toURL",
+  "ret": "java.net.URL",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.URI"
+ },
+ {
+  "id": 307,
+  "sig": "<java.net.URL: int getPort()>",
+  "refs": 2,
+  "class": "java.net.URL",
+  "name": "getPort",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.URL"
+ },
+ {
+  "id": 308,
+  "sig": "<java.net.URL: java.io.InputStream openStream()>",
+  "refs": 2,
+  "class": "java.net.URL",
+  "name": "openStream",
+  "ret": "java.io.InputStream",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.URL"
+ },
+ {
+  "id": 309,
+  "sig": "<java.net.URL: java.lang.String getFile()>",
+  "refs": 1,
+  "class": "java.net.URL",
+  "name": "getFile",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.URL"
+ },
+ {
+  "id": 310,
+  "sig": "<java.net.URL: java.lang.String getHost()>",
+  "refs": 2,
+  "class": "java.net.URL",
+  "name": "getHost",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.URL"
+ },
+ {
+  "id": 311,
+  "sig": "<java.net.URL: java.lang.String getProtocol()>",
+  "refs": 2,
+  "class": "java.net.URL",
+  "name": "getProtocol",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.URL"
+ },
+ {
+  "id": 312,
+  "sig": "<java.net.URL: java.lang.String toExternalForm()>",
+  "refs": 4,
+  "class": "java.net.URL",
+  "name": "toExternalForm",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.URL"
+ },
+ {
+  "id": 313,
+  "sig": "<java.net.URL: java.net.URI toURI()>",
+  "refs": 1,
+  "class": "java.net.URL",
+  "name": "toURI",
+  "ret": "java.net.URI",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.URL"
+ },
+ {
+  "id": 314,
+  "sig": "<java.net.URL: java.net.URLConnection openConnection()>",
+  "refs": 1,
+  "class": "java.net.URL",
+  "name": "openConnection",
+  "ret": "java.net.URLConnection",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.URL"
+ },
+ {
+  "id": 315,
+  "sig": "<java.net.URL: void <init>(java.lang.String)>",
+  "refs": 6,
+  "class": "java.net.URL",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.net.URL"
+ },
+ {
+  "id": 316,
+  "sig": "<java.net.URL: void <init>(java.lang.String,java.lang.String,int,java.lang.String)>",
+  "refs": 2,
+  "class": "java.net.URL",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "java.lang.String",
+   "int",
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.net.URL"
+ },
+ {
+  "id": 317,
+  "sig": "<java.net.URLClassLoader: void <init>(java.net.URL[],java.lang.ClassLoader)>",
+  "refs": 2,
+  "class": "java.net.URLClassLoader",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.net.URL[]",
+   "java.lang.ClassLoader"
+  ],
+  "static": false,
+  "referenced_as": "java.net.URLClassLoader"
+ },
+ {
+  "id": 318,
+  "sig": "<java.net.URLConnection: java.io.InputStream getInputStream()>",
+  "refs": 1,
+  "class": "java.net.URLConnection",
+  "name": "getInputStream",
+  "ret": "java.io.InputStream",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.URLConnection"
+ },
+ {
+  "id": 319,
+  "sig": "<java.net.URLConnection: void addRequestProperty(java.lang.String,java.lang.String)>",
+  "refs": 1,
+  "class": "java.net.URLConnection",
+  "name": "addRequestProperty",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.net.URLConnection"
+ },
+ {
+  "id": 320,
+  "sig": "<java.net.URLConnection: void connect()>",
+  "refs": 1,
+  "class": "java.net.URLConnection",
+  "name": "connect",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.net.URLConnection"
+ },
+ {
+  "id": 321,
+  "sig": "<java.net.URLConnection: void setConnectTimeout(int)>",
+  "refs": 1,
+  "class": "java.net.URLConnection",
+  "name": "setConnectTimeout",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.net.URLConnection"
+ },
+ {
+  "id": 322,
+  "sig": "<java.net.URLDecoder: java.lang.String decode(java.lang.String,java.lang.String)>",
+  "refs": 2,
+  "class": "java.net.URLDecoder",
+  "name": "decode",
+  "ret": "java.lang.String",
+  "params": [
+   "java.lang.String",
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.net.URLDecoder"
+ },
+ {
+  "id": 323,
+  "sig": "<java.net.UnknownHostException: void <init>(java.lang.String)>",
+  "refs": 2,
+  "class": "java.net.UnknownHostException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.net.UnknownHostException"
+ },
+ {
+  "id": 324,
+  "sig": "<java.security.AccessController: java.lang.Object doPrivileged(java.security.PrivilegedAction)>",
+  "refs": 2,
+  "class": "java.security.AccessController",
+  "name": "doPrivileged",
+  "ret": "java.lang.Object",
+  "params": [
+   "java.security.PrivilegedAction"
+  ],
+  "static": true,
+  "referenced_as": "java.security.AccessController"
+ },
+ {
+  "id": 325,
+  "sig": "<java.security.CodeSource: java.net.URL getLocation()>",
+  "refs": 1,
+  "class": "java.security.CodeSource",
+  "name": "getLocation",
+  "ret": "java.net.URL",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.security.CodeSource"
+ },
+ {
+  "id": 326,
+  "sig": "<java.security.KeyFactory: java.security.KeyFactory getInstance(java.lang.String)>",
+  "refs": 1,
+  "class": "java.security.KeyFactory",
+  "name": "getInstance",
+  "ret": "java.security.KeyFactory",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.security.KeyFactory"
+ },
+ {
+  "id": 327,
+  "sig": "<java.security.KeyFactory: java.security.PrivateKey generatePrivate(java.security.spec.KeySpec)>",
+  "refs": 1,
+  "class": "java.security.KeyFactory",
+  "name": "generatePrivate",
+  "ret": "java.security.PrivateKey",
+  "params": [
+   "java.security.spec.KeySpec"
+  ],
+  "static": false,
+  "referenced_as": "java.security.KeyFactory"
+ },
+ {
+  "id": 328,
+  "sig": "<java.security.KeyStore: java.security.KeyStore getInstance(java.lang.String)>",
+  "refs": 1,
+  "class": "java.security.KeyStore",
+  "name": "getInstance",
+  "ret": "java.security.KeyStore",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.security.KeyStore"
+ },
+ {
+  "id": 329,
+  "sig": "<java.security.KeyStore: void load(java.io.InputStream,char[])>",
+  "refs": 1,
+  "class": "java.security.KeyStore",
+  "name": "load",
+  "ret": "void",
+  "params": [
+   "java.io.InputStream",
+   "char[]"
+  ],
+  "static": false,
+  "referenced_as": "java.security.KeyStore"
+ },
+ {
+  "id": 330,
+  "sig": "<java.security.KeyStore: void load(java.security.KeyStore$LoadStoreParameter)>",
+  "refs": 1,
+  "class": "java.security.KeyStore",
+  "name": "load",
+  "ret": "void",
+  "params": [
+   "java.security.KeyStore$LoadStoreParameter"
+  ],
+  "static": false,
+  "referenced_as": "java.security.KeyStore"
+ },
+ {
+  "id": 331,
+  "sig": "<java.security.KeyStore: void setCertificateEntry(java.lang.String,java.security.cert.Certificate)>",
+  "refs": 1,
+  "class": "java.security.KeyStore",
+  "name": "setCertificateEntry",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "java.security.cert.Certificate"
+  ],
+  "static": false,
+  "referenced_as": "java.security.KeyStore"
+ },
+ {
+  "id": 332,
+  "sig": "<java.security.KeyStore: void setKeyEntry(java.lang.String,java.security.Key,char[],java.security.cert.Certificate[])>",
+  "refs": 1,
+  "class": "java.security.KeyStore",
+  "name": "setKeyEntry",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "java.security.Key",
+   "char[]",
+   "java.security.cert.Certificate[]"
+  ],
+  "static": false,
+  "referenced_as": "java.security.KeyStore"
+ },
+ {
+  "id": 333,
+  "sig": "<java.security.MessageDigest: byte[] digest()>",
+  "refs": 1,
+  "class": "java.security.MessageDigest",
+  "name": "digest",
+  "ret": "byte[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.security.MessageDigest"
+ },
+ {
+  "id": 334,
+  "sig": "<java.security.MessageDigest: java.security.MessageDigest getInstance(java.lang.String)>",
+  "refs": 1,
+  "class": "java.security.MessageDigest",
+  "name": "getInstance",
+  "ret": "java.security.MessageDigest",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.security.MessageDigest"
+ },
+ {
+  "id": 335,
+  "sig": "<java.security.MessageDigest: void reset()>",
+  "refs": 1,
+  "class": "java.security.MessageDigest",
+  "name": "reset",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.security.MessageDigest"
+ },
+ {
+  "id": 336,
+  "sig": "<java.security.MessageDigest: void update(byte[])>",
+  "refs": 1,
+  "class": "java.security.MessageDigest",
+  "name": "update",
+  "ret": "void",
+  "params": [
+   "byte[]"
+  ],
+  "static": false,
+  "referenced_as": "java.security.MessageDigest"
+ },
+ {
+  "id": 337,
+  "sig": "<java.security.MessageDigest: void update(byte[],int,int)>",
+  "refs": 1,
+  "class": "java.security.MessageDigest",
+  "name": "update",
+  "ret": "void",
+  "params": [
+   "byte[]",
+   "int",
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.security.MessageDigest"
+ },
+ {
+  "id": 338,
+  "sig": "<java.security.Principal: java.lang.String getName()>",
+  "refs": 1,
+  "class": "java.security.Principal",
+  "name": "getName",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.security.Principal"
+ },
+ {
+  "id": 339,
+  "sig": "<java.security.PrivilegedActionException: java.lang.Throwable getCause()>",
+  "refs": 1,
+  "class": "java.security.PrivilegedActionException",
+  "name": "getCause",
+  "ret": "java.lang.Throwable",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.security.PrivilegedActionException"
+ },
+ {
+  "id": 340,
+  "sig": "<java.security.ProtectionDomain: java.security.CodeSource getCodeSource()>",
+  "refs": 1,
+  "class": "java.security.ProtectionDomain",
+  "name": "getCodeSource",
+  "ret": "java.security.CodeSource",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.security.ProtectionDomain"
+ },
+ {
+  "id": 341,
+  "sig": "<java.security.SecureRandom: void <init>()>",
+  "refs": 2,
+  "class": "java.security.SecureRandom",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.security.SecureRandom"
+ },
+ {
+  "id": 342,
+  "sig": "<java.security.cert.CertificateFactory: java.security.cert.Certificate generateCertificate(java.io.InputStream)>",
+  "refs": 1,
+  "class": "java.security.cert.CertificateFactory",
+  "name": "generateCertificate",
+  "ret": "java.security.cert.Certificate",
+  "params": [
+   "java.io.InputStream"
+  ],
+  "static": false,
+  "referenced_as": "java.security.cert.CertificateFactory"
+ },
+ {
+  "id": 343,
+  "sig": "<java.security.cert.CertificateFactory: java.security.cert.CertificateFactory getInstance(java.lang.String)>",
+  "refs": 1,
+  "class": "java.security.cert.CertificateFactory",
+  "name": "getInstance",
+  "ret": "java.security.cert.CertificateFactory",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.security.cert.CertificateFactory"
+ },
+ {
+  "id": 344,
+  "sig": "<java.security.cert.X509Certificate: java.util.List getExtendedKeyUsage()>",
+  "refs": 1,
+  "class": "java.security.cert.X509Certificate",
+  "name": "getExtendedKeyUsage",
+  "ret": "java.util.List",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.security.cert.X509Certificate"
+ },
+ {
+  "id": 345,
+  "sig": "<java.security.cert.X509Certificate: javax.security.auth.x500.X500Principal getSubjectX500Principal()>",
+  "refs": 1,
+  "class": "java.security.cert.X509Certificate",
+  "name": "getSubjectX500Principal",
+  "ret": "javax.security.auth.x500.X500Principal",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.security.cert.X509Certificate"
+ },
+ {
+  "id": 346,
+  "sig": "<java.security.spec.PKCS8EncodedKeySpec: void <init>(byte[])>",
+  "refs": 1,
+  "class": "java.security.spec.PKCS8EncodedKeySpec",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "byte[]"
+  ],
+  "static": false,
+  "referenced_as": "java.security.spec.PKCS8EncodedKeySpec"
+ },
+ {
+  "id": 347,
+  "sig": "<java.security.spec.RSAPrivateCrtKeySpec: void <init>(java.math.BigInteger,java.math.BigInteger,java.math.BigInteger,java.math.BigInteger,java.math.BigInteger,java.math.BigInteger,java.math.BigInteger,java.math.BigInteger)>",
+  "refs": 1,
+  "class": "java.security.spec.RSAPrivateCrtKeySpec",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.math.BigInteger",
+   "java.math.BigInteger",
+   "java.math.BigInteger",
+   "java.math.BigInteger",
+   "java.math.BigInteger",
+   "java.math.BigInteger",
+   "java.math.BigInteger",
+   "java.math.BigInteger"
+  ],
+  "static": false,
+  "referenced_as": "java.security.spec.RSAPrivateCrtKeySpec"
+ },
+ {
+  "id": 348,
+  "sig": "<java.text.DateFormat: java.lang.String format(java.util.Date)>",
+  "refs": 2,
+  "class": "java.text.DateFormat",
+  "name": "format",
+  "ret": "java.lang.String",
+  "params": [
+   "java.util.Date"
+  ],
+  "static": false,
+  "referenced_as": "java.text.DateFormat"
+ },
+ {
+  "id": 349,
+  "sig": "<java.text.DateFormat: java.util.Date parse(java.lang.String)>",
+  "refs": 1,
+  "class": "java.text.DateFormat",
+  "name": "parse",
+  "ret": "java.util.Date",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.text.SimpleDateFormat"
+ },
+ {
+  "id": 350,
+  "sig": "<java.text.DateFormat: void setTimeZone(java.util.TimeZone)>",
+  "refs": 2,
+  "class": "java.text.DateFormat",
+  "name": "setTimeZone",
+  "ret": "void",
+  "params": [
+   "java.util.TimeZone"
+  ],
+  "static": false,
+  "referenced_as": "java.text.DateFormat"
+ },
+ {
+  "id": 351,
+  "sig": "<java.text.SimpleDateFormat: void <init>(java.lang.String)>",
+  "refs": 1,
+  "class": "java.text.SimpleDateFormat",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.text.SimpleDateFormat"
+ },
+ {
+  "id": 352,
+  "sig": "<java.text.SimpleDateFormat: void <init>(java.lang.String,java.util.Locale)>",
+  "refs": 1,
+  "class": "java.text.SimpleDateFormat",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "java.util.Locale"
+  ],
+  "static": false,
+  "referenced_as": "java.text.SimpleDateFormat"
+ },
+ {
+  "id": 353,
+  "sig": "<java.util.AbstractCollection: boolean isEmpty()>",
+  "refs": 1,
+  "class": "java.util.AbstractCollection",
+  "name": "isEmpty",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.LinkedList"
+ },
+ {
+  "id": 354,
+  "sig": "<java.util.AbstractSequentialList: java.util.Iterator iterator()>",
+  "refs": 1,
+  "class": "java.util.AbstractSequentialList",
+  "name": "iterator",
+  "ret": "java.util.Iterator",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.LinkedList"
+ },
+ {
+  "id": 355,
+  "sig": "<java.util.ArrayList: boolean add(java.lang.Object)>",
+  "refs": 9,
+  "class": "java.util.ArrayList",
+  "name": "add",
+  "ret": "boolean",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "java.util.ArrayList"
+ },
+ {
+  "id": 356,
+  "sig": "<java.util.ArrayList: boolean isEmpty()>",
+  "refs": 1,
+  "class": "java.util.ArrayList",
+  "name": "isEmpty",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.ArrayList"
+ },
+ {
+  "id": 357,
+  "sig": "<java.util.ArrayList: int size()>",
+  "refs": 3,
+  "class": "java.util.ArrayList",
+  "name": "size",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.ArrayList"
+ },
+ {
+  "id": 358,
+  "sig": "<java.util.ArrayList: java.lang.Object get(int)>",
+  "refs": 2,
+  "class": "java.util.ArrayList",
+  "name": "get",
+  "ret": "java.lang.Object",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "org.json.simple.JSONArray"
+ },
+ {
+  "id": 359,
+  "sig": "<java.util.ArrayList: java.util.Iterator iterator()>",
+  "refs": 3,
+  "class": "java.util.ArrayList",
+  "name": "iterator",
+  "ret": "java.util.Iterator",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.ArrayList"
+ },
+ {
+  "id": 360,
+  "sig": "<java.util.ArrayList: void <init>()>",
+  "refs": 23,
+  "class": "java.util.ArrayList",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.ArrayList"
+ },
+ {
+  "id": 361,
+  "sig": "<java.util.ArrayList: void <init>(int)>",
+  "refs": 2,
+  "class": "java.util.ArrayList",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.util.ArrayList"
+ },
+ {
+  "id": 362,
+  "sig": "<java.util.ArrayList: void <init>(java.util.Collection)>",
+  "refs": 6,
+  "class": "java.util.ArrayList",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.util.Collection"
+  ],
+  "static": false,
+  "referenced_as": "java.util.ArrayList"
+ },
+ {
+  "id": 363,
+  "sig": "<java.util.Arrays: java.util.List asList(java.lang.Object[])>",
+  "refs": 9,
+  "class": "java.util.Arrays",
+  "name": "asList",
+  "ret": "java.util.List",
+  "params": [
+   "java.lang.Object[]"
+  ],
+  "static": true,
+  "referenced_as": "java.util.Arrays"
+ },
+ {
+  "id": 364,
+  "sig": "<java.util.Calendar: java.util.Calendar getInstance()>",
+  "refs": 1,
+  "class": "java.util.Calendar",
+  "name": "getInstance",
+  "ret": "java.util.Calendar",
+  "params": [],
+  "static": true,
+  "referenced_as": "java.util.Calendar"
+ },
+ {
+  "id": 365,
+  "sig": "<java.util.Calendar: java.util.Date getTime()>",
+  "refs": 2,
+  "class": "java.util.Calendar",
+  "name": "getTime",
+  "ret": "java.util.Date",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Calendar"
+ },
+ {
+  "id": 366,
+  "sig": "<java.util.Calendar: void add(int,int)>",
+  "refs": 1,
+  "class": "java.util.Calendar",
+  "name": "add",
+  "ret": "void",
+  "params": [
+   "int",
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Calendar"
+ },
+ {
+  "id": 367,
+  "sig": "<java.util.Collection: int size()>",
+  "refs": 3,
+  "class": "java.util.Collection",
+  "name": "size",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Collection"
+ },
+ {
+  "id": 368,
+  "sig": "<java.util.Collection: java.util.Iterator iterator()>",
+  "refs": 7,
+  "class": "java.util.Collection",
+  "name": "iterator",
+  "ret": "java.util.Iterator",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Collection"
+ },
+ {
+  "id": 369,
+  "sig": "<java.util.Collections: java.util.List emptyList()>",
+  "refs": 2,
+  "class": "java.util.Collections",
+  "name": "emptyList",
+  "ret": "java.util.List",
+  "params": [],
+  "static": true,
+  "referenced_as": "java.util.Collections"
+ },
+ {
+  "id": 370,
+  "sig": "<java.util.Collections: java.util.Map singletonMap(java.lang.Object,java.lang.Object)>",
+  "refs": 1,
+  "class": "java.util.Collections",
+  "name": "singletonMap",
+  "ret": "java.util.Map",
+  "params": [
+   "java.lang.Object",
+   "java.lang.Object"
+  ],
+  "static": true,
+  "referenced_as": "java.util.Collections"
+ },
+ {
+  "id": 371,
+  "sig": "<java.util.Collections: java.util.Set unmodifiableSet(java.util.Set)>",
+  "refs": 1,
+  "class": "java.util.Collections",
+  "name": "unmodifiableSet",
+  "ret": "java.util.Set",
+  "params": [
+   "java.util.Set"
+  ],
+  "static": true,
+  "referenced_as": "java.util.Collections"
+ },
+ {
+  "id": 372,
+  "sig": "<java.util.Date: long getTime()>",
+  "refs": 1,
+  "class": "java.util.Date",
+  "name": "getTime",
+  "ret": "long",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Date"
+ },
+ {
+  "id": 373,
+  "sig": "<java.util.Date: void <init>()>",
+  "refs": 1,
+  "class": "java.util.Date",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Date"
+ },
+ {
+  "id": 374,
+  "sig": "<java.util.Date: void <init>(long)>",
+  "refs": 1,
+  "class": "java.util.Date",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "long"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Date"
+ },
+ {
+  "id": 375,
+  "sig": "<java.util.Date: void setTime(long)>",
+  "refs": 1,
+  "class": "java.util.Date",
+  "name": "setTime",
+  "ret": "void",
+  "params": [
+   "long"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Date"
+ },
+ {
+  "id": 376,
+  "sig": "<java.util.Enumeration: boolean hasMoreElements()>",
+  "refs": 5,
+  "class": "java.util.Enumeration",
+  "name": "hasMoreElements",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Enumeration"
+ },
+ {
+  "id": 377,
+  "sig": "<java.util.Enumeration: java.lang.Object nextElement()>",
+  "refs": 5,
+  "class": "java.util.Enumeration",
+  "name": "nextElement",
+  "ret": "java.lang.Object",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Enumeration"
+ },
+ {
+  "id": 378,
+  "sig": "<java.util.Formatter: java.lang.String toString()>",
+  "refs": 1,
+  "class": "java.util.Formatter",
+  "name": "toString",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Formatter"
+ },
+ {
+  "id": 379,
+  "sig": "<java.util.Formatter: java.util.Formatter format(java.lang.String,java.lang.Object[])>",
+  "refs": 1,
+  "class": "java.util.Formatter",
+  "name": "format",
+  "ret": "java.util.Formatter",
+  "params": [
+   "java.lang.String",
+   "java.lang.Object[]"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Formatter"
+ },
+ {
+  "id": 380,
+  "sig": "<java.util.Formatter: void <init>()>",
+  "refs": 1,
+  "class": "java.util.Formatter",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Formatter"
+ },
+ {
+  "id": 381,
+  "sig": "<java.util.HashMap: boolean containsKey(java.lang.Object)>",
+  "refs": 1,
+  "class": "java.util.HashMap",
+  "name": "containsKey",
+  "ret": "boolean",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "org.json.simple.JSONObject"
+ },
+ {
+  "id": 382,
+  "sig": "<java.util.HashMap: boolean isEmpty()>",
+  "refs": 4,
+  "class": "java.util.HashMap",
+  "name": "isEmpty",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "org.json.simple.JSONObject"
+ },
+ {
+  "id": 383,
+  "sig": "<java.util.HashMap: int size()>",
+  "refs": 5,
+  "class": "java.util.HashMap",
+  "name": "size",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "org.json.simple.JSONObject"
+ },
+ {
+  "id": 384,
+  "sig": "<java.util.HashMap: java.lang.Object get(java.lang.Object)>",
+  "refs": 9,
+  "class": "java.util.HashMap",
+  "name": "get",
+  "ret": "java.lang.Object",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "org.json.simple.JSONObject"
+ },
+ {
+  "id": 385,
+  "sig": "<java.util.HashMap: java.lang.Object put(java.lang.Object,java.lang.Object)>",
+  "refs": 28,
+  "class": "java.util.HashMap",
+  "name": "put",
+  "ret": "java.lang.Object",
+  "params": [
+   "java.lang.Object",
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "org.json.simple.JSONObject"
+ },
+ {
+  "id": 386,
+  "sig": "<java.util.HashMap: java.lang.Object remove(java.lang.Object)>",
+  "refs": 1,
+  "class": "java.util.HashMap",
+  "name": "remove",
+  "ret": "java.lang.Object",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "org.json.simple.JSONObject"
+ },
+ {
+  "id": 387,
+  "sig": "<java.util.HashMap: java.util.Collection values()>",
+  "refs": 2,
+  "class": "java.util.HashMap",
+  "name": "values",
+  "ret": "java.util.Collection",
+  "params": [],
+  "static": false,
+  "referenced_as": "org.json.simple.JSONObject"
+ },
+ {
+  "id": 388,
+  "sig": "<java.util.HashMap: java.util.Set entrySet()>",
+  "refs": 2,
+  "class": "java.util.HashMap",
+  "name": "entrySet",
+  "ret": "java.util.Set",
+  "params": [],
+  "static": false,
+  "referenced_as": "org.json.simple.JSONObject"
+ },
+ {
+  "id": 389,
+  "sig": "<java.util.HashMap: void <init>()>",
+  "refs": 26,
+  "class": "java.util.HashMap",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.HashMap"
+ },
+ {
+  "id": 390,
+  "sig": "<java.util.HashMap: void putAll(java.util.Map)>",
+  "refs": 1,
+  "class": "java.util.HashMap",
+  "name": "putAll",
+  "ret": "void",
+  "params": [
+   "java.util.Map"
+  ],
+  "static": false,
+  "referenced_as": "org.json.simple.JSONObject"
+ },
+ {
+  "id": 391,
+  "sig": "<java.util.HashSet: void <init>()>",
+  "refs": 11,
+  "class": "java.util.HashSet",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.HashSet"
+ },
+ {
+  "id": 392,
+  "sig": "<java.util.HashSet: void <init>(java.util.Collection)>",
+  "refs": 5,
+  "class": "java.util.HashSet",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.util.Collection"
+  ],
+  "static": false,
+  "referenced_as": "java.util.HashSet"
+ },
+ {
+  "id": 393,
+  "sig": "<java.util.Hashtable: boolean containsKey(java.lang.Object)>",
+  "refs": 2,
+  "class": "java.util.Hashtable",
+  "name": "containsKey",
+  "ret": "boolean",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Properties"
+ },
+ {
+  "id": 394,
+  "sig": "<java.util.Iterator: boolean hasNext()>",
+  "refs": 51,
+  "class": "java.util.Iterator",
+  "name": "hasNext",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Iterator"
+ },
+ {
+  "id": 395,
+  "sig": "<java.util.Iterator: java.lang.Object next()>",
+  "refs": 52,
+  "class": "java.util.Iterator",
+  "name": "next",
+  "ret": "java.lang.Object",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Iterator"
+ },
+ {
+  "id": 396,
+  "sig": "<java.util.Iterator: void remove()>",
+  "refs": 1,
+  "class": "java.util.Iterator",
+  "name": "remove",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Iterator"
+ },
+ {
+  "id": 397,
+  "sig": "<java.util.LinkedHashSet: void <init>()>",
+  "refs": 3,
+  "class": "java.util.LinkedHashSet",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.LinkedHashSet"
+ },
+ {
+  "id": 398,
+  "sig": "<java.util.LinkedList: int size()>",
+  "refs": 2,
+  "class": "java.util.LinkedList",
+  "name": "size",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.LinkedList"
+ },
+ {
+  "id": 399,
+  "sig": "<java.util.LinkedList: java.lang.Object get(int)>",
+  "refs": 1,
+  "class": "java.util.LinkedList",
+  "name": "get",
+  "ret": "java.lang.Object",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.util.LinkedList"
+ },
+ {
+  "id": 400,
+  "sig": "<java.util.LinkedList: java.lang.Object getFirst()>",
+  "refs": 1,
+  "class": "java.util.LinkedList",
+  "name": "getFirst",
+  "ret": "java.lang.Object",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.LinkedList"
+ },
+ {
+  "id": 401,
+  "sig": "<java.util.LinkedList: java.lang.Object getLast()>",
+  "refs": 1,
+  "class": "java.util.LinkedList",
+  "name": "getLast",
+  "ret": "java.lang.Object",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.LinkedList"
+ },
+ {
+  "id": 402,
+  "sig": "<java.util.LinkedList: java.lang.Object removeLast()>",
+  "refs": 2,
+  "class": "java.util.LinkedList",
+  "name": "removeLast",
+  "ret": "java.lang.Object",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.LinkedList"
+ },
+ {
+  "id": 403,
+  "sig": "<java.util.LinkedList: void <init>()>",
+  "refs": 2,
+  "class": "java.util.LinkedList",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.LinkedList"
+ },
+ {
+  "id": 404,
+  "sig": "<java.util.LinkedList: void addFirst(java.lang.Object)>",
+  "refs": 2,
+  "class": "java.util.LinkedList",
+  "name": "addFirst",
+  "ret": "void",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "java.util.LinkedList"
+ },
+ {
+  "id": 405,
+  "sig": "<java.util.LinkedList: void clear()>",
+  "refs": 1,
+  "class": "java.util.LinkedList",
+  "name": "clear",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.LinkedList"
+ },
+ {
+  "id": 406,
+  "sig": "<java.util.List: boolean add(java.lang.Object)>",
+  "refs": 26,
+  "class": "java.util.List",
+  "name": "add",
+  "ret": "boolean",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "java.util.List"
+ },
+ {
+  "id": 407,
+  "sig": "<java.util.List: boolean addAll(java.util.Collection)>",
+  "refs": 2,
+  "class": "java.util.List",
+  "name": "addAll",
+  "ret": "boolean",
+  "params": [
+   "java.util.Collection"
+  ],
+  "static": false,
+  "referenced_as": "java.util.List"
+ },
+ {
+  "id": 408,
+  "sig": "<java.util.List: boolean contains(java.lang.Object)>",
+  "refs": 3,
+  "class": "java.util.List",
+  "name": "contains",
+  "ret": "boolean",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "java.util.List"
+ },
+ {
+  "id": 409,
+  "sig": "<java.util.List: boolean isEmpty()>",
+  "refs": 4,
+  "class": "java.util.List",
+  "name": "isEmpty",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.List"
+ },
+ {
+  "id": 410,
+  "sig": "<java.util.List: boolean removeAll(java.util.Collection)>",
+  "refs": 1,
+  "class": "java.util.List",
+  "name": "removeAll",
+  "ret": "boolean",
+  "params": [
+   "java.util.Collection"
+  ],
+  "static": false,
+  "referenced_as": "java.util.List"
+ },
+ {
+  "id": 411,
+  "sig": "<java.util.List: int size()>",
+  "refs": 25,
+  "class": "java.util.List",
+  "name": "size",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.List"
+ },
+ {
+  "id": 412,
+  "sig": "<java.util.List: java.lang.Object get(int)>",
+  "refs": 13,
+  "class": "java.util.List",
+  "name": "get",
+  "ret": "java.lang.Object",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.util.List"
+ },
+ {
+  "id": 413,
+  "sig": "<java.util.List: java.lang.Object remove(int)>",
+  "refs": 2,
+  "class": "java.util.List",
+  "name": "remove",
+  "ret": "java.lang.Object",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.util.List"
+ },
+ {
+  "id": 414,
+  "sig": "<java.util.List: java.lang.Object set(int,java.lang.Object)>",
+  "refs": 1,
+  "class": "java.util.List",
+  "name": "set",
+  "ret": "java.lang.Object",
+  "params": [
+   "int",
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "java.util.List"
+ },
+ {
+  "id": 415,
+  "sig": "<java.util.List: java.lang.Object[] toArray(java.lang.Object[])>",
+  "refs": 3,
+  "class": "java.util.List",
+  "name": "toArray",
+  "ret": "java.lang.Object[]",
+  "params": [
+   "java.lang.Object[]"
+  ],
+  "static": false,
+  "referenced_as": "java.util.List"
+ },
+ {
+  "id": 416,
+  "sig": "<java.util.List: java.util.Iterator iterator()>",
+  "refs": 25,
+  "class": "java.util.List",
+  "name": "iterator",
+  "ret": "java.util.Iterator",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.List"
+ },
+ {
+  "id": 417,
+  "sig": "<java.util.List: java.util.List subList(int,int)>",
+  "refs": 1,
+  "class": "java.util.List",
+  "name": "subList",
+  "ret": "java.util.List",
+  "params": [
+   "int",
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.util.List"
+ },
+ {
+  "id": 418,
+  "sig": "<java.util.List: void clear()>",
+  "refs": 1,
+  "class": "java.util.List",
+  "name": "clear",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.List"
+ },
+ {
+  "id": 419,
+  "sig": "<java.util.Map$Entry: java.lang.Object getKey()>",
+  "refs": 14,
+  "class": "java.util.Map$Entry",
+  "name": "getKey",
+  "ret": "java.lang.Object",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Map$Entry"
+ },
+ {
+  "id": 420,
+  "sig": "<java.util.Map$Entry: java.lang.Object getValue()>",
+  "refs": 14,
+  "class": "java.util.Map$Entry",
+  "name": "getValue",
+  "ret": "java.lang.Object",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Map$Entry"
+ },
+ {
+  "id": 421,
+  "sig": "<java.util.Map: boolean containsKey(java.lang.Object)>",
+  "refs": 6,
+  "class": "java.util.Map",
+  "name": "containsKey",
+  "ret": "boolean",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Map"
+ },
+ {
+  "id": 422,
+  "sig": "<java.util.Map: boolean isEmpty()>",
+  "refs": 1,
+  "class": "java.util.Map",
+  "name": "isEmpty",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Map"
+ },
+ {
+  "id": 423,
+  "sig": "<java.util.Map: int size()>",
+  "refs": 3,
+  "class": "java.util.Map",
+  "name": "size",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Map"
+ },
+ {
+  "id": 424,
+  "sig": "<java.util.Map: java.lang.Object get(java.lang.Object)>",
+  "refs": 29,
+  "class": "java.util.Map",
+  "name": "get",
+  "ret": "java.lang.Object",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Map"
+ },
+ {
+  "id": 425,
+  "sig": "<java.util.Map: java.lang.Object put(java.lang.Object,java.lang.Object)>",
+  "refs": 29,
+  "class": "java.util.Map",
+  "name": "put",
+  "ret": "java.lang.Object",
+  "params": [
+   "java.lang.Object",
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Map"
+ },
+ {
+  "id": 426,
+  "sig": "<java.util.Map: java.lang.Object remove(java.lang.Object)>",
+  "refs": 3,
+  "class": "java.util.Map",
+  "name": "remove",
+  "ret": "java.lang.Object",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Map"
+ },
+ {
+  "id": 427,
+  "sig": "<java.util.Map: java.util.Collection values()>",
+  "refs": 2,
+  "class": "java.util.Map",
+  "name": "values",
+  "ret": "java.util.Collection",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Map"
+ },
+ {
+  "id": 428,
+  "sig": "<java.util.Map: java.util.Set entrySet()>",
+  "refs": 12,
+  "class": "java.util.Map",
+  "name": "entrySet",
+  "ret": "java.util.Set",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Map"
+ },
+ {
+  "id": 429,
+  "sig": "<java.util.Map: java.util.Set keySet()>",
+  "refs": 3,
+  "class": "java.util.Map",
+  "name": "keySet",
+  "ret": "java.util.Set",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Map"
+ },
+ {
+  "id": 430,
+  "sig": "<java.util.Map: void putAll(java.util.Map)>",
+  "refs": 3,
+  "class": "java.util.Map",
+  "name": "putAll",
+  "ret": "void",
+  "params": [
+   "java.util.Map"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Map"
+ },
+ {
+  "id": 431,
+  "sig": "<java.util.Properties: java.lang.String getProperty(java.lang.String)>",
+  "refs": 1,
+  "class": "java.util.Properties",
+  "name": "getProperty",
+  "ret": "java.lang.String",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Properties"
+ },
+ {
+  "id": 432,
+  "sig": "<java.util.Properties: void <init>()>",
+  "refs": 1,
+  "class": "java.util.Properties",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Properties"
+ },
+ {
+  "id": 433,
+  "sig": "<java.util.Properties: void load(java.io.InputStream)>",
+  "refs": 1,
+  "class": "java.util.Properties",
+  "name": "load",
+  "ret": "void",
+  "params": [
+   "java.io.InputStream"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Properties"
+ },
+ {
+  "id": 434,
+  "sig": "<java.util.Random: void nextBytes(byte[])>",
+  "refs": 1,
+  "class": "java.util.Random",
+  "name": "nextBytes",
+  "ret": "void",
+  "params": [
+   "byte[]"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Random"
+ },
+ {
+  "id": 435,
+  "sig": "<java.util.Random: void setSeed(long)>",
+  "refs": 1,
+  "class": "java.util.Random",
+  "name": "setSeed",
+  "ret": "void",
+  "params": [
+   "long"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Random"
+ },
+ {
+  "id": 436,
+  "sig": "<java.util.Set: boolean add(java.lang.Object)>",
+  "refs": 16,
+  "class": "java.util.Set",
+  "name": "add",
+  "ret": "boolean",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Set"
+ },
+ {
+  "id": 437,
+  "sig": "<java.util.Set: boolean addAll(java.util.Collection)>",
+  "refs": 3,
+  "class": "java.util.Set",
+  "name": "addAll",
+  "ret": "boolean",
+  "params": [
+   "java.util.Collection"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Set"
+ },
+ {
+  "id": 438,
+  "sig": "<java.util.Set: boolean contains(java.lang.Object)>",
+  "refs": 11,
+  "class": "java.util.Set",
+  "name": "contains",
+  "ret": "boolean",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Set"
+ },
+ {
+  "id": 439,
+  "sig": "<java.util.Set: boolean containsAll(java.util.Collection)>",
+  "refs": 1,
+  "class": "java.util.Set",
+  "name": "containsAll",
+  "ret": "boolean",
+  "params": [
+   "java.util.Collection"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Set"
+ },
+ {
+  "id": 440,
+  "sig": "<java.util.Set: boolean remove(java.lang.Object)>",
+  "refs": 1,
+  "class": "java.util.Set",
+  "name": "remove",
+  "ret": "boolean",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Set"
+ },
+ {
+  "id": 441,
+  "sig": "<java.util.Set: int size()>",
+  "refs": 7,
+  "class": "java.util.Set",
+  "name": "size",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Set"
+ },
+ {
+  "id": 442,
+  "sig": "<java.util.Set: java.util.Iterator iterator()>",
+  "refs": 25,
+  "class": "java.util.Set",
+  "name": "iterator",
+  "ret": "java.util.Iterator",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Set"
+ },
+ {
+  "id": 443,
+  "sig": "<java.util.Set: void clear()>",
+  "refs": 1,
+  "class": "java.util.Set",
+  "name": "clear",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Set"
+ },
+ {
+  "id": 444,
+  "sig": "<java.util.Stack: boolean empty()>",
+  "refs": 4,
+  "class": "java.util.Stack",
+  "name": "empty",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Stack"
+ },
+ {
+  "id": 445,
+  "sig": "<java.util.Stack: java.lang.Object pop()>",
+  "refs": 21,
+  "class": "java.util.Stack",
+  "name": "pop",
+  "ret": "java.lang.Object",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Stack"
+ },
+ {
+  "id": 446,
+  "sig": "<java.util.Stack: java.lang.Object push(java.lang.Object)>",
+  "refs": 3,
+  "class": "java.util.Stack",
+  "name": "push",
+  "ret": "java.lang.Object",
+  "params": [
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "java.util.Stack"
+ },
+ {
+  "id": 447,
+  "sig": "<java.util.Stack: void <init>()>",
+  "refs": 4,
+  "class": "java.util.Stack",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Stack"
+ },
+ {
+  "id": 448,
+  "sig": "<java.util.TimeZone: java.util.TimeZone getDefault()>",
+  "refs": 1,
+  "class": "java.util.TimeZone",
+  "name": "getDefault",
+  "ret": "java.util.TimeZone",
+  "params": [],
+  "static": true,
+  "referenced_as": "java.util.TimeZone"
+ },
+ {
+  "id": 449,
+  "sig": "<java.util.TimeZone: java.util.TimeZone getTimeZone(java.lang.String)>",
+  "refs": 1,
+  "class": "java.util.TimeZone",
+  "name": "getTimeZone",
+  "ret": "java.util.TimeZone",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.util.TimeZone"
+ },
+ {
+  "id": 450,
+  "sig": "<java.util.TreeMap: java.util.Collection values()>",
+  "refs": 1,
+  "class": "java.util.TreeMap",
+  "name": "values",
+  "ret": "java.util.Collection",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.TreeMap"
+ },
+ {
+  "id": 451,
+  "sig": "<java.util.TreeMap: void <init>()>",
+  "refs": 2,
+  "class": "java.util.TreeMap",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.TreeMap"
+ },
+ {
+  "id": 452,
+  "sig": "<java.util.UUID: java.util.UUID randomUUID()>",
+  "refs": 1,
+  "class": "java.util.UUID",
+  "name": "randomUUID",
+  "ret": "java.util.UUID",
+  "params": [],
+  "static": true,
+  "referenced_as": "java.util.UUID"
+ },
+ {
+  "id": 453,
+  "sig": "<java.util.Vector: boolean isEmpty()>",
+  "refs": 13,
+  "class": "java.util.Vector",
+  "name": "isEmpty",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Stack"
+ },
+ {
+  "id": 454,
+  "sig": "<java.util.Vector: int size()>",
+  "refs": 5,
+  "class": "java.util.Vector",
+  "name": "size",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Stack"
+ },
+ {
+  "id": 455,
+  "sig": "<java.util.Vector: java.lang.Object clone()>",
+  "refs": 10,
+  "class": "java.util.Vector",
+  "name": "clone",
+  "ret": "java.lang.Object",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.Stack"
+ },
+ {
+  "id": 456,
+  "sig": "<java.util.concurrent.ExecutorService: java.util.List shutdownNow()>",
+  "refs": 1,
+  "class": "java.util.concurrent.ExecutorService",
+  "name": "shutdownNow",
+  "ret": "java.util.List",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.concurrent.ExecutorService"
+ },
+ {
+  "id": 457,
+  "sig": "<java.util.concurrent.ExecutorService: java.util.concurrent.Future submit(java.util.concurrent.Callable)>",
+  "refs": 1,
+  "class": "java.util.concurrent.ExecutorService",
+  "name": "submit",
+  "ret": "java.util.concurrent.Future",
+  "params": [
+   "java.util.concurrent.Callable"
+  ],
+  "static": false,
+  "referenced_as": "java.util.concurrent.ExecutorService"
+ },
+ {
+  "id": 458,
+  "sig": "<java.util.concurrent.Executors: java.util.concurrent.ExecutorService newCachedThreadPool(java.util.concurrent.ThreadFactory)>",
+  "refs": 1,
+  "class": "java.util.concurrent.Executors",
+  "name": "newCachedThreadPool",
+  "ret": "java.util.concurrent.ExecutorService",
+  "params": [
+   "java.util.concurrent.ThreadFactory"
+  ],
+  "static": true,
+  "referenced_as": "java.util.concurrent.Executors"
+ },
+ {
+  "id": 459,
+  "sig": "<java.util.concurrent.Executors: java.util.concurrent.ExecutorService newFixedThreadPool(int)>",
+  "refs": 1,
+  "class": "java.util.concurrent.Executors",
+  "name": "newFixedThreadPool",
+  "ret": "java.util.concurrent.ExecutorService",
+  "params": [
+   "int"
+  ],
+  "static": true,
+  "referenced_as": "java.util.concurrent.Executors"
+ },
+ {
+  "id": 460,
+  "sig": "<java.util.concurrent.Executors: java.util.concurrent.ExecutorService newFixedThreadPool(int,java.util.concurrent.ThreadFactory)>",
+  "refs": 1,
+  "class": "java.util.concurrent.Executors",
+  "name": "newFixedThreadPool",
+  "ret": "java.util.concurrent.ExecutorService",
+  "params": [
+   "int",
+   "java.util.concurrent.ThreadFactory"
+  ],
+  "static": true,
+  "referenced_as": "java.util.concurrent.Executors"
+ },
+ {
+  "id": 461,
+  "sig": "<java.util.concurrent.Executors: java.util.concurrent.ExecutorService newSingleThreadExecutor(java.util.concurrent.ThreadFactory)>",
+  "refs": 1,
+  "class": "java.util.concurrent.Executors",
+  "name": "newSingleThreadExecutor",
+  "ret": "java.util.concurrent.ExecutorService",
+  "params": [
+   "java.util.concurrent.ThreadFactory"
+  ],
+  "static": true,
+  "referenced_as": "java.util.concurrent.Executors"
+ },
+ {
+  "id": 462,
+  "sig": "<java.util.concurrent.Future: java.lang.Object get(long,java.util.concurrent.TimeUnit)>",
+  "refs": 1,
+  "class": "java.util.concurrent.Future",
+  "name": "get",
+  "ret": "java.lang.Object",
+  "params": [
+   "long",
+   "java.util.concurrent.TimeUnit"
+  ],
+  "static": false,
+  "referenced_as": "java.util.concurrent.Future"
+ },
+ {
+  "id": 463,
+  "sig": "<java.util.logging.Logger: java.util.logging.Logger getLogger(java.lang.String)>",
+  "refs": 1,
+  "class": "java.util.logging.Logger",
+  "name": "getLogger",
+  "ret": "java.util.logging.Logger",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.util.logging.Logger"
+ },
+ {
+  "id": 464,
+  "sig": "<java.util.logging.Logger: void fine(java.lang.String)>",
+  "refs": 1,
+  "class": "java.util.logging.Logger",
+  "name": "fine",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.util.logging.Logger"
+ },
+ {
+  "id": 465,
+  "sig": "<java.util.logging.Logger: void info(java.lang.String)>",
+  "refs": 1,
+  "class": "java.util.logging.Logger",
+  "name": "info",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.util.logging.Logger"
+ },
+ {
+  "id": 466,
+  "sig": "<java.util.logging.Logger: void log(java.util.logging.Level,java.lang.String,java.lang.Throwable)>",
+  "refs": 1,
+  "class": "java.util.logging.Logger",
+  "name": "log",
+  "ret": "void",
+  "params": [
+   "java.util.logging.Level",
+   "java.lang.String",
+   "java.lang.Throwable"
+  ],
+  "static": false,
+  "referenced_as": "java.util.logging.Logger"
+ },
+ {
+  "id": 467,
+  "sig": "<java.util.regex.Matcher: boolean find()>",
+  "refs": 5,
+  "class": "java.util.regex.Matcher",
+  "name": "find",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.regex.Matcher"
+ },
+ {
+  "id": 468,
+  "sig": "<java.util.regex.Matcher: boolean matches()>",
+  "refs": 8,
+  "class": "java.util.regex.Matcher",
+  "name": "matches",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.regex.Matcher"
+ },
+ {
+  "id": 469,
+  "sig": "<java.util.regex.Matcher: int start(int)>",
+  "refs": 1,
+  "class": "java.util.regex.Matcher",
+  "name": "start",
+  "ret": "int",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.util.regex.Matcher"
+ },
+ {
+  "id": 470,
+  "sig": "<java.util.regex.Matcher: java.lang.String group()>",
+  "refs": 1,
+  "class": "java.util.regex.Matcher",
+  "name": "group",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.regex.Matcher"
+ },
+ {
+  "id": 471,
+  "sig": "<java.util.regex.Matcher: java.lang.String group(int)>",
+  "refs": 9,
+  "class": "java.util.regex.Matcher",
+  "name": "group",
+  "ret": "java.lang.String",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "java.util.regex.Matcher"
+ },
+ {
+  "id": 472,
+  "sig": "<java.util.regex.Matcher: java.lang.String replaceAll(java.lang.String)>",
+  "refs": 1,
+  "class": "java.util.regex.Matcher",
+  "name": "replaceAll",
+  "ret": "java.lang.String",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.util.regex.Matcher"
+ },
+ {
+  "id": 473,
+  "sig": "<java.util.regex.Matcher: java.lang.StringBuffer appendTail(java.lang.StringBuffer)>",
+  "refs": 1,
+  "class": "java.util.regex.Matcher",
+  "name": "appendTail",
+  "ret": "java.lang.StringBuffer",
+  "params": [
+   "java.lang.StringBuffer"
+  ],
+  "static": false,
+  "referenced_as": "java.util.regex.Matcher"
+ },
+ {
+  "id": 474,
+  "sig": "<java.util.regex.Matcher: java.util.regex.Matcher appendReplacement(java.lang.StringBuffer,java.lang.String)>",
+  "refs": 1,
+  "class": "java.util.regex.Matcher",
+  "name": "appendReplacement",
+  "ret": "java.util.regex.Matcher",
+  "params": [
+   "java.lang.StringBuffer",
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "java.util.regex.Matcher"
+ },
+ {
+  "id": 475,
+  "sig": "<java.util.regex.Pattern: java.lang.String pattern()>",
+  "refs": 2,
+  "class": "java.util.regex.Pattern",
+  "name": "pattern",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "java.util.regex.Pattern"
+ },
+ {
+  "id": 476,
+  "sig": "<java.util.regex.Pattern: java.lang.String quote(java.lang.String)>",
+  "refs": 1,
+  "class": "java.util.regex.Pattern",
+  "name": "quote",
+  "ret": "java.lang.String",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.util.regex.Pattern"
+ },
+ {
+  "id": 477,
+  "sig": "<java.util.regex.Pattern: java.util.regex.Matcher matcher(java.lang.CharSequence)>",
+  "refs": 13,
+  "class": "java.util.regex.Pattern",
+  "name": "matcher",
+  "ret": "java.util.regex.Matcher",
+  "params": [
+   "java.lang.CharSequence"
+  ],
+  "static": false,
+  "referenced_as": "java.util.regex.Pattern"
+ },
+ {
+  "id": 478,
+  "sig": "<java.util.regex.Pattern: java.util.regex.Pattern compile(java.lang.String)>",
+  "refs": 9,
+  "class": "java.util.regex.Pattern",
+  "name": "compile",
+  "ret": "java.util.regex.Pattern",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "java.util.regex.Pattern"
+ },
+ {
+  "id": 479,
+  "sig": "<java.util.regex.Pattern: java.util.regex.Pattern compile(java.lang.String,int)>",
+  "refs": 5,
+  "class": "java.util.regex.Pattern",
+  "name": "compile",
+  "ret": "java.util.regex.Pattern",
+  "params": [
+   "java.lang.String",
+   "int"
+  ],
+  "static": true,
+  "referenced_as": "java.util.regex.Pattern"
+ },
+ {
+  "id": 480,
+  "sig": "<javax.crypto.Cipher: byte[] doFinal(byte[])>",
+  "refs": 1,
+  "class": "javax.crypto.Cipher",
+  "name": "doFinal",
+  "ret": "byte[]",
+  "params": [
+   "byte[]"
+  ],
+  "static": false,
+  "referenced_as": "javax.crypto.Cipher"
+ },
+ {
+  "id": 481,
+  "sig": "<javax.crypto.Cipher: javax.crypto.Cipher getInstance(java.lang.String)>",
+  "refs": 1,
+  "class": "javax.crypto.Cipher",
+  "name": "getInstance",
+  "ret": "javax.crypto.Cipher",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "javax.crypto.Cipher"
+ },
+ {
+  "id": 482,
+  "sig": "<javax.crypto.Cipher: void init(int,java.security.Key,java.security.spec.AlgorithmParameterSpec)>",
+  "refs": 1,
+  "class": "javax.crypto.Cipher",
+  "name": "init",
+  "ret": "void",
+  "params": [
+   "int",
+   "java.security.Key",
+   "java.security.spec.AlgorithmParameterSpec"
+  ],
+  "static": false,
+  "referenced_as": "javax.crypto.Cipher"
+ },
+ {
+  "id": 483,
+  "sig": "<javax.crypto.spec.IvParameterSpec: void <init>(byte[])>",
+  "refs": 1,
+  "class": "javax.crypto.spec.IvParameterSpec",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "byte[]"
+  ],
+  "static": false,
+  "referenced_as": "javax.crypto.spec.IvParameterSpec"
+ },
+ {
+  "id": 484,
+  "sig": "<javax.crypto.spec.SecretKeySpec: void <init>(byte[],java.lang.String)>",
+  "refs": 1,
+  "class": "javax.crypto.spec.SecretKeySpec",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "byte[]",
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.crypto.spec.SecretKeySpec"
+ },
+ {
+  "id": 485,
+  "sig": "<javax.management.Attribute: void <init>(java.lang.String,java.lang.Object)>",
+  "refs": 1,
+  "class": "javax.management.Attribute",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.Attribute"
+ },
+ {
+  "id": 486,
+  "sig": "<javax.management.AttributeNotFoundException: void <init>(java.lang.String)>",
+  "refs": 11,
+  "class": "javax.management.AttributeNotFoundException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.AttributeNotFoundException"
+ },
+ {
+  "id": 487,
+  "sig": "<javax.management.InstanceNotFoundException: void <init>(java.lang.String)>",
+  "refs": 2,
+  "class": "javax.management.InstanceNotFoundException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.InstanceNotFoundException"
+ },
+ {
+  "id": 488,
+  "sig": "<javax.management.JMException: void <init>(java.lang.String)>",
+  "refs": 1,
+  "class": "javax.management.JMException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.JMException"
+ },
+ {
+  "id": 489,
+  "sig": "<javax.management.MBeanAttributeInfo: boolean isReadable()>",
+  "refs": 2,
+  "class": "javax.management.MBeanAttributeInfo",
+  "name": "isReadable",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.MBeanAttributeInfo"
+ },
+ {
+  "id": 490,
+  "sig": "<javax.management.MBeanAttributeInfo: boolean isWritable()>",
+  "refs": 1,
+  "class": "javax.management.MBeanAttributeInfo",
+  "name": "isWritable",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.MBeanAttributeInfo"
+ },
+ {
+  "id": 491,
+  "sig": "<javax.management.MBeanAttributeInfo: java.lang.String getType()>",
+  "refs": 2,
+  "class": "javax.management.MBeanAttributeInfo",
+  "name": "getType",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.MBeanAttributeInfo"
+ },
+ {
+  "id": 492,
+  "sig": "<javax.management.MBeanException: java.lang.Exception getTargetException()>",
+  "refs": 1,
+  "class": "javax.management.MBeanException",
+  "name": "getTargetException",
+  "ret": "java.lang.Exception",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.MBeanException"
+ },
+ {
+  "id": 493,
+  "sig": "<javax.management.MBeanFeatureInfo: java.lang.String getDescription()>",
+  "refs": 4,
+  "class": "javax.management.MBeanFeatureInfo",
+  "name": "getDescription",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.MBeanNotificationInfo"
+ },
+ {
+  "id": 494,
+  "sig": "<javax.management.MBeanFeatureInfo: java.lang.String getName()>",
+  "refs": 7,
+  "class": "javax.management.MBeanFeatureInfo",
+  "name": "getName",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.MBeanNotificationInfo"
+ },
+ {
+  "id": 495,
+  "sig": "<javax.management.MBeanInfo: java.lang.String getClassName()>",
+  "refs": 1,
+  "class": "javax.management.MBeanInfo",
+  "name": "getClassName",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.MBeanInfo"
+ },
+ {
+  "id": 496,
+  "sig": "<javax.management.MBeanInfo: java.lang.String getDescription()>",
+  "refs": 1,
+  "class": "javax.management.MBeanInfo",
+  "name": "getDescription",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.MBeanInfo"
+ },
+ {
+  "id": 497,
+  "sig": "<javax.management.MBeanInfo: javax.management.MBeanAttributeInfo[] getAttributes()>",
+  "refs": 3,
+  "class": "javax.management.MBeanInfo",
+  "name": "getAttributes",
+  "ret": "javax.management.MBeanAttributeInfo[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.MBeanInfo"
+ },
+ {
+  "id": 498,
+  "sig": "<javax.management.MBeanInfo: javax.management.MBeanNotificationInfo[] getNotifications()>",
+  "refs": 1,
+  "class": "javax.management.MBeanInfo",
+  "name": "getNotifications",
+  "ret": "javax.management.MBeanNotificationInfo[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.MBeanInfo"
+ },
+ {
+  "id": 499,
+  "sig": "<javax.management.MBeanInfo: javax.management.MBeanOperationInfo[] getOperations()>",
+  "refs": 2,
+  "class": "javax.management.MBeanInfo",
+  "name": "getOperations",
+  "ret": "javax.management.MBeanOperationInfo[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.MBeanInfo"
+ },
+ {
+  "id": 500,
+  "sig": "<javax.management.MBeanNotificationInfo: java.lang.String[] getNotifTypes()>",
+  "refs": 1,
+  "class": "javax.management.MBeanNotificationInfo",
+  "name": "getNotifTypes",
+  "ret": "java.lang.String[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.MBeanNotificationInfo"
+ },
+ {
+  "id": 501,
+  "sig": "<javax.management.MBeanOperationInfo: java.lang.String getReturnType()>",
+  "refs": 1,
+  "class": "javax.management.MBeanOperationInfo",
+  "name": "getReturnType",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.MBeanOperationInfo"
+ },
+ {
+  "id": 502,
+  "sig": "<javax.management.MBeanOperationInfo: javax.management.MBeanParameterInfo[] getSignature()>",
+  "refs": 2,
+  "class": "javax.management.MBeanOperationInfo",
+  "name": "getSignature",
+  "ret": "javax.management.MBeanParameterInfo[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.MBeanOperationInfo"
+ },
+ {
+  "id": 503,
+  "sig": "<javax.management.MBeanParameterInfo: java.lang.String getType()>",
+  "refs": 3,
+  "class": "javax.management.MBeanParameterInfo",
+  "name": "getType",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.MBeanParameterInfo"
+ },
+ {
+  "id": 504,
+  "sig": "<javax.management.MBeanServer: boolean isRegistered(javax.management.ObjectName)>",
+  "refs": 1,
+  "class": "javax.management.MBeanServer",
+  "name": "isRegistered",
+  "ret": "boolean",
+  "params": [
+   "javax.management.ObjectName"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.MBeanServer"
+ },
+ {
+  "id": 505,
+  "sig": "<javax.management.MBeanServer: java.lang.Integer getMBeanCount()>",
+  "refs": 1,
+  "class": "javax.management.MBeanServer",
+  "name": "getMBeanCount",
+  "ret": "java.lang.Integer",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.MBeanServer"
+ },
+ {
+  "id": 506,
+  "sig": "<javax.management.MBeanServer: java.lang.Object getAttribute(javax.management.ObjectName,java.lang.String)>",
+  "refs": 1,
+  "class": "javax.management.MBeanServer",
+  "name": "getAttribute",
+  "ret": "java.lang.Object",
+  "params": [
+   "javax.management.ObjectName",
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.MBeanServer"
+ },
+ {
+  "id": 507,
+  "sig": "<javax.management.MBeanServer: java.lang.String getDefaultDomain()>",
+  "refs": 1,
+  "class": "javax.management.MBeanServer",
+  "name": "getDefaultDomain",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.MBeanServer"
+ },
+ {
+  "id": 508,
+  "sig": "<javax.management.MBeanServer: java.lang.String[] getDomains()>",
+  "refs": 1,
+  "class": "javax.management.MBeanServer",
+  "name": "getDomains",
+  "ret": "java.lang.String[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.MBeanServer"
+ },
+ {
+  "id": 509,
+  "sig": "<javax.management.MBeanServer: java.util.Set queryMBeans(javax.management.ObjectName,javax.management.QueryExp)>",
+  "refs": 1,
+  "class": "javax.management.MBeanServer",
+  "name": "queryMBeans",
+  "ret": "java.util.Set",
+  "params": [
+   "javax.management.ObjectName",
+   "javax.management.QueryExp"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.MBeanServer"
+ },
+ {
+  "id": 510,
+  "sig": "<javax.management.MBeanServer: javax.management.ObjectInstance registerMBean(java.lang.Object,javax.management.ObjectName)>",
+  "refs": 2,
+  "class": "javax.management.MBeanServer",
+  "name": "registerMBean",
+  "ret": "javax.management.ObjectInstance",
+  "params": [
+   "java.lang.Object",
+   "javax.management.ObjectName"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.MBeanServer"
+ },
+ {
+  "id": 511,
+  "sig": "<javax.management.MBeanServer: void unregisterMBean(javax.management.ObjectName)>",
+  "refs": 1,
+  "class": "javax.management.MBeanServer",
+  "name": "unregisterMBean",
+  "ret": "void",
+  "params": [
+   "javax.management.ObjectName"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.MBeanServer"
+ },
+ {
+  "id": 512,
+  "sig": "<javax.management.MBeanServerConnection: java.lang.Object getAttribute(javax.management.ObjectName,java.lang.String)>",
+  "refs": 4,
+  "class": "javax.management.MBeanServerConnection",
+  "name": "getAttribute",
+  "ret": "java.lang.Object",
+  "params": [
+   "javax.management.ObjectName",
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.MBeanServerConnection"
+ },
+ {
+  "id": 513,
+  "sig": "<javax.management.MBeanServerConnection: java.lang.Object invoke(javax.management.ObjectName,java.lang.String,java.lang.Object[],java.lang.String[])>",
+  "refs": 2,
+  "class": "javax.management.MBeanServerConnection",
+  "name": "invoke",
+  "ret": "java.lang.Object",
+  "params": [
+   "javax.management.ObjectName",
+   "java.lang.String",
+   "java.lang.Object[]",
+   "java.lang.String[]"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.MBeanServerConnection"
+ },
+ {
+  "id": 514,
+  "sig": "<javax.management.MBeanServerConnection: java.util.Set queryNames(javax.management.ObjectName,javax.management.QueryExp)>",
+  "refs": 1,
+  "class": "javax.management.MBeanServerConnection",
+  "name": "queryNames",
+  "ret": "java.util.Set",
+  "params": [
+   "javax.management.ObjectName",
+   "javax.management.QueryExp"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.MBeanServerConnection"
+ },
+ {
+  "id": 515,
+  "sig": "<javax.management.MBeanServerConnection: javax.management.MBeanInfo getMBeanInfo(javax.management.ObjectName)>",
+  "refs": 4,
+  "class": "javax.management.MBeanServerConnection",
+  "name": "getMBeanInfo",
+  "ret": "javax.management.MBeanInfo",
+  "params": [
+   "javax.management.ObjectName"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.MBeanServerConnection"
+ },
+ {
+  "id": 516,
+  "sig": "<javax.management.MBeanServerConnection: void addNotificationListener(javax.management.ObjectName,javax.management.NotificationListener,javax.management.NotificationFilter,java.lang.Object)>",
+  "refs": 1,
+  "class": "javax.management.MBeanServerConnection",
+  "name": "addNotificationListener",
+  "ret": "void",
+  "params": [
+   "javax.management.ObjectName",
+   "javax.management.NotificationListener",
+   "javax.management.NotificationFilter",
+   "java.lang.Object"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.MBeanServerConnection"
+ },
+ {
+  "id": 517,
+  "sig": "<javax.management.MBeanServerConnection: void removeNotificationListener(javax.management.ObjectName,javax.management.NotificationListener)>",
+  "refs": 1,
+  "class": "javax.management.MBeanServerConnection",
+  "name": "removeNotificationListener",
+  "ret": "void",
+  "params": [
+   "javax.management.ObjectName",
+   "javax.management.NotificationListener"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.MBeanServerConnection"
+ },
+ {
+  "id": 518,
+  "sig": "<javax.management.MBeanServerConnection: void setAttribute(javax.management.ObjectName,javax.management.Attribute)>",
+  "refs": 1,
+  "class": "javax.management.MBeanServerConnection",
+  "name": "setAttribute",
+  "ret": "void",
+  "params": [
+   "javax.management.ObjectName",
+   "javax.management.Attribute"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.MBeanServerConnection"
+ },
+ {
+  "id": 519,
+  "sig": "<javax.management.MBeanServerFactory: java.util.ArrayList findMBeanServer(java.lang.String)>",
+  "refs": 1,
+  "class": "javax.management.MBeanServerFactory",
+  "name": "findMBeanServer",
+  "ret": "java.util.ArrayList",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "javax.management.MBeanServerFactory"
+ },
+ {
+  "id": 520,
+  "sig": "<javax.management.Notification: java.lang.String getType()>",
+  "refs": 1,
+  "class": "javax.management.Notification",
+  "name": "getType",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.Notification"
+ },
+ {
+  "id": 521,
+  "sig": "<javax.management.ObjectInstance: javax.management.ObjectName getObjectName()>",
+  "refs": 3,
+  "class": "javax.management.ObjectInstance",
+  "name": "getObjectName",
+  "ret": "javax.management.ObjectName",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.ObjectInstance"
+ },
+ {
+  "id": 522,
+  "sig": "<javax.management.ObjectName: boolean apply(javax.management.ObjectName)>",
+  "refs": 2,
+  "class": "javax.management.ObjectName",
+  "name": "apply",
+  "ret": "boolean",
+  "params": [
+   "javax.management.ObjectName"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.ObjectName"
+ },
+ {
+  "id": 523,
+  "sig": "<javax.management.ObjectName: boolean isPattern()>",
+  "refs": 6,
+  "class": "javax.management.ObjectName",
+  "name": "isPattern",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.ObjectName"
+ },
+ {
+  "id": 524,
+  "sig": "<javax.management.ObjectName: java.lang.String getCanonicalKeyPropertyListString()>",
+  "refs": 2,
+  "class": "javax.management.ObjectName",
+  "name": "getCanonicalKeyPropertyListString",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.ObjectName"
+ },
+ {
+  "id": 525,
+  "sig": "<javax.management.ObjectName: java.lang.String getCanonicalName()>",
+  "refs": 3,
+  "class": "javax.management.ObjectName",
+  "name": "getCanonicalName",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.ObjectName"
+ },
+ {
+  "id": 526,
+  "sig": "<javax.management.ObjectName: java.lang.String getDomain()>",
+  "refs": 2,
+  "class": "javax.management.ObjectName",
+  "name": "getDomain",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.ObjectName"
+ },
+ {
+  "id": 527,
+  "sig": "<javax.management.ObjectName: java.lang.String getKeyPropertyListString()>",
+  "refs": 2,
+  "class": "javax.management.ObjectName",
+  "name": "getKeyPropertyListString",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.ObjectName"
+ },
+ {
+  "id": 528,
+  "sig": "<javax.management.ObjectName: void <init>(java.lang.String)>",
+  "refs": 13,
+  "class": "javax.management.ObjectName",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.ObjectName"
+ },
+ {
+  "id": 529,
+  "sig": "<javax.management.RuntimeMBeanException: java.lang.RuntimeException getTargetException()>",
+  "refs": 2,
+  "class": "javax.management.RuntimeMBeanException",
+  "name": "getTargetException",
+  "ret": "java.lang.RuntimeException",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.RuntimeMBeanException"
+ },
+ {
+  "id": 530,
+  "sig": "<javax.management.openmbean.ArrayType: javax.management.openmbean.OpenType getElementOpenType()>",
+  "refs": 1,
+  "class": "javax.management.openmbean.ArrayType",
+  "name": "getElementOpenType",
+  "ret": "javax.management.openmbean.OpenType",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.ArrayType"
+ },
+ {
+  "id": 531,
+  "sig": "<javax.management.openmbean.CompositeData: java.lang.Object get(java.lang.String)>",
+  "refs": 2,
+  "class": "javax.management.openmbean.CompositeData",
+  "name": "get",
+  "ret": "java.lang.Object",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.CompositeData"
+ },
+ {
+  "id": 532,
+  "sig": "<javax.management.openmbean.CompositeData: javax.management.openmbean.CompositeType getCompositeType()>",
+  "refs": 1,
+  "class": "javax.management.openmbean.CompositeData",
+  "name": "getCompositeType",
+  "ret": "javax.management.openmbean.CompositeType",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.CompositeData"
+ },
+ {
+  "id": 533,
+  "sig": "<javax.management.openmbean.CompositeDataSupport: void <init>(javax.management.openmbean.CompositeType,java.util.Map)>",
+  "refs": 2,
+  "class": "javax.management.openmbean.CompositeDataSupport",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "javax.management.openmbean.CompositeType",
+   "java.util.Map"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.CompositeDataSupport"
+ },
+ {
+  "id": 534,
+  "sig": "<javax.management.openmbean.CompositeType: boolean containsKey(java.lang.String)>",
+  "refs": 3,
+  "class": "javax.management.openmbean.CompositeType",
+  "name": "containsKey",
+  "ret": "boolean",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.CompositeType"
+ },
+ {
+  "id": 535,
+  "sig": "<javax.management.openmbean.CompositeType: java.util.Set keySet()>",
+  "refs": 4,
+  "class": "javax.management.openmbean.CompositeType",
+  "name": "keySet",
+  "ret": "java.util.Set",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.CompositeType"
+ },
+ {
+  "id": 536,
+  "sig": "<javax.management.openmbean.CompositeType: javax.management.openmbean.OpenType getType(java.lang.String)>",
+  "refs": 3,
+  "class": "javax.management.openmbean.CompositeType",
+  "name": "getType",
+  "ret": "javax.management.openmbean.OpenType",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.CompositeType"
+ },
+ {
+  "id": 537,
+  "sig": "<javax.management.openmbean.OpenMBeanParameterInfo: javax.management.openmbean.OpenType getOpenType()>",
+  "refs": 2,
+  "class": "javax.management.openmbean.OpenMBeanParameterInfo",
+  "name": "getOpenType",
+  "ret": "javax.management.openmbean.OpenType",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.OpenMBeanAttributeInfo"
+ },
+ {
+  "id": 538,
+  "sig": "<javax.management.openmbean.OpenType: java.lang.String getClassName()>",
+  "refs": 4,
+  "class": "javax.management.openmbean.OpenType",
+  "name": "getClassName",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.OpenType"
+ },
+ {
+  "id": 539,
+  "sig": "<javax.management.openmbean.TabularData: boolean containsKey(java.lang.Object[])>",
+  "refs": 1,
+  "class": "javax.management.openmbean.TabularData",
+  "name": "containsKey",
+  "ret": "boolean",
+  "params": [
+   "java.lang.Object[]"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.TabularData"
+ },
+ {
+  "id": 540,
+  "sig": "<javax.management.openmbean.TabularData: boolean isEmpty()>",
+  "refs": 1,
+  "class": "javax.management.openmbean.TabularData",
+  "name": "isEmpty",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.TabularData"
+ },
+ {
+  "id": 541,
+  "sig": "<javax.management.openmbean.TabularData: java.util.Collection values()>",
+  "refs": 1,
+  "class": "javax.management.openmbean.TabularData",
+  "name": "values",
+  "ret": "java.util.Collection",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.TabularData"
+ },
+ {
+  "id": 542,
+  "sig": "<javax.management.openmbean.TabularData: javax.management.openmbean.CompositeData get(java.lang.Object[])>",
+  "refs": 1,
+  "class": "javax.management.openmbean.TabularData",
+  "name": "get",
+  "ret": "javax.management.openmbean.CompositeData",
+  "params": [
+   "java.lang.Object[]"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.TabularData"
+ },
+ {
+  "id": 543,
+  "sig": "<javax.management.openmbean.TabularData: javax.management.openmbean.TabularType getTabularType()>",
+  "refs": 1,
+  "class": "javax.management.openmbean.TabularData",
+  "name": "getTabularType",
+  "ret": "javax.management.openmbean.TabularType",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.TabularData"
+ },
+ {
+  "id": 544,
+  "sig": "<javax.management.openmbean.TabularDataSupport: javax.management.openmbean.TabularType getTabularType()>",
+  "refs": 1,
+  "class": "javax.management.openmbean.TabularDataSupport",
+  "name": "getTabularType",
+  "ret": "javax.management.openmbean.TabularType",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.TabularDataSupport"
+ },
+ {
+  "id": 545,
+  "sig": "<javax.management.openmbean.TabularDataSupport: void <init>(javax.management.openmbean.TabularType)>",
+  "refs": 1,
+  "class": "javax.management.openmbean.TabularDataSupport",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "javax.management.openmbean.TabularType"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.TabularDataSupport"
+ },
+ {
+  "id": 546,
+  "sig": "<javax.management.openmbean.TabularDataSupport: void put(javax.management.openmbean.CompositeData)>",
+  "refs": 1,
+  "class": "javax.management.openmbean.TabularDataSupport",
+  "name": "put",
+  "ret": "void",
+  "params": [
+   "javax.management.openmbean.CompositeData"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.TabularDataSupport"
+ },
+ {
+  "id": 547,
+  "sig": "<javax.management.openmbean.TabularType: java.util.List getIndexNames()>",
+  "refs": 2,
+  "class": "javax.management.openmbean.TabularType",
+  "name": "getIndexNames",
+  "ret": "java.util.List",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.TabularType"
+ },
+ {
+  "id": 548,
+  "sig": "<javax.management.openmbean.TabularType: javax.management.openmbean.CompositeType getRowType()>",
+  "refs": 2,
+  "class": "javax.management.openmbean.TabularType",
+  "name": "getRowType",
+  "ret": "javax.management.openmbean.CompositeType",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.openmbean.TabularType"
+ },
+ {
+  "id": 549,
+  "sig": "<javax.management.relation.MBeanServerNotificationFilter: void <init>()>",
+  "refs": 1,
+  "class": "javax.management.relation.MBeanServerNotificationFilter",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.relation.MBeanServerNotificationFilter"
+ },
+ {
+  "id": 550,
+  "sig": "<javax.management.relation.MBeanServerNotificationFilter: void enableAllObjectNames()>",
+  "refs": 1,
+  "class": "javax.management.relation.MBeanServerNotificationFilter",
+  "name": "enableAllObjectNames",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.management.relation.MBeanServerNotificationFilter"
+ },
+ {
+  "id": 551,
+  "sig": "<javax.management.relation.MBeanServerNotificationFilter: void enableObjectName(javax.management.ObjectName)>",
+  "refs": 1,
+  "class": "javax.management.relation.MBeanServerNotificationFilter",
+  "name": "enableObjectName",
+  "ret": "void",
+  "params": [
+   "javax.management.ObjectName"
+  ],
+  "static": false,
+  "referenced_as": "javax.management.relation.MBeanServerNotificationFilter"
+ },
+ {
+  "id": 552,
+  "sig": "<javax.naming.InitialContext: java.lang.Object lookup(java.lang.String)>",
+  "refs": 1,
+  "class": "javax.naming.InitialContext",
+  "name": "lookup",
+  "ret": "java.lang.Object",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.naming.InitialContext"
+ },
+ {
+  "id": 553,
+  "sig": "<javax.naming.InitialContext: void <init>()>",
+  "refs": 1,
+  "class": "javax.naming.InitialContext",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.naming.InitialContext"
+ },
+ {
+  "id": 554,
+  "sig": "<javax.naming.ldap.LdapName: java.util.List getRdns()>",
+  "refs": 1,
+  "class": "javax.naming.ldap.LdapName",
+  "name": "getRdns",
+  "ret": "java.util.List",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.naming.ldap.LdapName"
+ },
+ {
+  "id": 555,
+  "sig": "<javax.naming.ldap.LdapName: void <init>(java.lang.String)>",
+  "refs": 1,
+  "class": "javax.naming.ldap.LdapName",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.naming.ldap.LdapName"
+ },
+ {
+  "id": 556,
+  "sig": "<javax.net.ssl.HttpsURLConnection: void setDefaultHostnameVerifier(javax.net.ssl.HostnameVerifier)>",
+  "refs": 1,
+  "class": "javax.net.ssl.HttpsURLConnection",
+  "name": "setDefaultHostnameVerifier",
+  "ret": "void",
+  "params": [
+   "javax.net.ssl.HostnameVerifier"
+  ],
+  "static": true,
+  "referenced_as": "javax.net.ssl.HttpsURLConnection"
+ },
+ {
+  "id": 557,
+  "sig": "<javax.net.ssl.HttpsURLConnection: void setDefaultSSLSocketFactory(javax.net.ssl.SSLSocketFactory)>",
+  "refs": 1,
+  "class": "javax.net.ssl.HttpsURLConnection",
+  "name": "setDefaultSSLSocketFactory",
+  "ret": "void",
+  "params": [
+   "javax.net.ssl.SSLSocketFactory"
+  ],
+  "static": true,
+  "referenced_as": "javax.net.ssl.HttpsURLConnection"
+ },
+ {
+  "id": 558,
+  "sig": "<javax.net.ssl.KeyManagerFactory: java.lang.String getDefaultAlgorithm()>",
+  "refs": 1,
+  "class": "javax.net.ssl.KeyManagerFactory",
+  "name": "getDefaultAlgorithm",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": true,
+  "referenced_as": "javax.net.ssl.KeyManagerFactory"
+ },
+ {
+  "id": 559,
+  "sig": "<javax.net.ssl.KeyManagerFactory: javax.net.ssl.KeyManagerFactory getInstance(java.lang.String)>",
+  "refs": 1,
+  "class": "javax.net.ssl.KeyManagerFactory",
+  "name": "getInstance",
+  "ret": "javax.net.ssl.KeyManagerFactory",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "javax.net.ssl.KeyManagerFactory"
+ },
+ {
+  "id": 560,
+  "sig": "<javax.net.ssl.KeyManagerFactory: javax.net.ssl.KeyManager[] getKeyManagers()>",
+  "refs": 1,
+  "class": "javax.net.ssl.KeyManagerFactory",
+  "name": "getKeyManagers",
+  "ret": "javax.net.ssl.KeyManager[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.net.ssl.KeyManagerFactory"
+ },
+ {
+  "id": 561,
+  "sig": "<javax.net.ssl.KeyManagerFactory: void init(java.security.KeyStore,char[])>",
+  "refs": 1,
+  "class": "javax.net.ssl.KeyManagerFactory",
+  "name": "init",
+  "ret": "void",
+  "params": [
+   "java.security.KeyStore",
+   "char[]"
+  ],
+  "static": false,
+  "referenced_as": "javax.net.ssl.KeyManagerFactory"
+ },
+ {
+  "id": 562,
+  "sig": "<javax.net.ssl.SSLContext: javax.net.ssl.SSLContext getInstance(java.lang.String)>",
+  "refs": 2,
+  "class": "javax.net.ssl.SSLContext",
+  "name": "getInstance",
+  "ret": "javax.net.ssl.SSLContext",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "javax.net.ssl.SSLContext"
+ },
+ {
+  "id": 563,
+  "sig": "<javax.net.ssl.SSLContext: javax.net.ssl.SSLEngine createSSLEngine()>",
+  "refs": 1,
+  "class": "javax.net.ssl.SSLContext",
+  "name": "createSSLEngine",
+  "ret": "javax.net.ssl.SSLEngine",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.net.ssl.SSLContext"
+ },
+ {
+  "id": 564,
+  "sig": "<javax.net.ssl.SSLContext: javax.net.ssl.SSLParameters getDefaultSSLParameters()>",
+  "refs": 1,
+  "class": "javax.net.ssl.SSLContext",
+  "name": "getDefaultSSLParameters",
+  "ret": "javax.net.ssl.SSLParameters",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.net.ssl.SSLContext"
+ },
+ {
+  "id": 565,
+  "sig": "<javax.net.ssl.SSLContext: javax.net.ssl.SSLParameters getSupportedSSLParameters()>",
+  "refs": 1,
+  "class": "javax.net.ssl.SSLContext",
+  "name": "getSupportedSSLParameters",
+  "ret": "javax.net.ssl.SSLParameters",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.net.ssl.SSLContext"
+ },
+ {
+  "id": 566,
+  "sig": "<javax.net.ssl.SSLContext: javax.net.ssl.SSLSocketFactory getSocketFactory()>",
+  "refs": 1,
+  "class": "javax.net.ssl.SSLContext",
+  "name": "getSocketFactory",
+  "ret": "javax.net.ssl.SSLSocketFactory",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.net.ssl.SSLContext"
+ },
+ {
+  "id": 567,
+  "sig": "<javax.net.ssl.SSLContext: void init(javax.net.ssl.KeyManager[],javax.net.ssl.TrustManager[],java.security.SecureRandom)>",
+  "refs": 2,
+  "class": "javax.net.ssl.SSLContext",
+  "name": "init",
+  "ret": "void",
+  "params": [
+   "javax.net.ssl.KeyManager[]",
+   "javax.net.ssl.TrustManager[]",
+   "java.security.SecureRandom"
+  ],
+  "static": false,
+  "referenced_as": "javax.net.ssl.SSLContext"
+ },
+ {
+  "id": 568,
+  "sig": "<javax.net.ssl.SSLParameters: java.lang.String[] getCipherSuites()>",
+  "refs": 1,
+  "class": "javax.net.ssl.SSLParameters",
+  "name": "getCipherSuites",
+  "ret": "java.lang.String[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.net.ssl.SSLParameters"
+ },
+ {
+  "id": 569,
+  "sig": "<javax.net.ssl.SSLParameters: java.lang.String[] getProtocols()>",
+  "refs": 1,
+  "class": "javax.net.ssl.SSLParameters",
+  "name": "getProtocols",
+  "ret": "java.lang.String[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.net.ssl.SSLParameters"
+ },
+ {
+  "id": 570,
+  "sig": "<javax.net.ssl.SSLParameters: void setCipherSuites(java.lang.String[])>",
+  "refs": 1,
+  "class": "javax.net.ssl.SSLParameters",
+  "name": "setCipherSuites",
+  "ret": "void",
+  "params": [
+   "java.lang.String[]"
+  ],
+  "static": false,
+  "referenced_as": "javax.net.ssl.SSLParameters"
+ },
+ {
+  "id": 571,
+  "sig": "<javax.net.ssl.SSLParameters: void setProtocols(java.lang.String[])>",
+  "refs": 1,
+  "class": "javax.net.ssl.SSLParameters",
+  "name": "setProtocols",
+  "ret": "void",
+  "params": [
+   "java.lang.String[]"
+  ],
+  "static": false,
+  "referenced_as": "javax.net.ssl.SSLParameters"
+ },
+ {
+  "id": 572,
+  "sig": "<javax.net.ssl.SSLParameters: void setWantClientAuth(boolean)>",
+  "refs": 1,
+  "class": "javax.net.ssl.SSLParameters",
+  "name": "setWantClientAuth",
+  "ret": "void",
+  "params": [
+   "boolean"
+  ],
+  "static": false,
+  "referenced_as": "javax.net.ssl.SSLParameters"
+ },
+ {
+  "id": 573,
+  "sig": "<javax.net.ssl.SSLSession: java.security.Principal getPeerPrincipal()>",
+  "refs": 1,
+  "class": "javax.net.ssl.SSLSession",
+  "name": "getPeerPrincipal",
+  "ret": "java.security.Principal",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.net.ssl.SSLSession"
+ },
+ {
+  "id": 574,
+  "sig": "<javax.net.ssl.SSLSession: java.security.cert.Certificate[] getPeerCertificates()>",
+  "refs": 1,
+  "class": "javax.net.ssl.SSLSession",
+  "name": "getPeerCertificates",
+  "ret": "java.security.cert.Certificate[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.net.ssl.SSLSession"
+ },
+ {
+  "id": 575,
+  "sig": "<javax.net.ssl.TrustManagerFactory: java.lang.String getDefaultAlgorithm()>",
+  "refs": 1,
+  "class": "javax.net.ssl.TrustManagerFactory",
+  "name": "getDefaultAlgorithm",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": true,
+  "referenced_as": "javax.net.ssl.TrustManagerFactory"
+ },
+ {
+  "id": 576,
+  "sig": "<javax.net.ssl.TrustManagerFactory: javax.net.ssl.TrustManagerFactory getInstance(java.lang.String)>",
+  "refs": 1,
+  "class": "javax.net.ssl.TrustManagerFactory",
+  "name": "getInstance",
+  "ret": "javax.net.ssl.TrustManagerFactory",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": true,
+  "referenced_as": "javax.net.ssl.TrustManagerFactory"
+ },
+ {
+  "id": 577,
+  "sig": "<javax.net.ssl.TrustManagerFactory: javax.net.ssl.TrustManager[] getTrustManagers()>",
+  "refs": 1,
+  "class": "javax.net.ssl.TrustManagerFactory",
+  "name": "getTrustManagers",
+  "ret": "javax.net.ssl.TrustManager[]",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.net.ssl.TrustManagerFactory"
+ },
+ {
+  "id": 578,
+  "sig": "<javax.net.ssl.TrustManagerFactory: void init(java.security.KeyStore)>",
+  "refs": 1,
+  "class": "javax.net.ssl.TrustManagerFactory",
+  "name": "init",
+  "ret": "void",
+  "params": [
+   "java.security.KeyStore"
+  ],
+  "static": false,
+  "referenced_as": "javax.net.ssl.TrustManagerFactory"
+ },
+ {
+  "id": 579,
+  "sig": "<javax.security.auth.Subject: java.lang.Object doAs(javax.security.auth.Subject,java.security.PrivilegedExceptionAction)>",
+  "refs": 2,
+  "class": "javax.security.auth.Subject",
+  "name": "doAs",
+  "ret": "java.lang.Object",
+  "params": [
+   "javax.security.auth.Subject",
+   "java.security.PrivilegedExceptionAction"
+  ],
+  "static": true,
+  "referenced_as": "javax.security.auth.Subject"
+ },
+ {
+  "id": 580,
+  "sig": "<javax.security.auth.callback.NameCallback: void setName(java.lang.String)>",
+  "refs": 1,
+  "class": "javax.security.auth.callback.NameCallback",
+  "name": "setName",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.security.auth.callback.NameCallback"
+ },
+ {
+  "id": 581,
+  "sig": "<javax.security.auth.callback.PasswordCallback: void setPassword(char[])>",
+  "refs": 1,
+  "class": "javax.security.auth.callback.PasswordCallback",
+  "name": "setPassword",
+  "ret": "void",
+  "params": [
+   "char[]"
+  ],
+  "static": false,
+  "referenced_as": "javax.security.auth.callback.PasswordCallback"
+ },
+ {
+  "id": 582,
+  "sig": "<javax.security.auth.callback.UnsupportedCallbackException: void <init>(javax.security.auth.callback.Callback)>",
+  "refs": 1,
+  "class": "javax.security.auth.callback.UnsupportedCallbackException",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "javax.security.auth.callback.Callback"
+  ],
+  "static": false,
+  "referenced_as": "javax.security.auth.callback.UnsupportedCallbackException"
+ },
+ {
+  "id": 583,
+  "sig": "<javax.security.auth.login.LoginContext: javax.security.auth.Subject getSubject()>",
+  "refs": 1,
+  "class": "javax.security.auth.login.LoginContext",
+  "name": "getSubject",
+  "ret": "javax.security.auth.Subject",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.security.auth.login.LoginContext"
+ },
+ {
+  "id": 584,
+  "sig": "<javax.security.auth.login.LoginContext: void <init>(java.lang.String,javax.security.auth.callback.CallbackHandler)>",
+  "refs": 1,
+  "class": "javax.security.auth.login.LoginContext",
+  "name": "<init>",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "javax.security.auth.callback.CallbackHandler"
+  ],
+  "static": false,
+  "referenced_as": "javax.security.auth.login.LoginContext"
+ },
+ {
+  "id": 585,
+  "sig": "<javax.security.auth.login.LoginContext: void login()>",
+  "refs": 1,
+  "class": "javax.security.auth.login.LoginContext",
+  "name": "login",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.security.auth.login.LoginContext"
+ },
+ {
+  "id": 586,
+  "sig": "<javax.security.auth.x500.X500Principal: java.lang.String getName()>",
+  "refs": 2,
+  "class": "javax.security.auth.x500.X500Principal",
+  "name": "getName",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.security.auth.x500.X500Principal"
+ },
+ {
+  "id": 587,
+  "sig": "<javax.servlet.GenericServlet: void destroy()>",
+  "refs": 1,
+  "class": "javax.servlet.GenericServlet",
+  "name": "destroy",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServlet"
+ },
+ {
+  "id": 588,
+  "sig": "<javax.servlet.GenericServlet: void init(javax.servlet.ServletConfig)>",
+  "refs": 1,
+  "class": "javax.servlet.GenericServlet",
+  "name": "init",
+  "ret": "void",
+  "params": [
+   "javax.servlet.ServletConfig"
+  ],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServlet"
+ },
+ {
+  "id": 589,
+  "sig": "<javax.servlet.ServletConfig: java.lang.String getInitParameter(java.lang.String)>",
+  "refs": 1,
+  "class": "javax.servlet.ServletConfig",
+  "name": "getInitParameter",
+  "ret": "java.lang.String",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.servlet.ServletConfig"
+ },
+ {
+  "id": 590,
+  "sig": "<javax.servlet.ServletConfig: java.util.Enumeration getInitParameterNames()>",
+  "refs": 1,
+  "class": "javax.servlet.ServletConfig",
+  "name": "getInitParameterNames",
+  "ret": "java.util.Enumeration",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.servlet.ServletConfig"
+ },
+ {
+  "id": 591,
+  "sig": "<javax.servlet.ServletContext: java.lang.String getInitParameter(java.lang.String)>",
+  "refs": 1,
+  "class": "javax.servlet.ServletContext",
+  "name": "getInitParameter",
+  "ret": "java.lang.String",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.servlet.ServletContext"
+ },
+ {
+  "id": 592,
+  "sig": "<javax.servlet.ServletContext: java.util.Enumeration getInitParameterNames()>",
+  "refs": 1,
+  "class": "javax.servlet.ServletContext",
+  "name": "getInitParameterNames",
+  "ret": "java.util.Enumeration",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.servlet.ServletContext"
+ },
+ {
+  "id": 593,
+  "sig": "<javax.servlet.ServletRequest: java.lang.Object getAttribute(java.lang.String)>",
+  "refs": 1,
+  "class": "javax.servlet.ServletRequest",
+  "name": "getAttribute",
+  "ret": "java.lang.Object",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletRequest"
+ },
+ {
+  "id": 594,
+  "sig": "<javax.servlet.ServletRequest: java.lang.String getCharacterEncoding()>",
+  "refs": 1,
+  "class": "javax.servlet.ServletRequest",
+  "name": "getCharacterEncoding",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletRequest"
+ },
+ {
+  "id": 595,
+  "sig": "<javax.servlet.ServletRequest: java.lang.String getParameter(java.lang.String)>",
+  "refs": 1,
+  "class": "javax.servlet.ServletRequest",
+  "name": "getParameter",
+  "ret": "java.lang.String",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletRequest"
+ },
+ {
+  "id": 596,
+  "sig": "<javax.servlet.ServletRequest: java.lang.String getRemoteAddr()>",
+  "refs": 1,
+  "class": "javax.servlet.ServletRequest",
+  "name": "getRemoteAddr",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletRequest"
+ },
+ {
+  "id": 597,
+  "sig": "<javax.servlet.ServletRequest: java.lang.String getRemoteHost()>",
+  "refs": 1,
+  "class": "javax.servlet.ServletRequest",
+  "name": "getRemoteHost",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletRequest"
+ },
+ {
+  "id": 598,
+  "sig": "<javax.servlet.ServletRequest: java.lang.String[] getParameterValues(java.lang.String)>",
+  "refs": 1,
+  "class": "javax.servlet.ServletRequest",
+  "name": "getParameterValues",
+  "ret": "java.lang.String[]",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletRequest"
+ },
+ {
+  "id": 599,
+  "sig": "<javax.servlet.ServletRequest: java.util.Enumeration getParameterNames()>",
+  "refs": 1,
+  "class": "javax.servlet.ServletRequest",
+  "name": "getParameterNames",
+  "ret": "java.util.Enumeration",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletRequest"
+ },
+ {
+  "id": 600,
+  "sig": "<javax.servlet.ServletRequest: java.util.Map getParameterMap()>",
+  "refs": 1,
+  "class": "javax.servlet.ServletRequest",
+  "name": "getParameterMap",
+  "ret": "java.util.Map",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletRequest"
+ },
+ {
+  "id": 601,
+  "sig": "<javax.servlet.ServletRequest: javax.servlet.ServletInputStream getInputStream()>",
+  "refs": 1,
+  "class": "javax.servlet.ServletRequest",
+  "name": "getInputStream",
+  "ret": "javax.servlet.ServletInputStream",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletRequest"
+ },
+ {
+  "id": 602,
+  "sig": "<javax.servlet.ServletResponse: javax.servlet.ServletOutputStream getOutputStream()>",
+  "refs": 1,
+  "class": "javax.servlet.ServletResponse",
+  "name": "getOutputStream",
+  "ret": "javax.servlet.ServletOutputStream",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletResponse"
+ },
+ {
+  "id": 603,
+  "sig": "<javax.servlet.ServletResponse: void setCharacterEncoding(java.lang.String)>",
+  "refs": 1,
+  "class": "javax.servlet.ServletResponse",
+  "name": "setCharacterEncoding",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletResponse"
+ },
+ {
+  "id": 604,
+  "sig": "<javax.servlet.ServletResponse: void setContentLength(int)>",
+  "refs": 1,
+  "class": "javax.servlet.ServletResponse",
+  "name": "setContentLength",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletResponse"
+ },
+ {
+  "id": 605,
+  "sig": "<javax.servlet.ServletResponse: void setContentType(java.lang.String)>",
+  "refs": 1,
+  "class": "javax.servlet.ServletResponse",
+  "name": "setContentType",
+  "ret": "void",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletResponse"
+ },
+ {
+  "id": 606,
+  "sig": "<javax.servlet.http.HttpServlet: void <init>()>",
+  "refs": 1,
+  "class": "javax.servlet.http.HttpServlet",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServlet"
+ },
+ {
+  "id": 607,
+  "sig": "<javax.servlet.http.HttpServletRequest: java.lang.String getAuthType()>",
+  "refs": 1,
+  "class": "javax.servlet.http.HttpServletRequest",
+  "name": "getAuthType",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletRequest"
+ },
+ {
+  "id": 608,
+  "sig": "<javax.servlet.http.HttpServletRequest: java.lang.String getContextPath()>",
+  "refs": 1,
+  "class": "javax.servlet.http.HttpServletRequest",
+  "name": "getContextPath",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletRequest"
+ },
+ {
+  "id": 609,
+  "sig": "<javax.servlet.http.HttpServletRequest: java.lang.String getHeader(java.lang.String)>",
+  "refs": 1,
+  "class": "javax.servlet.http.HttpServletRequest",
+  "name": "getHeader",
+  "ret": "java.lang.String",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletRequest"
+ },
+ {
+  "id": 610,
+  "sig": "<javax.servlet.http.HttpServletRequest: java.lang.String getPathInfo()>",
+  "refs": 1,
+  "class": "javax.servlet.http.HttpServletRequest",
+  "name": "getPathInfo",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletRequest"
+ },
+ {
+  "id": 611,
+  "sig": "<javax.servlet.http.HttpServletRequest: java.lang.String getRequestURI()>",
+  "refs": 3,
+  "class": "javax.servlet.http.HttpServletRequest",
+  "name": "getRequestURI",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletRequest"
+ },
+ {
+  "id": 612,
+  "sig": "<javax.servlet.http.HttpServletRequest: java.lang.StringBuffer getRequestURL()>",
+  "refs": 1,
+  "class": "javax.servlet.http.HttpServletRequest",
+  "name": "getRequestURL",
+  "ret": "java.lang.StringBuffer",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletRequest"
+ },
+ {
+  "id": 613,
+  "sig": "<javax.servlet.http.HttpServletResponse: void setDateHeader(java.lang.String,long)>",
+  "refs": 1,
+  "class": "javax.servlet.http.HttpServletResponse",
+  "name": "setDateHeader",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "long"
+  ],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletResponse"
+ },
+ {
+  "id": 614,
+  "sig": "<javax.servlet.http.HttpServletResponse: void setHeader(java.lang.String,java.lang.String)>",
+  "refs": 1,
+  "class": "javax.servlet.http.HttpServletResponse",
+  "name": "setHeader",
+  "ret": "void",
+  "params": [
+   "java.lang.String",
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletResponse"
+ },
+ {
+  "id": 615,
+  "sig": "<javax.servlet.http.HttpServletResponse: void setStatus(int)>",
+  "refs": 1,
+  "class": "javax.servlet.http.HttpServletResponse",
+  "name": "setStatus",
+  "ret": "void",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "javax.servlet.http.HttpServletResponse"
+ },
+ {
+  "id": 616,
+  "sig": "<javax.xml.datatype.DatatypeFactory: javax.xml.datatype.DatatypeFactory newInstance()>",
+  "refs": 1,
+  "class": "javax.xml.datatype.DatatypeFactory",
+  "name": "newInstance",
+  "ret": "javax.xml.datatype.DatatypeFactory",
+  "params": [],
+  "static": true,
+  "referenced_as": "javax.xml.datatype.DatatypeFactory"
+ },
+ {
+  "id": 617,
+  "sig": "<javax.xml.datatype.DatatypeFactory: javax.xml.datatype.XMLGregorianCalendar newXMLGregorianCalendar(java.lang.String)>",
+  "refs": 1,
+  "class": "javax.xml.datatype.DatatypeFactory",
+  "name": "newXMLGregorianCalendar",
+  "ret": "javax.xml.datatype.XMLGregorianCalendar",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "javax.xml.datatype.DatatypeFactory"
+ },
+ {
+  "id": 618,
+  "sig": "<javax.xml.datatype.XMLGregorianCalendar: java.util.GregorianCalendar toGregorianCalendar()>",
+  "refs": 1,
+  "class": "javax.xml.datatype.XMLGregorianCalendar",
+  "name": "toGregorianCalendar",
+  "ret": "java.util.GregorianCalendar",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.xml.datatype.XMLGregorianCalendar"
+ },
+ {
+  "id": 619,
+  "sig": "<javax.xml.parsers.DocumentBuilder: org.w3c.dom.Document parse(java.io.InputStream)>",
+  "refs": 1,
+  "class": "javax.xml.parsers.DocumentBuilder",
+  "name": "parse",
+  "ret": "org.w3c.dom.Document",
+  "params": [
+   "java.io.InputStream"
+  ],
+  "static": false,
+  "referenced_as": "javax.xml.parsers.DocumentBuilder"
+ },
+ {
+  "id": 620,
+  "sig": "<javax.xml.parsers.DocumentBuilderFactory: javax.xml.parsers.DocumentBuilder newDocumentBuilder()>",
+  "refs": 1,
+  "class": "javax.xml.parsers.DocumentBuilderFactory",
+  "name": "newDocumentBuilder",
+  "ret": "javax.xml.parsers.DocumentBuilder",
+  "params": [],
+  "static": false,
+  "referenced_as": "javax.xml.parsers.DocumentBuilderFactory"
+ },
+ {
+  "id": 621,
+  "sig": "<javax.xml.parsers.DocumentBuilderFactory: javax.xml.parsers.DocumentBuilderFactory newInstance()>",
+  "refs": 1,
+  "class": "javax.xml.parsers.DocumentBuilderFactory",
+  "name": "newInstance",
+  "ret": "javax.xml.parsers.DocumentBuilderFactory",
+  "params": [],
+  "static": true,
+  "referenced_as": "javax.xml.parsers.DocumentBuilderFactory"
+ },
+ {
+  "id": 622,
+  "sig": "<org.json.simple.JSONArray: void <init>()>",
+  "refs": 9,
+  "class": "org.json.simple.JSONArray",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "org.json.simple.JSONArray"
+ },
+ {
+  "id": 623,
+  "sig": "<org.json.simple.JSONAware: java.lang.String toJSONString()>",
+  "refs": 2,
+  "class": "org.json.simple.JSONAware",
+  "name": "toJSONString",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "org.json.simple.JSONAware"
+ },
+ {
+  "id": 624,
+  "sig": "<org.json.simple.JSONObject: java.lang.String toJSONString()>",
+  "refs": 2,
+  "class": "org.json.simple.JSONObject",
+  "name": "toJSONString",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "org.json.simple.JSONObject"
+ },
+ {
+  "id": 625,
+  "sig": "<org.json.simple.JSONObject: void <init>()>",
+  "refs": 22,
+  "class": "org.json.simple.JSONObject",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "org.json.simple.JSONObject"
+ },
+ {
+  "id": 626,
+  "sig": "<org.json.simple.JSONStreamAware: void writeJSONString(java.io.Writer)>",
+  "refs": 1,
+  "class": "org.json.simple.JSONStreamAware",
+  "name": "writeJSONString",
+  "ret": "void",
+  "params": [
+   "java.io.Writer"
+  ],
+  "static": false,
+  "referenced_as": "org.json.simple.JSONStreamAware"
+ },
+ {
+  "id": 627,
+  "sig": "<org.json.simple.parser.JSONParser: java.lang.Object parse(java.io.Reader)>",
+  "refs": 3,
+  "class": "org.json.simple.parser.JSONParser",
+  "name": "parse",
+  "ret": "java.lang.Object",
+  "params": [
+   "java.io.Reader"
+  ],
+  "static": false,
+  "referenced_as": "org.json.simple.parser.JSONParser"
+ },
+ {
+  "id": 628,
+  "sig": "<org.json.simple.parser.JSONParser: java.lang.Object parse(java.lang.String)>",
+  "refs": 4,
+  "class": "org.json.simple.parser.JSONParser",
+  "name": "parse",
+  "ret": "java.lang.Object",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "org.json.simple.parser.JSONParser"
+ },
+ {
+  "id": 629,
+  "sig": "<org.json.simple.parser.JSONParser: void <init>()>",
+  "refs": 7,
+  "class": "org.json.simple.parser.JSONParser",
+  "name": "<init>",
+  "ret": "void",
+  "params": [],
+  "static": false,
+  "referenced_as": "org.json.simple.parser.JSONParser"
+ },
+ {
+  "id": 630,
+  "sig": "<org.w3c.dom.Document: org.w3c.dom.NodeList getElementsByTagName(java.lang.String)>",
+  "refs": 5,
+  "class": "org.w3c.dom.Document",
+  "name": "getElementsByTagName",
+  "ret": "org.w3c.dom.NodeList",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "org.w3c.dom.Document"
+ },
+ {
+  "id": 631,
+  "sig": "<org.w3c.dom.NamedNodeMap: org.w3c.dom.Node getNamedItem(java.lang.String)>",
+  "refs": 1,
+  "class": "org.w3c.dom.NamedNodeMap",
+  "name": "getNamedItem",
+  "ret": "org.w3c.dom.Node",
+  "params": [
+   "java.lang.String"
+  ],
+  "static": false,
+  "referenced_as": "org.w3c.dom.NamedNodeMap"
+ },
+ {
+  "id": 632,
+  "sig": "<org.w3c.dom.Node: boolean hasChildNodes()>",
+  "refs": 1,
+  "class": "org.w3c.dom.Node",
+  "name": "hasChildNodes",
+  "ret": "boolean",
+  "params": [],
+  "static": false,
+  "referenced_as": "org.w3c.dom.Element"
+ },
+ {
+  "id": 633,
+  "sig": "<org.w3c.dom.Node: java.lang.String getNodeName()>",
+  "refs": 4,
+  "class": "org.w3c.dom.Node",
+  "name": "getNodeName",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "org.w3c.dom.Node"
+ },
+ {
+  "id": 634,
+  "sig": "<org.w3c.dom.Node: java.lang.String getNodeValue()>",
+  "refs": 2,
+  "class": "org.w3c.dom.Node",
+  "name": "getNodeValue",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "org.w3c.dom.Node"
+ },
+ {
+  "id": 635,
+  "sig": "<org.w3c.dom.Node: java.lang.String getTextContent()>",
+  "refs": 5,
+  "class": "org.w3c.dom.Node",
+  "name": "getTextContent",
+  "ret": "java.lang.String",
+  "params": [],
+  "static": false,
+  "referenced_as": "org.w3c.dom.Node"
+ },
+ {
+  "id": 636,
+  "sig": "<org.w3c.dom.Node: org.w3c.dom.NamedNodeMap getAttributes()>",
+  "refs": 1,
+  "class": "org.w3c.dom.Node",
+  "name": "getAttributes",
+  "ret": "org.w3c.dom.NamedNodeMap",
+  "params": [],
+  "static": false,
+  "referenced_as": "org.w3c.dom.Node"
+ },
+ {
+  "id": 637,
+  "sig": "<org.w3c.dom.Node: org.w3c.dom.NodeList getChildNodes()>",
+  "refs": 5,
+  "class": "org.w3c.dom.Node",
+  "name": "getChildNodes",
+  "ret": "org.w3c.dom.NodeList",
+  "params": [],
+  "static": false,
+  "referenced_as": "org.w3c.dom.Node"
+ },
+ {
+  "id": 638,
+  "sig": "<org.w3c.dom.Node: short getNodeType()>",
+  "refs": 5,
+  "class": "org.w3c.dom.Node",
+  "name": "getNodeType",
+  "ret": "short",
+  "params": [],
+  "static": false,
+  "referenced_as": "org.w3c.dom.Node"
+ },
+ {
+  "id": 639,
+  "sig": "<org.w3c.dom.NodeList: int getLength()>",
+  "refs": 5,
+  "class": "org.w3c.dom.NodeList",
+  "name": "getLength",
+  "ret": "int",
+  "params": [],
+  "static": false,
+  "referenced_as": "org.w3c.dom.NodeList"
+ },
+ {
+  "id": 640,
+  "sig": "<org.w3c.dom.NodeList: org.w3c.dom.Node item(int)>",
+  "refs": 5,
+  "class": "org.w3c.dom.NodeList",
+  "name": "item",
+  "ret": "org.w3c.dom.Node",
+  "params": [
+   "int"
+  ],
+  "static": false,
+  "referenced_as": "org.w3c.dom.NodeList"
+ }
+]

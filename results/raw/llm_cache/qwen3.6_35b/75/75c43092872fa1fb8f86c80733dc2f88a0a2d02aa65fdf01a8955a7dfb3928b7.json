@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1213,
+  "total_tokens": 1224,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.281,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/restrictor/policy/NetworkChecker.java",
+ "sample": 2,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/restrictor/policy/NetworkChecker.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.restrictor.policy;\n   19| import java.util.HashSet;\n   20| import java.util.Set;\n   21| import java.util.regex.Pattern;\n   24| import org.jolokia.util.IpChecker;\n   25| import org.w3c.dom.*;\n   46| public class NetworkChecker extends AbstractChecker<String[]> {\n   48|     private Set<String> allowedHostsSet;\n   49|     private Set<String> allowedSubnetsSet;\n   52|     private static final Pattern IP_PATTERN = Pattern.compile(\"^[\\\\d.]+$\");\n   53|     private static final Pattern SUBNET_PATTERN = Pattern.compile(\"^[\\\\d.]+/[\\\\d.]+$\");\n   60|     public NetworkChecker(Document pDoc) {\n   61|         NodeList nodes = pDoc.getElementsByTagName(\"remote\");\n   62|         if (nodes.getLength() == 0) {\n   64|             allowedHostsSet = null;\n   65|             return;\n   66|         }\n   68|         allowedHostsSet = new HashSet<String>();\n   69|         for (int i = 0;i<nodes.getLength();i++) {\n   70|             Node node = nodes.item(i);\n   71|             NodeList childs = node.getChildNodes();\n   72|             for (int j = 0;j<childs.getLength();j++) {\n   73|                 Node hostNode = childs.item(j);\n   74|                 if (hostNode.getNodeType() != Node.ELEMENT_NODE) {\n   75|                     continue;\n   76|                 }\n   77|                 assertNodeName(hostNode,\"host\");\n   78|                 String host = hostNode.getTextContent().trim().toLowerCase();\n   79|                 if (SUBNET_PATTERN.matcher(host).matches()) {\n   80|                     if (allowedSubnetsSet == null) {\n   81|                         allowedSubnetsSet = new HashSet<String>();\n   82|                     }\n   83|                     allowedSubnetsSet.add(host);\n   84|                 } else {\n   85|                     allowedHostsSet.add(host);\n   86|                 }\n   87|             }\n   88|         }\n   89|     }\n   97|     @Override\n   98|     public boolean check(String[] pHostOrAddresses) {\n   99|         if (allowedHostsSet == null) {\n  100|             return true;\n  101|         }\n  102|         for (String addr : pHostOrAddresses) {\n  103|             if (allowedHostsSet.contains(addr)) {\n  104|                 return true;\n  105|             }\n  106|             if (allowedSubnetsSet != null && IP_PATTERN.matcher(addr).matches()) {\n  107|                 for (String subnet : allowedSubnetsSet) {\n  108|                     if (IpChecker.matches(subnet, addr)) {\n  109|                         return true;\n  110|                     }\n  111|                 }\n  112|             }\n  113|         }\n  114|         return false;\n  115|     }\n  116| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T16:20:16"
+}

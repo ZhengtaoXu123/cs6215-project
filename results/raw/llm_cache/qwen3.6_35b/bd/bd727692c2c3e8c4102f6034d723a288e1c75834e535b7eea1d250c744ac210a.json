@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1272,
+  "total_tokens": 1283,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.458,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/detector/LightstreamerDetector.java",
+ "sample": 2,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/detector/LightstreamerDetector.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.detector;\n    3| import java.lang.instrument.Instrumentation;\n    4| import java.util.Properties;\n    5| import org.jolokia.backend.executor.MBeanServerExecutor;\n    7| public class LightstreamerDetector extends AbstractServerDetector {\n    9|     private static final String[] SYSTEM_PROERTY_NAMES = new String[]{\n   10|         \"com.lightstreamer.internal_lib_path\",\n   11|         \"com.lightstreamer.kernel_lib_path\",\n   12|         \"com.lightstreamer.logging_lib_path\",\n   13|         \"com.lightstreamer.database_lib_path\"};\n   20|     public ServerHandle detect(MBeanServerExecutor pMBeanServerExecutor) {\n   21|         String serverVersion = getSingleStringAttribute(pMBeanServerExecutor, \"com.lightstreamer:type=Server\", \"LSVersion\");\n   22|         if (serverVersion != null) {\n   23|             return new ServerHandle(\"LightStreamer\", \"LightStreamer\", serverVersion, null);\n   24|         }\n   25|         return null;\n   26|     }\n   28|     @Override\n   29|     public void jvmAgentStartup(Instrumentation instrumentation) {\n   30|         if (isLightStreamer(instrumentation)) {\n   31|             awaitLightstreamerMBeans(instrumentation);\n   32|         }\n   33|     }\n   35|     protected boolean isLightStreamer(Instrumentation instrumentation) {\n   36|         Properties systemProperties = System.getProperties();\n   37|         for (String expectedPropertyName : SYSTEM_PROERTY_NAMES) {\n   38|             if (systemProperties.containsKey(expectedPropertyName)) {\n   39|                 return true;\n   40|             }\n   41|         }\n   42|         return false;\n   43|     }\n   45|     private static final int LIGHTSTREAMER_DETECT_TIMEOUT = 5 * 60 * 1000;\n   46|     private static final int LIGHTSTREAMER_DETECT_INTERVAL = 200;\n   47|     private static final int LIGHTSTREAMER_DETECT_FINAL_DELAY = 500;\n   48|     private static final String LIGHTSTREAMER_MBEAN_CLASS = \"com.lightstreamer.jmx.ServerMBean\";\n   50|     private void awaitLightstreamerMBeans(Instrumentation instrumentation) {\n   51|         int count = 0;\n   52|         while (count * LIGHTSTREAMER_DETECT_INTERVAL < LIGHTSTREAMER_DETECT_TIMEOUT) {\n   53|             boolean serverMBean = isClassLoaded(LIGHTSTREAMER_MBEAN_CLASS, instrumentation);\n   54|             if (serverMBean) {\n   55|                 try {\n   56|                     Thread.sleep(LIGHTSTREAMER_DETECT_FINAL_DELAY);\n   57|                 } catch (InterruptedException e) {\n   58|                     throw new RuntimeException(e);\n   59|                 }\n   60|                 return;\n   61|             }\n   63|             try {\n   64|                 Thread.sleep(LIGHTSTREAMER_DETECT_INTERVAL);\n   65|                 count++;\n   66|             } catch (InterruptedException e) {\n   67|                 throw new RuntimeException(e);\n   68|             }\n   69|         }\n   70|         throw new IllegalStateException(String.format(\"Detected Lightstreamer, but JMX MBeans were not loaded after %d seconds\", LIGHTSTREAMER_DETECT_TIMEOUT / 1000));\n   71|     }\n   73| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T16:20:01"
+}

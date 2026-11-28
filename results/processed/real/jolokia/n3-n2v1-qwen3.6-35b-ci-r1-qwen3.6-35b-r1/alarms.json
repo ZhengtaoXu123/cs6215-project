@@ -1,0 +1,40 @@
+[
+ {
+  "source": "<org.jolokia.http.AgentServlet: java.lang.String extractServletPath(javax.servlet.http.HttpServletRequest)>@L336",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v3 = invokeinterface $1.getRequestURI()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet: java.lang.String getMimeType(javax.servlet.http.HttpServletRequest)>@L385",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v5 = invokeinterface $1.getParameter(%v4)",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.http.AgentServlet.getMimeType",
+   "org.jolokia.http.AgentServlet.sendResponse"
+  ]
+ },
+ {
+  "source": "<org.jolokia.http.AgentServlet: void sendResponse(javax.servlet.http.HttpServletResponse,javax.servlet.http.HttpServletRequest,org.json.simple.JSONAware)>@L472",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v7 = invokeinterface $2.getParameter(%v6)",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.http.AgentServlet.sendResponse",
+   "org.jolokia.http.AgentServlet.sendStreamingResponse"
+  ]
+ },
+ {
+  "source": "<org.jolokia.restrictor.policy.MBeanAccessChecker: void extractAttribute(java.util.Set,java.util.Set,org.w3c.dom.Node)>@L160",
+  "sink": "<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36",
+  "source_stmt": "%v8 = invokeinterface $3.getTextContent()",
+  "sink_stmt": "invokevirtual $0.write($2)",
+  "cve_hit": false,
+  "fixed_methods_on_path": []
+ }
+]

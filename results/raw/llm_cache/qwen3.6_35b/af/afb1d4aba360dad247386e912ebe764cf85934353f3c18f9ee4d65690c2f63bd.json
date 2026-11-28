@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1136,
+  "total_tokens": 1147,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.431,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/history/HistoryEntry.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/history/HistoryEntry.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.history;\n    3| import org.json.simple.JSONArray;\n    4| import org.json.simple.JSONObject;\n    6| import java.util.LinkedList;\n    7| import java.io.Serializable;\n   35| class HistoryEntry implements Serializable {\n   37|     private static final long serialVersionUID = 42L;\n   40|     @SuppressWarnings(\"PMD.LooseCoupling\")\n   41|     private LinkedList<ValueEntry> values;\n   42|     private HistoryLimit limit;\n   49|     HistoryEntry(HistoryLimit pLimit) {\n   50|         limit = pLimit;\n   51|         values = new LinkedList<ValueEntry>();\n   52|     }\n   59|     public JSONArray jsonifyValues() {\n   60|         JSONArray jValues = new JSONArray();\n   61|         for (ValueEntry vEntry : values) {\n   62|             JSONObject o = new JSONObject();\n   63|             o.put(\"value\",vEntry.getValue());\n   64|             o.put(\"timestamp\",vEntry.getTimestamp());\n   65|             jValues.add(o);\n   66|         }\n   67|         return jValues;\n   68|     }\n   76|     public void setLimit(HistoryLimit pLimit) {\n   77|         limit = pLimit;\n   78|         trim();\n   79|     }\n   86|     public void setMaxEntries(int pMaxEntries) {\n   87|         setLimit(new HistoryLimit(pMaxEntries,limit.getMaxDuration()));\n   88|     }\n   96|     public void add(Object pObject, long pTime) {\n   97|         values.addFirst(new ValueEntry(pObject,pTime));\n   98|         trim();\n   99|     }\n  102|     private void trim() {\n  105|         while (values.size() > limit.getMaxEntries()) {\n  106|             values.removeLast();\n  107|         }\n  110|         if (limit.getMaxDuration() > 0 && !values.isEmpty()) {\n  111|             long duration = limit.getMaxDuration();\n  112|             long start = values.getFirst().getTimestamp();\n  113|             while (start - values.getLast().getTimestamp() > duration) {\n  114|                 values.removeLast();\n  115|             }\n  116|         }\n  117|     }\n  119|     @Override\n  120|     public String toString() {\n  121|         final StringBuilder sb = new StringBuilder();\n  122|         sb.append(\"HistoryEntry\");\n  123|         sb.append(\"{values=\").append(values);\n  124|         sb.append(\", limit=\").append(limit);\n  125|         sb.append('}');\n  126|         return sb.toString();\n  127|     }\n  129| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:59:16"
+}

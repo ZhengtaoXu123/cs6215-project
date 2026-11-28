@@ -1,0 +1,33 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1344,
+  "total_tokens": 1355,
+  "completion_tokens": 11,
+  "prompt_tokens_details": null,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.528,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/jvm/src/main/java/org/jolokia/jvmagent/CleanupThread.java",
+ "sample": 2,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/jvm/src/main/java/org/jolokia/jvmagent/CleanupThread.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.jvmagent;\n   19| import com.sun.net.httpserver.HttpServer;\n   30| class CleanupThread extends Thread {\n   32|     private HttpServer server;\n   33|     private ThreadGroup threadGroup;\n   34|     private boolean active = true;\n   42|     CleanupThread(HttpServer pServer, ThreadGroup pThreadGroup) {\n   43|         super(\"Jolokia Agent Cleanup Thread\");\n   44|         server = pServer;\n   45|         threadGroup = pThreadGroup;\n   46|         setDaemon(true);\n   47|     }\n   50|     @Override\n   51|     public void run() {\n   52|         try {\n   53|             boolean retry = true;\n   54|             while(retry && active) {\n   59|                 Thread threads[] = enumerateThreads();\n   60|                 retry = joinThreads(threads);\n   61|             }\n   62|         } finally {\n   64|             server.stop(0);\n   65|         }\n   66|     }\n   71|     public void stopServer() {\n   72|         active = false;\n   73|         interrupt();\n   74|     }\n   77|     private Thread[] enumerateThreads() {\n   78|         boolean fits = false;\n   79|         int inc = 50;\n   80|         Thread[] threads = null;\n   81|         int nrThreads = 0;\n   82|         while (!fits) {\n   83|             try {\n   84|                 threads = new Thread[Thread.activeCount()+inc];\n   85|                 nrThreads = Thread.enumerate(threads);\n   86|                 fits = true;\n   87|             } catch (ArrayIndexOutOfBoundsException exp) {\n   88|                 inc += 50;\n   89|             }\n   90|         }\n   92|         Thread ret[] = new Thread[nrThreads];\n   93|         System.arraycopy(threads,0,ret,0,nrThreads);\n   94|         return ret;\n   95|     }\n   98|     private boolean joinThreads(Thread pThreads[]) {\n   99|         for (int i=0;i< pThreads.length;i++) {\n  100|             final Thread t = pThreads[i];\n  101|             if (t.isDaemon() ||\n  102|                     t.getThreadGroup() == null || \n  103|                     t.getThreadGroup().equals(threadGroup) ||\n  104|                     checkExcludedNames(t.getName()))\n  105|             {\n  107|                 continue;\n  108|             }\n  109|             try {\n  110|                 t.join();\n  111|             } catch (Exception ex) {\n  113|             } finally {\n  115|                 return true;\n  116|             }\n  117|         }\n  119|         return false;\n  120|     }\n  122|     private boolean checkExcludedNames(String pName) {\n  123|         for (String s : new String[] {\n  124|                 \"WrapperListener_stop_runner\", \n  125|                 \"DestroyJavaVM\"\n  126|         }) {\n  127|             if (pName.startsWith(s)) {\n  128|                 return true;\n  129|             }\n  130|         }\n  131|         return false;\n  132|     }\n  133| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T16:20:25"
+}

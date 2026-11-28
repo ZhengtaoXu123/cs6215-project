@@ -105,7 +105,7 @@ def describe(point_sig_line, stmt):
     return f"{cls}.{name} (line {line}): `{stmt}`"
 
 
-def triage(client, subj_name, subj, alarm, callees, callers, sample):
+def triage(client, subj_name, subj, alarm, callees, callers, sample, prompt=PROMPT):
     src_sig = alarm["source"].rsplit("@L", 1)[0]
     snk_sig = alarm["sink"].rsplit("@L", 1)[0]
     blocks, seen = [], set()
@@ -117,7 +117,7 @@ def triage(client, subj_name, subj, alarm, callees, callers, sample):
         if t:
             blocks.append(t)
     c = CWE[subj["category"]]
-    msgs = prompts.messages(PROMPT, cwe_id=c["id"], cwe_name=c["name"], cwe_desc=c["desc"],
+    msgs = prompts.messages(prompt, cwe_id=c["id"], cwe_name=c["name"], cwe_desc=c["desc"],
                             project=subj["slug"].split("_CVE")[0].replace("__", "/"),
                             project_kind=KIND.get(subj_name, "Java project"),
                             source=describe(alarm["source"], alarm["source_stmt"]),
@@ -130,7 +130,9 @@ def triage(client, subj_name, subj, alarm, callees, callers, sample):
             "completion_tokens": usage.get("completion_tokens")}
     if not isinstance(obj, dict) or not isinstance(obj.get("true_positive"), bool):
         return {**base, "keep": True, "parse_error": True}
-    return {**base, "keep": obj["true_positive"], "reason": obj.get("reason"),
+    keep = obj["true_positive"] and obj.get("chain_complete", True) is not False
+    return {**base, "keep": keep, "reason": obj.get("reason"), "chain_complete": obj.get("chain_complete"),
+            "value_chain": obj.get("value_chain"),
             "confidence": obj.get("confidence"), "analysis": obj.get("analysis")}
 
 
@@ -141,6 +143,7 @@ def main():
     ap.add_argument("--sample", type=int, default=0)
     ap.add_argument("--model", default=None)
     ap.add_argument("--workers", type=int, default=None)
+    ap.add_argument("--prompt", default=PROMPT, help="n3_real.v1 (default) or n3_real.v2 (same-value check)")
     a = ap.parse_args()
     subj = rs.SUBJECTS[a.subject]
     client = LLMClient(model=a.model)
@@ -149,17 +152,18 @@ def main():
     callees, callers = load_app_cg(base_dir / "call-edges.txt.gz", tuple(subj["app_prefixes"]))
     alarms = [{k: r[k] for k in ("source", "sink", "source_stmt", "sink_stmt")} for r in rows]
     t0 = time.time()
-    res = map_concurrent(lambda al: triage(client, a.subject, subj, al, callees, callers, a.sample),
+    res = map_concurrent(lambda al: triage(client, a.subject, subj, al, callees, callers, a.sample, a.prompt),
                          alarms, max_workers=a.workers, label=a.subject)
     out_rows = []
     for al, r in zip(alarms, res):
         out_rows.append({**al, **(r if "keep" in r else {"keep": True, "error": r.get("error")})})
-    run = f"n3-{a.base}-{model_slug(client.model)}-r{a.sample}"
+    pv = "" if a.prompt == PROMPT else "-" + a.prompt.rsplit(".", 1)[-1]
+    run = f"n3{pv}-{a.base}-{model_slug(client.model)}-r{a.sample}"
     out = REPO / "results/raw/real" / a.subject / run
     out.mkdir(parents=True, exist_ok=True)
     (out / "alarms.json").write_text(json.dumps(out_rows, indent=1))
     base_meta = json.loads((base_dir / "meta.json").read_text())
-    meta = {"method": "N3-real", "base_run": a.base, "prompt": PROMPT, "model": client.model,
+    meta = {"method": "N3-real", "base_run": a.base, "prompt": a.prompt, "model": client.model,
             "sample": a.sample, "n_triaged": len(alarms),
             "wall_seconds": round(time.time() - t0 + base_meta["wall_seconds"], 2),
             "llm": dict(client.stats), "dry_run": client.dry_run}

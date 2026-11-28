@@ -1,0 +1,33 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1599,
+  "total_tokens": 1610,
+  "completion_tokens": 11,
+  "prompt_tokens_details": null,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.364,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/jvm/src/main/java/org/jolokia/jvmagent/security/PKCS1Util.java",
+ "sample": 2,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/jvm/src/main/java/org/jolokia/jvmagent/security/PKCS1Util.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.jvmagent.security;\n   18| import java.io.*;\n   19| import java.math.BigInteger;\n   20| import java.security.spec.RSAPrivateCrtKeySpec;\n   34| class PKCS1Util {\n   36|     private PKCS1Util() {\n   37|     }\n   39|     public static RSAPrivateCrtKeySpec decodePKCS1(byte[] keyBytes) throws IOException {\n   40|         DerParser parser = new DerParser(keyBytes);\n   41|         Asn1Object sequence = parser.read();\n   42|         sequence.validateSequence();\n   43|         parser = new DerParser(sequence.getValue());\n   44|         parser.read();\n   46|         return new RSAPrivateCrtKeySpec(next(parser), next(parser),\n   47|                                         next(parser), next(parser),\n   48|                                         next(parser), next(parser),\n   49|                                         next(parser), next(parser));\n   50|     }\n   54|     private static BigInteger next(DerParser parser) throws IOException {\n   55|         return parser.read().getInteger();\n   56|     }\n   58|     static class DerParser {\n   60|         private InputStream in;\n   62|         DerParser(byte[] bytes) throws IOException {\n   63|             this.in = new ByteArrayInputStream(bytes);\n   64|         }\n   66|         Asn1Object read() throws IOException {\n   67|             int tag = in.read();\n   69|             if (tag == -1) {\n   70|                 throw new IOException(\"Invalid DER: stream too short, missing tag\");\n   71|             }\n   73|             int length = getLength();\n   74|             byte[] value = new byte[length];\n   75|             if (in.read(value) < length) {\n   76|                 throw new IOException(\"Invalid DER: stream too short, missing value\");\n   77|             }\n   79|             return new Asn1Object(tag, value);\n   80|         }\n   82|         private int getLength() throws IOException {\n   83|             int i = in.read();\n   84|             if (i == -1) {\n   85|                 throw new IOException(\"Invalid DER: length missing\");\n   86|             }\n   88|             if ((i & ~0x7F) == 0) {\n   89|                 return i;\n   90|             }\n   92|             int num = i & 0x7F;\n   93|             if (i >= 0xFF || num > 4) {\n   94|                 throw new IOException(\"Invalid DER: length field too big (\"\n   95|                                       + i + \")\");\n   96|             }\n   98|             byte[] bytes = new byte[num];\n   99|             if (in.read(bytes) < num) {\n  100|                 throw new IOException(\"Invalid DER: length too short\");\n  101|             }\n  103|             return new BigInteger(1, bytes).intValue();\n  104|         }\n  105|     }\n  107|     static class Asn1Object {\n  109|         private final int type;\n  110|         private final byte[] value;\n  111|         private final int tag;\n  113|         public Asn1Object(int tag, byte[] value) {\n  114|             this.tag = tag;\n  115|             this.type = tag & 0x1F;\n  116|             this.value = value;\n  117|         }\n  119|         public byte[] getValue() {\n  120|             return value;\n  121|         }\n  123|         BigInteger getInteger() throws IOException {\n  124|             if (type != 0x02) {\n  125|                 throw new IOException(\"Invalid DER: object is not integer\"); \n  126|             }\n  127|             return new BigInteger(value);\n  128|         }\n  130|         void validateSequence() throws IOException {\n  131|             if (type != 0x10) {\n  132|                 throw new IOException(\"Invalid DER: not a sequence\");\n  133|             }\n  134|             if ((tag & 0x20) != 0x20) {\n  135|                 throw new IOException(\"Invalid DER: can't parse primitive entity\");\n  136|             }\n  137|         }\n  138|     }\n  139| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T16:20:36"
+}

@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1402,
+  "total_tokens": 1413,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.387,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:spark27:src/main/java/spark/utils/IOUtils.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-22 Path Traversal: untrusted input is used to build a file-system path (java.io.File, FileInputStream/FileOutputStream, java.nio.file.Paths/Files, etc.), allowing access to files outside the intended directory.\nProject: perwendel/spark (a Java web micro-framework (serves static files and routes HTTP requests))\nFile: src/main/java/spark/utils/IOUtils.java (comments removed; line numbers are from the project file)\n\n   17| package spark.utils;\n   19| import java.io.ByteArrayOutputStream;\n   20| import java.io.IOException;\n   21| import java.io.InputStream;\n   22| import java.io.InputStreamReader;\n   23| import java.io.OutputStream;\n   24| import java.io.PrintWriter;\n   25| import java.io.Reader;\n   26| import java.io.StringWriter;\n   27| import java.io.Writer;\n   72| public final class IOUtils {\n   77|     public static final String LINE_SEPARATOR;\n   79|     static {\n   81|         StringWriter buf = new StringWriter(4); \n   82|         PrintWriter out = new PrintWriter(buf);\n   83|         out.println();\n   84|         LINE_SEPARATOR = buf.toString();\n   85|     }\n   90|     private static final int DEFAULT_BUFFER_SIZE = 1024 * 4;\n   92|     private IOUtils() {\n   93|     }\n  110|     public static String toString(InputStream input) throws IOException {\n  111|         StringWriter sw = new StringWriter();\n  112|         copy(input, sw);\n  113|         return sw.toString();\n  114|     }\n  130|     public static byte[] toByteArray(InputStream input) throws IOException {\n  131|         ByteArrayOutputStream os = new ByteArrayOutputStream();\n  132|         byte[] buf = new byte[1024];\n  133|         for (int n = input.read(buf); n != -1; n = input.read(buf)) {\n  134|             os.write(buf, 0, n);\n  135|         }\n  136|         return os.toByteArray();\n  137|     }\n  158|     public static int copy(final InputStream input, final OutputStream output) throws IOException {\n  159|         final long count = copyLarge(input, output);\n  160|         if (count > Integer.MAX_VALUE) {\n  161|             return -1;\n  162|         }\n  163|         return (int) count;\n  164|     }\n  181|     public static long copyLarge(final InputStream input, final OutputStream output)\n  182|         throws IOException {\n  183|         byte[] buffer = new byte[DEFAULT_BUFFER_SIZE];\n  184|         long count = 0;\n  185|         int n = 0;\n  186|         while (-1 != (n = input.read(buffer))) {\n  187|             output.write(buffer, 0, n);\n  188|             count += n;\n  189|         }\n  190|         return count;\n  191|     }\n  208|     public static void copy(InputStream input, Writer output)\n  209|         throws IOException {\n  210|         InputStreamReader in = new InputStreamReader(input); \n  211|         copy(in, output);\n  212|     }\n  236|     public static int copy(Reader input, Writer output) throws IOException {\n  237|         long count = copyLarge(input, output);\n  238|         if (count > Integer.MAX_VALUE) {\n  239|             return -1;\n  240|         }\n  241|         return (int) count;\n  242|     }\n  257|     public static long copyLarge(Reader input, Writer output) throws IOException {\n  258|         char[] buffer = new char[DEFAULT_BUFFER_SIZE];\n  259|         long count = 0;\n  260|         int n = 0;\n  261|         while (-1 != (n = input.read(buffer))) {\n  262|             output.write(buffer, 0, n);\n  263|             count += n;\n  264|         }\n  265|         return count;\n  266|     }\n  268| }\n\nReport every method in this file that contains a CWE-22 vulnerability: a statement where attacker-controlled data reaches a CWE-22 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:49:08"
+}

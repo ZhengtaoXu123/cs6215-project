@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 916,
+  "total_tokens": 927,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.394,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/handler/RequestHandlerManager.java",
+ "sample": 2,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/handler/RequestHandlerManager.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.handler;\n   19| import java.util.HashMap;\n   20| import java.util.Map;\n   22| import org.jolokia.config.Configuration;\n   23| import org.jolokia.converter.Converters;\n   24| import org.jolokia.detector.ServerHandle;\n   25| import org.jolokia.restrictor.Restrictor;\n   26| import org.jolokia.util.RequestType;\n   35| public class RequestHandlerManager {\n   38|     private final Map<RequestType, JsonRequestHandler> requestHandlerMap = new HashMap<RequestType, JsonRequestHandler>();\n   48|     public RequestHandlerManager(Configuration pConfig, Converters pConverters, ServerHandle pServerHandle, Restrictor pRestrictor) {\n   49|         JsonRequestHandler handlers[] = {\n   50|                 new ReadHandler(pRestrictor),\n   51|                 new WriteHandler(pRestrictor, pConverters),\n   52|                 new ExecHandler(pRestrictor, pConverters),\n   53|                 new ListHandler(pRestrictor),\n   54|                 new VersionHandler(pConfig,pRestrictor, pServerHandle),\n   55|                 new SearchHandler(pRestrictor)\n   56|         };\n   57|         for (JsonRequestHandler handler : handlers) {\n   58|             requestHandlerMap.put(handler.getType(),handler);\n   59|         }\n   60|     }\n   69|     public RequestHandlerManager(Converters pConverters, ServerHandle pServerHandle, Restrictor pRestrictor) {\n   70|         this(null,pConverters,pServerHandle,pRestrictor);\n   71|     }\n   79|     public JsonRequestHandler getRequestHandler(RequestType pType) {\n   80|         JsonRequestHandler handler = requestHandlerMap.get(pType);\n   81|         if (handler == null) {\n   82|             throw new UnsupportedOperationException(\"Unsupported operation '\" + pType + \"'\");\n   83|         }\n   84|         return handler;\n   85|     }\n   87| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T16:20:06"
+}

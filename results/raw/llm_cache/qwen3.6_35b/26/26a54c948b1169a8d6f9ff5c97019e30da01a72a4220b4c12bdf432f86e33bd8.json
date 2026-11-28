@@ -1,0 +1,32 @@
+{
+ "content": "{\n\"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 920,
+  "total_tokens": 930,
+  "completion_tokens": 10,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.436,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/detector/WeblogicDetector.java",
+ "sample": 2,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/detector/WeblogicDetector.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.detector;\n   19| import java.util.Set;\n   21| import javax.management.MBeanServer;\n   22| import javax.management.MBeanServerConnection;\n   23| import javax.naming.InitialContext;\n   24| import javax.naming.NamingException;\n   26| import org.jolokia.backend.executor.MBeanServerExecutor;\n   34| public class WeblogicDetector extends AbstractServerDetector {\n   38|     public ServerHandle detect(MBeanServerExecutor pMBeanServerExecutor) {\n   39|         String domainConfigMBean = getSingleStringAttribute(pMBeanServerExecutor,\"*:Name=RuntimeService,*\",\"DomainConfiguration\");\n   40|         if (domainConfigMBean != null) {\n   41|             String version = getSingleStringAttribute(pMBeanServerExecutor,domainConfigMBean,\"ConfigurationVersion\");\n   42|             return new ServerHandle(\"Oracle\",\"weblogic\",version, null);\n   43|         }\n   44|         return null;\n   45|     }\n   51|     @Override\n   52|     public void addMBeanServers(Set<MBeanServerConnection> servers) {\n   56|         if (!isJBoss()) {\n   57|             InitialContext ctx;\n   58|             try {\n   59|                 ctx = new InitialContext();\n   60|                 MBeanServer server = (MBeanServer) ctx.lookup(\"java:comp/env/jmx/runtime\");\n   61|                 if (server != null) {\n   62|                     servers.add(server);\n   63|                 }\n   64|             } catch (NamingException e) {\n   66|             }\n   67|         }\n   68|     }\n   71|     private boolean isJBoss() {\n   72|         try {\n   73|             return Class.forName(\"org.jboss.mx.util.MBeanServerLocator\") != null;\n   74|         } catch (ClassNotFoundException e) {\n   75|             return false;\n   76|         }\n   77|     }\n   78| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T16:20:01"
+}

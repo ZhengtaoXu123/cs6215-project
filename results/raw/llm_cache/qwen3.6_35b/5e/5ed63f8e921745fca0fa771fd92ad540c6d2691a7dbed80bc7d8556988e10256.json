@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1027,
+  "total_tokens": 1038,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.619,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/converter/json/ObjectSerializationContext.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/converter/json/ObjectSerializationContext.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.converter.json;\n    3| import java.util.*;\n    5| import org.jolokia.converter.json.ValueFaultHandler;\n   29| class ObjectSerializationContext {\n   33|     private static final Set<Class> SIMPLE_TYPES = new HashSet<Class>(Arrays.asList(\n   34|             String.class,\n   35|             Number.class,\n   36|             Long.class,\n   37|             Integer.class,\n   38|             Boolean.class,\n   39|             Date.class\n   40|                                                                                    ));\n   42|     private Set   objectsInCallStack = new HashSet();\n   43|     private Stack callStack          = new Stack();\n   44|     private final JsonConvertOptions options;\n   46|     private int objectCount = 0;\n   53|     ObjectSerializationContext(JsonConvertOptions pOpts) {\n   54|         options = pOpts;\n   55|     }\n   63|     boolean alreadyVisited(Object object) {\n   64|         return objectsInCallStack.contains(object);\n   65|     }\n   72|     public boolean maxDepthReached() {\n   73|         return options.maxDepthReached(objectsInCallStack.size());\n   74|     }\n   81|     public boolean maxObjectsExceeded() {\n   82|         return options.maxObjectExceeded(objectCount);\n   83|     }\n   92|     public int getCollectionSizeTruncated(int pCollectionSize) {\n   93|         return options.getCollectionSizeTruncated(pCollectionSize);\n   94|     }\n  101|     public ValueFaultHandler getValueFaultHandler() {\n  102|         return options.getValueFaultHandler();\n  103|     }\n  113|     void push(Object object) {\n  114|         callStack.push(object);\n  116|         if (object != null && !SIMPLE_TYPES.contains(object.getClass())) {\n  117|             objectsInCallStack.add(object);\n  118|         }\n  119|         objectCount++;\n  120|     }\n  126|     Object pop() {\n  127|         Object ret = callStack.pop();\n  128|         if (ret != null && !SIMPLE_TYPES.contains(ret.getClass())) {\n  129|             objectsInCallStack.remove(ret);\n  130|         }\n  131|         return ret;\n  132|     }\n  133| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:59:07"
+}

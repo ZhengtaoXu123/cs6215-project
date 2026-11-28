@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"findings\": []\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1207,
+  "total_tokens": 1218,
+  "completion_tokens": 11,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 0.367,
+ "model": "qwen3.6:35b",
+ "tag": "n1r:jolokia:agent/core/src/main/java/org/jolokia/request/JmxObjectNameRequest.java",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor. You review one source file of a real-world project at a time and report only vulnerabilities you can justify from the code: attacker-controlled data (from an HTTP request, directly or passed in by callers that handle requests) reaching a dangerous operation of the given class without adequate neutralization. Do not report hypothetical issues in code that never handles attacker-influenced data."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nProject: rhuss/jolokia (a JMX-over-HTTP agent (servlet and JDK HTTP server front ends))\nFile: agent/core/src/main/java/org/jolokia/request/JmxObjectNameRequest.java (comments removed; line numbers are from the project file)\n\n    1| package org.jolokia.request;\n   19| import java.util.List;\n   20| import java.util.Map;\n   22| import javax.management.MalformedObjectNameException;\n   23| import javax.management.ObjectName;\n   25| import org.jolokia.config.ConfigKey;\n   26| import org.jolokia.config.ProcessingParameters;\n   27| import org.jolokia.util.RequestType;\n   28| import org.json.simple.JSONObject;\n   36| public abstract class JmxObjectNameRequest extends JmxRequest {\n   39|     private ObjectName objectName;\n   50|     public JmxObjectNameRequest(RequestType pType, String pObjectName, List<String> pPathParts, ProcessingParameters pProcessingParams)\n   51|             throws MalformedObjectNameException {\n   52|         super(pType,pPathParts,pProcessingParams);\n   53|         initObjectName(pObjectName);\n   54|     }\n   63|     public JmxObjectNameRequest(Map<String, ?> pRequestMap, ProcessingParameters pParams) throws MalformedObjectNameException {\n   64|         super(pRequestMap, pParams);\n   65|         initObjectName((String) pRequestMap.get(\"mbean\"));\n   66|     }\n   70|     @Override\n   71|     public JSONObject toJSON() {\n   72|         JSONObject ret = super.toJSON();\n   73|         ret.put(\"mbean\",getOrderedObjectName(objectName));\n   74|         return ret;\n   75|     }\n   77|     @Override\n   78|     protected String getInfo() {\n   79|         StringBuffer ret = new StringBuffer(\"objectName = \").append(objectName.getCanonicalName());\n   80|         String baseInfo = super.getInfo();\n   81|         if (baseInfo != null) {\n   82|             ret.append(\", \").append(baseInfo);\n   83|         }\n   84|         return ret.toString();\n   85|     }\n   92|     public ObjectName getObjectName() {\n   93|         return objectName;\n   94|     }\n  101|     public String getObjectNameAsString() {\n  102|         return objectName.getCanonicalName();\n  103|     }\n  114|     public String getOrderedObjectName(ObjectName pName) {\n  116|         if (pName.isPattern()) {\n  117|             return pName.getCanonicalName();\n  118|         }\n  119|         if (getParameterAsBool(ConfigKey.CANONICAL_NAMING)) {\n  120|             return pName.getCanonicalName();\n  121|         } else {\n  122|             return pName.getDomain() + \":\" + pName.getKeyPropertyListString();\n  123|         }\n  124|     }\n  126|     private void initObjectName(String pObjectName) throws MalformedObjectNameException {\n  127|         if (pObjectName == null) {\n  128|             throw new IllegalArgumentException(\"Objectname can not be null\");\n  129|         }\n  130|         objectName = new ObjectName(pObjectName);\n  131|     }\n  133| }\n\nReport every method in this file that contains a CWE-79 vulnerability: a statement where attacker-controlled data reaches a CWE-79 sink. Data may come from an HTTP request API called in this file, or from a parameter/field whose value plausibly comes from an HTTP request in the rest of the project (say so in \"source\").\n\nReply with ONLY a JSON object, no other text. Use an empty list if there is none.\n{\"findings\": [\n  {\"method\": \"<method name as declared, or the class name for a constructor>\",\n   \"sink_line\": <line number of the dangerous statement>,\n   \"source\": \"<where the attacker-controlled data comes from>\",\n   \"confidence\": <number between 0 and 1>,\n   \"explanation\": \"<at most 3 short sentences>\"}\n]}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-28T15:59:18"
+}
