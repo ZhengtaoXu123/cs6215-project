@@ -1,0 +1,200 @@
+[16:56:33] N1 full
+run n1-qwen3.6-35b-full-r0 (qwen3.6:35b, prompt n1_detect.v1)
+    pathtraver 25/268
+    pathtraver 50/268
+    pathtraver 75/268
+    pathtraver 100/268
+    pathtraver 125/268
+    pathtraver 150/268
+    pathtraver 175/268
+    pathtraver 200/268
+    pathtraver 225/268
+    pathtraver 250/268
+  pathtraver: 268 cases, flagged 180, errors 0, parse_errors 0, tokens 403875+49600, 107s
+    cmdi 25/251
+    cmdi 50/251
+    cmdi 75/251
+    cmdi 100/251
+    cmdi 125/251
+    cmdi 150/251
+    cmdi 175/251
+    cmdi 200/251
+    cmdi 225/251
+    cmdi 250/251
+  cmdi: 251 cases, flagged 186, errors 0, parse_errors 0, tokens 526761+46303, 102s
+    sqli 25/504
+    sqli 50/504
+    sqli 75/504
+    sqli 100/504
+    sqli 125/504
+    sqli 150/504
+    sqli 175/504
+    sqli 200/504
+    sqli 225/504
+    sqli 250/504
+    sqli 275/504
+    sqli 300/504
+    sqli 325/504
+    sqli 350/504
+    sqli 375/504
+    sqli 400/504
+    sqli 425/504
+    sqli 450/504
+    sqli 475/504
+    sqli 500/504
+  sqli: 504 cases, flagged 376, errors 0, parse_errors 0, tokens 1143542+87891, 224s
+    xss 25/455
+    xss 50/455
+    xss 75/455
+    xss 100/455
+    xss 125/455
+    xss 150/455
+    xss 175/455
+    xss 200/455
+    xss 225/455
+    xss 250/455
+    xss 275/455
+    xss 300/455
+    xss 325/455
+    xss 350/455
+    xss 375/455
+    xss 400/455
+    xss 425/455
+    xss 450/455
+  xss: 455 cases, flagged 295, errors 0, parse_errors 0, tokens 541394+81448, 203s
+done: n1-qwen3.6-35b-full-r0
+[17:07:10] N3 on b0b-ci full
+run n3-b0b-ci-qwen3.6-35b-full-r0 (qwen3.6:35b, prompt n3_triage.v1)
+    pathtraver 25/117
+    pathtraver 50/117
+    pathtraver 75/117
+    pathtraver 100/117
+  pathtraver: 268 cases, Tai-e flagged 117, kept 74, errors 0, parse_errors 0, tokens 192179+20152
+    cmdi 25/32
+  cmdi: 251 cases, Tai-e flagged 32, kept 22, errors 0, parse_errors 0, tokens 69224+5536
+    sqli 25/185
+    sqli 50/185
+    sqli 75/185
+    sqli 100/185
+    sqli 125/185
+    sqli 150/185
+    sqli 175/185
+  sqli: 504 cases, Tai-e flagged 185, kept 127, errors 0, parse_errors 4, tokens 568903+33707
+    xss 25/136
+    xss 50/136
+    xss 75/136
+    xss 100/136
+    xss 125/136
+  xss: 455 cases, Tai-e flagged 136, kept 99, errors 0, parse_errors 0, tokens 185410+22077
+done: n3-b0b-ci-qwen3.6-35b-full-r0
+[17:10:29] N3 on b0c-ci full
+run n3-b0c-ci-qwen3.6-35b-full-r0 (qwen3.6:35b, prompt n3_triage.v1)
+    pathtraver 25/168
+    pathtraver 50/168
+    pathtraver 75/168
+    pathtraver 100/168
+    pathtraver 125/168
+    pathtraver 150/168
+  pathtraver: 268 cases, Tai-e flagged 168, kept 108, errors 0, parse_errors 1, tokens 279926+30338
+    cmdi 25/47
+  cmdi: 251 cases, Tai-e flagged 47, kept 32, errors 0, parse_errors 0, tokens 102441+8550
+    sqli 25/254
+    sqli 50/254
+    sqli 75/254
+    sqli 100/254
+    sqli 125/254
+    sqli 150/254
+    sqli 175/254
+    sqli 200/254
+    sqli 225/254
+    sqli 250/254
+  sqli: 504 cases, Tai-e flagged 254, kept 184, errors 0, parse_errors 7, tokens 789691+48311
+    xss 25/215
+    xss 50/215
+    xss 75/215
+    xss 100/215
+    xss 125/215
+    xss 150/215
+    xss 175/215
+    xss 200/215
+  xss: 455 cases, Tai-e flagged 215, kept 156, errors 0, parse_errors 0, tokens 293011+37381
+done: n3-b0c-ci-qwen3.6-35b-full-r0
+[17:12:17] N3 on n2v1-qwen3.6-35b-ci full
+run n3-n2v1-qwen3.6-35b-ci-qwen3.6-35b-full-r0 (qwen3.6:35b, prompt n3_triage.v1)
+    pathtraver 25/195
+    pathtraver 50/195
+    pathtraver 75/195
+    pathtraver 100/195
+    pathtraver 125/195
+    pathtraver 150/195
+    pathtraver 175/195
+  pathtraver: 268 cases, Tai-e flagged 195, kept 132, errors 0, parse_errors 0, tokens 328244+37950
+    cmdi 25/133
+    cmdi 50/133
+    cmdi 75/133
+    cmdi 100/133
+    cmdi 125/133
+  cmdi: 251 cases, Tai-e flagged 133, kept 78, errors 0, parse_errors 0, tokens 297345+25254
+    sqli 25/167
+    sqli 50/167
+    sqli 75/167
+    sqli 100/167
+    sqli 125/167
+    sqli 150/167
+  sqli: 504 cases, Tai-e flagged 167, kept 116, errors 0, parse_errors 4, tokens 509680+30474
+    xss 25/152
+    xss 50/152
+    xss 75/152
+    xss 100/152
+    xss 125/152
+    xss 150/152
+  xss: 455 cases, Tai-e flagged 152, kept 112, errors 0, parse_errors 0, tokens 205541+24362
+done: n3-n2v1-qwen3.6-35b-ci-qwen3.6-35b-full-r0
+[17:14:50] N5 on N1 full
+run n5-n1-qwen3.6-35b-full-r0-r0 (qwen3.6:35b, prompt n5_slice.v1)
+    pathtraver 25/180
+    pathtraver 50/180
+    pathtraver 75/180
+    pathtraver 100/180
+    pathtraver 125/180
+    pathtraver 150/180
+    pathtraver 175/180
+  pathtraver: 268 cases, N1 flagged 180, kept 128, {'verified': 125, 'unfaithful': 1, 'n1_negative': 88, 'refuted': 52, 'compile_error': 2}
+    cmdi 25/186
+    cmdi 50/186
+    cmdi 75/186
+    cmdi 100/186
+    cmdi 125/186
+    cmdi 150/186
+    cmdi 175/186
+  cmdi: 251 cases, N1 flagged 186, kept 124, {'verified': 122, 'n1_negative': 65, 'refuted': 62, 'unfaithful': 2}
+    sqli 25/376
+    sqli 50/376
+    sqli 75/376
+    sqli 100/376
+    sqli 125/376
+    sqli 150/376
+    sqli 175/376
+    sqli 200/376
+    sqli 225/376
+    sqli 250/376
+    sqli 275/376
+    sqli 300/376
+    sqli 325/376
+    sqli 350/376
+    sqli 375/376
+  sqli: 504 cases, N1 flagged 376, kept 271, {'verified': 269, 'n1_negative': 128, 'refuted': 105, 'unfaithful': 2}
+    xss 25/295
+    xss 50/295
+    xss 75/295
+    xss 100/295
+    xss 125/295
+    xss 150/295
+    xss 175/295
+    xss 200/295
+    xss 225/295
+    xss 250/295
+    xss 275/295
+  xss: 455 cases, N1 flagged 295, kept 242, {'verified': 239, 'unfaithful': 2, 'refuted': 53, 'n1_negative': 160, 'compile_error': 1}
+done: n5-n1-qwen3.6-35b-full-r0-r0
+[17:30:41] done

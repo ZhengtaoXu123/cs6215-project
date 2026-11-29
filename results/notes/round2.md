@@ -141,3 +141,11 @@ in spark N1 r1 were rerun. scripts/hybrid_real.py now aggregates samples 0-2
 - H = N1 + verified N4: 3/3 CVEs in every sample, precision 0.70 ± 0.04 (N4 0.53 ± 0.04,
   union 0.60 ± 0.01); variant-as-FP 0.64 ± 0.09 (union 0.57 ± 0.02). In sample 2 N4 misses
   Jolokia but N1 finds it.
+
+## 5. Full OWASP Benchmark, sample 0 (2026-11-29, scripts/run_full.sh)
+
+All LLM methods on the 1,478 cases; no LLM errors. Micro TPR / FPR / F1:
+N1 0.985 / 0.388 / 0.843; N5 0.981 / 0.004 / 0.988 (3 FP, 3 TP lost); N3-B0b 0.315 / 0.110 / 0.446;
+N3-B0c 0.462 / 0.173 / 0.571; N4 0.422 / 0.157 / 0.540.
+Held-out (the 1,318 cases outside s40, never used for development): N5 0.980 / 0.005 / 0.988,
+N1 0.984 / 0.388 / 0.845. The s40 result is not a tuning artifact.
