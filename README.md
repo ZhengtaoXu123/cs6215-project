@@ -11,7 +11,7 @@ CWE-22 path traversal, CWE-79 cross-site scripting).
   design **N5: execution-checked slices** (the LLM copies a verbatim slice of the claimed flow, which is
   checked for faithfulness, compiled and run on an attacker request). Plus an extension, the tiered
   hybrid H = N1 ∪ (N4 alarms verified by N5).
-- **Subjects:** OWASP Benchmark v1.2 (1,478 cases in the four CWEs) and three CVEs from
+- **Subjects:** [OWASP Benchmark](https://github.com/OWASP-Benchmark/BenchmarkJava) v1.2 (1,478 cases in the four CWEs) and three CVEs from
   [CWE-Bench-Java](https://github.com/iris-sast/cwe-bench-java): Spark 2.5.1 (CVE-2016-9177),
   Spark 2.7.1 (CVE-2018-9159), Jolokia 1.4.0 (CVE-2018-1000129).
 - **Model:** `qwen3.6:35b` via NUS SoCLaaS (OpenAI-compatible API), temperature 0, three samples
