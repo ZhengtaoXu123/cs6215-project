@@ -65,7 +65,39 @@ TAIE = [
     ("jolokia", "AgentServlet: java.lang.String extractServletPath", "", "FP", "-", "source_not_attacker_controlled (context-path prefix of the URI, stored once as the agent URL)", "medium"),
     ("jolokia", "AgentServlet: java.lang.String getMimeType", "", "FP", "-", "different_value (mimeType sets the Content-Type header; it is not written to the body)", "medium"),
     ("jolokia", "MBeanAccessChecker", "", "FP", "-", "source_not_attacker_controlled (restrictor policy XML from the operator)", "high"),
-]
+] + [r + ("round3",) for r in [
+    # round 3 (2026-11-29): alarms of B0b/B0c and N2 that no LLM method kept, labelled so that
+    # Table 2 can report their precision. NOT verified until the author checks them.
+    # spark 2.5.1
+    ("spark", "FilterTools: ", "ResourceUtils: java.io.File getFile", "TP", "cve", "feasible_flow (SparkFilter deployment; getFile(URL) via ClassPathResource.getFile())", "high"),
+    ("spark", "JarResourceHandler: ", "ResourceUtils: java.io.File getFile", "FP", "-", "different_value (jar handler never builds a ClassPathResource)", "high"),
+    ("spark", "GzipUtils: ", "", "FP", "-", "source_not_a_path (Accept-Encoding header only selects gzip)", "high"),
+    ("spark", "MatcherFilter: java.lang.String getHttpMethodFrom", "", "FP", "-", "source_not_a_path (method-override header, used for routing)", "high"),
+    ("spark", "ResourceUtils: ", "", "FP", "-", "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)", "medium"),
+    # spark 2.7.1
+    ("spark27", "", "DirectoryTraversal: ", "FP", "-", "not_a_sink (protectAgainstForExternal is the traversal check itself)", "high"),
+    ("spark27", "AbstractResourceHandler: ", "ResourceUtils: java.io.File getFile", "TP", "cve", "feasible_flow (classpath branch: resource.isReadable() -> getFile(URL))", "high"),
+    ("spark27", "FilterTools: ", "ResourceUtils: java.io.File getFile", "TP", "cve", "feasible_flow (SparkFilter deployment, classpath branch)", "high"),
+    ("spark27", "GzipUtils: ", "", "FP", "-", "source_not_a_path (Accept-Encoding header only selects gzip)", "high"),
+    ("spark27", "MatcherFilter: ", "", "FP", "-", "source_not_a_path (URI, Accept header and method override used for routing)", "high"),
+    ("spark27", "StaticFilesConfiguration: boolean consume", "", "FP", "-", "different_value (getPathInfo() only in the traversal-detection log message)", "high"),
+    # jolokia: the sink statement is pWriter.write(callback); only the JSONP callback parameter reaches it
+    ("jolokia", "", "ParsedUri: java.lang.String toString", "FP", "-", "not_a_sink (URI.toString)", "high"),
+    ("jolokia", "", "JolokiaHttpHandler: org.json.simple.JSONAware executeGetRequest", "FP", "-", "not_a_sink (request dispatch)", "high"),
+    ("jolokia", "DiscoveryIncomingMessage", "", "FP", "-", "source_not_attacker_controlled (multicast discovery packet address)", "high"),
+    ("jolokia", "MulticastSocketListenerThread", "", "FP", "-", "source_not_attacker_controlled (multicast discovery packet address, log only)", "high"),
+    ("jolokia", "ServletConfigFacade", "", "FP", "-", "source_not_attacker_controlled (servlet init parameter)", "high"),
+    ("jolokia", "ServletContextFacade", "", "FP", "-", "source_not_attacker_controlled (servlet context init parameter)", "high"),
+    ("jolokia", "Checker: ", "", "FP", "-", "source_not_attacker_controlled (restrictor policy XML from the operator)", "high"),
+    ("jolokia", "ServiceObjectFactory", "", "FP", "-", "source_not_attacker_controlled (service definition file on the classpath)", "high"),
+    ("jolokia", "NetworkUtil: java.lang.String sanitizeLocalUrl", "", "FP", "-", "different_value (agent URL, not the callback)", "medium"),
+    ("jolokia", "AgentServlet: java.lang.String getBaseUrl", "", "FP", "-", "different_value (agent URL, not the callback)", "medium"),
+    ("jolokia", "AgentServlet: void updateAgentDetailsIfNeeded", "", "FP", "-", "different_value (agent URL, not the callback)", "medium"),
+    ("jolokia", "AgentServlet$3", "", "FP", "-", "different_value (POST URI/encoding, not the callback)", "medium"),
+    ("jolokia", "AgentServlet$4", "", "FP", "-", "different_value (GET URI, not the callback)", "medium"),
+    ("jolokia", "AgentServlet: ", "IoUtil: void streamResponseAndClose", "FP", "-", "different_value (Origin/Referer/CORS headers or remote address, not the callback)", "medium"),
+    ("jolokia", "JolokiaHttpHandler: ", "IoUtil: void streamResponseAndClose", "FP", "-", "different_value (Origin/Referer/Content-Type headers or method, not the callback)", "medium"),
+]]
 
 # pure-LLM findings: (subject, "<class>.<method>@L<line>" substring) -> label
 N1 = [
@@ -109,6 +141,19 @@ def label_for(subject, row):
     return None
 
 
+def is_round3(subject, row):
+    """True if the matching Tai-e rule was added in round 3 (not yet verified by the author)."""
+    if row["source"] is None or not str(row["source"]).startswith("<"):
+        return False
+    for subj, src, snk, *lab in TAIE:
+        if subj == subject and src in row["source"] and snk in row["sink"]:
+            return lab[-1] == "round3"
+    return False
+
+
+ROUND3_VERIFIED = None   # set to the date (e.g. "2026-11-29") once the author has checked the round-3 rules
+
+
 def main():
     """Label every alarm/finding kept by an LLM-based run (N1, N3/N4 triage, N5, repetitions).
 
@@ -119,7 +164,7 @@ def main():
     missing = []
     for d in sorted((REPO / "results/processed/real").glob("*/*/alarms.json")):
         subject, run = d.parts[-3], d.parts[-2]
-        if not run.startswith(("n1-", "n3-", "n5-")):
+        if not run.startswith(("n1-", "n3-", "n5-", "b0b-", "b0c-", "n2v1-")) or "2-obj" in run or "1-obj" in run:
             continue
         for r in json.loads(d.read_text()):
             lab = label_for(subject, r)
@@ -127,13 +172,19 @@ def main():
             if lab is None:
                 missing.append((subject, run, r["source"], r["sink"]))
                 continue
-            rec = dict(zip(("label", "category", "reason", "certainty"), lab), labeler="claude-prelabel")
+            rec = dict(zip(("label", "category", "reason", "certainty"), lab[:4]), labeler="claude-prelabel")
             prev = old.get(key)
-            if prev and prev.get("verified") and prev["label"] != rec["label"]:
+            if prev and prev.get("verified") and prev["label"] == rec["label"]:
+                rec.update(verified=True, verified_by=prev.get("verified_by", "author"),
+                           verified_on=prev["verified_on"])
+            elif is_round3(subject, r) and not ROUND3_VERIFIED:
+                rec.update(verified=False)          # round-3 rule: waits for the author
+            elif prev and prev.get("verified") and prev["label"] != rec["label"]:
                 rec.update(verified=False)          # label changed: needs the author again
             else:                                   # every current rule is author-verified
                 rec.update(verified=True, verified_by="author",
-                           verified_on=(prev or {}).get("verified_on", "2026-11-28"))
+                           verified_on=(prev or {}).get("verified_on")
+                           or (ROUND3_VERIFIED if is_round3(subject, r) else "2026-11-28"))
             out[key] = rec
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1, sort_keys=True))
