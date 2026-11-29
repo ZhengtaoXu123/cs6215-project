@@ -1,12 +1,15 @@
 # Tiered hybrid and N5-real status (samples 0-2, real projects)
 
-| combination | items | TP | precision (variant = TP) | precision (variant = FP) | CVEs detected per sample |
-|---|---|---|---|---|---|
-| N1 | 21.3 ± 1.5 | 15.7 ± 1.2 | 0.73 ± 0.02 | 0.67 ± 0.02 | 2/3, 2/3, 2/3 |
-| N4 | 40.0 ± 7.8 | 21.3 ± 5.5 | 0.53 ± 0.04 | 0.51 ± 0.03 | 3/3, 3/3, 2/3 |
-| N1 + N4 | 61.3 ± 6.4 | 37.0 ± 4.4 | 0.60 ± 0.01 | 0.57 ± 0.02 | 3/3, 3/3, 3/3 |
-| verified only (N1 + N4) | 19.3 ± 4.9 | 14.3 ± 2.5 | 0.75 ± 0.07 | 0.70 ± 0.16 | 2/3, 2/3, 2/3 |
-| H = N1 + verified N4 | 35.7 ± 3.5 | 25.0 ± 2.6 | 0.70 ± 0.04 | 0.64 ± 0.09 | 3/3, 3/3, 3/3 |
+Items are reported items: N1 findings and N4 source-sink alarms are pooled without cross-method
+deduplication ("+" concatenates the lists), so precision is per reported item.
+
+| combination | items | TP | precision (variant = TP) | precision (variant = FP) | CVEs detected per sample | with a TP item |
+|---|---|---|---|---|---|---|
+| N1 | 21.3 ± 1.5 | 15.7 ± 1.2 | 0.73 ± 0.02 | 0.67 ± 0.02 | 2/3, 2/3, 2/3 | 2/3, 2/3, 2/3 |
+| N4 | 40.0 ± 7.8 | 21.3 ± 5.5 | 0.53 ± 0.04 | 0.51 ± 0.03 | 3/3, 3/3, 2/3 | 3/3, 3/3, 2/3 |
+| N1 + N4 | 61.3 ± 6.4 | 37.0 ± 4.4 | 0.60 ± 0.01 | 0.57 ± 0.02 | 3/3, 3/3, 3/3 | 3/3, 3/3, 3/3 |
+| verified only (N1 + N4) | 19.3 ± 4.9 | 14.3 ± 2.5 | 0.75 ± 0.07 | 0.70 ± 0.16 | 2/3, 2/3, 2/3 | 2/3, 2/3, 2/3 |
+| H = N1 + verified N4 | 35.7 ± 3.5 | 25.0 ± 2.6 | 0.70 ± 0.04 | 0.64 ± 0.09 | 3/3, 3/3, 3/3 | 3/3, 3/3, 3/3 |
 
 ## Per sample
 

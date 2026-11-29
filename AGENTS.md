@@ -14,6 +14,7 @@ This repository is the artifact of a taint-analysis study (Tai-e vs. LLM-based a
    python3 scripts/aggregate_full.py    # Table 1  -> results/processed/FULL.md
    python3 scripts/aggregate_reps.py    # Table 2  -> results/processed/REPETITIONS.md
    python3 scripts/hybrid_real.py       # Tables 3, 5 -> results/processed/real/HYBRID.md
+   python3 scripts/aggregate_cost.py    # Table 4  -> results/processed/COST.md
    git diff --stat results/processed/   # expect no changes
    ```
 4. Full path (builds everything, about 1-2 h, mostly Tai-e and N5 compilation):

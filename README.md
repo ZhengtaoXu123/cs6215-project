@@ -47,14 +47,14 @@ scripts/
   gen_owasp_harness.py, taint_config.py, parse_flows.py
   score_owasp.py, score_real.py                    # scoring (OWASP ground truth; CVE detection + labels)
   run_reps.sh, run_full.sh, run_n5_real_reps.sh    # the LLM experiment batches (samples 0-2)
-  aggregate_full.py, aggregate_reps.py, hybrid_real.py, compare_real.py, compare_runs.py  # tables
+  aggregate_full.py, aggregate_reps.py, hybrid_real.py, aggregate_cost.py, compare_real.py, compare_runs.py  # tables
   prelabel_real.py            # labelling rules for real-project alarms (all 348 labels author-verified)
 results/
   raw/owasp/<run>/, raw/real/<subject>/<run>/       # per-run outputs (predictions, flows, meta, N5 results)
   raw/specs/n2-<subject>-<model>-r<k>/             # N2 raw/valid specs + validator summary
   raw/llm_cache/qwen3.6_35b/                       # every LLM request/response
   processed/owasp/<run>/, processed/real/<subject>/<run>/   # metrics.csv, predictions.csv, alarms.json
-  processed/FULL.md, REPETITIONS.md, real/HYBRID.md         # aggregated tables (see below)
+  processed/FULL.md, REPETITIONS.md, real/HYBRID.md, COST.md      # aggregated tables (see below)
   labels/real/labels.json, REVIEW_round3.md        # manual labels of real-project alarms
   notes/                       # lab notes per round (design iterations, negative results)
   logs/                        # logs of the batch runs
@@ -87,9 +87,9 @@ The aggregation scripts read the committed per-run results and print the tables 
 | Report | Command | Output |
 |---|---|---|
 | Table 1 (OWASP, 1,478 cases, 3 samples, incl. held-out 1,318 cases) | `python3 scripts/aggregate_full.py` | `results/processed/FULL.md` |
-| Table 2 (real CVEs, 3 samples) and s40 repetitions | `python3 scripts/aggregate_reps.py` | `results/processed/REPETITIONS.md` |
+| Table 2 (real CVEs, 3 samples; fix hit and fix hit with a TP alarm) and s40 repetitions | `python3 scripts/aggregate_reps.py` | `results/processed/REPETITIONS.md` |
 | Tables 3 and 5 (N5 on real projects, tiered hybrid) | `python3 scripts/hybrid_real.py` | `results/processed/real/HYBRID.md` |
-| Table 4 (cost) | `wall_seconds` and `llm` in `results/processed/*/*/metrics.csv` / `summary.json`, `results/raw/specs/*/summary.json` | |
+| Table 4 (cost per run, sample 0; definitions in the script's docstring) | `python3 scripts/aggregate_cost.py` | `results/processed/COST.md` |
 | Real-project details per run | `python3 scripts/compare_real.py` | `results/processed/real/COMPARISON.md` |
 
 ## Reproduce without a key (re-run the pipelines from the LLM cache)

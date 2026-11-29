@@ -60,7 +60,8 @@ def real_run(subj, run):
     labels = json.loads((REPO / "results/labels/real/labels.json").read_text())
     rows = json.loads((d / "alarms.json").read_text())
     labs = [labels.get(f"{subj}|{r['source']}|{r['sink']}") for r in rows]
-    return {"detected": s["detected"], "n": len(rows),
+    tp_hit = any(r.get("cve_hit") and bool(l) and l["label"] == "TP" for r, l in zip(rows, labs))
+    return {"detected": s["detected"], "detected_tp": tp_hit, "n": len(rows),
             "tp": sum(bool(l) and l["label"] == "TP" for l in labs),
             "unlabelled": sum(l is None for l in labs)}
 
@@ -81,10 +82,12 @@ def main():
     out += ["", "## Real projects (3 CVEs)", "",
             "Precision is pooled over the 3 subjects with the manual labels (all 348 author-verified;",
             "B0b/B0c and N2 alarms were labelled in round 3, see results/labels/real/REVIEW_round3.md).", "",
-            "| method | samples | CVEs detected per sample | kept alarms | precision | unlabelled |",
-            "|---|---|---|---|---|---|"]
+            "CVEs detected: an alarm's path contains a fixed method (fix hit). With a TP alarm: at least one",
+            "such alarm is labelled TP.", "",
+            "| method | samples | CVEs detected per sample | with a TP alarm | kept alarms | precision | unlabelled |",
+            "|---|---|---|---|---|---|---|"]
     for name, rid in REAL.items():
-        det, n, prec, unl, got = [], [], [], 0, 0
+        det, dtp, n, prec, unl, got = [], [], [], [], 0, 0
         for k in (SAMPLES if name.startswith("N") else (0,)):   # B0b/B0c: one run, no LLM
             rs = {s: real_run(s, rid(k)) for s in SUBJECTS}
             if any(v is None for s, v in rs.items() if not (s == "jolokia" and name.startswith("N3"))):
@@ -92,13 +95,15 @@ def main():
             rs = {s: v for s, v in rs.items() if v}
             got += 1
             det.append(sum(v["detected"] for v in rs.values()))
+            dtp.append(sum(v["detected_tp"] for v in rs.values()))
             nn = sum(v["n"] for v in rs.values())
             n.append(nn)
             unl += sum(v["unlabelled"] for v in rs.values())
             labelled = nn - sum(v["unlabelled"] for v in rs.values())
             if labelled:
                 prec.append(sum(v["tp"] for v in rs.values()) / labelled)
-        out.append(f"| {name} | {got} | {', '.join(f'{d}/3' for d in det) or '-'} | {ms(n)} | "
+        out.append(f"| {name} | {got} | {', '.join(f'{d}/3' for d in det) or '-'} | "
+                   f"{', '.join(f'{d}/3' for d in dtp) or '-'} | {ms(n)} | "
                    f"{ms(prec) if prec else '-'} | {unl} |")
     text = "\n".join(out) + "\n"
     (REPO / "results/processed/REPETITIONS.md").write_text(text)

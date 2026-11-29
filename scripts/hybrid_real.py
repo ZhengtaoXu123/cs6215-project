@@ -47,7 +47,9 @@ def stats(xs):
     n, tp = len(xs), sum(i["tp"] for i in xs)
     var = sum(i["tp"] and i["variant"] for i in xs)
     det = len({i["subject"] for i in xs if i["cve"]})
-    return {"n": n, "tp": tp, "p": tp / n if n else 0.0, "pv": (tp - var) / n if n else 0.0, "det": det}
+    det_tp = len({i["subject"] for i in xs if i["cve"] and i["tp"]})
+    return {"n": n, "tp": tp, "p": tp / n if n else 0.0, "pv": (tp - var) / n if n else 0.0, "det": det,
+            "det_tp": det_tp}
 
 
 def ms(xs, f="{:.2f}"):
@@ -66,13 +68,16 @@ def combos(xs):
 def main():
     per = {k: items(k) for k in SAMPLES}
     out = ["# Tiered hybrid and N5-real status (samples 0-2, real projects)", "",
-           "| combination | items | TP | precision (variant = TP) | precision (variant = FP) | CVEs detected per sample |",
-           "|---|---|---|---|---|---|"]
+           "Items are reported items: N1 findings and N4 source-sink alarms are pooled without cross-method",
+           "deduplication (\"+\" concatenates the lists), so precision is per reported item.", "",
+           "| combination | items | TP | precision (variant = TP) | precision (variant = FP) | CVEs detected per sample | with a TP item |",
+           "|---|---|---|---|---|---|---|"]
     for name in combos(per[0]):
         st = [stats(combos(per[k])[name]) for k in SAMPLES]
         out.append(f"| {name} | {ms([s['n'] for s in st], '{:.1f}')} | {ms([s['tp'] for s in st], '{:.1f}')} | "
                    f"{ms([s['p'] for s in st])} | {ms([s['pv'] for s in st])} | "
-                   f"{', '.join(str(s['det']) + '/3' for s in st)} |")
+                   f"{', '.join(str(s['det']) + '/3' for s in st)} | "
+                   f"{', '.join(str(s['det_tp']) + '/3' for s in st)} |")
     out += ["", "## Per sample", ""]
     for k in SAMPLES:
         for name, xs in combos(per[k]).items():
