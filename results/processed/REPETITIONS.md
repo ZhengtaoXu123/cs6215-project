@@ -17,12 +17,14 @@ Values: mean ± sample standard deviation over the samples that exist.
 
 ## Real projects (3 CVEs)
 
-Precision is pooled over the 3 subjects with the manual labels (rule-based labels for
-items that appear only in repetitions; see results/labels/real/labels.json `verified`).
+Precision is pooled over the 3 subjects with the manual labels (all 348 author-verified;
+B0b/B0c and N2 alarms were labelled in round 3, see results/labels/real/REVIEW_round3.md).
 
 | method | samples | CVEs detected per sample | kept alarms | precision | unlabelled |
 |---|---|---|---|---|---|
+| B0b (hand-written specs) | 1 | 1/3 | 59.000 (n=1) | 0.254 (n=1) | 0 |
+| B0c (tuned specs) | 1 | 1/3 | 59.000 (n=1) | 0.254 (n=1) | 0 |
 | N1 pure LLM, file by file | 3 | 2/3, 2/3, 2/3 | 21.333 ± 1.528 | 0.734 ± 0.018 | 0 |
-| N2 LLM specs -> Tai-e | 3 | 3/3, 3/3, 3/3 | 238.000 ± 38.575 | - | - |
+| N2 LLM specs -> Tai-e | 3 | 3/3, 3/3, 3/3 | 238.000 ± 38.575 | 0.311 ± 0.061 | 0 |
 | N3 = B0b + triage | 3 | 1/3, 1/3, 1/3 | 9.000 ± 2.000 | 0.531 ± 0.191 | 0 |
 | N4 = N2 + triage | 3 | 3/3, 3/3, 2/3 | 40.000 ± 7.810 | 0.528 ± 0.039 | 0 |

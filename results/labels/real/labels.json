@@ -5,7 +5,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_attacker_controlled (multicast discovery packet address)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.discovery.MulticastSocketListenerThread: org.jolokia.discovery.DiscoveryIncomingMessage receiveMessage()>@L119|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -13,7 +15,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_attacker_controlled (multicast discovery packet address)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.discovery.MulticastSocketListenerThread: void send(org.jolokia.discovery.DiscoveryOutgoingMessage)>@L157|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -21,7 +25,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_attacker_controlled (multicast discovery packet address, log only)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.http.AgentServlet$3: org.json.simple.JSONAware handleRequest(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L418|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -29,7 +35,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (POST URI/encoding, not the callback)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.http.AgentServlet$3: org.json.simple.JSONAware handleRequest(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L420|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -37,7 +45,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (POST URI/encoding, not the callback)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.http.AgentServlet$4: org.json.simple.JSONAware handleRequest(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L430|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -45,7 +55,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (GET URI, not the callback)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.http.AgentServlet$ServletConfigFacade: java.lang.String getParameter(java.lang.String)>@L568|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -53,7 +65,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_attacker_controlled (servlet init parameter)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.http.AgentServlet$ServletContextFacade: java.lang.String getParameter(java.lang.String)>@L587|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -61,7 +75,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_attacker_controlled (servlet context init parameter)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.http.AgentServlet: java.lang.String extractServletPath(javax.servlet.http.HttpServletRequest)>@L336|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -79,7 +95,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (agent URL, not the callback)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.http.AgentServlet: java.lang.String getMimeType(javax.servlet.http.HttpServletRequest)>@L385|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -97,7 +115,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (Origin/Referer/CORS headers or remote address, not the callback)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.http.AgentServlet: java.lang.String getOriginOrReferer(javax.servlet.http.HttpServletRequest)>@L308|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -105,7 +125,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (Origin/Referer/CORS headers or remote address, not the callback)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.http.AgentServlet: void doOptions(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L257|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -113,7 +135,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (Origin/Referer/CORS headers or remote address, not the callback)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.http.AgentServlet: void doOptions(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L258|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -121,7 +145,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (Origin/Referer/CORS headers or remote address, not the callback)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.http.AgentServlet: void handle(org.jolokia.http.AgentServlet$ServletRequestHandler,javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L269|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -129,7 +155,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (Origin/Referer/CORS headers or remote address, not the callback)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.http.AgentServlet: void handle(org.jolokia.http.AgentServlet$ServletRequestHandler,javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L270|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -137,7 +165,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (Origin/Referer/CORS headers or remote address, not the callback)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.http.AgentServlet: void sendResponse(javax.servlet.http.HttpServletResponse,javax.servlet.http.HttpServletRequest,org.json.simple.JSONAware)>@L472|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "cve",
@@ -155,7 +185,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (Origin/Referer/CORS headers or remote address, not the callback)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.http.AgentServlet: void updateAgentDetailsIfNeeded(javax.servlet.http.HttpServletRequest)>@L322|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -163,7 +195,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (agent URL, not the callback)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.jvmagent.ParsedUri: void <init>(java.net.URI,java.lang.String[])>@L50|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "cve",
@@ -191,7 +225,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (Origin/Referer/Content-Type headers or method, not the callback)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.jvmagent.handler.JolokiaHttpHandler: java.lang.String extractOriginOrReferer(com.sun.net.httpserver.HttpExchange)>@L254|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -199,7 +235,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (Origin/Referer/Content-Type headers or method, not the callback)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.jvmagent.handler.JolokiaHttpHandler: org.json.simple.JSONAware executePostRequest(com.sun.net.httpserver.HttpExchange,org.jolokia.jvmagent.ParsedUri)>@L271|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -207,7 +245,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (Origin/Referer/Content-Type headers or method, not the callback)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.jvmagent.handler.JolokiaHttpHandler: void doHandle(com.sun.net.httpserver.HttpExchange)>@L217|<org.jolokia.jvmagent.ParsedUri: java.lang.String toString()>@L156": {
   "category": "-",
@@ -215,7 +255,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "not_a_sink (URI.toString)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.jvmagent.handler.JolokiaHttpHandler: void doHandle(com.sun.net.httpserver.HttpExchange)>@L217|<org.jolokia.jvmagent.handler.JolokiaHttpHandler: org.json.simple.JSONAware executeGetRequest(org.jolokia.jvmagent.ParsedUri)>@L265": {
   "category": "-",
@@ -223,7 +265,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "not_a_sink (request dispatch)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.jvmagent.handler.JolokiaHttpHandler: void doHandle(com.sun.net.httpserver.HttpExchange)>@L225|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -231,7 +275,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (Origin/Referer/Content-Type headers or method, not the callback)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.restrictor.policy.AbstractChecker: void assertNodeName(org.w3c.dom.Node,java.lang.String[])>@L52|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -239,7 +285,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_attacker_controlled (restrictor policy XML from the operator)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.restrictor.policy.CorsChecker: void <init>(org.w3c.dom.Document)>@L65|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -247,7 +295,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_attacker_controlled (restrictor policy XML from the operator)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.restrictor.policy.HttpMethodChecker: void <init>(org.w3c.dom.Document)>@L63|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -255,7 +305,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_attacker_controlled (restrictor policy XML from the operator)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.restrictor.policy.MBeanAccessChecker: void extractAttribute(java.util.Set,java.util.Set,org.w3c.dom.Node)>@L160|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -313,7 +365,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_attacker_controlled (restrictor policy XML from the operator)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.restrictor.policy.RequestTypeChecker: void <init>(org.w3c.dom.Document)>@L66|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -321,7 +375,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_attacker_controlled (restrictor policy XML from the operator)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.util.NetworkUtil: java.lang.String sanitizeLocalUrl(java.lang.String)>@L190|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -329,7 +385,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (agent URL, not the callback)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.util.NetworkUtil: java.lang.String sanitizeLocalUrl(java.lang.String)>@L193|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -337,7 +395,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (agent URL, not the callback)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>@L91|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -345,7 +405,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_attacker_controlled (service definition file on the classpath)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|<org.jolokia.util.ServiceObjectFactory: void readServiceDefinitionFromUrl(java.util.Map,java.lang.String)>@L94|<org.jolokia.util.IoUtil: void streamResponseAndClose(java.io.Writer,org.json.simple.JSONStreamAware,java.lang.String)>@L36": {
   "category": "-",
@@ -353,7 +415,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_attacker_controlled (service definition file on the classpath)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "jolokia|The 'callback' parameter is passed into this method. In the context of Jolokia, this method is used to handle JSONP requests where the 'callback' parameter corresponds to the 'callback' query parameter from the HTTP request, which is attacker-controlled.|org.jolokia.util.IoUtil.streamResponseAndClose@L36": {
   "category": "cve",
@@ -461,7 +525,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L196|<spark.resource.ClassPathResource: boolean exists()>@L122": {
   "category": "-",
@@ -469,7 +535,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L196|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L139": {
   "category": "-",
@@ -477,7 +545,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L196|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L141": {
   "category": "-",
@@ -485,7 +555,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L196|<spark.resource.ClassPathResource: java.net.URL getURL()>@L161": {
   "category": "-",
@@ -493,7 +565,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L196|<spark.resource.ClassPathResource: java.net.URL getURL()>@L163": {
   "category": "-",
@@ -501,7 +575,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L196|<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40": {
   "category": "-",
@@ -519,7 +595,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "not_a_sink (protectAgainstForExternal is the traversal check itself)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L196|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219": {
   "category": "-",
@@ -527,7 +605,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L196|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "-",
@@ -535,7 +615,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L103|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "-",
@@ -543,7 +625,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L103|<spark.resource.ClassPathResource: boolean exists()>@L122": {
   "category": "-",
@@ -551,7 +635,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L103|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L139": {
   "category": "-",
@@ -559,7 +645,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L103|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L141": {
   "category": "-",
@@ -567,7 +655,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L103|<spark.resource.ClassPathResource: java.net.URL getURL()>@L161": {
   "category": "-",
@@ -575,7 +665,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L103|<spark.resource.ClassPathResource: java.net.URL getURL()>@L163": {
   "category": "-",
@@ -583,7 +675,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L103|<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40": {
   "category": "-",
@@ -601,7 +695,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "not_a_sink (protectAgainstForExternal is the traversal check itself)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L103|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219": {
   "category": "-",
@@ -609,7 +705,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L103|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "-",
@@ -617,7 +715,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L104|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "-",
@@ -625,7 +725,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L104|<spark.resource.ClassPathResource: boolean exists()>@L122": {
   "category": "-",
@@ -633,7 +735,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L104|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L139": {
   "category": "-",
@@ -641,7 +745,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L104|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L141": {
   "category": "-",
@@ -649,7 +755,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L104|<spark.resource.ClassPathResource: java.net.URL getURL()>@L161": {
   "category": "-",
@@ -657,7 +765,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L104|<spark.resource.ClassPathResource: java.net.URL getURL()>@L163": {
   "category": "-",
@@ -665,7 +775,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L104|<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40": {
   "category": "-",
@@ -683,7 +795,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "not_a_sink (protectAgainstForExternal is the traversal check itself)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L104|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219": {
   "category": "-",
@@ -691,7 +805,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L104|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "-",
@@ -699,7 +815,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (URI, Accept header and method override used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L50|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "cve",
@@ -777,7 +895,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "not_a_sink (protectAgainstForExternal is the traversal check itself)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L50|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219": {
   "category": "cve",
@@ -785,7 +905,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (classpath branch: resource.isReadable() -> getFile(URL))",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L50|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "cve",
@@ -793,7 +915,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (classpath branch: resource.isReadable() -> getFile(URL))",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L51|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "cve",
@@ -871,7 +995,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "not_a_sink (protectAgainstForExternal is the traversal check itself)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L51|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219": {
   "category": "cve",
@@ -879,7 +1005,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (classpath branch: resource.isReadable() -> getFile(URL))",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L51|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "cve",
@@ -887,7 +1015,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (classpath branch: resource.isReadable() -> getFile(URL))",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L54|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "cve",
@@ -965,7 +1095,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "not_a_sink (protectAgainstForExternal is the traversal check itself)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L54|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219": {
   "category": "cve",
@@ -973,7 +1105,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (classpath branch: resource.isReadable() -> getFile(URL))",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L54|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "cve",
@@ -981,7 +1115,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (classpath branch: resource.isReadable() -> getFile(URL))",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L55|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "cve",
@@ -1059,7 +1195,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "not_a_sink (protectAgainstForExternal is the traversal check itself)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L55|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219": {
   "category": "cve",
@@ -1067,7 +1205,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (classpath branch: resource.isReadable() -> getFile(URL))",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.resource.AbstractResourceHandler: spark.resource.AbstractFileResolvingResource getResource(javax.servlet.http.HttpServletRequest)>@L55|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "cve",
@@ -1075,7 +1215,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (classpath branch: resource.isReadable() -> getFile(URL))",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "cve",
@@ -1153,7 +1295,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "not_a_sink (protectAgainstForExternal is the traversal check itself)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219": {
   "category": "cve",
@@ -1161,7 +1305,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (SparkFilter deployment, classpath branch)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "cve",
@@ -1169,7 +1315,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (SparkFilter deployment, classpath branch)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.staticfiles.StaticFilesConfiguration: boolean consume(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L79|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "-",
@@ -1177,7 +1325,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (getPathInfo() only in the traversal-detection log message)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.staticfiles.StaticFilesConfiguration: boolean consume(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L79|<spark.resource.ClassPathResource: boolean exists()>@L122": {
   "category": "-",
@@ -1185,7 +1335,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (getPathInfo() only in the traversal-detection log message)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.staticfiles.StaticFilesConfiguration: boolean consume(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L79|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L139": {
   "category": "-",
@@ -1193,7 +1345,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (getPathInfo() only in the traversal-detection log message)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.staticfiles.StaticFilesConfiguration: boolean consume(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L79|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L141": {
   "category": "-",
@@ -1201,7 +1355,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (getPathInfo() only in the traversal-detection log message)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.staticfiles.StaticFilesConfiguration: boolean consume(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L79|<spark.resource.ClassPathResource: java.net.URL getURL()>@L161": {
   "category": "-",
@@ -1209,7 +1365,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (getPathInfo() only in the traversal-detection log message)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.staticfiles.StaticFilesConfiguration: boolean consume(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L79|<spark.resource.ClassPathResource: java.net.URL getURL()>@L163": {
   "category": "-",
@@ -1217,7 +1375,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (getPathInfo() only in the traversal-detection log message)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.staticfiles.StaticFilesConfiguration: boolean consume(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L79|<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40": {
   "category": "-",
@@ -1235,7 +1395,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "not_a_sink (protectAgainstForExternal is the traversal check itself)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.staticfiles.StaticFilesConfiguration: boolean consume(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L79|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219": {
   "category": "-",
@@ -1243,7 +1405,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (getPathInfo() only in the traversal-detection log message)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.staticfiles.StaticFilesConfiguration: boolean consume(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)>@L79|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "-",
@@ -1251,7 +1415,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (getPathInfo() only in the traversal-detection log message)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.utils.GzipUtils: java.io.OutputStream checkAndWrap(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse,boolean)>@L66|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "-",
@@ -1259,7 +1425,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (Accept-Encoding header only selects gzip)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.utils.GzipUtils: java.io.OutputStream checkAndWrap(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse,boolean)>@L66|<spark.resource.ClassPathResource: boolean exists()>@L122": {
   "category": "-",
@@ -1267,7 +1435,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (Accept-Encoding header only selects gzip)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.utils.GzipUtils: java.io.OutputStream checkAndWrap(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse,boolean)>@L66|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L139": {
   "category": "-",
@@ -1275,7 +1445,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (Accept-Encoding header only selects gzip)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.utils.GzipUtils: java.io.OutputStream checkAndWrap(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse,boolean)>@L66|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L141": {
   "category": "-",
@@ -1283,7 +1455,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (Accept-Encoding header only selects gzip)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.utils.GzipUtils: java.io.OutputStream checkAndWrap(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse,boolean)>@L66|<spark.resource.ClassPathResource: java.net.URL getURL()>@L161": {
   "category": "-",
@@ -1291,7 +1465,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (Accept-Encoding header only selects gzip)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.utils.GzipUtils: java.io.OutputStream checkAndWrap(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse,boolean)>@L66|<spark.resource.ClassPathResource: java.net.URL getURL()>@L163": {
   "category": "-",
@@ -1299,7 +1475,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (Accept-Encoding header only selects gzip)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.utils.GzipUtils: java.io.OutputStream checkAndWrap(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse,boolean)>@L66|<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40": {
   "category": "-",
@@ -1317,7 +1495,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "not_a_sink (protectAgainstForExternal is the traversal check itself)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.utils.GzipUtils: java.io.OutputStream checkAndWrap(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse,boolean)>@L66|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219": {
   "category": "-",
@@ -1325,7 +1505,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (Accept-Encoding header only selects gzip)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|<spark.utils.GzipUtils: java.io.OutputStream checkAndWrap(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse,boolean)>@L66|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "-",
@@ -1333,7 +1515,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (Accept-Encoding header only selects gzip)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark27|The 'file' field is initialized in the constructor from the attacker-controlled 'path' parameter.|spark.resource.ExternalResource.getInputStream@L67": {
   "category": "-",
@@ -1521,7 +1705,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (method-override header, used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L166|<spark.resource.ClassPathResource: boolean exists()>@L122": {
   "category": "-",
@@ -1529,7 +1715,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (method-override header, used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L166|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L139": {
   "category": "-",
@@ -1537,7 +1725,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (method-override header, used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L166|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L141": {
   "category": "-",
@@ -1545,7 +1735,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (method-override header, used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L166|<spark.resource.ClassPathResource: java.net.URL getURL()>@L161": {
   "category": "-",
@@ -1553,7 +1745,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (method-override header, used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L166|<spark.resource.ClassPathResource: java.net.URL getURL()>@L163": {
   "category": "-",
@@ -1561,7 +1755,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (method-override header, used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L166|<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40": {
   "category": "-",
@@ -1569,7 +1765,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (method-override header, used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L166|<spark.resource.JarResourceHandler: java.io.InputStream loadStream(java.lang.String)>@L109": {
   "category": "-",
@@ -1577,7 +1775,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (method-override header, used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L166|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219": {
   "category": "-",
@@ -1585,7 +1785,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (method-override header, used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.http.matching.MatcherFilter: java.lang.String getHttpMethodFrom(javax.servlet.http.HttpServletRequest)>@L166|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "-",
@@ -1593,7 +1795,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (method-override header, used for routing)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.http.matching.MatcherFilter: void doFilter(javax.servlet.ServletRequest,javax.servlet.ServletResponse,javax.servlet.FilterChain)>@L100|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "-",
@@ -2281,7 +2485,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (jar handler never builds a ClassPathResource)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L67|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "-",
@@ -2289,7 +2495,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (jar handler never builds a ClassPathResource)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L68|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "-",
@@ -2377,7 +2585,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (jar handler never builds a ClassPathResource)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L68|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "-",
@@ -2385,7 +2595,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (jar handler never builds a ClassPathResource)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L71|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "-",
@@ -2473,7 +2685,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (jar handler never builds a ClassPathResource)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L71|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "-",
@@ -2481,7 +2695,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (jar handler never builds a ClassPathResource)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L72|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "-",
@@ -2569,7 +2785,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (jar handler never builds a ClassPathResource)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.resource.JarResourceHandler: java.io.InputStream getResource(javax.servlet.http.HttpServletRequest)>@L72|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "-",
@@ -2577,7 +2795,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "different_value (jar handler never builds a ClassPathResource)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "cve",
@@ -2665,7 +2885,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (SparkFilter deployment; getFile(URL) via ClassPathResource.getFile())",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.servlet.FilterTools: java.lang.String getRelativePath(javax.servlet.http.HttpServletRequest,java.lang.String)>@L34|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "cve",
@@ -2673,7 +2895,9 @@
   "label": "TP",
   "labeler": "claude-prelabel",
   "reason": "feasible_flow (SparkFilter deployment; getFile(URL) via ClassPathResource.getFile())",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.GzipUtils: java.io.OutputStream checkAndWrap(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse,boolean)>@L66|<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40": {
   "category": "-",
@@ -2681,7 +2905,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (Accept-Encoding header only selects gzip)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.GzipUtils: java.io.OutputStream checkAndWrap(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse,boolean)>@L66|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219": {
   "category": "-",
@@ -2689,7 +2915,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (Accept-Encoding header only selects gzip)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.GzipUtils: java.io.OutputStream checkAndWrap(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse,boolean)>@L66|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "-",
@@ -2697,7 +2925,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_path (Accept-Encoding header only selects gzip)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "-",
@@ -2705,7 +2935,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219|<spark.resource.ClassPathResource: boolean exists()>@L122": {
   "category": "-",
@@ -2713,7 +2945,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L139": {
   "category": "-",
@@ -2721,7 +2955,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L141": {
   "category": "-",
@@ -2729,7 +2965,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219|<spark.resource.ClassPathResource: java.net.URL getURL()>@L161": {
   "category": "-",
@@ -2737,7 +2975,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219|<spark.resource.ClassPathResource: java.net.URL getURL()>@L163": {
   "category": "-",
@@ -2745,7 +2985,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219|<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40": {
   "category": "-",
@@ -2753,7 +2995,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219|<spark.resource.JarResourceHandler: java.io.InputStream loadStream(java.lang.String)>@L109": {
   "category": "-",
@@ -2761,7 +3005,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219": {
   "category": "-",
@@ -2769,7 +3015,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "-",
@@ -2777,7 +3025,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "-",
@@ -2785,7 +3035,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222|<spark.resource.ClassPathResource: boolean exists()>@L122": {
   "category": "-",
@@ -2793,7 +3045,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L139": {
   "category": "-",
@@ -2801,7 +3055,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L141": {
   "category": "-",
@@ -2809,7 +3065,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222|<spark.resource.ClassPathResource: java.net.URL getURL()>@L161": {
   "category": "-",
@@ -2817,7 +3075,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222|<spark.resource.ClassPathResource: java.net.URL getURL()>@L163": {
   "category": "-",
@@ -2825,7 +3085,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222|<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40": {
   "category": "-",
@@ -2833,7 +3095,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222|<spark.resource.JarResourceHandler: java.io.InputStream loadStream(java.lang.String)>@L109": {
   "category": "-",
@@ -2841,7 +3105,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219": {
   "category": "-",
@@ -2849,7 +3115,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "-",
@@ -2857,7 +3125,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.net.URI toURI(java.net.URL)>@L327|<spark.resource.ClassPathResource: boolean exists()>@L120": {
   "category": "-",
@@ -2865,7 +3135,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.net.URI toURI(java.net.URL)>@L327|<spark.resource.ClassPathResource: boolean exists()>@L122": {
   "category": "-",
@@ -2873,7 +3145,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.net.URI toURI(java.net.URL)>@L327|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L139": {
   "category": "-",
@@ -2881,7 +3155,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.net.URI toURI(java.net.URL)>@L327|<spark.resource.ClassPathResource: java.io.InputStream getInputStream()>@L141": {
   "category": "-",
@@ -2889,7 +3165,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.net.URI toURI(java.net.URL)>@L327|<spark.resource.ClassPathResource: java.net.URL getURL()>@L161": {
   "category": "-",
@@ -2897,7 +3175,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.net.URI toURI(java.net.URL)>@L327|<spark.resource.ClassPathResource: java.net.URL getURL()>@L163": {
   "category": "-",
@@ -2905,7 +3185,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.net.URI toURI(java.net.URL)>@L327|<spark.resource.ExternalResource: void <init>(java.lang.String)>@L40": {
   "category": "-",
@@ -2913,7 +3195,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.net.URI toURI(java.net.URL)>@L327|<spark.resource.JarResourceHandler: java.io.InputStream loadStream(java.lang.String)>@L109": {
   "category": "-",
@@ -2921,7 +3205,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.net.URI toURI(java.net.URL)>@L327|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L219": {
   "category": "-",
@@ -2929,7 +3215,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|<spark.utils.ResourceUtils: java.net.URI toURI(java.net.URL)>@L327|<spark.utils.ResourceUtils: java.io.File getFile(java.net.URL,java.lang.String)>@L222": {
   "category": "-",
@@ -2937,7 +3225,9 @@
   "label": "FP",
   "labeler": "claude-prelabel",
   "reason": "source_not_a_request (URL accessor inside getFile/toURI, not an HTTP request read)",
-  "verified": false
+  "verified": true,
+  "verified_by": "author",
+  "verified_on": "2026-11-29"
  },
  "spark|HTTP request parameters: `request.getServletPath()` and `request.getPathInfo()` (lines 71-72) or request attributes (lines 63-68) are attacker-controlled strings derived from the URL path.|spark.resource.JarResourceHandler.getResource@L76": {
   "category": "cve-variant",

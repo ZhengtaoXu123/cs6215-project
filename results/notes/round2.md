@@ -156,3 +156,11 @@ No LLM errors. scripts/aggregate_full.py -> results/processed/FULL.md (mean ± s
 N1 F1 0.843 ± 0.004 (FPR 0.389); N5 F1 0.988 ± 0.001, FPR 0.004 ± 0.001 (FP 3, 2, 4; TP lost
 3, 6, 4); held-out (1,318 cases) N5 F1 0.988 ± 0.002. All sd <= 0.012. The report now uses the
 full benchmark as the main OWASP result; s40 remains the development subset.
+
+## 7. Labels for B0b/B0c and N2 (round 3, 2026-11-29)
+
+The 219 alarms of B0b/B0c and N2 (3 samples) that no LLM method kept are now labelled:
+74 by the rules verified on 2026-11-28, 145 by 26 new rules (scripts/prelabel_real.py, block
+`round 3`), all checked by the author on 2026-11-29 (results/labels/real/REVIEW_round3.md).
+348 labels in total. Precision: B0b = B0c 0.25 (59 alarms); N2 0.31 ± 0.06; triage raises it to
+0.53 (N3 on B0b, N4 on N2).

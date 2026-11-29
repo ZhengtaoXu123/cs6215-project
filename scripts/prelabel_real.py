@@ -67,7 +67,7 @@ TAIE = [
     ("jolokia", "MBeanAccessChecker", "", "FP", "-", "source_not_attacker_controlled (restrictor policy XML from the operator)", "high"),
 ] + [r + ("round3",) for r in [
     # round 3 (2026-11-29): alarms of B0b/B0c and N2 that no LLM method kept, labelled so that
-    # Table 2 can report their precision. NOT verified until the author checks them.
+    # Table 2 can report their precision. verified by the author on 2026-11-29.
     # spark 2.5.1
     ("spark", "FilterTools: ", "ResourceUtils: java.io.File getFile", "TP", "cve", "feasible_flow (SparkFilter deployment; getFile(URL) via ClassPathResource.getFile())", "high"),
     ("spark", "JarResourceHandler: ", "ResourceUtils: java.io.File getFile", "FP", "-", "different_value (jar handler never builds a ClassPathResource)", "high"),
@@ -151,7 +151,7 @@ def is_round3(subject, row):
     return False
 
 
-ROUND3_VERIFIED = None   # set to the date (e.g. "2026-11-29") once the author has checked the round-3 rules
+ROUND3_VERIFIED = "2026-11-29"   # the author checked all round-3 rules (REVIEW_round3.md) on this date
 
 
 def main():

@@ -24,6 +24,8 @@ OWASP = {   # method -> run id for sample k
     "N4 = N2 + triage": lambda k: f"n3-n2v1-{M}-ci" + (f"-r{k}" if k else "") + f"-{M}-s40-r{k}",
 }
 REAL = {
+    "B0b (hand-written specs)": lambda k: "b0b-ci",
+    "B0c (tuned specs)": lambda k: "b0c-ci",
     "N1 pure LLM, file by file": lambda k: f"n1-{M}-r{k}",
     "N2 LLM specs -> Tai-e": lambda k: f"n2v1-{M}-ci" + (f"-r{k}" if k else ""),
     "N3 = B0b + triage": lambda k: f"n3-b0b-ci-{M}-r{k}",
@@ -77,13 +79,13 @@ def main():
         out.append(f"| {name} | {len(got)} | {f('TPR')} | {f('FPR')} | {f('precision')} | {f('F1')} |")
 
     out += ["", "## Real projects (3 CVEs)", "",
-            "Precision is pooled over the 3 subjects with the manual labels (rule-based labels for",
-            "items that appear only in repetitions; see results/labels/real/labels.json `verified`).", "",
+            "Precision is pooled over the 3 subjects with the manual labels (all 348 author-verified;",
+            "B0b/B0c and N2 alarms were labelled in round 3, see results/labels/real/REVIEW_round3.md).", "",
             "| method | samples | CVEs detected per sample | kept alarms | precision | unlabelled |",
             "|---|---|---|---|---|---|"]
     for name, rid in REAL.items():
         det, n, prec, unl, got = [], [], [], 0, 0
-        for k in SAMPLES:
+        for k in (SAMPLES if name.startswith("N") else (0,)):   # B0b/B0c: one run, no LLM
             rs = {s: real_run(s, rid(k)) for s in SUBJECTS}
             if any(v is None for s, v in rs.items() if not (s == "jolokia" and name.startswith("N3"))):
                 continue
@@ -94,10 +96,10 @@ def main():
             n.append(nn)
             unl += sum(v["unlabelled"] for v in rs.values())
             labelled = nn - sum(v["unlabelled"] for v in rs.values())
-            if not name.startswith("N2") and labelled:
+            if labelled:
                 prec.append(sum(v["tp"] for v in rs.values()) / labelled)
         out.append(f"| {name} | {got} | {', '.join(f'{d}/3' for d in det) or '-'} | {ms(n)} | "
-                   f"{ms(prec) if prec else '-'} | {unl if not name.startswith('N2') else '-'} |")
+                   f"{ms(prec) if prec else '-'} | {unl} |")
     text = "\n".join(out) + "\n"
     (REPO / "results/processed/REPETITIONS.md").write_text(text)
     print(text)
