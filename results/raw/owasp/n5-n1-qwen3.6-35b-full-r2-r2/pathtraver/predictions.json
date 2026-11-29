@@ -1,0 +1,3217 @@
+{
+ "BenchmarkTest00001": {
+  "completion_tokens": 391,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 18,
+  "pred": true,
+  "prompt_tokens": 1725,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00001/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00002": {
+  "completion_tokens": 333,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 18,
+  "pred": true,
+  "prompt_tokens": 1545,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00002/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00011": {
+  "completion_tokens": 197,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 6,
+  "pred": true,
+  "prompt_tokens": 1209,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~/Test.txt",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00028": {
+  "completion_tokens": 150,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 7,
+  "pred": true,
+  "prompt_tokens": 1296,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00028/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00040": {
+  "completion_tokens": 304,
+  "exec_status": "ok",
+  "faithfulness": 0.714,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 7,
+  "pred": true,
+  "prompt_tokens": 1375,
+  "repaired": false,
+  "sink_value": "Access to file: 'TNT9q&#x2f;..&#x2f;x&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;' created.",
+  "status": "unfaithful",
+  "unfaithful_lines": [
+   "String encodedValue = org.owasp.esapi.ESAPI.encoder().encodeForHTML(fileTarget.toString());",
+   "String sinkArgument = \"Access to file: '\" + encodedValue + \"' created.\";"
+  ]
+ },
+ "BenchmarkTest00045": {
+  "completion_tokens": 1002,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 5,
+  "pred": true,
+  "prompt_tokens": 1168,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00045/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00060": {
+  "completion_tokens": 587,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 17,
+  "pred": true,
+  "prompt_tokens": 1572,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00061": {
+  "completion_tokens": 612,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 15,
+  "pred": true,
+  "prompt_tokens": 1545,
+  "repaired": false,
+  "sink_value": "[TNT9q/../x~~~~~~~~, /Test.txt]",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00062": {
+  "completion_tokens": 1002,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 15,
+  "pred": true,
+  "prompt_tokens": 1875,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00062/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00063": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00064": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00065": {
+  "completion_tokens": 314,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 16,
+  "pred": true,
+  "prompt_tokens": 1833,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00065/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00131": {
+  "completion_tokens": 240,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 22,
+  "pred": false,
+  "prompt_tokens": 1390,
+  "repaired": false,
+  "sink_value": "bob",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00132": {
+  "completion_tokens": 340,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 26,
+  "pred": false,
+  "prompt_tokens": 1677,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00132/testfiles/bob",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00133": {
+  "completion_tokens": 272,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 12,
+  "pred": true,
+  "prompt_tokens": 1436,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00133/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00134": {
+  "completion_tokens": 698,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 13,
+  "pred": false,
+  "prompt_tokens": 1327,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00134/testfiles/moresafe",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00135": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00136": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00137": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00215": {
+  "completion_tokens": 415,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 14,
+  "pred": true,
+  "prompt_tokens": 1331,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00215/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00216": {
+  "completion_tokens": 490,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 16,
+  "pred": true,
+  "prompt_tokens": 1383,
+  "repaired": false,
+  "sink_value": "[/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00216/testfiles/, TNT9q/../x~~~~~~~~]",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00217": {
+  "completion_tokens": 1017,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 32,
+  "pred": false,
+  "prompt_tokens": 2141,
+  "repaired": false,
+  "sink_value": "barbarians_at_the_gate/Test.txt",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00218": {
+  "completion_tokens": 809,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 43,
+  "pred": true,
+  "prompt_tokens": 1762,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00218/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00219": {
+  "completion_tokens": 615,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 25,
+  "pred": true,
+  "prompt_tokens": 1645,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00219/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00220": {
+  "completion_tokens": 1251,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 43,
+  "pred": false,
+  "prompt_tokens": 5228,
+  "repaired": true,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00220/testfiles/barbarians_at_the_gate",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00221": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00222": {
+  "completion_tokens": 308,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 29,
+  "pred": true,
+  "prompt_tokens": 1604,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00222/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00261": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00262": {
+  "completion_tokens": 259,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 23,
+  "pred": true,
+  "prompt_tokens": 1416,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00263": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00264": {
+  "completion_tokens": 543,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 20,
+  "pred": true,
+  "prompt_tokens": 1568,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00264/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00265": {
+  "completion_tokens": 824,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 25,
+  "pred": false,
+  "prompt_tokens": 3372,
+  "repaired": true,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00265/testfiles/moresafe",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00359": {
+  "completion_tokens": 133,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 7,
+  "pred": true,
+  "prompt_tokens": 1209,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00360": {
+  "completion_tokens": 4366,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 21,
+  "pred": true,
+  "prompt_tokens": 7578,
+  "repaired": true,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00360/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00361": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00362": {
+  "completion_tokens": 546,
+  "exec_status": "ok",
+  "faithfulness": 0.9,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 10,
+  "pred": true,
+  "prompt_tokens": 1254,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00362/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "java.io.File fileArg = new java.io.File(fileName);"
+  ]
+ },
+ "BenchmarkTest00363": {
+  "completion_tokens": 644,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 4,
+  "pred": true,
+  "prompt_tokens": 1148,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00363/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00364": {
+  "completion_tokens": 174,
+  "exec_status": "ok",
+  "faithfulness": 0.909,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 11,
+  "pred": false,
+  "prompt_tokens": 1378,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00364/testfiles/moresafe",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest00365": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00366": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00452": {
+  "completion_tokens": 409,
+  "exec_status": "ok",
+  "faithfulness": 0.938,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 16,
+  "pred": true,
+  "prompt_tokens": 1323,
+  "repaired": false,
+  "sink_value": "[/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00452/testfiles, TNT9q/../x~~~~~~~~]",
+  "status": "verified",
+  "unfaithful_lines": [
+   "java.io.File parentDir = new java.io.File(org.owasp.benchmark.helpers.Utils.TESTFILES_DIR);"
+  ]
+ },
+ "BenchmarkTest00453": {
+  "completion_tokens": 510,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 28,
+  "pred": true,
+  "prompt_tokens": 1555,
+  "repaired": false,
+  "sink_value": "file:/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00453/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00454": {
+  "completion_tokens": 334,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 15,
+  "pred": false,
+  "prompt_tokens": 1551,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00454/testfiles/This_should_always_happen",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00455": {
+  "completion_tokens": 350,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 17,
+  "pred": true,
+  "prompt_tokens": 1472,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00455/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00456": {
+  "completion_tokens": 273,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 13,
+  "pred": true,
+  "prompt_tokens": 1519,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00456/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00457": {
+  "completion_tokens": 512,
+  "exec_status": "ok",
+  "faithfulness": 0.933,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 15,
+  "pred": true,
+  "prompt_tokens": 1432,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00457/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String fileNameStr = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest00458": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00459": {
+  "completion_tokens": 686,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 24,
+  "pred": true,
+  "prompt_tokens": 3238,
+  "repaired": true,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00459/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00460": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00525": {
+  "completion_tokens": 581,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 22,
+  "pred": true,
+  "prompt_tokens": 1467,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00526": {
+  "completion_tokens": 226,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 14,
+  "pred": true,
+  "prompt_tokens": 1330,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~/Test.txt",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00527": {
+  "completion_tokens": 258,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 16,
+  "pred": true,
+  "prompt_tokens": 1783,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~/Test.txt",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00528": {
+  "completion_tokens": 500,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 34,
+  "pred": true,
+  "prompt_tokens": 1719,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00528/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00529": {
+  "completion_tokens": 304,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 18,
+  "pred": true,
+  "prompt_tokens": 1506,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00529/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00619": {
+  "completion_tokens": 517,
+  "exec_status": "ok",
+  "faithfulness": 0.833,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 12,
+  "pred": true,
+  "prompt_tokens": 1540,
+  "repaired": false,
+  "sink_value": "[/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00619/testfiles, TNT9q/../x~~~~~~~~]",
+  "status": "verified",
+  "unfaithful_lines": [
+   "SeparateClassRequest scr = new SeparateClassRequest(request);",
+   "java.io.File fileTarget = new java.io.File(new java.io.File(Utils.TESTFILES_DIR), bar);"
+  ]
+ },
+ "BenchmarkTest00620": {
+  "completion_tokens": 665,
+  "exec_status": "ok",
+  "faithfulness": 0.769,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 13,
+  "pred": true,
+  "prompt_tokens": 1544,
+  "repaired": false,
+  "sink_value": "[/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00620/testfiles, moresafe]",
+  "status": "unfaithful",
+  "unfaithful_lines": [
+   "SeparateClassRequest scr = new SeparateClassRequest(request);",
+   "java.io.File fileTarget = new java.io.File(new java.io.File(Utils.TESTFILES_DIR), bar);",
+   "Object[] args = new Object[] { new java.io.File(Utils.TESTFILES_DIR), bar };"
+  ]
+ },
+ "BenchmarkTest00621": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00622": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00623": {
+  "completion_tokens": 261,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 12,
+  "pred": true,
+  "prompt_tokens": 1482,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~/Test.txt",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00624": {
+  "completion_tokens": 1234,
+  "exec_status": "ok",
+  "faithfulness": 0.788,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 33,
+  "pred": true,
+  "prompt_tokens": 4642,
+  "repaired": true,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00624/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "unfaithful",
+  "unfaithful_lines": [
+   "java.io.File fileArg = new java.io.File(fileName);",
+   "public static class SeparateClassRequest {",
+   "public static class ThingFactory {",
+   "public static interface ThingInterface {",
+   "public static class Thing2 implements ThingInterface {",
+   "public static class Utils {",
+   "public static String TESTFILES_DIR = \"testfiles/\";"
+  ]
+ },
+ "BenchmarkTest00625": {
+  "completion_tokens": 1101,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00625/Slice.java:61: error: unreachable statement\n        return null;\n        ^\n1 error\n",
+  "faithfulness": 1.0,
+  "n1_pred": true,
+  "n_checked_stmts": 20,
+  "pred": true,
+  "prompt_tokens": 3701,
+  "repaired": true,
+  "status": "compile_error",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00626": {
+  "completion_tokens": 761,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 24,
+  "pred": false,
+  "prompt_tokens": 3739,
+  "repaired": true,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00626/testfiles/moresafe",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00627": {
+  "completion_tokens": 993,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00627/Slice.java:61: error: unreachable statement\n        return null;\n        ^\n1 error\n",
+  "faithfulness": 1.0,
+  "n1_pred": true,
+  "n_checked_stmts": 23,
+  "pred": true,
+  "prompt_tokens": 3649,
+  "repaired": true,
+  "status": "compile_error",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00628": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00629": {
+  "completion_tokens": 271,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 9,
+  "pred": true,
+  "prompt_tokens": 1743,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00629/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00696": {
+  "completion_tokens": 510,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 23,
+  "pred": true,
+  "prompt_tokens": 1395,
+  "repaired": false,
+  "sink_value": "[/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00696/testfiles/, TNT9q/../x~~~~~~~~]",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00697": {
+  "completion_tokens": 185,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 12,
+  "pred": true,
+  "prompt_tokens": 1268,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00698": {
+  "completion_tokens": 1056,
+  "exec_status": "ok",
+  "faithfulness": 0.897,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 29,
+  "pred": true,
+  "prompt_tokens": 1634,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~/Test.txt",
+  "status": "verified",
+  "unfaithful_lines": [
+   "public static class ThingFactory {",
+   "public static class Thing1 implements org.owasp.benchmark.helpers.ThingInterface {",
+   "public static class Thing2 implements org.owasp.benchmark.helpers.ThingInterface {"
+  ]
+ },
+ "BenchmarkTest00699": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00700": {
+  "completion_tokens": 189,
+  "exec_status": "ok",
+  "faithfulness": 0.917,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 12,
+  "pred": true,
+  "prompt_tokens": 1377,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00700/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest00783": {
+  "completion_tokens": 767,
+  "exec_status": "ok",
+  "faithfulness": 0.957,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 23,
+  "pred": true,
+  "prompt_tokens": 1848,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00783/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "throw new RuntimeException(\"Parameter not found in query string\");"
+  ]
+ },
+ "BenchmarkTest00784": {
+  "completion_tokens": 758,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 33,
+  "pred": false,
+  "prompt_tokens": 1803,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00784/testfiles/bob",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00785": {
+  "completion_tokens": 862,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 22,
+  "pred": true,
+  "prompt_tokens": 1676,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00785/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest00786": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00787": {
+  "completion_tokens": 744,
+  "exec_status": "ok",
+  "faithfulness": 0.917,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 24,
+  "pred": true,
+  "prompt_tokens": 1627,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00787/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String barValue = bar;",
+   "String fileNameValue = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + barValue;"
+  ]
+ },
+ "BenchmarkTest00788": {
+  "completion_tokens": 592,
+  "exec_status": "ok",
+  "faithfulness": 0.762,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 21,
+  "pred": true,
+  "prompt_tokens": 1989,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00788/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "unfaithful",
+  "unfaithful_lines": [
+   "String param = null;",
+   "if (paramLoc != -1) {",
+   "param = queryString.substring(",
+   "} else {",
+   "String computedFileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest00862": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00863": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00864": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00865": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00866": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00867": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00949": {
+  "completion_tokens": 199,
+  "exec_status": "ok",
+  "faithfulness": 0.9,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 10,
+  "pred": true,
+  "prompt_tokens": 1578,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest00950": {
+  "completion_tokens": 455,
+  "exec_status": "ok",
+  "faithfulness": 0.917,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 12,
+  "pred": true,
+  "prompt_tokens": 1563,
+  "repaired": false,
+  "sink_value": "[TNT9q/../x~~~~~~~~, /Test.txt]",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest00951": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00952": {
+  "completion_tokens": 524,
+  "exec_status": "ok",
+  "faithfulness": 0.977,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 43,
+  "pred": true,
+  "prompt_tokens": 2021,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00952/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest00953": {
+  "completion_tokens": 590,
+  "exec_status": "exception",
+  "faithfulness": 0.85,
+  "n1_pred": true,
+  "n_checked_stmts": 20,
+  "pred": true,
+  "prompt_tokens": 1684,
+  "repaired": false,
+  "sink_value": "java.io.FileNotFoundException: /Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00953/testfiles/TNT9q/../x~~~~~~~~ (No such file or directory) <- ",
+  "status": "exec_exception",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);",
+   "java.io.FileInputStream fis = new java.io.FileInputStream(fileName);",
+   "java.io.FileDescriptor fd = fis.getFD();"
+  ]
+ },
+ "BenchmarkTest00954": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest00955": {
+  "completion_tokens": 950,
+  "exec_status": "ok",
+  "faithfulness": 0.933,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 15,
+  "pred": false,
+  "prompt_tokens": 1625,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00955/testfiles/This_should_always_happen",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest00956": {
+  "completion_tokens": 759,
+  "exec_status": "ok",
+  "faithfulness": 0.933,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 15,
+  "pred": true,
+  "prompt_tokens": 1626,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00956/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest00957": {
+  "completion_tokens": 363,
+  "exec_status": "ok",
+  "faithfulness": 0.944,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 18,
+  "pred": false,
+  "prompt_tokens": 1977,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest00957/testfiles/moresafe",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest00958": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01025": {
+  "completion_tokens": 348,
+  "exec_status": "ok",
+  "faithfulness": 0.889,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 9,
+  "pred": true,
+  "prompt_tokens": 1779,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01026": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01027": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01028": {
+  "completion_tokens": 390,
+  "exec_status": "ok",
+  "faithfulness": 0.962,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 26,
+  "pred": false,
+  "prompt_tokens": 1665,
+  "repaired": false,
+  "sink_value": "file:/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01028/testfiles/moresafe",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01029": {
+  "completion_tokens": 458,
+  "exec_status": "ok",
+  "faithfulness": 0.938,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 32,
+  "pred": false,
+  "prompt_tokens": 2023,
+  "repaired": false,
+  "sink_value": "Access to file: '&#x2f;Users&#x2f;zhengtao&#x2f;Documents&#x2f;course&#x2f;CS6215&#x2f;project&#x2f;cs6215-neurosym-taint&#x2f;build&#x2f;n5&#x2f;n5-n1-qwen3.6-35b-full-r2-r2&#x2f;pathtraver&#x2f;BenchmarkTest01029&#x2f;testfiles&#x2f;TNT9q&#x2f;..&#x2f;x&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;' created.",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "+ \"' created.\";",
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01030": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01031": {
+  "completion_tokens": 263,
+  "exec_status": "ok",
+  "faithfulness": 0.867,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 15,
+  "pred": false,
+  "prompt_tokens": 1613,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01031/testfiles/moresafe",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);",
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest01032": {
+  "completion_tokens": 838,
+  "exec_status": "ok",
+  "faithfulness": 0.957,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 23,
+  "pred": true,
+  "prompt_tokens": 3508,
+  "repaired": true,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01032/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01033": {
+  "completion_tokens": 214,
+  "exec_status": "ok",
+  "faithfulness": 0.8,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 10,
+  "pred": true,
+  "prompt_tokens": 1869,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01033/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);",
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest01034": {
+  "completion_tokens": 232,
+  "exec_status": "ok",
+  "faithfulness": 0.857,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 14,
+  "pred": true,
+  "prompt_tokens": 1503,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01034/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);",
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest01035": {
+  "completion_tokens": 222,
+  "exec_status": "ok",
+  "faithfulness": 0.818,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 11,
+  "pred": false,
+  "prompt_tokens": 1475,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01035/testfiles/This_should_always_happen",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);",
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest01036": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01109": {
+  "completion_tokens": 535,
+  "exec_status": "ok",
+  "faithfulness": 0.97,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 33,
+  "pred": false,
+  "prompt_tokens": 2250,
+  "repaired": false,
+  "sink_value": "barbarians_at_the_gate",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01110": {
+  "completion_tokens": 511,
+  "exec_status": "ok",
+  "faithfulness": 0.977,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 43,
+  "pred": false,
+  "prompt_tokens": 1833,
+  "repaired": false,
+  "sink_value": "&#x2f;Users&#x2f;zhengtao&#x2f;Documents&#x2f;course&#x2f;CS6215&#x2f;project&#x2f;cs6215-neurosym-taint&#x2f;build&#x2f;n5&#x2f;n5-n1-qwen3.6-35b-full-r2-r2&#x2f;pathtraver&#x2f;BenchmarkTest01110&#x2f;testfiles&#x2f;bob",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01111": {
+  "completion_tokens": 805,
+  "exec_status": "ok",
+  "faithfulness": 0.966,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 29,
+  "pred": true,
+  "prompt_tokens": 3823,
+  "repaired": true,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01111/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01112": {
+  "completion_tokens": 464,
+  "exec_status": "ok",
+  "faithfulness": 0.976,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 41,
+  "pred": true,
+  "prompt_tokens": 1788,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01112/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01113": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01114": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01115": {
+  "completion_tokens": 752,
+  "exec_status": "ok",
+  "faithfulness": 0.978,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 45,
+  "pred": false,
+  "prompt_tokens": 2355,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01115/testfiles/barbarians_at_the_gate",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01116": {
+  "completion_tokens": 316,
+  "exec_status": "ok",
+  "faithfulness": 0.955,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 22,
+  "pred": true,
+  "prompt_tokens": 1534,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01116/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01117": {
+  "completion_tokens": 810,
+  "exec_status": "ok",
+  "faithfulness": 0.952,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 21,
+  "pred": true,
+  "prompt_tokens": 1503,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01117/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01118": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01155": {
+  "completion_tokens": 246,
+  "exec_status": "ok",
+  "faithfulness": 0.933,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 15,
+  "pred": true,
+  "prompt_tokens": 1448,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01156": {
+  "completion_tokens": 423,
+  "exec_status": "ok",
+  "faithfulness": 0.962,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 26,
+  "pred": true,
+  "prompt_tokens": 1696,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01156/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01157": {
+  "completion_tokens": 467,
+  "exec_status": "ok",
+  "faithfulness": 0.973,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 37,
+  "pred": false,
+  "prompt_tokens": 1757,
+  "repaired": false,
+  "sink_value": "&#x2f;Users&#x2f;zhengtao&#x2f;Documents&#x2f;course&#x2f;CS6215&#x2f;project&#x2f;cs6215-neurosym-taint&#x2f;build&#x2f;n5&#x2f;n5-n1-qwen3.6-35b-full-r2-r2&#x2f;pathtraver&#x2f;BenchmarkTest01157&#x2f;testfiles&#x2f;TNT9q&#x2f;..&#x2f;x&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01158": {
+  "completion_tokens": 275,
+  "exec_status": "ok",
+  "faithfulness": 0.875,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 16,
+  "pred": false,
+  "prompt_tokens": 1632,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01158/testfiles/moresafe",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);",
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest01159": {
+  "completion_tokens": 514,
+  "exec_status": "ok",
+  "faithfulness": 0.931,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 29,
+  "pred": false,
+  "prompt_tokens": 2343,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01159/testfiles/barbarians_at_the_gate",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);",
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest01160": {
+  "completion_tokens": 234,
+  "exec_status": "ok",
+  "faithfulness": 0.833,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 12,
+  "pred": false,
+  "prompt_tokens": 1500,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01160/testfiles/This_should_always_happen",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);",
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest01161": {
+  "completion_tokens": 270,
+  "exec_status": "ok",
+  "faithfulness": 0.875,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 16,
+  "pred": true,
+  "prompt_tokens": 1555,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01161/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);",
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest01231": {
+  "completion_tokens": 397,
+  "exec_status": "ok",
+  "faithfulness": 0.8,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 15,
+  "pred": true,
+  "prompt_tokens": 1423,
+  "repaired": false,
+  "sink_value": "[/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01231/testfiles, TNT9q/../x~~~~~~~~]",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);",
+   "new java.io.File(org.owasp.benchmark.helpers.Utils.TESTFILES_DIR),",
+   "bar"
+  ]
+ },
+ "BenchmarkTest01232": {
+  "completion_tokens": 260,
+  "exec_status": "ok",
+  "faithfulness": 0.909,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 11,
+  "pred": true,
+  "prompt_tokens": 1738,
+  "repaired": false,
+  "sink_value": "[/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01232/testfiles/TNT9q/../x~~~~~~~~]",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01233": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01234": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01235": {
+  "completion_tokens": 506,
+  "exec_status": "ok",
+  "faithfulness": 0.931,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 29,
+  "pred": false,
+  "prompt_tokens": 1624,
+  "repaired": false,
+  "sink_value": "Access to file: '&#x2f;Users&#x2f;zhengtao&#x2f;Documents&#x2f;course&#x2f;CS6215&#x2f;project&#x2f;cs6215-neurosym-taint&#x2f;build&#x2f;n5&#x2f;n5-n1-qwen3.6-35b-full-r2-r2&#x2f;pathtraver&#x2f;BenchmarkTest01235&#x2f;testfiles&#x2f;TNT9q&#x2f;..&#x2f;x&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;' created.",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);",
+   "+ \"' created.\";"
+  ]
+ },
+ "BenchmarkTest01236": {
+  "completion_tokens": 537,
+  "exec_status": "ok",
+  "faithfulness": 0.95,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 20,
+  "pred": true,
+  "prompt_tokens": 1939,
+  "repaired": false,
+  "sink_value": "file:/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01236/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01237": {
+  "completion_tokens": 415,
+  "exec_status": "ok",
+  "faithfulness": 0.955,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 22,
+  "pred": false,
+  "prompt_tokens": 1549,
+  "repaired": false,
+  "sink_value": "file:/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01237/testfiles/This_should_always_happen",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01238": {
+  "completion_tokens": 264,
+  "exec_status": "ok",
+  "faithfulness": 0.941,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 17,
+  "pred": true,
+  "prompt_tokens": 1487,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01238/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01239": {
+  "completion_tokens": 613,
+  "exec_status": "ok",
+  "faithfulness": 0.923,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 13,
+  "pred": false,
+  "prompt_tokens": 1383,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01239/testfiles/moresafe",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01240": {
+  "completion_tokens": 324,
+  "exec_status": "ok",
+  "faithfulness": 0.958,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 24,
+  "pred": false,
+  "prompt_tokens": 1485,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01240/testfiles/moresafe",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01328": {
+  "completion_tokens": 660,
+  "exec_status": "ok",
+  "faithfulness": 0.976,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 41,
+  "pred": false,
+  "prompt_tokens": 2379,
+  "repaired": false,
+  "sink_value": "file:/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01328/testfiles/barbarians_at_the_gate",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01329": {
+  "completion_tokens": 731,
+  "exec_status": "ok",
+  "faithfulness": 0.968,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 31,
+  "pred": true,
+  "prompt_tokens": 1695,
+  "repaired": false,
+  "sink_value": "file:/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01329/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01330": {
+  "completion_tokens": 281,
+  "exec_status": "ok",
+  "faithfulness": 0.941,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 17,
+  "pred": true,
+  "prompt_tokens": 1483,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01330/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01331": {
+  "completion_tokens": 400,
+  "exec_status": "ok",
+  "faithfulness": 0.963,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 27,
+  "pred": false,
+  "prompt_tokens": 1541,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01331/testfiles/moresafe",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01403": {
+  "completion_tokens": 479,
+  "exec_status": "ok",
+  "faithfulness": 0.864,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 22,
+  "pred": true,
+  "prompt_tokens": 1919,
+  "repaired": false,
+  "sink_value": "[/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01403/testfiles, TNT9q/../x~~~~~~~~]",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);",
+   "new java.io.File(org.owasp.benchmark.helpers.Utils.TESTFILES_DIR),",
+   "bar"
+  ]
+ },
+ "BenchmarkTest01404": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01405": {
+  "completion_tokens": 1282,
+  "exec_status": "ok",
+  "faithfulness": 0.882,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 17,
+  "pred": true,
+  "prompt_tokens": 4595,
+  "repaired": true,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01405/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;",
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01406": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01407": {
+  "completion_tokens": 603,
+  "exec_status": "ok",
+  "faithfulness": 0.95,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 20,
+  "pred": false,
+  "prompt_tokens": 1501,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01407/testfiles/This_should_always_happen",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01408": {
+  "completion_tokens": 297,
+  "exec_status": "ok",
+  "faithfulness": 0.889,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 18,
+  "pred": true,
+  "prompt_tokens": 1995,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01408/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);",
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest01409": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01493": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01494": {
+  "completion_tokens": 383,
+  "exec_status": "ok",
+  "faithfulness": 0.962,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 26,
+  "pred": true,
+  "prompt_tokens": 1714,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01495": {
+  "completion_tokens": 784,
+  "exec_status": "ok",
+  "faithfulness": 0.975,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 40,
+  "pred": true,
+  "prompt_tokens": 1958,
+  "repaired": false,
+  "sink_value": "file:/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01495/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01496": {
+  "completion_tokens": 408,
+  "exec_status": "ok",
+  "faithfulness": 0.966,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 29,
+  "pred": true,
+  "prompt_tokens": 1875,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01496/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01497": {
+  "completion_tokens": 872,
+  "exec_status": "ok",
+  "faithfulness": 0.963,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 27,
+  "pred": true,
+  "prompt_tokens": 3997,
+  "repaired": true,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01497/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01498": {
+  "completion_tokens": 772,
+  "exec_status": "ok",
+  "faithfulness": 0.857,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 14,
+  "pred": true,
+  "prompt_tokens": 1590,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01498/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "SeparateClassRequest scr = new SeparateClassRequest(request);",
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01499": {
+  "completion_tokens": 331,
+  "exec_status": "ok",
+  "faithfulness": 0.957,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 23,
+  "pred": false,
+  "prompt_tokens": 1666,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01499/testfiles/This_should_always_happen",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01500": {
+  "completion_tokens": 376,
+  "exec_status": "ok",
+  "faithfulness": 0.846,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 13,
+  "pred": true,
+  "prompt_tokens": 1918,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01500/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "SeparateClassRequest scr = new SeparateClassRequest(request);",
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01570": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01571": {
+  "completion_tokens": 514,
+  "exec_status": "ok",
+  "faithfulness": 0.96,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 25,
+  "pred": true,
+  "prompt_tokens": 1489,
+  "repaired": false,
+  "sink_value": "[TNT9q/../x~~~~~~~~, /Test.txt]",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01572": {
+  "completion_tokens": 554,
+  "exec_status": "ok",
+  "faithfulness": 0.952,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 21,
+  "pred": true,
+  "prompt_tokens": 2026,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01572/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01573": {
+  "completion_tokens": 492,
+  "exec_status": "ok",
+  "faithfulness": 0.947,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 19,
+  "pred": false,
+  "prompt_tokens": 1699,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01573/testfiles/moresafe",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01574": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01642": {
+  "completion_tokens": 569,
+  "exec_status": "ok",
+  "faithfulness": 0.947,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 19,
+  "pred": true,
+  "prompt_tokens": 2012,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String bar = doSomething(request, param);"
+  ]
+ },
+ "BenchmarkTest01643": {
+  "completion_tokens": 565,
+  "exec_status": "ok",
+  "faithfulness": 0.939,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 33,
+  "pred": true,
+  "prompt_tokens": 1830,
+  "repaired": false,
+  "sink_value": "file:/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01643/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "throw new RuntimeException(\"Parameter not found in query string\");",
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01644": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01645": {
+  "completion_tokens": 530,
+  "exec_status": "ok",
+  "faithfulness": 0.943,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 35,
+  "pred": true,
+  "prompt_tokens": 1919,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01645/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;",
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01646": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01647": {
+  "completion_tokens": 474,
+  "exec_status": "ok",
+  "faithfulness": 0.905,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 21,
+  "pred": true,
+  "prompt_tokens": 1705,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01647/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;",
+   "private static class Test {"
+  ]
+ },
+ "BenchmarkTest01744": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01745": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01746": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01747": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01748": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01749": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01750": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01751": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01752": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01833": {
+  "completion_tokens": 402,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 17,
+  "pred": true,
+  "prompt_tokens": 1681,
+  "repaired": false,
+  "sink_value": "[/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01833/testfiles/, TNT9q/../x~~~~~~~~]",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest01834": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01835": {
+  "completion_tokens": 330,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 15,
+  "pred": true,
+  "prompt_tokens": 1615,
+  "repaired": false,
+  "sink_value": "[/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01835/testfiles/, TNT9q/../x~~~~~~~~]",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest01836": {
+  "completion_tokens": 579,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 27,
+  "pred": true,
+  "prompt_tokens": 1902,
+  "repaired": false,
+  "sink_value": "file:/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01836/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest01837": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01838": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01839": {
+  "completion_tokens": 259,
+  "exec_status": "ok",
+  "faithfulness": 0.923,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 13,
+  "pred": true,
+  "prompt_tokens": 1701,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01839/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest01840": {
+  "completion_tokens": 223,
+  "exec_status": "ok",
+  "faithfulness": 0.909,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 11,
+  "pred": true,
+  "prompt_tokens": 1641,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01840/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest01841": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01904": {
+  "completion_tokens": 275,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 12,
+  "pred": true,
+  "prompt_tokens": 1418,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest01905": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01906": {
+  "completion_tokens": 258,
+  "exec_status": "ok",
+  "faithfulness": 0.933,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 15,
+  "pred": true,
+  "prompt_tokens": 1511,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01906/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest01907": {
+  "completion_tokens": 795,
+  "exec_status": "ok",
+  "faithfulness": 0.913,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 23,
+  "pred": true,
+  "prompt_tokens": 3377,
+  "repaired": true,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01907/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "if (fileName != null) {",
+   "} else {"
+  ]
+ },
+ "BenchmarkTest01908": {
+  "completion_tokens": 350,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 15,
+  "pred": true,
+  "prompt_tokens": 1694,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01908/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest01983": {
+  "completion_tokens": 305,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 17,
+  "pred": true,
+  "prompt_tokens": 1459,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest01984": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01985": {
+  "completion_tokens": 282,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 20,
+  "pred": true,
+  "prompt_tokens": 1477,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~/Test.txt",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest01986": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01987": {
+  "completion_tokens": 641,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 45,
+  "pred": false,
+  "prompt_tokens": 1844,
+  "repaired": false,
+  "sink_value": "Access to file: '&#x2f;Users&#x2f;zhengtao&#x2f;Documents&#x2f;course&#x2f;CS6215&#x2f;project&#x2f;cs6215-neurosym-taint&#x2f;build&#x2f;n5&#x2f;n5-n1-qwen3.6-35b-full-r2-r2&#x2f;pathtraver&#x2f;BenchmarkTest01987&#x2f;testfiles&#x2f;TNT9q&#x2f;..&#x2f;x&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;&#x7e;' created.",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest01988": {
+  "completion_tokens": 298,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 22,
+  "pred": true,
+  "prompt_tokens": 1760,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01988/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest01989": {
+  "completion_tokens": 951,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 27,
+  "pred": true,
+  "prompt_tokens": 3628,
+  "repaired": true,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01989/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest01990": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest01991": {
+  "completion_tokens": 590,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 34,
+  "pred": false,
+  "prompt_tokens": 2511,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest01991/testfiles/barbarians_at_the_gate",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02026": {
+  "completion_tokens": 292,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 18,
+  "pred": false,
+  "prompt_tokens": 1456,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02026/testfiles/moresafe",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02027": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02028": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02029": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02030": {
+  "completion_tokens": 714,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 44,
+  "pred": false,
+  "prompt_tokens": 2399,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02030/testfiles/barbarians_at_the_gate",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02031": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02032": {
+  "completion_tokens": 236,
+  "exec_status": "ok",
+  "faithfulness": 0.917,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 12,
+  "pred": true,
+  "prompt_tokens": 1543,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02032/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest02033": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02034": {
+  "completion_tokens": 235,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 12,
+  "pred": true,
+  "prompt_tokens": 1366,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02034/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02035": {
+  "completion_tokens": 298,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 12,
+  "pred": false,
+  "prompt_tokens": 1651,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02035/testfiles/This_should_always_happen",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02105": {
+  "completion_tokens": 306,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 14,
+  "pred": true,
+  "prompt_tokens": 1368,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02106": {
+  "completion_tokens": 195,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 12,
+  "pred": true,
+  "prompt_tokens": 1318,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02107": {
+  "completion_tokens": 188,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 9,
+  "pred": false,
+  "prompt_tokens": 1290,
+  "repaired": false,
+  "sink_value": "This_should_always_happen",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02108": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02109": {
+  "completion_tokens": 811,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 23,
+  "pred": true,
+  "prompt_tokens": 3319,
+  "repaired": true,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02109/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02110": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02111": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02112": {
+  "completion_tokens": 350,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 33,
+  "pred": true,
+  "prompt_tokens": 1533,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02112/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02113": {
+  "completion_tokens": 326,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 22,
+  "pred": true,
+  "prompt_tokens": 1718,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02113/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02197": {
+  "completion_tokens": 434,
+  "exec_status": "ok",
+  "faithfulness": 0.889,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 18,
+  "pred": true,
+  "prompt_tokens": 1452,
+  "repaired": false,
+  "sink_value": "[/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02197/testfiles, TNT9q/../x~~~~~~~~]",
+  "status": "verified",
+  "unfaithful_lines": [
+   "new java.io.File(org.owasp.benchmark.helpers.Utils.TESTFILES_DIR),",
+   "bar"
+  ]
+ },
+ "BenchmarkTest02198": {
+  "completion_tokens": 334,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 26,
+  "pred": true,
+  "prompt_tokens": 1501,
+  "repaired": false,
+  "sink_value": "[/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02198/testfiles/, TNT9q/../x~~~~~~~~]",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02199": {
+  "completion_tokens": 179,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 9,
+  "pred": true,
+  "prompt_tokens": 1283,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02200": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02201": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02202": {
+  "completion_tokens": 268,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 16,
+  "pred": false,
+  "prompt_tokens": 1457,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02202/testfiles/This_should_always_happen",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02203": {
+  "completion_tokens": 616,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 40,
+  "pred": false,
+  "prompt_tokens": 2229,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02203/testfiles/barbarians_at_the_gate",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02204": {
+  "completion_tokens": 1201,
+  "exec_status": "exception",
+  "faithfulness": 0.889,
+  "n1_pred": true,
+  "n_checked_stmts": 18,
+  "pred": true,
+  "prompt_tokens": 1412,
+  "repaired": false,
+  "sink_value": "java.io.FileNotFoundException: /Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02204/testfiles/moresafe (No such file or directory) <- ",
+  "status": "exec_exception",
+  "unfaithful_lines": [
+   "java.io.FileInputStream fis = new java.io.FileInputStream(fileName);",
+   "java.io.FileDescriptor fd = fis.getFD();"
+  ]
+ },
+ "BenchmarkTest02205": {
+  "completion_tokens": 269,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 16,
+  "pred": true,
+  "prompt_tokens": 1452,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02205/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02206": {
+  "completion_tokens": 340,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 13,
+  "pred": false,
+  "prompt_tokens": 1638,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02206/testfiles/This_should_always_happen",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02207": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02300": {
+  "completion_tokens": 601,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 35,
+  "pred": false,
+  "prompt_tokens": 2276,
+  "repaired": false,
+  "sink_value": "barbarians_at_the_gate",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02301": {
+  "completion_tokens": 321,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 22,
+  "pred": false,
+  "prompt_tokens": 1534,
+  "repaired": false,
+  "sink_value": "moresafe",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02302": {
+  "completion_tokens": 290,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 18,
+  "pred": true,
+  "prompt_tokens": 1865,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~/Test.txt",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02303": {
+  "completion_tokens": 700,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 36,
+  "pred": true,
+  "prompt_tokens": 1894,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02303/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02304": {
+  "completion_tokens": 427,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 27,
+  "pred": true,
+  "prompt_tokens": 1710,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02304/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02377": {
+  "completion_tokens": 159,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 7,
+  "pred": true,
+  "prompt_tokens": 1473,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02378": {
+  "completion_tokens": 737,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 22,
+  "pred": true,
+  "prompt_tokens": 2154,
+  "repaired": false,
+  "sink_value": "file:/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02378/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02379": {
+  "completion_tokens": 357,
+  "exec_status": "ok",
+  "faithfulness": 0.917,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 24,
+  "pred": false,
+  "prompt_tokens": 1858,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02379/testfiles/moresafe",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String fileURIPath =",
+   "+ bar;"
+  ]
+ },
+ "BenchmarkTest02380": {
+  "completion_tokens": 705,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 39,
+  "pred": false,
+  "prompt_tokens": 2415,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02380/testfiles/barbarians_at_the_gate",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02381": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02382": {
+  "completion_tokens": 640,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 22,
+  "pred": false,
+  "prompt_tokens": 3712,
+  "repaired": true,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02382/testfiles/This_should_always_happen",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02383": {
+  "completion_tokens": 380,
+  "exec_status": "ok",
+  "faithfulness": 0.955,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 22,
+  "pred": true,
+  "prompt_tokens": 1712,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02383/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "SeparateClassRequest scr = new SeparateClassRequest(request);"
+  ]
+ },
+ "BenchmarkTest02462": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02463": {
+  "completion_tokens": 251,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 12,
+  "pred": true,
+  "prompt_tokens": 1342,
+  "repaired": false,
+  "sink_value": "[/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02463/testfiles/, TNT9q/../x~~~~~~~~]",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02464": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02465": {
+  "completion_tokens": 541,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 14,
+  "pred": true,
+  "prompt_tokens": 1604,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02465/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02466": {
+  "completion_tokens": 485,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 28,
+  "pred": true,
+  "prompt_tokens": 1745,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02466/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02467": {
+  "completion_tokens": 498,
+  "exec_status": "ok",
+  "faithfulness": 0.964,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 28,
+  "pred": false,
+  "prompt_tokens": 2276,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02467/testfiles/barbarians_at_the_gate",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest02468": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02469": {
+  "completion_tokens": 222,
+  "exec_status": "ok",
+  "faithfulness": 0.929,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 14,
+  "pred": true,
+  "prompt_tokens": 1457,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02469/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest02470": {
+  "completion_tokens": 207,
+  "exec_status": "ok",
+  "faithfulness": 0.909,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 11,
+  "pred": false,
+  "prompt_tokens": 1429,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02470/testfiles/This_should_always_happen",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest02471": {
+  "completion_tokens": 215,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 11,
+  "pred": false,
+  "prompt_tokens": 1614,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02471/testfiles/This_should_always_happen",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02554": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02555": {
+  "completion_tokens": 717,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 23,
+  "pred": true,
+  "prompt_tokens": 1604,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02556": {
+  "completion_tokens": 572,
+  "exec_status": "ok",
+  "faithfulness": 0.952,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 21,
+  "pred": true,
+  "prompt_tokens": 1577,
+  "repaired": false,
+  "sink_value": "TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "throw new RuntimeException(\"Parameter not found in query string\");"
+  ]
+ },
+ "BenchmarkTest02557": {
+  "completion_tokens": 536,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 24,
+  "pred": false,
+  "prompt_tokens": 1643,
+  "repaired": false,
+  "sink_value": "moresafe",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02558": {
+  "completion_tokens": 784,
+  "exec_status": "ok",
+  "faithfulness": 0.952,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 21,
+  "pred": false,
+  "prompt_tokens": 1580,
+  "repaired": false,
+  "sink_value": "[This_should_always_happen, /Test.txt]",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "throw new RuntimeException(\"Parameter not found\");"
+  ]
+ },
+ "BenchmarkTest02559": {
+  "completion_tokens": 738,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 34,
+  "pred": true,
+  "prompt_tokens": 2198,
+  "repaired": false,
+  "sink_value": "file:/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02559/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02560": {
+  "completion_tokens": 659,
+  "exec_status": "ok",
+  "faithfulness": 0.792,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 24,
+  "pred": true,
+  "prompt_tokens": 1858,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02560/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "unfaithful",
+  "unfaithful_lines": [
+   "String param;",
+   "param = null;",
+   "} else {",
+   "param =",
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest02561": {
+  "completion_tokens": 405,
+  "exec_status": "ok",
+  "faithfulness": 0.96,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 25,
+  "pred": true,
+  "prompt_tokens": 1815,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02561/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest02562": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02563": {
+  "completion_tokens": 669,
+  "exec_status": "ok",
+  "faithfulness": 0.974,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 38,
+  "pred": false,
+  "prompt_tokens": 2461,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02563/testfiles/barbarians_at_the_gate",
+  "status": "refuted",
+  "unfaithful_lines": [
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest02564": {
+  "completion_tokens": 536,
+  "exec_status": "ok",
+  "faithfulness": 0.971,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 34,
+  "pred": true,
+  "prompt_tokens": 1823,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02564/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest02565": {
+  "completion_tokens": 1346,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 24,
+  "pred": true,
+  "prompt_tokens": 1607,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02565/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02566": {
+  "completion_tokens": 1394,
+  "exec_status": "exception",
+  "faithfulness": 0.971,
+  "n1_pred": true,
+  "n_checked_stmts": 35,
+  "pred": true,
+  "prompt_tokens": 1708,
+  "repaired": false,
+  "sink_value": "java.io.FileNotFoundException: /Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02566/testfiles/bob (No such file or directory) <- ",
+  "status": "exec_exception",
+  "unfaithful_lines": [
+   "java.io.FileInputStream fis = new java.io.FileInputStream(fileName);"
+  ]
+ },
+ "BenchmarkTest02567": {
+  "completion_tokens": 524,
+  "exec_status": "ok",
+  "faithfulness": 0.944,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 18,
+  "pred": true,
+  "prompt_tokens": 1620,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02567/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest02568": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02569": {
+  "completion_tokens": 526,
+  "exec_status": "ok",
+  "faithfulness": 0.943,
+  "marker_reached": true,
+  "n1_pred": true,
+  "n_checked_stmts": 35,
+  "pred": true,
+  "prompt_tokens": 1817,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02569/testfiles/TNT9q/../x~~~~~~~~",
+  "status": "verified",
+  "unfaithful_lines": [
+   "throw new IllegalStateException(\"Parameter not found in query string\");",
+   "String fileName = org.owasp.benchmark.helpers.Utils.TESTFILES_DIR + bar;"
+  ]
+ },
+ "BenchmarkTest02570": {
+  "completion_tokens": 714,
+  "exec_status": "ok",
+  "faithfulness": 1.0,
+  "marker_reached": false,
+  "n1_pred": true,
+  "n_checked_stmts": 26,
+  "pred": false,
+  "prompt_tokens": 1931,
+  "repaired": false,
+  "sink_value": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5/n5-n1-qwen3.6-35b-full-r2-r2/pathtraver/BenchmarkTest02570/testfiles/moresafe",
+  "status": "refuted",
+  "unfaithful_lines": []
+ },
+ "BenchmarkTest02664": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02665": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02666": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02667": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02668": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ },
+ "BenchmarkTest02669": {
+  "n1_pred": false,
+  "pred": false,
+  "status": "n1_negative"
+ }
+}

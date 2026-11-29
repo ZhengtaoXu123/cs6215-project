@@ -1,0 +1,2350 @@
+{
+ "BenchmarkTest00006": {
+  "analysis": "The servlet retrieves an untrusted HTTP header value at line 29 and stores it in 'param'. At line 44, this 'param' is concatenated directly into a string literal 'echo ' + param, which is then added to the argument list for the shell command. At line 48, this list is passed to ProcessBuilder, which executes the command via the system shell (sh -c or cmd.exe /c). Since the shell interprets the argument string, an attacker can inject arbitrary OS commands via the header value. The other reported flows involving System.getProperty are irrelevant to the user-controlled input.",
+  "cached": false,
+  "completion_tokens": 163,
+  "confidence": 1.0,
+  "latency_s": 1.255,
+  "pred": true,
+  "prompt_tokens": 1912,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00007": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00015": {
+  "analysis": "The analyzer incorrectly identifies static class initialization data (System.getProperty) as the source of the taint. In reality, the variable `param` is populated from HTTP headers (line 28-31), which is a true untrusted source. The value of `param` is concatenated into the command string at line 46 (`argList.add(\"echo \" + param)`). This tainted command string is passed to `ProcessBuilder.command()` at line 50. Since the attacker controls the HTTP header value, they can inject OS commands via the `param` variable.",
+  "cached": false,
+  "completion_tokens": 155,
+  "confidence": 1.0,
+  "latency_s": 1.64,
+  "pred": true,
+  "prompt_tokens": 1890,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00017": {
+  "analysis": "The variable 'param' is tainted by HTTP headers (line 28-31) and decoded (line 34). The variable 'cmd' is derived from a constant string via Utils.getOSCommandString (line 39), which depends on the server's OS property, not user input. The sink at line 45 concatenates the constant-based 'cmd' with the tainted 'param'. Since 'param' is directly appended to the command string without sanitization, an attacker can inject OS commands via the header value. The reported flow involving System.getProperty is a false positive as that value is not used in the command construction, but the flow involving the header-derived 'param' is real.",
+  "cached": false,
+  "completion_tokens": 182,
+  "confidence": 1.0,
+  "latency_s": 1.87,
+  "pred": true,
+  "prompt_tokens": 1912,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00051": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00077": {
+  "analysis": "The third reported flow traces `param` from a cookie value through `URLDecoder.decode` to `bar`, which is then concatenated into the command string `echo ` + `bar` at line 79. This string is added to `argList` and passed to `ProcessBuilder`. Since the cookie value is attacker-controlled and `bar` is assigned `param` in the switch case (triggered by `guess.charAt(2)` which is 'C'), the tainted input directly influences the OS command arguments. The first two flows involve static class initialization and file paths, which are not the primary vector here, but the third flow is a clear injection path.",
+  "cached": false,
+  "completion_tokens": 173,
+  "confidence": 0.95,
+  "latency_s": 1.118,
+  "pred": true,
+  "prompt_tokens": 2379,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00090": {
+  "analysis": "The third reported flow traces untrusted input from a cookie value through URLDecoder.decode to the variable 'param'. On line 52, the condition (7 * 42) - 86 > 200 evaluates to 298 - 86 > 200, which is 212 > 200, a true constant. Consequently, the 'else' branch on line 53 is taken, assigning 'param' (the tainted cookie value) to 'bar'. The variable 'bar' is then concatenated with 'cmd' and passed to Runtime.exec on line 64. Since the attacker controls the cookie value, they can inject OS commands.",
+  "cached": false,
+  "completion_tokens": 182,
+  "confidence": 1.0,
+  "latency_s": 2.054,
+  "pred": true,
+  "prompt_tokens": 2268,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00091": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00092": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00093": {
+  "analysis": "The third reported flow traces `param` from a cookie value through `URLDecoder.decode` and into `valuesList`. Although `param` is added to the list, the code removes the first element (index 0) and retrieves the element at index 1. Since `param` is added as the second element (index 1) after the initial 'safe' string, and the first element is removed, `bar` correctly receives the tainted `param` value. This `bar` value is then concatenated with `cmd` (which is 'cmd.exe /c echo ' on Windows) and passed to `Runtime.exec`. An attacker controlling the cookie value can inject OS commands into the `bar` variable, which becomes part of the executed command string.",
+  "cached": false,
+  "completion_tokens": 193,
+  "confidence": 0.95,
+  "latency_s": 1.899,
+  "pred": true,
+  "prompt_tokens": 2361,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00158": {
+  "analysis": "The servlet retrieves an HTTP header value into 'param' (line 28). This value is passed through URLDecoder (line 31) and then assigned to 'bar' (line 37) because the condition in line 36 is always false (292 - 86 = 206, which is not > 200). 'bar' is concatenated into a command string argument added to the ProcessBuilder list (line 49). Since the attacker controls the header, they control the command argument, leading to OS command injection.",
+  "cached": false,
+  "completion_tokens": 156,
+  "confidence": 1.0,
+  "latency_s": 1.291,
+  "pred": true,
+  "prompt_tokens": 1986,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00159": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00171": {
+  "analysis": "The analyzer reports a flow from the HTTP header 'BenchmarkTest00171' to the ProcessBuilder/Exec sink. However, the code explicitly overwrites the variable 'bar' (which holds the user input) with a constant string 'a_Value' on line 39 (`bar = (String) map40534.get(\"keyA-40534\");`). Since 'keyA-40534' maps to the constant \"a_Value\", the user-controlled input is discarded before being concatenated into the command string on line 56. Therefore, the attacker's input never reaches the OS command execution.",
+  "cached": false,
+  "completion_tokens": 173,
+  "confidence": 1.0,
+  "latency_s": 1.514,
+  "pred": false,
+  "prompt_tokens": 2410,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest00172": {
+  "analysis": "The untrusted input `param` is retrieved from the HTTP header 'BenchmarkTest00172'. This value is stored in a HashMap and then retrieved into the variable `bar`. The variable `bar` is passed as an environment variable (`argsEnv`) to `Runtime.exec()`. Since environment variables are passed to the child process, and the command string (`cmd`) is derived from a hardcoded classpath file (not user input), the user input does not alter the command itself. However, CWE-78 specifically concerns changing the command. Here, the input affects the environment, not the command string or arguments. While environment injection can be dangerous, it is not OS Command Injection in the strict sense of altering the executed command. The analyzer likely flagged this because `exec` takes an environment array, but the command string `cmd` is constant. Therefore, the attacker cannot inject OS commands via the command line.",
+  "cached": false,
+  "completion_tokens": 224,
+  "confidence": 0.9,
+  "latency_s": 1.191,
+  "pred": false,
+  "prompt_tokens": 2209,
+  "reason": "not_a_sink",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest00173": {
+  "analysis": "The servlet retrieves an untrusted HTTP header value and stores it in a HashMap. It then retrieves this specific value from the map into the variable 'bar'. The variable 'bar' is passed as an argument to Runtime.exec via the argsEnv array. Since the value originates from user input and is passed directly to the OS command execution without sanitization, it constitutes a real OS command injection vulnerability.",
+  "cached": true,
+  "completion_tokens": 117,
+  "confidence": 1.0,
+  "latency_s": 1.273,
+  "pred": true,
+  "prompt_tokens": 2092,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00174": {
+  "analysis": "The third reported flow traces user input from the HTTP header to the variable 'bar'. This value is placed into the 'argsEnv' array. The sink call is 'r.exec(cmd, argsEnv)'. In Java, this specific overload 'exec(String cmd, String[] envp)' treats the second argument as environment variables, not command arguments. Therefore, the tainted input does not reach the command or its arguments, preventing OS command injection. The other flows involve static system properties or file paths, which are not untrusted user input.",
+  "cached": false,
+  "completion_tokens": 147,
+  "confidence": 0.95,
+  "latency_s": 1.402,
+  "pred": false,
+  "prompt_tokens": 3251,
+  "reason": "not_a_sink",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00175": {
+  "analysis": "The analyzer reports a flow from the HTTP header 'BenchmarkTest00175' to the sink. However, the code explicitly overwrites the variable 'bar' (which holds the user input) with a constant string 'safe!' on line 39. The variable 'bar' is then passed as an argument to Runtime.exec. Since the tainted value is replaced by a constant before reaching the sink, the user input does not influence the command execution.",
+  "cached": false,
+  "completion_tokens": 132,
+  "confidence": 1.0,
+  "latency_s": 1.696,
+  "pred": false,
+  "prompt_tokens": 2119,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00176": {
+  "analysis": "The servlet retrieves an untrusted HTTP header value into 'param' (line 28). This value is passed to 'bar' (line 33) and concatenated with 'cmd' (line 46). 'cmd' is constructed by Utils.getOSCommandString based on the OS name, resulting in a command string like 'echo ' or 'cmd.exe /c echo '. The final argument to Runtime.exec is the concatenation of 'cmd' and 'bar'. Since 'bar' contains attacker-controlled input directly concatenated into the command string without sanitization, the attacker can inject OS commands.",
+  "cached": false,
+  "completion_tokens": 160,
+  "confidence": 1.0,
+  "latency_s": 1.165,
+  "pred": true,
+  "prompt_tokens": 2079,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest00177": {
+  "analysis": "The attacker controls the HTTP header 'BenchmarkTest00177', which is assigned to 'param'. The condition determining 'bar' is `(7 * 42) - 86 > 200`, which evaluates to `294 - 86 > 200` (208 > 200), a constant true. Thus, 'bar' is always set to the untrusted 'param'. On Windows, 'cmd' is set to 'cmd.exe /c echo ', and 'cmd + bar' becomes a command string containing the attacker's input. This string is passed directly to Runtime.exec, allowing OS command injection.",
+  "cached": false,
+  "completion_tokens": 176,
+  "confidence": 1.0,
+  "latency_s": 2.429,
+  "pred": true,
+  "prompt_tokens": 2142,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest00293": {
+  "analysis": "The analyzer reports flows from System.getProperty and File.getPath, but these are static/classpath values, not the user-controlled input. The actual user input comes from the HTTP header 'BenchmarkTest00293' (line 27-30), which is decoded and Base64 round-tripped into variable 'bar' (line 33-42). This 'bar' variable is concatenated into the command string 'echo ' + bar' (line 54) and passed to ProcessBuilder (line 58). Since the user controls 'bar', they can inject OS commands via the echo argument, making this a true positive.",
+  "cached": false,
+  "completion_tokens": 171,
+  "confidence": 1.0,
+  "latency_s": 1.72,
+  "pred": true,
+  "prompt_tokens": 1993,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00294": {
+  "analysis": "The analyzer incorrectly identifies static initialization code (System.getProperty) and classpath file retrieval as the source of taint. In the servlet, the variable 'bar' is assigned the value of 'param' (derived from the HTTP header 'BenchmarkTest00294') because the condition (7 * 42) - 106 > 200 is always false. This user-controlled 'bar' is concatenated into the command string 'echo ' + bar and passed to ProcessBuilder. The reported flows are false positives; the actual vulnerability stems from the direct use of the HTTP header in the command argument.",
+  "cached": false,
+  "completion_tokens": 164,
+  "confidence": 1.0,
+  "latency_s": 1.21,
+  "pred": true,
+  "prompt_tokens": 1954,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00295": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00302": {
+  "analysis": "The first reported flow is a true positive. Untrusted input from the HTTP header 'BenchmarkTest00302' is assigned to 'param'. The ternary operator on line 39 evaluates to 'param' because (7 * 42) - 106 equals 188, which is not greater than 200. Thus, 'bar' contains the attacker-controlled 'param'. 'bar' is concatenated with 'cmd' (which is 'cmd.exe /c echo ' on Windows) and passed to Runtime.exec. This allows command injection. The second reported flow is a false alarm as it involves a static classpath file path, not user input.",
+  "cached": false,
+  "completion_tokens": 179,
+  "confidence": 1.0,
+  "latency_s": 1.56,
+  "pred": true,
+  "prompt_tokens": 1982,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00303": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00304": {
+  "analysis": "The attacker controls the HTTP header 'BenchmarkTest00304', which is read into 'param'. 'param' is added to a list, but the list is modified by removing the first element ('safe'), causing 'param' to become the first element (index 0) retrieved as 'bar'. 'bar' is concatenated into the command string passed to Runtime.exec. Since the command is executed via a shell (sh -c or cmd.exe /c), the attacker's input is interpreted by the shell, allowing command injection.",
+  "cached": false,
+  "completion_tokens": 147,
+  "confidence": 1.0,
+  "latency_s": 2.241,
+  "pred": true,
+  "prompt_tokens": 2330,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00305": {
+  "analysis": "The variable 'bar' is derived from the HTTP header 'BenchmarkTest00305' via URL decoding and a series of string manipulations (append, replace, substring, base64 round-trip, split). The 'bar' value is concatenated directly into the command string passed to 'sh -c' on non-Windows systems (line 72: `cmd + bar`). Since the header value is attacker-controlled and no sanitization prevents shell metacharacters, the attacker can inject arbitrary OS commands.",
+  "cached": false,
+  "completion_tokens": 145,
+  "confidence": 1.0,
+  "latency_s": 0.91,
+  "pred": true,
+  "prompt_tokens": 3045,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00306": {
+  "analysis": "The variable 'bar' is assigned the value of 'param' (derived from the HTTP header 'BenchmarkTest00306') because the condition `(500 / 42) + num > 200` evaluates to `11 + 196 > 200`, which is true. This untrusted input 'bar' is passed as an environment variable in the `argsEnv` array to `Runtime.exec()`. While environment variables are not directly executed as the command, they can be exploited via OS command injection if the executed command (e.g., a shell script) interprets them (e.g., via `eval` or variable expansion). Since the command is `insecureCmd.sh` or `.bat`, it is highly likely to process environment variables, making this a feasible attack path.",
+  "cached": false,
+  "completion_tokens": 208,
+  "confidence": 0.9,
+  "latency_s": 1.611,
+  "pred": true,
+  "prompt_tokens": 2098,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00307": {
+  "analysis": "The first reported flow involves System.getProperty in a static initializer, which is not a source of untrusted HTTP input. The second reported flow involves Utils.getFileFromClasspath, which is not called in the servlet code provided. The actual vulnerability stems from 'param', which is read from the HTTP header 'BenchmarkTest00307'. This untrusted 'param' is added to a list and retrieved at index 1 (after removing index 0), becoming 'bar'. 'bar' is concatenated with 'cmd' (derived from a constant 'echo') and passed to Runtime.exec. Since 'param' is attacker-controlled and not sanitized, it allows OS command injection.",
+  "cached": false,
+  "completion_tokens": 173,
+  "confidence": 1.0,
+  "latency_s": 1.785,
+  "pred": true,
+  "prompt_tokens": 2077,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00308": {
+  "analysis": "The taint source is the HTTP header 'BenchmarkTest00308', which is untrusted input. This input is assigned to 'param' and then to 'bar' because the condition `(7 * 42) - 86 > 200` (292 - 86 = 206, which is not > 200) is false, so the else branch executes. On Windows, 'cmd' becomes 'cmd.exe /c echo ', and the sink executes 'cmd.exe /c echo ' concatenated with the attacker-controlled 'bar'. This allows command injection via the header value.",
+  "cached": true,
+  "completion_tokens": 169,
+  "confidence": 1.0,
+  "latency_s": 1.005,
+  "pred": true,
+  "prompt_tokens": 2014,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00309": {
+  "analysis": "The analyzer reports two flows, but both are false positives due to code overwriting the tainted value. In the first flow, `param` (tainted) is stored in a map, but line 41 overwrites `bar` with a constant string 'a_Value' retrieved from the same map. In the second flow, `bar` is initialized to 'safe!' and never updated with tainted data before being used in `argsEnv`. Since `bar` is always a constant string at the sink, no untrusted input reaches the OS command execution.",
+  "cached": false,
+  "completion_tokens": 152,
+  "confidence": 1.0,
+  "latency_s": 1.768,
+  "pred": false,
+  "prompt_tokens": 2092,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00310": {
+  "analysis": "The variable 'param' is tainted by the HTTP header 'BenchmarkTest00310'. This value flows into 'bar' via a switch statement on the constant 'ABC'. Since 'ABC'.charAt(1) is 'B', the switch always selects the case 'B', assigning the constant string 'bob' to 'bar'. Consequently, the command string passed to Runtime.exec is 'cmd.exe /c echo bob ' (on Windows) or 'echo bob ' (elsewhere), which contains no user-controlled input. The taint does not reach the sink.",
+  "cached": false,
+  "completion_tokens": 155,
+  "confidence": 1.0,
+  "latency_s": 0.883,
+  "pred": false,
+  "prompt_tokens": 2235,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 6
+ },
+ "BenchmarkTest00311": {
+  "analysis": "The variable 'param' is tainted by the HTTP header 'BenchmarkTest00311'. Inside the switch statement, 'switchTarget' is derived from the constant string 'ABC' (specifically 'C'), so the switch always selects the case 'C' or 'D'. In this case, 'bar' is assigned the value of 'param'. 'bar' is then passed as an argument to Runtime.exec via the argsEnv array. Since the command string itself is constant (from Utils), but the argument is attacker-controlled, the attacker can inject shell metacharacters into the argument, which the shell interprets, leading to OS command injection.",
+  "cached": false,
+  "completion_tokens": 172,
+  "confidence": 1.0,
+  "latency_s": 1.614,
+  "pred": true,
+  "prompt_tokens": 2207,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 6
+ },
+ "BenchmarkTest00396": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00406": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00407": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00408": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00409": {
+  "analysis": "The servlet retrieves untrusted input from the HTTP request parameter 'BenchmarkTest00409' at line 26. This input is assigned to the variable 'bar' in the switch statement cases 'A', 'C', and 'D'. Since the switch target is derived from the constant string 'ABC' (specifically 'C'), the code always enters the case 'C' block, assigning 'bar' to the untrusted 'param'. On non-Windows systems, 'bar' is concatenated into the command string passed to 'sh -c' via ProcessBuilder/Runtime.exec. This allows an attacker to inject arbitrary OS commands.",
+  "cached": true,
+  "completion_tokens": 168,
+  "confidence": 1.0,
+  "latency_s": 1.783,
+  "pred": true,
+  "prompt_tokens": 2392,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest00410": {
+  "analysis": "The third reported flow traces `request.getParameter` to the `argsEnv` array passed to `Runtime.exec`. Although `bar` is reassigned to a constant on line 35, the array `argsEnv` is constructed on line 41 using the value of `bar` *before* that reassignment. Since `bar` held the user-controlled `param` at the time of array creation, the attacker's input is included in the environment arguments passed to the OS command. This constitutes a real OS command injection vulnerability.",
+  "cached": false,
+  "completion_tokens": 146,
+  "confidence": 1.0,
+  "latency_s": 1.756,
+  "pred": true,
+  "prompt_tokens": 2067,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00411": {
+  "analysis": "The analyzer reports three flows, but only the third one involves untrusted HTTP input. The first two flows involve static system properties and classpath resources, which are not attacker-controlled. In the servlet, the untrusted parameter `param` is processed through several transformations: it is appended with a constant, parts are replaced, and then it is Base64 encoded and decoded. Crucially, at line 45, the string is split by space and only the first token (`f18204`) is kept. However, `f18204` is never used in the command execution. The command `cmd` is generated by `Utils.getInsecureOSCommandString`, which returns a hardcoded path to a script based on the OS. The argument `argsEnv` contains `bar`, which is derived from `g18204` (a hardcoded string \"barbarians_at_the_gate\") via `thing.doSomething()`. Since `thing` is instantiated from `Thing2` (configured in `thing.properties`), `bar` becomes \"barbarians_at_the_gate\". Neither the command nor its arguments contain the untrusted input `param`. Therefore, the untrusted input does not reach the sink.",
+  "cached": false,
+  "completion_tokens": 290,
+  "confidence": 1.0,
+  "latency_s": 1.453,
+  "pred": false,
+  "prompt_tokens": 2739,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00412": {
+  "analysis": "The user-controlled parameter 'BenchmarkTest00412' is retrieved at line 26. It is added to a list at index 1 (after removing index 0) and assigned to 'bar' at line 38. The variable 'bar' is then passed as an argument to Runtime.exec at line 47. Since the command string is determined by the OS (constant) but the arguments are attacker-controlled, the attacker can inject shell metacharacters into the argument list, leading to OS command injection.",
+  "cached": false,
+  "completion_tokens": 147,
+  "confidence": 1.0,
+  "latency_s": 1.563,
+  "pred": true,
+  "prompt_tokens": 2119,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest00480": {
+  "analysis": "The analyzer reports flows from System.getProperty and File.getPath, but the actual taint source is the HTTP request parameter 'BenchmarkTest00480'. This parameter is assigned to 'param', which is then assigned to 'bar' because the ternary condition (7*42 - 106 > 200) evaluates to false. 'bar' is concatenated into the command string 'echo ' + bar and added to the argument list passed to ProcessBuilder. Since the attacker controls 'param', they control the command argument, leading to OS command injection.",
+  "cached": true,
+  "completion_tokens": 154,
+  "confidence": 1.0,
+  "latency_s": 1.646,
+  "pred": true,
+  "prompt_tokens": 1944,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00481": {
+  "analysis": "The analyzer incorrectly identifies `System.getProperty` and `File.getPath` as sources of untrusted input. In reality, `param` is the only untrusted input, coming from the HTTP request parameter 'BenchmarkTest00481'. This `param` is concatenated into the command string at line 49 (`argList.add(\"echo \" + bar)`). Since `bar` takes the value of `param` when the condition at line 36 is false (which is always true because 294 - 86 = 208, which is not > 200), the attacker-controlled input is directly passed to the OS command. The reported flows are false positives regarding the source, but the actual code contains a real vulnerability.",
+  "cached": false,
+  "completion_tokens": 193,
+  "confidence": 1.0,
+  "latency_s": 1.627,
+  "pred": true,
+  "prompt_tokens": 1943,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00494": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00495": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00496": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00497": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00498": {
+  "analysis": "The taint analysis reports a flow where `System.getProperty` (a constant source) reaches the sink, which is a false positive. However, the code explicitly constructs `argsEnv` using `bar`, which is derived from the untrusted HTTP parameter `param`. The `Runtime.exec` call passes `argsEnv` as the environment array. Since environment variables are passed to the child process, an attacker can inject malicious commands or arguments into the environment, which the OS command (e.g., a shell script) may interpret or expose. Thus, untrusted input reaches the execution context of the OS command.",
+  "cached": false,
+  "completion_tokens": 160,
+  "confidence": 0.9,
+  "latency_s": 1.029,
+  "pred": true,
+  "prompt_tokens": 2109,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00499": {
+  "analysis": "The first reported flow involves System.getProperty('os.name') from Utils.<clinit>, which is a constant system property, not untrusted user input. The second reported flow involves getFileFromClasspath, which is not called in the servlet code provided. The actual taint flow is from request.getParameter('BenchmarkTest00499') to 'param', then to 'bar', and finally concatenated into the command string passed to Runtime.exec(). Since 'bar' is directly derived from user input and concatenated into the command without sanitization, this is a real OS command injection vulnerability.",
+  "cached": false,
+  "completion_tokens": 154,
+  "confidence": 1.0,
+  "latency_s": 1.61,
+  "pred": true,
+  "prompt_tokens": 1935,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00500": {
+  "analysis": "The variable 'param' is tainted by user input from the request parameter 'BenchmarkTest00500'. The condition `(500 / 42) + num > 200` evaluates to `11 + 196 > 200`, which is `207 > 200` (true). Therefore, 'bar' is assigned the value of 'param'. The command string is constructed as `cmd + bar`, where `cmd` is a constant string like `cmd.exe /c echo `. Since 'bar' contains untrusted input and is concatenated directly into the command string passed to `Runtime.exec`, the attacker can inject OS commands.",
+  "cached": false,
+  "completion_tokens": 180,
+  "confidence": 1.0,
+  "latency_s": 1.456,
+  "pred": true,
+  "prompt_tokens": 2091,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 6
+ },
+ "BenchmarkTest00558": {
+  "analysis": "The analyzer incorrectly identifies static initialization code (System.getProperty) and file path retrieval as the source of the taint. In the servlet, the variable 'bar' is derived from 'param', which is a request parameter name. 'param' is only assigned if a request parameter value equals the literal string 'BenchmarkTest00558'. If this condition is met, 'bar' becomes that parameter name. 'bar' is then concatenated into the command string 'echo ' + bar. Since an attacker can control the parameter name (e.g., via crafted headers or specific frameworks, though standard GET/POST parameters are values, names are generally fixed by the client code but can be manipulated in some contexts or if the logic allowed value injection, here it is name injection). Wait, request.getParameterNames() returns the names of parameters sent by the client. An attacker cannot typically control the *name* of a parameter in a standard HTTP request unless they control the client generating the request, but in the context of CWE-78, if the attacker can influence the command, it's a vuln. However, standard HTTP clients send parameter names. If the attacker sends a parameter named `;rm -rf /`, and a value `BenchmarkTest00558`, then `param` becomes `;rm -rf /`. This `param` is added to the list, and `bar` becomes `;rm -rf /`. The command becomes `echo ;rm -rf /`. This is a valid injection path. The analyzer's reported source is wrong, but the flow exists.",
+  "cached": false,
+  "completion_tokens": 360,
+  "confidence": 0.9,
+  "latency_s": 3.133,
+  "pred": true,
+  "prompt_tokens": 2131,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00559": {
+  "analysis": "The analyzer's reported flows are false positives because they trace static initialization or classpath file paths, not the HTTP request parameter `param`. The actual taint flow starts at line 36 where `param` (from request parameters) is assigned. This value flows through string manipulations and into `bar` (line 63). Line 75 concatenates `bar` into the command argument `\"echo \" + bar`. Since `bar` contains untrusted input and is passed to `ProcessBuilder` at line 77, an attacker can inject OS commands.",
+  "cached": false,
+  "completion_tokens": 155,
+  "confidence": 1.0,
+  "latency_s": 1.137,
+  "pred": true,
+  "prompt_tokens": 2842,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00567": {
+  "analysis": "The analyzer incorrectly identifies `System.getProperty` and `File.getPath` as sources of untrusted input. These are static system properties and file paths, not data from the HTTP request. The actual untrusted input `param` is derived from request parameter names/values but is only used to select a name, not passed to the command. The variable `bar` used in the command execution is initialized to an empty string and remains empty because the condition `param != null` is never true for attacker-controlled data that affects the command string directly (the logic sets `param` to a name, but `bar` is only updated if `param` is not null, yet even then, `bar` is a base64 decode of `param`, but `param` is a parameter NAME, not a value, and the flow analysis in the prompt is hallucinated regarding the source). More critically, the reported sources (`System.getProperty`, `File.getPath`) are not untrusted sources. Therefore, the reported flows are false positives.",
+  "cached": false,
+  "completion_tokens": 245,
+  "confidence": 0.95,
+  "latency_s": 3.113,
+  "pred": false,
+  "prompt_tokens": 2124,
+  "reason": "source_not_untrusted",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00568": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00569": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00570": {
+  "analysis": "The variable 'param' is tainted by user input (request parameter names). It is added to a list and then retrieved at index 1, bypassing the constant 'safe' at index 0. This tainted 'param' is assigned to 'bar' and passed as an environment variable in argsEnv to Runtime.exec. While environment variables are not directly executed as the command, they can be exploited via shell injection if the command string itself is insecure or if the OS command interpreter expands them. However, the command string 'cmd' is derived from a hardcoded classpath file, not user input. The analyzer's reported flows are imprecise (e.g., linking System.getProperty to the sink incorrectly). The actual flow is param -> bar -> argsEnv. Since argsEnv is passed to exec, and the command is fixed, this is likely not a direct OS command injection unless the command script itself is vulnerable to env var injection, which is a secondary issue. Given the strict definition of CWE-78 (changing the command), this is likely a false positive for direct command injection, but a potential env var injection. However, standard benchmarks often flag this as a vulnerability if the env var is passed to a shell. Let's look closer. The command is `insecureCmd.bat` or `.sh`. If these scripts use `%bar%` or `$bar`, it's a vulnerability. Without seeing the script, we assume the 'insecure' prefix implies it's vulnerable. But the prompt asks to judge the code. The code passes user input to the environment. If the command is a shell script, this is a vulnerability. The analyzer's specific reported flows are wrong, but the underlying data flow (param -> bar -> exec) is real. Is it a TRUE vulnerability? Yes, if the command script is vulnerable. Given the class name 'insecureCmd', it is highly likely vulnerable. Thus, true positive.",
+  "cached": false,
+  "completion_tokens": 426,
+  "confidence": 0.8,
+  "latency_s": 2.259,
+  "pred": true,
+  "prompt_tokens": 2269,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00571": {
+  "analysis": "The variable 'param' is assigned the name of an HTTP request parameter if its value equals 'BenchmarkTest00571'. Since the attacker controls the request parameters, they can set a parameter named 'BenchmarkTest00571' to any value, making 'param' attacker-controlled. The condition `(7 * 42) - num > 200` evaluates to `294 - 86 > 200`, which is true, so 'bar' is assigned the constant 'This_should_always_happen'. However, 'bar' is passed as an environment variable to `Runtime.exec`, not as part of the command string. The command string itself (`cmd`) is derived from a hardcoded classpath file via `Utils.getInsecureOSCommandString`, which does not use 'param' or 'bar'. Therefore, the attacker-controlled input does not reach the command execution part of the `exec` call.",
+  "cached": false,
+  "completion_tokens": 233,
+  "confidence": 0.95,
+  "latency_s": 1.964,
+  "pred": false,
+  "prompt_tokens": 2206,
+  "reason": "infeasible_branch",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00572": {
+  "analysis": "The analyzer reports a flow from System.getProperty in Utils.<clinit>, but this is a static initialization artifact unrelated to the request. The actual code path uses `param`, which is derived from request parameter names. However, `param` is only assigned if a parameter value equals the literal string 'BenchmarkTest00572'. In that case, `param` holds the parameter name, not the value. Crucially, the ternary operator on line 47 evaluates `(7 * 18) + num > 200`, which is `126 + 106 > 200` (232 > 200), always true. Thus, `bar` is always assigned the constant string 'This_should_always_happen', completely bypassing `param`. Since `bar` is constant, the command string is constant and not influenced by user input.",
+  "cached": false,
+  "completion_tokens": 224,
+  "confidence": 1.0,
+  "latency_s": 1.784,
+  "pred": false,
+  "prompt_tokens": 2120,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00573": {
+  "analysis": "The analyzer reports two flows, but both are false positives regarding the specific sources cited. The first flow claims System.getProperty is tainted, but this is a static JVM property, not HTTP input. The second flow claims the result of Utils.getFileFromClasspath is tainted. However, Utils.getFileFromClasspath loads a hardcoded file from the classpath ('insecureCmd.bat' or 'insecureCmd.sh') and returns its absolute path. This path is a constant determined by the deployment environment, not by the user's HTTP request. The actual user-controlled input is `param` (line 36), which is assigned to `bar` (line 43) and passed as an argument to `r.exec` (line 53). The analyzer failed to trace the taint from `request.getParameterNames` to `param` to `bar` to `argsEnv`. Since the reported flows do not involve untrusted input, they are false alarms.",
+  "cached": false,
+  "completion_tokens": 231,
+  "confidence": 0.95,
+  "latency_s": 1.902,
+  "pred": false,
+  "prompt_tokens": 2036,
+  "reason": "source_not_untrusted",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00574": {
+  "analysis": "The taint source is `param`, which is assigned from `request.getParameterNames()` (untrusted input) if a specific condition is met. The value of `param` is assigned to `bar` via a ternary operator. The condition `(7 * 42) - num > 200` evaluates to `294 - 106 > 200`, which is `188 > 200`, i.e., false. Therefore, `bar` is always assigned the value of `param`. `bar` is passed as an environment variable to `Runtime.exec()`. Since `param` can be controlled by the attacker via request parameter names, and environment variables can be exploited for OS command injection (e.g., via `PATH` manipulation or specific shell behaviors), this is a feasible attack path.",
+  "cached": false,
+  "completion_tokens": 211,
+  "confidence": 0.9,
+  "latency_s": 1.145,
+  "pred": true,
+  "prompt_tokens": 2094,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00575": {
+  "analysis": "The variable 'param' is tainted by user input (request parameter names). It is added to a list along with constants 'safe' and 'moresafe'. The first element ('safe') is removed from the list. The variable 'bar' is assigned the element at index 0, which is now the original 'param' value. 'bar' is concatenated with 'cmd' (derived from a constant 'echo') and passed to Runtime.exec. Since 'param' comes from request parameter names, an attacker can control it, allowing command injection.",
+  "cached": false,
+  "completion_tokens": 150,
+  "confidence": 1.0,
+  "latency_s": 1.748,
+  "pred": true,
+  "prompt_tokens": 2274,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 6
+ },
+ "BenchmarkTest00576": {
+  "analysis": "The servlet retrieves an HTTP parameter name (untrusted) and passes it to Thing2.doSomething, which returns the name unchanged. This tainted value 'bar' is concatenated with 'cmd' (which is 'cmd.exe /c echo ' on Windows) and passed to Runtime.exec. Since the attacker controls the parameter name, they can inject OS commands via the command string argument.",
+  "cached": false,
+  "completion_tokens": 114,
+  "confidence": 1.0,
+  "latency_s": 0.974,
+  "pred": true,
+  "prompt_tokens": 2605,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 6
+ },
+ "BenchmarkTest00657": {
+  "analysis": "The first reported flow involves `param` from the HTTP request, but the code overwrites `bar` with a constant string 'safe!' on line 37, regardless of the map contents. The second and third flows involve `System.getProperty` and `File.getPath`, which are not attacker-controlled sources. Since `bar` is always 'safe!' at the sink, no untrusted input reaches `Runtime.exec`.",
+  "cached": true,
+  "completion_tokens": 124,
+  "confidence": 1.0,
+  "latency_s": 0.967,
+  "pred": false,
+  "prompt_tokens": 2330,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00658": {
+  "analysis": "The first reported flow traces `param` from `request.getParameter` to `bar`. On line 35, `bar` is assigned `param` only if `(7 * 18) + num > 200` is false. Since `7 * 18 + 106 = 232`, which is greater than 200, the condition is always true. Therefore, `bar` is always assigned the constant string `\"This_should_always_happen\"`. The second and third flows involve `System.getProperty` and `File.getPath`, which are not attacker-controlled HTTP inputs. Consequently, the attacker-controlled input `param` never reaches the `Runtime.exec` sink.",
+  "cached": false,
+  "completion_tokens": 185,
+  "confidence": 1.0,
+  "latency_s": 1.582,
+  "pred": false,
+  "prompt_tokens": 2225,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00659": {
+  "analysis": "The untrusted input `param` is retrieved from the HTTP request parameter 'BenchmarkTest00659'. It is assigned to `bar` in the switch statement when `switchTarget` is 'A' or 'D'. Since `switchTarget` is derived from the constant string 'ABC' (specifically 'B'), the switch always executes the case 'B' block, assigning the constant string 'bob' to `bar`. Consequently, the variable `bar` is never tainted by user input at the point of execution. The command executed is `echo bob` (on non-Windows) or `cmd.exe /c echo bob` (on Windows), which is safe.",
+  "cached": false,
+  "completion_tokens": 178,
+  "confidence": 1.0,
+  "latency_s": 1.545,
+  "pred": false,
+  "prompt_tokens": 2486,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest00731": {
+  "analysis": "The analyzer incorrectly identifies static initialization code (System.getProperty) and classpath file retrieval as the source of the taint. In the servlet, the actual argument passed to the command is constructed by concatenating the literal string 'echo ' with the user-controlled variable 'bar' (line 43). Since 'bar' originates directly from the HTTP request parameter, the attacker can inject OS commands via this parameter. The reported flows are false positives regarding the specific source, but the vulnerability itself is real because the user input reaches the ProcessBuilder.",
+  "cached": false,
+  "completion_tokens": 146,
+  "confidence": 1.0,
+  "latency_s": 1.87,
+  "pred": true,
+  "prompt_tokens": 1856,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00732": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00738": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00739": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00740": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00741": {
+  "analysis": "The first reported flow involves `System.getProperty` in a static initializer, which is not an HTTP source and thus not untrusted input. The second reported flow traces `bar` from `valuesList.get(1)`. However, the code explicitly adds a constant 'safe' at index 0, the tainted `param` at index 1, and then removes index 0. This shifts the tainted `param` to index 0, so `valuesList.get(1)` retrieves the constant 'moresafe'. Since `bar` is always the constant 'moresafe' when `param` is present, and empty string otherwise, no untrusted input reaches the `exec` sink.",
+  "cached": true,
+  "completion_tokens": 179,
+  "confidence": 1.0,
+  "latency_s": 1.827,
+  "pred": false,
+  "prompt_tokens": 2037,
+  "reason": "collection_other_element",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest00742": {
+  "analysis": "The analyzer reports a flow where `bar` is tainted by `System.getProperty` (from Utils.<clinit> or getFileFromClasspath). However, in the servlet code, `bar` is first assigned the user-controlled `param` (line 34-36) but is immediately overwritten by a constant string literal `\"a_Value\"` (line 37). The value passed to `r.exec` is `cmd + bar`, where `bar` is the constant `\"a_Value\"`. Since the user-controlled input is never used in the final command string construction, the taint from the source does not reach the sink.",
+  "cached": false,
+  "completion_tokens": 170,
+  "confidence": 1.0,
+  "latency_s": 1.208,
+  "pred": false,
+  "prompt_tokens": 2168,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 6
+ },
+ "BenchmarkTest00743": {
+  "analysis": "The variable 'param' is tainted by user input from request.getParameterValues. The switch statement selects 'bar' based on 'guess.charAt(1)', which is 'B' (constant). Since 'B' is not 'A', 'C', or 'D', the 'bar' variable is assigned the constant string 'bob' on all feasible paths. Consequently, the argument passed to Runtime.exec is the constant 'bob', not the tainted user input. The command string itself is derived from the classpath, not user input. Therefore, no untrusted data reaches the OS command execution.",
+  "cached": false,
+  "completion_tokens": 158,
+  "confidence": 1.0,
+  "latency_s": 1.435,
+  "pred": false,
+  "prompt_tokens": 2160,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 6
+ },
+ "BenchmarkTest00814": {
+  "analysis": "The third reported flow traces `request.getQueryString()` to the `param` variable. Although `param` is conditionally assigned based on a constant expression `(7 * 18) + num > 200` which is always true, the analyzer's other flows involving `System.getProperty` and `File.getPath` are also reported. However, looking closely at line 55, `bar` is assigned the constant string `This_should_always_happen` because the condition is statically determinable as true. Since `bar` is the only variable added to the command list at line 67, and it is a constant, the attacker-controlled input in `param` never reaches the sink. The flows involving `Utils` are likely false positives regarding the specific taint source or irrelevant to the command execution string construction in this specific path.",
+  "cached": true,
+  "completion_tokens": 212,
+  "confidence": 0.95,
+  "latency_s": 1.791,
+  "pred": false,
+  "prompt_tokens": 2211,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00815": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00816": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00823": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00824": {
+  "analysis": "The analyzer reports a flow from `request.getQueryString()` to `Runtime.exec()`. In the code, `param` is extracted from the query string and stored in a HashMap. However, `bar` is assigned the value from the HashMap key 'keyB-57450', which holds `param`. On the non-Windows path, `cmd` is constructed by concatenating a constant prefix from `Utils.getOSCommandString` with `bar`. The resulting string `cmd + bar` is passed as an argument to `sh -c`. Since `sh -c` executes the entire string as a command, the attacker-controlled `bar` value is directly interpreted by the shell, allowing command injection.",
+  "cached": false,
+  "completion_tokens": 184,
+  "confidence": 0.95,
+  "latency_s": 1.958,
+  "pred": true,
+  "prompt_tokens": 2610,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest00825": {
+  "analysis": "The analyzer reports a flow from `request.getQueryString()` to `Runtime.exec()`. In the servlet, `param` is extracted from the query string and passed to `thing.doSomething()`. Since `thing.properties` specifies `Thing2`, `doSomething` returns the input string unchanged (wrapped in StringBuilder). This tainted `param` is assigned to `bar` and placed into `argsEnv` (the environment array) for `Runtime.exec()`. While CWE-78 typically targets the command string or arguments, passing attacker-controlled data to the environment is a related injection risk (e.g., if the command interprets environment variables). However, strictly speaking, `Runtime.exec` does not execute environment variable values as commands. The command itself (`cmd`) is derived from a hardcoded classpath file, not user input. The environment variables are passed to the child process but do not alter the command being executed. Therefore, this is not a direct OS Command Injection vulnerability where the attacker changes the command. It is a potential information leak or environment pollution, but not CWE-78.",
+  "cached": false,
+  "completion_tokens": 257,
+  "confidence": 0.9,
+  "latency_s": 2.234,
+  "pred": false,
+  "prompt_tokens": 2751,
+  "reason": "not_a_sink",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest00826": {
+  "analysis": "The analyzer reports a flow from `request.getQueryString()` to `Runtime.exec()`. The code extracts a parameter named 'BenchmarkTest00826' from the query string and assigns it to `param`. A conditional check `if ((7 * 42) - num > 200)` evaluates to false (294 - 86 = 208, which is not > 200), so `bar` is assigned the value of `param`. The command string is constructed as `cmd + bar`. Since `cmd` is derived from user input (via `getOSCommandString` which just prepends shell syntax) and `bar` is directly the user-controlled `param`, the attacker can inject OS commands. The other reported flows involving `System.getProperty` or `getFileFromClasspath` are likely false positives or irrelevant compared to this clear injection path.",
+  "cached": false,
+  "completion_tokens": 221,
+  "confidence": 1.0,
+  "latency_s": 2.43,
+  "pred": true,
+  "prompt_tokens": 2369,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest00827": {
+  "analysis": "The analyzer reports a flow from request.getQueryString() to the exec sink. However, the code extracts the parameter value into 'param', then adds it to a list with constants 'safe' and 'moresafe'. The variable 'bar' is assigned valuesList.get(1). Since 'valuesList' is initialized with 'safe' at index 0, 'param' at index 1, and 'moresafe' at index 2, get(1) retrieves the user-controlled 'param'. This 'param' is then passed as an argument in argsEnv to Runtime.exec(). Therefore, untrusted input directly influences the command execution arguments.",
+  "cached": true,
+  "completion_tokens": 170,
+  "confidence": 1.0,
+  "latency_s": 1.273,
+  "pred": true,
+  "prompt_tokens": 2398,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest00895": {
+  "analysis": "The analyzer reports a flow from `request.getParameter` to `ProcessBuilder`. However, the helper method `getTheValue` (called on line 28) is hardcoded to return the constant string \"bar\", completely ignoring the HTTP request parameter. Consequently, the variable `param` is always \"bar\". The variable `bar` is then assigned this constant value (or remains empty if param is null, but here it is never null). Since the input to the OS command is a constant string, no attacker-controlled data reaches the sink.",
+  "cached": true,
+  "completion_tokens": 149,
+  "confidence": 1.0,
+  "latency_s": 1.766,
+  "pred": false,
+  "prompt_tokens": 2244,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00896": {
+  "analysis": "The analyzer reports a flow from `request.getParameter` to `ProcessBuilder`. However, the helper method `getTheValue` called on line 28 always returns the constant string \"bar\", effectively neutralizing the taint from the HTTP request. The other reported sources (`System.getProperty` and `File.getPath`) originate from static initialization or classpath resources, which are not attacker-controlled. Since the variable `bar` passed to the command list is always the constant \"bar\", no untrusted input reaches the OS command.",
+  "cached": false,
+  "completion_tokens": 144,
+  "confidence": 1.0,
+  "latency_s": 0.99,
+  "pred": false,
+  "prompt_tokens": 2185,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00897": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00905": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00906": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00907": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00908": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00909": {
+  "analysis": "The analyzer reports a flow from `request.getParameter` to `Runtime.exec`. However, the code calls `scr.getTheValue(\"BenchmarkTest00909\")`, which is implemented in `SeparateClassRequest` to always return the constant string \"bar\". The variable `param` is assigned this constant, and `bar` is assigned `param` (since the branch condition is infeasible). Thus, the argument passed to `Runtime.exec` is a constant, not attacker-controlled input.",
+  "cached": false,
+  "completion_tokens": 142,
+  "confidence": 1.0,
+  "latency_s": 1.306,
+  "pred": false,
+  "prompt_tokens": 2333,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest00910": {
+  "analysis": "The analyzer reports a flow from `request.getParameter` to `Runtime.exec`. However, the code at line 28 calls `scr.getTheValue(\"BenchmarkTest00910\")`, which is defined in `SeparateClassRequest` to always return the constant string \"bar\". The variable `param` is assigned this constant. At line 34, `bar` is assigned either the constant \"This_should_always_happen\" or `param` (which is \"bar\"). Since both branches result in a constant string, `bar` is never tainted by user input. The `Runtime.exec` call uses only constant strings for the command and arguments.",
+  "cached": false,
+  "completion_tokens": 177,
+  "confidence": 1.0,
+  "latency_s": 2.07,
+  "pred": false,
+  "prompt_tokens": 2338,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest00968": {
+  "analysis": "The third reported flow traces untrusted input from a cookie value through URLDecoder.decode, into the 'param' variable, then to 'bar' via a trivial pass-through, and finally into the command string 'echo ' + bar. This string is added to the argument list for ProcessBuilder. Since the cookie value is attacker-controlled and no sanitization is applied to 'bar' before command execution, the attacker can inject OS commands. The other flows involve static system properties or classpath paths which are not attacker-controlled, but the cookie flow constitutes a real vulnerability.",
+  "cached": false,
+  "completion_tokens": 151,
+  "confidence": 1.0,
+  "latency_s": 1.138,
+  "pred": true,
+  "prompt_tokens": 2289,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00969": {
+  "analysis": "The third reported flow traces untrusted input from a cookie value through URLDecoder.decode to the variable 'param'. This 'param' is passed to 'Test.doSomething', which performs string manipulations (append, replace, substring, base64 round-trip) but ultimately returns a string derived from the original input. This result 'bar' is concatenated into the command string 'echo ' + bar' at line 61. This command string is added to the argument list passed to ProcessBuilder at line 63. Since the cookie value is attacker-controlled and not sanitized before execution, the attacker can inject OS commands.",
+  "cached": true,
+  "completion_tokens": 165,
+  "confidence": 0.95,
+  "latency_s": 1.066,
+  "pred": true,
+  "prompt_tokens": 3126,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00970": {
+  "analysis": "The third reported flow traces untrusted input from a cookie value through URLDecoder.decode to the variable 'param'. This 'param' is passed to Test.doSomething, where the ternary condition (7 * 18) + 106 > 200 evaluates to true (232 > 200), causing the method to return the constant string 'This_should_always_happen' instead of 'param'. Consequently, the variable 'bar' used in the command string is a constant. The other reported flows involve static initialization or file paths which do not reach the command execution with attacker-controlled data. Since the attacker-controlled input is never used in the constructed command, the vulnerability is not exploitable.",
+  "cached": false,
+  "completion_tokens": 186,
+  "confidence": 1.0,
+  "latency_s": 2.032,
+  "pred": false,
+  "prompt_tokens": 2349,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest00978": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00979": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00980": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest00981": {
+  "analysis": "The analyzer reports a flow from a cookie value to the OS command execution. In the servlet, the cookie value is decoded and passed to `Test.doSomething`, which returns it as `bar` (since the ternary condition is constant). On non-Windows systems, `bar` is concatenated into the command string `cmd + bar` passed to `sh -c`. Since `sh -c` interprets the string as a shell command, an attacker controlling the cookie can inject arbitrary shell commands. The flow is feasible and unmitigated.",
+  "cached": false,
+  "completion_tokens": 148,
+  "confidence": 1.0,
+  "latency_s": 1.701,
+  "pred": true,
+  "prompt_tokens": 2666,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest00982": {
+  "analysis": "The analyzer reports a flow from a cookie value to the environment array of Runtime.exec. However, the code at line 81 overwrites the variable 'bar' (which held the cookie value) with a constant string 'a_Value' from the map. Since 'bar' is passed as the environment variable to exec, the attacker-controlled cookie value never reaches the sink. The command string itself is derived from a static classpath file, not user input.",
+  "cached": false,
+  "completion_tokens": 131,
+  "confidence": 1.0,
+  "latency_s": 1.078,
+  "pred": false,
+  "prompt_tokens": 2607,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest00983": {
+  "analysis": "The third reported flow traces user-controlled cookie data to the sink. In doPost, the code retrieves a specific cookie named 'BenchmarkTest00983' and decodes its value into 'param'. This 'param' is passed to 'Test.doSomething', which assigns it to 'bar' because the condition (500/42 + 196 > 200) evaluates to true. 'bar' is then placed into the 'argsEnv' array passed to Runtime.exec. Since the attacker controls the cookie value, they control the argument passed to the OS command, constituting a real OS command injection vulnerability.",
+  "cached": false,
+  "completion_tokens": 168,
+  "confidence": 1.0,
+  "latency_s": 1.584,
+  "pred": true,
+  "prompt_tokens": 2389,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01064": {
+  "analysis": "The third reported flow traces `request.getHeader(\"BenchmarkTest01064\")` to `bar` via `param`. In `Test.doSomething`, `param` is stored in a HashMap and retrieved by a constant key, so `bar` contains the untrusted header value. This `bar` is concatenated with `cmd` (derived from `System.getProperty(\"os.name\")`) and passed to `Runtime.exec()`. Since the header value is attacker-controlled and not sanitized, it directly influences the OS command executed.",
+  "cached": true,
+  "completion_tokens": 144,
+  "confidence": 1.0,
+  "latency_s": 1.987,
+  "pred": true,
+  "prompt_tokens": 2197,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01065": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01066": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01067": {
+  "analysis": "The third reported flow traces `request.getHeader(\"BenchmarkTest01067\")` to the sink. The header value is stored in `param`, passed to `Test.doSomething`, and retrieved from a list at index 1. Since the list is populated with `param` at index 1 (after removing index 0), the variable `bar` holds the attacker-controlled header value. This value is placed into `argsEnv` and passed to `Runtime.exec`. Although `cmd` is a constant script, passing untrusted input as an argument to an OS command via `exec(String[], String[])` is a classic OS Command Injection vulnerability because the script interprets the argument, allowing command injection if the script is not strictly validated.",
+  "cached": false,
+  "completion_tokens": 189,
+  "confidence": 0.95,
+  "latency_s": 2.471,
+  "pred": true,
+  "prompt_tokens": 2189,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01068": {
+  "analysis": "The attacker controls the HTTP header 'BenchmarkTest01068', which is read into 'param' and URL-decoded. This value is passed to 'Test.doSomething', where the ternary condition '(7 * 18) + 106 > 200' evaluates to true (232 > 200), causing the method to return the constant string 'This_should_always_happen' instead of the tainted 'param'. Consequently, the variable 'bar' in the servlet is always the constant string, regardless of user input. The command executed is 'cmd.exe /c echo This_should_always_happen ' (on Windows) or similar, which is safe and does not allow command injection.",
+  "cached": true,
+  "completion_tokens": 190,
+  "confidence": 1.0,
+  "latency_s": 1.164,
+  "pred": false,
+  "prompt_tokens": 2248,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest01182": {
+  "analysis": "The analyzer incorrectly identifies static initialization code (System.getProperty) and classpath file paths as the source of the taint. In the actual servlet logic, the variable 'bar' is derived from the HTTP header 'BenchmarkTest01182' (line 30), which is untrusted input. This input is passed to 'doSomething', where it is added to a list and retrieved at index 1 (line 75), effectively isolating it from any constant values. The tainted 'bar' is then concatenated into the command string 'echo ' + bar (line 47) and passed to ProcessBuilder (line 49). Since the attacker controls the header value, they can inject OS commands via the 'bar' variable.",
+  "cached": false,
+  "completion_tokens": 191,
+  "confidence": 1.0,
+  "latency_s": 1.818,
+  "pred": true,
+  "prompt_tokens": 2131,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest01189": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01190": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01191": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01192": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01193": {
+  "analysis": "The taint source is the HTTP header 'BenchmarkTest01193', which is untrusted input. This input is passed to `Test.doSomething`, which returns it as `bar` because the condition `(7 * 42) - 86 > 200` is false (294 - 86 = 208, which is not > 200). The variable `bar` is then concatenated into the command string `cmd + bar` (on Linux) or added to the `args` array (on Windows). Since `bar` contains attacker-controlled data and is passed directly to `Runtime.exec` without sanitization, the attacker can inject OS commands.",
+  "cached": false,
+  "completion_tokens": 184,
+  "confidence": 1.0,
+  "latency_s": 0.976,
+  "pred": true,
+  "prompt_tokens": 2380,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01194": {
+  "analysis": "The taint source is `request.getHeaders(\"BenchmarkTest01194\")`, which is untrusted user input. This input is passed to `Test.doSomething`, where it is assigned to `bar` because the switch target is a constant 'C' (from `guess.charAt(2)`). The variable `bar` is then concatenated with `cmd` (derived from `Utils.getOSCommandString`) and passed to `Runtime.exec`. Since the attacker controls the header value, they control the argument passed to the OS command, creating a feasible OS command injection path.",
+  "cached": true,
+  "completion_tokens": 156,
+  "confidence": 1.0,
+  "latency_s": 1.784,
+  "pred": true,
+  "prompt_tokens": 2259,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest01269": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01270": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01285": {
+  "analysis": "The third reported flow traces `request.getParameter` to `bar` via `Test.doSomething`. Inside `doSomething`, the parameter is added to a list, the first element ('safe') is removed, and the new first element (the user parameter) is returned as `bar`. This `bar` is concatenated with `cmd` (which is 'cmd.exe /c echo ' on Windows) and passed to `Runtime.exec`. Since the user controls the parameter, they can inject OS commands. The other flows involving static initialization are likely false positives or irrelevant compared to this direct user-input flow.",
+  "cached": true,
+  "completion_tokens": 158,
+  "confidence": 1.0,
+  "latency_s": 1.36,
+  "pred": true,
+  "prompt_tokens": 2129,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01286": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01287": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01288": {
+  "analysis": "The untrusted input `param` is retrieved from the HTTP request at line 26. It is stored in a HashMap at line 58 and retrieved at line 60, where it is assigned to the local variable `bar`. The variable `bar` is then passed as the environment array `argsEnv` to `Runtime.exec` at line 40. Since `Runtime.exec` with an environment array passes these values to the child process, and the child process (insecureCmd.sh/bat) typically accesses environment variables, the attacker-controlled input directly influences the execution environment of the OS command.",
+  "cached": false,
+  "completion_tokens": 163,
+  "confidence": 0.95,
+  "latency_s": 1.509,
+  "pred": true,
+  "prompt_tokens": 2266,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest01289": {
+  "analysis": "The third reported flow traces `param` from `request.getParameter` to `bar` in `doSomething`. Inside `doSomething`, `param` is added to a list, the first element is removed, and `bar` is assigned `valuesList.get(1)`. Since `param` is the second element added (index 1), removing index 0 shifts it to index 0, so `get(1)` retrieves the constant string 'moresafe', not `param`. The other flows involve static initialization or classpath resolution which do not involve the user-controlled `param`. Thus, the tainted value does not reach the sink.",
+  "cached": false,
+  "completion_tokens": 169,
+  "confidence": 1.0,
+  "latency_s": 0.958,
+  "pred": false,
+  "prompt_tokens": 2163,
+  "reason": "collection_other_element",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01290": {
+  "analysis": "The third reported flow traces `request.getParameter` to the `argsEnv` array passed to `Runtime.exec`. The parameter value is passed to `doSomething`, which returns it as `bar` because the ternary condition `(7 * 18) + 106 > 200` evaluates to false (232 > 200 is true, wait: 126 + 106 = 232, 232 > 200 is TRUE. So it returns the constant string 'This_should_always_happen'). Let me re-evaluate the condition. `num = 106`. `7 * 18 = 126`. `126 + 106 = 232`. `232 > 200` is TRUE. Therefore, `bar` is assigned the constant string 'This_should_always_happen', not the user input `param`. The user input is effectively discarded. The other flows involve `System.getProperty` and classpath files, which are not attacker-controlled. Thus, the untrusted input does not reach the sink.",
+  "cached": false,
+  "completion_tokens": 278,
+  "confidence": 1.0,
+  "latency_s": 2.964,
+  "pred": false,
+  "prompt_tokens": 2071,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01353": {
+  "analysis": "The analyzer reports flows from System.getProperty and File.getPath, but the actual code at line 45 concatenates the user-controlled variable 'bar' into the command string. The variable 'bar' is derived directly from the HTTP request parameter 'BenchmarkTest01353' via the 'doSomething' method, which passes it through unchanged in the active switch cases. Since 'bar' is untrusted input and is directly embedded into the OS command executed by ProcessBuilder, this is a genuine OS Command Injection vulnerability.",
+  "cached": false,
+  "completion_tokens": 143,
+  "confidence": 1.0,
+  "latency_s": 1.334,
+  "pred": true,
+  "prompt_tokens": 2187,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest01360": {
+  "analysis": "The analyzer reports a flow from System.getProperty to the sink, but this is a static configuration value, not untrusted HTTP input. The actual untrusted input is 'param' from request.getParameterMap(). In the 'Test' class, 'param' is assigned to 'bar' only if the switch target is 'A' or 'D'. The switch target is derived from 'guess.charAt(2)' where 'guess' is the constant string 'ABC'. Since 'ABC'.charAt(2) is 'C', the switch case 'C' is taken, which assigns the constant string 'bobs_your_uncle' to 'bar'. Therefore, 'bar' is never tainted by user input on any feasible execution path.",
+  "cached": false,
+  "completion_tokens": 186,
+  "confidence": 1.0,
+  "latency_s": 1.054,
+  "pred": false,
+  "prompt_tokens": 2216,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest01361": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01362": {
+  "analysis": "The reported flows trace System.getProperty and Utils methods to the sink, but these sources are static constants or classpath lookups, not untrusted HTTP input. The actual vulnerability involves the untrusted parameter 'param' flowing to 'bar' and then into the shell command string. Since the analyzer's reported flows do not include the path from the untrusted source to the sink, the specific alarms reported are false positives.",
+  "cached": false,
+  "completion_tokens": 123,
+  "confidence": 0.95,
+  "latency_s": 1.205,
+  "pred": false,
+  "prompt_tokens": 3068,
+  "reason": "source_not_untrusted",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01363": {
+  "analysis": "The analyzer reports two flows, but only the second one involves untrusted input. The first flow traces `System.getProperty`, which is a constant system property, not untrusted input. The second flow traces `param` from the request parameter map through `doSomething` (which performs a lossless Base64 encode/decode) to `bar`. `bar` is then passed as an argument to `Runtime.exec` via `argsEnv`. Since `param` is attacker-controlled and reaches the command execution without sanitization, this is a valid OS command injection vulnerability.",
+  "cached": false,
+  "completion_tokens": 152,
+  "confidence": 1.0,
+  "latency_s": 1.444,
+  "pred": true,
+  "prompt_tokens": 2111,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest01364": {
+  "analysis": "The analyzer reports two flows, but only the second one is relevant to the vulnerability. The first flow involves `System.getProperty` which is not untrusted HTTP input. The second flow traces `param` from the request parameter map. In `Test.doSomething`, the condition `(7 * 42) - 86 > 200` evaluates to `294 - 86 > 200` (i.e., `208 > 200`), which is true. Therefore, `bar` is assigned the constant string `\"This_should_always_happen\"` and never takes the value of `param`. Since `bar` is the argument passed to `exec`, the attacker-controlled input does not reach the sink.",
+  "cached": false,
+  "completion_tokens": 196,
+  "confidence": 1.0,
+  "latency_s": 0.985,
+  "pred": false,
+  "prompt_tokens": 2083,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest01365": {
+  "analysis": "The user-controlled parameter 'BenchmarkTest01365' is retrieved from the request. In the inner class Test.doSomething, the condition (7 * 42) - 86 > 200 evaluates to 298 - 86 = 212, which is greater than 200. Thus, the branch is always taken, and 'bar' is assigned the constant string 'This_should_always_happen', completely replacing the untrusted input. This constant is then concatenated with the OS command string and passed to Runtime.exec. Since the attacker's input never reaches the sink, this is a false alarm.",
+  "cached": false,
+  "completion_tokens": 173,
+  "confidence": 1.0,
+  "latency_s": 0.978,
+  "pred": false,
+  "prompt_tokens": 2199,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 6
+ },
+ "BenchmarkTest01430": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01440": {
+  "analysis": "The analyzer incorrectly identifies `System.getProperty` and `File.getPath` as sources of untrusted input; these are static system properties, not HTTP request data. The actual untrusted input is `param`, derived from request parameter names. However, `param` is only assigned if a request parameter value equals the constant string 'BenchmarkTest01440'. The variable `bar` is then assigned `param` only if the condition `(7 * 18) + 106 > 200` is false. Since `126 + 106 = 232` which is greater than 200, the condition is always true, so `bar` is always assigned the constant string 'This_should_always_happen'. Consequently, the command executed is `cmd.exe /c echo This_should_always_happen ` (or similar), which is safe and does not include attacker-controlled input.",
+  "cached": false,
+  "completion_tokens": 230,
+  "confidence": 1.0,
+  "latency_s": 2.031,
+  "pred": false,
+  "prompt_tokens": 2202,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest01441": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01442": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01443": {
+  "analysis": "The variable 'bar' is assigned the result of a ternary operator where the condition (7 * 18) + 106 > 200 evaluates to true (232 > 200). Consequently, 'bar' is always assigned the constant string 'This_should_always_happen' and never the untrusted input 'param'. Since the untrusted data does not reach the sink in 'r.exec(cmd + bar, argsEnv)', this is a false alarm.",
+  "cached": false,
+  "completion_tokens": 141,
+  "confidence": 1.0,
+  "latency_s": 1.558,
+  "pred": false,
+  "prompt_tokens": 2646,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest01444": {
+  "analysis": "The first reported flow involves System.getProperty, which returns a static JVM property (os.name) and is not tainted by user input. The second reported flow traces a value from Utils.getFileFromClasspath, which loads a hardcoded file path from the classpath ('insecureCmd.bat' or 'insecureCmd.sh'). This path is a constant string determined by the OS, not by the user-supplied 'param'. Although 'param' is used to compute 'bar' (line 43), 'bar' is passed as an argument to exec, not as the command string itself. The command string 'cmd' is derived solely from the classpath file path. Therefore, the user input does not reach the command execution part of the call in a way that modifies the command being executed.",
+  "cached": false,
+  "completion_tokens": 198,
+  "confidence": 0.95,
+  "latency_s": 1.011,
+  "pred": false,
+  "prompt_tokens": 2271,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest01445": {
+  "analysis": "The analyzer reports a flow where `System.getProperty` (a constant source) taints the command string, which is a false positive as constants are not attacker-controlled. The actual vulnerability lies in the second reported flow involving `param`. `param` is derived from `request.getParameterNames()`, making it untrusted. However, inside `Test.doSomething`, `param` is stored in a HashMap but then overwritten by `map3083.get(\"keyA-3083\")`, which retrieves the constant string \"a_Value\". Consequently, `bar` is always \"safe!\" and never contains the untrusted `param`. Since `bar` is the only input to the command execution, no untrusted data reaches the sink.",
+  "cached": false,
+  "completion_tokens": 192,
+  "confidence": 0.95,
+  "latency_s": 1.224,
+  "pred": false,
+  "prompt_tokens": 2300,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest01446": {
+  "analysis": "The variable 'param' is tainted by HTTP request parameter names (line 36). This tainted 'param' is passed to 'doSomething', which decodes it from Base64 and assigns it to 'bar' (line 73-78). 'bar' is then concatenated with 'cmd' (which is a constant string like 'cmd.exe /c echo ') and passed to Runtime.exec as the command string (line 56). Since the attacker controls the parameter name, they can inject shell metacharacters into 'bar', which are then executed by the OS shell via the concatenated command string.",
+  "cached": false,
+  "completion_tokens": 165,
+  "confidence": 1.0,
+  "latency_s": 1.504,
+  "pred": true,
+  "prompt_tokens": 2352,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 6
+ },
+ "BenchmarkTest01516": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01517": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01526": {
+  "analysis": "The first reported flow traces user input from `request.getParameter` through `SeparateClassRequest.getTheParameter` to the local variable `param`. This `param` is passed to `Test.doSomething`, which assigns it to `bar` because the condition `(7 * 42) - 86 > 200` is false (294 - 86 = 208, which is not > 200). The variable `bar` is then concatenated with `cmd` (which is either 'cmd.exe /c echo ' or 'echo ') and passed to `Runtime.exec`. Since the attacker controls `param`, they can inject OS commands into the `bar` variable, which directly influences the executed command string. The other flows involve static system properties or classpath files, which are not attacker-controlled.",
+  "cached": false,
+  "completion_tokens": 210,
+  "confidence": 1.0,
+  "latency_s": 2.123,
+  "pred": true,
+  "prompt_tokens": 2337,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01527": {
+  "analysis": "The first reported flow traces `param` from `request.getParameter` to `bar` in `doSomething`. The ternary condition `(7 * 18) + num > 200` evaluates to `126 + 106 > 200` (232 > 200), which is always true. Thus, `bar` is assigned the constant string `\"This_should_always_happen\"`, not the user input. The other flows involve `System.getProperty` and classpath resources, which are not attacker-controlled. Since `bar` is constant, the command executed is constant and safe from injection.",
+  "cached": false,
+  "completion_tokens": 173,
+  "confidence": 1.0,
+  "latency_s": 1.306,
+  "pred": false,
+  "prompt_tokens": 2334,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01528": {
+  "analysis": "The first reported flow traces `param` from `request.getParameter` to `bar` via `doSomething`. In `doSomething`, `switchTarget` is derived from the constant string 'ABC' (specifically 'B'), so the switch always selects the case 'B', assigning the constant string 'bob' to `bar`. Consequently, `bar` is never tainted by user input. The other flows involve `System.getProperty` and classpath resources, which are not attacker-controlled. Since `bar` is constant, the command executed is deterministic and safe from injection.",
+  "cached": false,
+  "completion_tokens": 154,
+  "confidence": 1.0,
+  "latency_s": 1.349,
+  "pred": false,
+  "prompt_tokens": 2466,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01529": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01530": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01531": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01532": {
+  "analysis": "The source is `request.getParameter(\"BenchmarkTest01532\")`, which is untrusted user input. This value is passed to `Test.doSomething`, which assigns it to `bar` because the condition `(7 * 42) - 86 > 200` (294 - 86 = 208 > 200) is always true. The variable `bar` is concatenated with `cmd` (which is either `\"cmd.exe /c echo \"` or `\"echo \"`) and passed to `Runtime.exec`. Since `cmd` is a constant string and `bar` is directly derived from user input without sanitization, the attacker can inject OS commands via the parameter.",
+  "cached": true,
+  "completion_tokens": 190,
+  "confidence": 1.0,
+  "latency_s": 1.747,
+  "pred": true,
+  "prompt_tokens": 2466,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest01533": {
+  "analysis": "The taint source is `request.getParameter(\"BenchmarkTest01533\")`, which is untrusted user input. This value is passed to `Test.doSomething`, where it is Base64 encoded and then decoded, resulting in the original untrusted string being stored in `bar`. The variable `bar` is placed into the `argsEnv` array, which is passed as the second argument to `Runtime.exec(cmd, argsEnv, ...)`. Since `Runtime.exec` with a string array executes the command in `cmd` with the arguments in `argsEnv`, the attacker-controlled input `bar` is passed as an argument to the OS command. The command string itself (`cmd`) is derived from a static file path, but the arguments are fully controllable by the user, allowing for OS command injection via argument injection (e.g., passing `; rm -rf /` as the parameter).",
+  "cached": true,
+  "completion_tokens": 222,
+  "confidence": 1.0,
+  "latency_s": 2.546,
+  "pred": true,
+  "prompt_tokens": 2460,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest01600": {
+  "analysis": "The analyzer reports flows from System.getProperty and File.getPath, which are static constants, not untrusted HTTP input. However, the code at line 43 constructs the command string 'echo ' + bar, where bar is derived directly from the request parameter 'BenchmarkTest01600' via the Test.doSomething method. This untrusted input is concatenated into the command argument list passed to ProcessBuilder, allowing OS command injection. The reported flows are false alarms, but a real vulnerability exists via the unreported flow from the request parameter.",
+  "cached": false,
+  "completion_tokens": 147,
+  "confidence": 1.0,
+  "latency_s": 0.981,
+  "pred": true,
+  "prompt_tokens": 2097,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest01601": {
+  "analysis": "The analyzer reports flows from static initialization or unrelated methods, which are likely false positives due to imprecise taint tracking. However, a real vulnerability exists: user input `param` is retrieved from the request, passed to `doSomething`, and returned as `bar`. `bar` is concatenated into the command string `\"echo \" + bar` at line 43. This string is added to the argument list passed to `ProcessBuilder` at line 45. Since `bar` contains untrusted input directly in the command arguments, an attacker can inject OS commands.",
+  "cached": false,
+  "completion_tokens": 156,
+  "confidence": 1.0,
+  "latency_s": 1.383,
+  "pred": true,
+  "prompt_tokens": 2087,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest01606": {
+  "analysis": "The first reported flow involves `System.getProperty` from a static initializer, which is a constant system property, not untrusted user input. The second reported flow involves `File.getPath()`, which is also not derived from user input. However, the code explicitly retrieves `request.getParameterValues` (untrusted input) at line 26. This value is passed to `doSomething`, which returns it as `bar` (line 61) because the condition at line 60 is constant-false. `bar` is then concatenated with `cmd` (derived from a constant command string) and passed to `Runtime.exec` at line 42. Since the attacker controls `bar` and it reaches the command execution sink without sanitization, this is a real vulnerability.",
+  "cached": false,
+  "completion_tokens": 196,
+  "confidence": 1.0,
+  "latency_s": 1.653,
+  "pred": true,
+  "prompt_tokens": 2056,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest01607": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01608": {
+  "analysis": "The taint analysis reports a flow from System.getProperty to the exec sink, but this is a static analysis artifact because System.getProperty returns a constant system property, not untrusted user input. The actual user-controlled input is 'param' from request.getParameterValues, which is passed to Test.doSomething. Inside doSomething, the input is stored in a HashMap but then overwritten by retrieving a constant string ('a_Value') from the same map before being returned. Consequently, the variable 'bar' in the servlet is always the constant 'safe!' and never contains user input. Since the environment variable passed to exec is derived from 'bar', it is constant and not attacker-controlled.",
+  "cached": false,
+  "completion_tokens": 173,
+  "confidence": 1.0,
+  "latency_s": 2.297,
+  "pred": false,
+  "prompt_tokens": 2268,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01609": {
+  "analysis": "The attacker controls the HTTP parameter 'BenchmarkTest01609', which is assigned to 'param'. Inside Test.doSomething, 'param' is added to a list, the first element ('safe') is removed, and the second element (originally 'param') becomes 'bar'. Thus, 'bar' contains the untrusted input. On line 44, 'bar' is concatenated to 'cmd' (which is 'cmd.exe /c echo ' on Windows) and passed as a single string argument to Runtime.exec. Since Runtime.exec(String) parses the string into command arguments, the attacker can inject shell metacharacters (e.g., '; dir') into 'bar' to execute arbitrary commands.",
+  "cached": false,
+  "completion_tokens": 184,
+  "confidence": 1.0,
+  "latency_s": 1.323,
+  "pred": true,
+  "prompt_tokens": 2234,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 6
+ },
+ "BenchmarkTest01610": {
+  "analysis": "The attacker controls the HTTP parameter 'BenchmarkTest01610', which is assigned to 'param'. This 'param' is passed to 'doSomething', where it is Base64 encoded and then decoded, resulting in 'bar' being an exact copy of the original user input. The 'bar' variable is concatenated with 'cmd' (which is a constant string like 'cmd.exe /c echo ') and passed as the first argument to Runtime.exec(). Since Runtime.exec(String) parses the string into a command and arguments, the attacker can inject shell metacharacters (e.g., '; rm -rf /') into 'bar' to execute arbitrary commands. The Base64 round-trip does not sanitize or escape shell metacharacters.",
+  "cached": false,
+  "completion_tokens": 192,
+  "confidence": 1.0,
+  "latency_s": 1.673,
+  "pred": true,
+  "prompt_tokens": 2203,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 6
+ },
+ "BenchmarkTest01672": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01673": {
+  "analysis": "The analyzer reports a flow from `request.getQueryString()` to `ProcessBuilder`. In the servlet, `param` is extracted from the query string and passed to `Test.doSomething`, which returns it unchanged as `bar`. Line 63 constructs the command argument as `\"echo \" + bar`. Since `bar` contains untrusted user input and is directly concatenated into the command string passed to `ProcessBuilder`, an attacker can inject OS commands via the query parameter. The other reported flows (System.getProperty, File.getPath) are irrelevant to the user-controlled input path.",
+  "cached": false,
+  "completion_tokens": 153,
+  "confidence": 1.0,
+  "latency_s": 1.213,
+  "pred": true,
+  "prompt_tokens": 2259,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01674": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01685": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01686": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01687": {
+  "analysis": "The attacker controls the query string parameter 'BenchmarkTest01687', which is extracted and URL-decoded into 'param'. This 'param' is passed to 'Test.doSomething', which returns it as 'bar' because the condition '(7 * 42) - 86 > 200' is false. 'bar' is then concatenated into the command arguments passed to 'Runtime.exec'. On non-Windows systems, the command is 'sh -c ls <bar>', allowing command injection via shell metacharacters in 'bar'.",
+  "cached": false,
+  "completion_tokens": 154,
+  "confidence": 1.0,
+  "latency_s": 1.755,
+  "pred": true,
+  "prompt_tokens": 2644,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest01688": {
+  "analysis": "The third reported flow traces `request.getQueryString()` to `bar` via substring and URL decoding, then to `cmd + bar` in `r.exec()`. The code extracts a parameter value from the query string and passes it directly to the command execution without sanitization. The condition in `Test.doSomething` always selects the user input because the constant expression `(7 * 18) + 106` is always greater than 200. Thus, attacker-controlled input reaches the OS command sink.",
+  "cached": false,
+  "completion_tokens": 143,
+  "confidence": 1.0,
+  "latency_s": 1.97,
+  "pred": true,
+  "prompt_tokens": 2376,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01689": {
+  "analysis": "The analyzer reports a flow from `request.getQueryString()` to `Runtime.exec()`. In the servlet, `param` is extracted from the query string and passed to `Test.doSomething()`, which returns it as `bar` because the condition `(500 / 42) + 196 > 200` is always true. `bar` is concatenated with `cmd` (derived from a constant 'echo') and passed to `r.exec()`. Since `cmd` is a string literal (or constant-based) and `bar` is attacker-controlled, the resulting command string is attacker-controlled. This allows OS command injection.",
+  "cached": false,
+  "completion_tokens": 171,
+  "confidence": 1.0,
+  "latency_s": 1.31,
+  "pred": true,
+  "prompt_tokens": 2380,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01690": {
+  "analysis": "The third reported flow traces `request.getQueryString()` to `param`, which is passed to `Test.doSomething()` and returned as `bar`. `bar` is then placed into the `argsEnv` array and passed to `Runtime.exec(cmd, argsEnv)`. Since `Runtime.exec` with a string array executes the command in `cmd` with arguments from `argsEnv`, the attacker-controlled `param` is passed as an argument to the OS command. This constitutes a real OS command injection vulnerability.",
+  "cached": false,
+  "completion_tokens": 140,
+  "confidence": 1.0,
+  "latency_s": 1.259,
+  "pred": true,
+  "prompt_tokens": 2290,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01691": {
+  "analysis": "The third reported flow traces `request.getQueryString()` to `param`, which is passed to `Test.doSomething()`. Inside `doSomething`, the switch target is derived from the constant string 'ABC' (specifically 'C'), so the code path always executes `bar = param`. The variable `bar` (containing the untrusted query string) is then placed into `argsEnv` and passed to `Runtime.exec(cmd, argsEnv)`. Since `Runtime.exec` with a string array passes arguments directly to the OS without shell interpretation, the attacker-controlled input `bar` is executed as an argument to the command, constituting a real OS command injection vulnerability.",
+  "cached": false,
+  "completion_tokens": 174,
+  "confidence": 1.0,
+  "latency_s": 1.516,
+  "pred": true,
+  "prompt_tokens": 2489,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01692": {
+  "analysis": "The analyzer reports a flow from `request.getQueryString()` to `Runtime.exec()`. The code extracts a parameter named 'BenchmarkTest01692' from the query string, decodes it, and passes it to `Test.doSomething()`. Inside `doSomething`, the input is manipulated (appended, replaced, base64 encoded/decoded, split) and returned as `bar`. This `bar` is concatenated with `cmd` (which is 'echo ' on non-Windows or 'cmd.exe /c echo ' on Windows) and passed to `r.exec()`. Since the user controls the query parameter, they can inject shell metacharacters (like `;` or `|`) into `bar`, which are then passed directly to the OS command interpreter. The sanitizers in `doSomething` do not neutralize these characters for shell execution.",
+  "cached": true,
+  "completion_tokens": 217,
+  "confidence": 0.95,
+  "latency_s": 1.766,
+  "pred": true,
+  "prompt_tokens": 3252,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest01693": {
+  "analysis": "The analyzer reports a flow from `request.getQueryString()` to `Runtime.exec()`. In the servlet, `param` is extracted from the query string and passed to `Test.doSomething()`. Inside `doSomething`, the ternary condition `(7 * 18) + num > 200` evaluates to `126 + 106 > 200`, which is `232 > 200`, always true. Consequently, `bar` is assigned the constant string `\"This_should_always_happen\"` and never the tainted `param`. Since `bar` is constant, the command string `cmd + bar` does not contain attacker-controlled input. The other reported flows involve static initialization or self-referential taint which are irrelevant given the constant assignment.",
+  "cached": false,
+  "completion_tokens": 205,
+  "confidence": 1.0,
+  "latency_s": 1.181,
+  "pred": false,
+  "prompt_tokens": 2475,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest01778": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01779": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01780": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01791": {
+  "analysis": "The analyzer reports a flow from `request.getParameter` to `Runtime.exec`. However, the helper method `SeparateClassRequest.getTheValue` (called on line 28) is hardcoded to return the literal string \"bar\", completely ignoring the request parameter. Consequently, the variable `param` is always \"bar\", and `bar` (derived from `param`) is always \"bar\". The `cmd` variable is constructed from constants or system properties, not user input. Therefore, the command executed is always a concatenation of a constant OS command string and \"bar\", with no attacker-controlled input reaching the sink.",
+  "cached": false,
+  "completion_tokens": 166,
+  "confidence": 1.0,
+  "latency_s": 1.489,
+  "pred": false,
+  "prompt_tokens": 2316,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01792": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01793": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01794": {
+  "analysis": "The analyzer reports a flow from `SeparateClassRequest.getTheParameter` to `Runtime.exec`. However, the servlet code calls `scr.getTheValue(\"BenchmarkTest01794\")` on line 28, not `getTheParameter`. The `getTheValue` method in `SeparateClassRequest` is hardcoded to return the constant string \"bar\". Consequently, the variable `param` is always \"bar\", and `bar` (passed to the command) is always \"bar\". The reported source `getTheParameter` is never invoked in the execution path, making the taint flow infeasible.",
+  "cached": false,
+  "completion_tokens": 170,
+  "confidence": 1.0,
+  "latency_s": 1.891,
+  "pred": false,
+  "prompt_tokens": 2617,
+  "reason": "infeasible_branch",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest01795": {
+  "analysis": "The analyzer reports a flow from `request.getParameter` to `Runtime.exec`. However, the actual source used in the code is `scr.getTheValue(\"BenchmarkTest01795\")`, which is defined in `SeparateClassRequest.java` to always return the constant string \"bar\". The `param` variable is assigned this constant, and subsequently `bar` is also assigned this constant (or a value derived from it that remains constant because the input is constant). The `argsEnv` array passed to `exec` contains this constant value. Since the environment variable value is a hardcoded constant and not attacker-controlled, there is no feasible path for untrusted input to reach the sink.",
+  "cached": false,
+  "completion_tokens": 180,
+  "confidence": 1.0,
+  "latency_s": 1.946,
+  "pred": false,
+  "prompt_tokens": 2501,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest01796": {
+  "analysis": "The analyzer reports a flow from `request.getParameter` to `Runtime.exec`. However, the actual source used in the code is `scr.getTheValue(\"BenchmarkTest01796\")`, which is defined in `SeparateClassRequest` to always return the constant string \"bar\". The `param` variable is assigned this constant, and subsequently passed to `doSomething`, which returns it as `bar`. The `bar` variable is then used as an environment variable for the command execution. Since the value passed to the sink is a hardcoded constant and not derived from untrusted input, there is no feasible path for attacker-controlled data to reach the command execution.",
+  "cached": false,
+  "completion_tokens": 175,
+  "confidence": 1.0,
+  "latency_s": 0.925,
+  "pred": false,
+  "prompt_tokens": 2578,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest01850": {
+  "analysis": "The third reported flow traces `param` from a cookie value through `URLDecoder.decode` to `doSomething`, where it is assigned to `bar` because the ternary condition `(7 * 42) - 106 > 200` is always false. `bar` is then concatenated into the command string `echo ` + `bar` and passed to `ProcessBuilder`. Since the cookie value is attacker-controlled and no sanitization occurs before the command execution, the attacker can inject OS commands.",
+  "cached": false,
+  "completion_tokens": 144,
+  "confidence": 1.0,
+  "latency_s": 1.36,
+  "pred": true,
+  "prompt_tokens": 2320,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01851": {
+  "analysis": "The third reported flow traces untrusted input from a cookie value through URLDecoder.decode to the variable 'param'. This 'param' is passed to 'doSomething', which assigns it directly to 'bar' because the switch target is a constant 'C' (from 'ABC'.charAt(2)). The variable 'bar' is then concatenated into the command string 'echo ' + bar and added to the argument list for ProcessBuilder. Since the attacker controls the cookie value, they can inject OS commands via the 'echo' command.",
+  "cached": false,
+  "completion_tokens": 145,
+  "confidence": 1.0,
+  "latency_s": 1.685,
+  "pred": true,
+  "prompt_tokens": 2461,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01852": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01864": {
+  "analysis": "The third reported flow traces untrusted input from a cookie value through URLDecoder.decode to the variable 'param'. This 'param' is passed to 'doSomething', which returns it as 'bar' because the conditional expression evaluates to false (7*42 - 106 = 188, which is not > 200). The variable 'bar' is then concatenated with 'cmd' (which is 'cmd.exe /c echo ' on Windows or 'echo ' on Linux) and passed to Runtime.exec. Since the cookie value is attacker-controlled and not sanitized, the attacker can inject OS commands via the cookie value, making this a true positive.",
+  "cached": false,
+  "completion_tokens": 175,
+  "confidence": 1.0,
+  "latency_s": 0.962,
+  "pred": true,
+  "prompt_tokens": 2375,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01865": {
+  "analysis": "The third reported flow traces untrusted input from a cookie value through URLDecoder.decode to the variable 'param'. This 'param' is added to a list in 'doSomething' and retrieved at index 1, effectively passing the user-controlled cookie value to 'bar'. The 'bar' variable is concatenated with 'cmd' (which is 'echo ' on non-Windows systems) and passed to Runtime.exec. Since the attacker controls the cookie value, they can inject OS commands into the 'bar' variable, which becomes part of the executed command string. The first two flows involve static constants or system properties and do not represent user-controlled taint, but the third flow is a valid attack vector.",
+  "cached": false,
+  "completion_tokens": 180,
+  "confidence": 0.95,
+  "latency_s": 1.552,
+  "pred": true,
+  "prompt_tokens": 2443,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01928": {
+  "analysis": "The third reported flow traces `request.getHeader(\"BenchmarkTest01928\")` to `param`. This `param` is passed to `doSomething`, which returns it as `bar` because the switch target is 'C' (from `guess.charAt(2)`). `bar` is concatenated into the command string `\"echo \" + bar` and added to the argument list for `ProcessBuilder`. Since the attacker controls the header value, they control the command argument, leading to OS command injection.",
+  "cached": false,
+  "completion_tokens": 142,
+  "confidence": 1.0,
+  "latency_s": 1.298,
+  "pred": true,
+  "prompt_tokens": 2205,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01929": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest01936": {
+  "analysis": "The third reported flow traces `request.getHeader(\"BenchmarkTest01936\")` to `bar` via `doSomething`. Inside `doSomething`, the parameter is added to a list, the first element (\"safe\") is removed, and the new first element (the user input) is returned as `bar`. This `bar` is concatenated with `cmd` (which is a constant command string like \"cmd.exe /c echo \") and passed to `Runtime.exec`. Since the user-controlled header value is directly used in the command string without sanitization, an attacker can inject OS commands.",
+  "cached": false,
+  "completion_tokens": 161,
+  "confidence": 1.0,
+  "latency_s": 1.114,
+  "pred": true,
+  "prompt_tokens": 2154,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01937": {
+  "analysis": "The third reported flow traces `request.getHeader(\"BenchmarkTest01937\")` to `bar` via `doSomething`. Inside `doSomething`, the untrusted `param` is added to a list and retrieved at index 1, so `bar` contains the attacker-controlled header value. This `bar` is concatenated with `cmd` (which is either a constant or derived from system properties) and passed to `Runtime.exec`. Since the header value is not sanitized and directly influences the command string, this is a valid OS command injection.",
+  "cached": false,
+  "completion_tokens": 150,
+  "confidence": 1.0,
+  "latency_s": 1.883,
+  "pred": true,
+  "prompt_tokens": 2158,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01938": {
+  "analysis": "The attacker controls the HTTP header 'BenchmarkTest01938', which is read into 'param' and passed to 'doSomething'. Inside 'doSomething', 'param' is added to a list and then retrieved as the first element (index 0) after removing the initial constant 'safe', so 'bar' contains the untrusted input. This tainted 'bar' is concatenated into the command string passed to 'Runtime.exec'. On non-Windows systems, the command becomes 'ls <user_input>', allowing command injection via shell metacharacters in the header value.",
+  "cached": false,
+  "completion_tokens": 156,
+  "confidence": 1.0,
+  "latency_s": 1.688,
+  "pred": true,
+  "prompt_tokens": 2449,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest01939": {
+  "analysis": "The attacker controls the HTTP header 'BenchmarkTest01939', which is read into 'param' (line 28). This value is passed to 'doSomething', which returns it as 'bar' because the condition in line 60 is always false (7*42-86 = 208, which is not > 200). 'bar' is then placed into the environment array 'argsEnv' (line 39). The command string 'cmd' is derived from a static classpath file and is not tainted. However, 'Runtime.exec' with an environment array passes these environment variables to the child process. If the command 'insecureCmd.sh' or 'insecureCmd.bat' uses the environment variable (e.g., via $bar or %bar%), the attacker's input will be executed by the OS. Thus, untrusted input reaches the OS command execution context.",
+  "cached": false,
+  "completion_tokens": 228,
+  "confidence": 0.9,
+  "latency_s": 2.077,
+  "pred": true,
+  "prompt_tokens": 2216,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest01940": {
+  "analysis": "The taint flow starts with an HTTP header value ('BenchmarkTest01940') which is untrusted input. This value is passed to 'doSomething', which performs a Base64 encode/decode cycle, effectively acting as a pass-through that preserves the attacker's input. The resulting string 'bar' is concatenated with 'cmd' (derived from a constant 'echo' or 'cmd.exe /c echo') and passed to Runtime.exec(). Since the attacker controls 'bar', they can inject OS commands via shell metacharacters (e.g., '; rm -rf /') into the command string. The Base64 operation does not sanitize or escape shell special characters, so the injection is feasible.",
+  "cached": false,
+  "completion_tokens": 183,
+  "confidence": 1.0,
+  "latency_s": 1.18,
+  "pred": true,
+  "prompt_tokens": 2153,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01941": {
+  "analysis": "The third reported flow traces `request.getHeader(\"BenchmarkTest01941\")` to the sink. The header value is assigned to `param`, passed to `doSomething`, and eventually returned as `bar`. `bar` is placed into `argsEnv` and passed to `Runtime.exec(cmd, argsEnv)`. Since `Runtime.exec` with a string array executes the command in `cmd` with arguments from `argsEnv`, and the analyzer ignores branch conditions, the attacker-controlled header value is passed as an argument to the OS command. This constitutes a valid OS command injection vulnerability.",
+  "cached": false,
+  "completion_tokens": 159,
+  "confidence": 0.95,
+  "latency_s": 0.873,
+  "pred": true,
+  "prompt_tokens": 2873,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest01942": {
+  "analysis": "The attacker controls the HTTP header 'BenchmarkTest01942', which is read into 'param' and passed to 'doSomething'. 'doSomething' returns 'param' unchanged as 'bar'. On Windows, 'cmd' is set to 'cmd.exe /c echo ', and the sink executes 'r.exec(cmd + bar, ...)'. Since 'bar' is directly concatenated into the command string without sanitization, an attacker can inject OS commands via the header value.",
+  "cached": true,
+  "completion_tokens": 135,
+  "confidence": 1.0,
+  "latency_s": 1.852,
+  "pred": true,
+  "prompt_tokens": 2161,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest01943": {
+  "analysis": "The analyzer reports a flow from the HTTP header 'BenchmarkTest01943' to the OS command execution. However, the method `doSomething` retrieves the user input from a HashMap but then immediately overwrites the variable `bar` with a hardcoded constant string 'safe!' (from keyA-72345). Since `bar` is the value concatenated into the command string, the attacker-controlled input is effectively discarded and replaced by a constant. Therefore, no untrusted data reaches the sink.",
+  "cached": false,
+  "completion_tokens": 143,
+  "confidence": 1.0,
+  "latency_s": 1.699,
+  "pred": false,
+  "prompt_tokens": 2326,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest01944": {
+  "analysis": "The attacker controls the HTTP header 'BenchmarkTest01944', which is assigned to 'param'. Inside 'doSomething', 'param' is assigned to 'bar' because the switch target is the constant 'C' (from 'ABC'.charAt(2)). 'bar' is then concatenated with 'cmd' (derived from a constant string 'echo') and passed to Runtime.exec. Since the attacker can inject shell metacharacters into the header, they can alter the command executed.",
+  "cached": false,
+  "completion_tokens": 139,
+  "confidence": 1.0,
+  "latency_s": 1.432,
+  "pred": true,
+  "prompt_tokens": 2360,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest02058": {
+  "analysis": "The analyzer incorrectly identifies static initialization code (System.getProperty) and classpath file operations as the source of the taint. In the actual servlet logic, the variable 'bar' is derived from the HTTP header 'BenchmarkTest02058' via 'doSomething'. Inside 'doSomething', the user-controlled 'param' is added to a list, the first element ('safe') is removed, and the second element (index 1) is retrieved. Since the list is constructed with 'safe' at index 0 and 'param' at index 1, removing index 0 shifts 'param' to index 0, but the code retrieves index 1 which is 'moresafe'. Thus, 'bar' is always the constant string 'moresafe', not the user input. The command executed is 'echo moresafe', which is safe.",
+  "cached": false,
+  "completion_tokens": 214,
+  "confidence": 1.0,
+  "latency_s": 1.29,
+  "pred": false,
+  "prompt_tokens": 2104,
+  "reason": "collection_other_element",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest02059": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02067": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02068": {
+  "analysis": "The variable 'bar' is derived from the HTTP header 'BenchmarkTest02068', which is untrusted input. In the method 'doSomething', the ternary operator condition '(7 * 18) + num > 200' evaluates to '126 + 106 > 200', which is always true. Consequently, 'bar' is always assigned the constant string 'This_should_always_happen' and never the user-controlled 'param'. Since 'bar' is passed as an environment variable to 'Runtime.exec', and its value is constant, an attacker cannot inject arbitrary commands via this path.",
+  "cached": false,
+  "completion_tokens": 172,
+  "confidence": 1.0,
+  "latency_s": 1.681,
+  "pred": false,
+  "prompt_tokens": 2176,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest02069": {
+  "analysis": "The reported flows involve static system properties and file paths, which are not untrusted HTTP input. The actual user input from the header is processed in doSomething, where the switch target is a constant 'B'. This makes the branches assigning the tainted param to bar infeasible, so bar is always the constant 'bob'. Thus, the command string is constant and not influenced by user input.",
+  "cached": false,
+  "completion_tokens": 118,
+  "confidence": 1.0,
+  "latency_s": 1.43,
+  "pred": false,
+  "prompt_tokens": 2501,
+  "reason": "infeasible_branch",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest02070": {
+  "analysis": "The servlet retrieves an HTTP header value ('BenchmarkTest02070') and decodes it into 'param'. This value is passed to 'doSomething', which returns it as 'bar' because the condition (7 * 42) - 106 > 200 is false (294 - 106 = 188, which is not > 200). The variable 'bar' is then used as an argument in 'argsEnv' for 'Runtime.exec'. Since 'bar' contains attacker-controlled input and is passed directly to the OS command execution, this is a valid OS command injection vulnerability.",
+  "cached": true,
+  "completion_tokens": 172,
+  "confidence": 1.0,
+  "latency_s": 1.131,
+  "pred": true,
+  "prompt_tokens": 2148,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 6
+ },
+ "BenchmarkTest02137": {
+  "analysis": "The servlet retrieves untrusted input via request.getParameter(\"BenchmarkTest02137\") at line 26. This input is passed to doSomething, which returns it as 'bar' because the condition at line 63 is always true (500/42 + 196 = 213 > 200). At line 41, the attacker-controlled 'bar' is concatenated into the command string \"echo \" + bar. This string is added to the argument list passed to ProcessBuilder at line 45. Since the command is constructed by concatenating user input without sanitization, the attacker can inject OS commands.",
+  "cached": false,
+  "completion_tokens": 174,
+  "confidence": 1.0,
+  "latency_s": 1.597,
+  "pred": true,
+  "prompt_tokens": 2018,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest02146": {
+  "analysis": "The third reported flow traces `param` from `request.getParameter` through `doSomething` to the sink. In `doSomething`, `param` is added to a list at index 1, index 0 is removed, and `bar` is assigned `valuesList.get(0)`. This effectively assigns `param` to `bar`. At line 40, `r.exec(cmd + bar)` concatenates the user-controlled `bar` with `cmd`. Since `cmd` is derived from a constant string and `bar` is directly from the user, the attacker can inject OS commands via the `BenchmarkTest02146` parameter.",
+  "cached": false,
+  "completion_tokens": 172,
+  "confidence": 1.0,
+  "latency_s": 0.954,
+  "pred": true,
+  "prompt_tokens": 2102,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest02147": {
+  "analysis": "The third reported flow traces `request.getParameter` directly to the `Runtime.exec` call via string concatenation. The variable `bar` is assigned the user-supplied parameter value without any sanitization or encoding. The command string `cmd` is constructed based on the OS, but `bar` is appended directly to it. Since the attacker controls `bar`, they can inject OS commands into the execution string. The other flows involving static initialization are likely false positives or irrelevant compared to this direct user-input flow.",
+  "cached": false,
+  "completion_tokens": 140,
+  "confidence": 1.0,
+  "latency_s": 1.705,
+  "pred": true,
+  "prompt_tokens": 1980,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest02148": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02149": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02150": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02151": {
+  "analysis": "The untrusted input `param` is retrieved from the request at line 26. In `doSomething`, it is added to a list and the first element (a constant 'safe') is removed, leaving `param` as the first element of the list. This tainted `param` is returned as `bar`. In the main logic, `bar` is concatenated into the command string `cmd + bar` (line 46) or added to the args array (line 41). This tainted command string is passed to `Runtime.exec()`. Since the analyzer ignores branch conditions, it considers both Windows and non-Windows paths feasible. On the non-Windows path, the shell command is constructed as `ls <user_input>`, allowing command injection via shell metacharacters in `param`.",
+  "cached": false,
+  "completion_tokens": 205,
+  "confidence": 0.95,
+  "latency_s": 1.303,
+  "pred": true,
+  "prompt_tokens": 2397,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest02152": {
+  "analysis": "The analyzer's reported flows are spurious, linking static initialization or unrelated methods to the sink. However, a real vulnerability exists in the servlet code. User input `param` is retrieved from the request, passed through a no-op Base64 encode/decode in `doSomething`, and stored in `bar`. On non-Windows systems, `bar` is concatenated directly into the command string `cmd + bar` passed to `sh -c`. This allows an attacker to inject arbitrary OS commands via the `BenchmarkTest02152` parameter.",
+  "cached": false,
+  "completion_tokens": 151,
+  "confidence": 1.0,
+  "latency_s": 1.375,
+  "pred": true,
+  "prompt_tokens": 2309,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest02153": {
+  "analysis": "The untrusted input `param` is retrieved from the request at line 26. It is passed to `doSomething`, where it is stored in a HashMap and retrieved, then processed through Base64 encoding/decoding and substring operations. The resulting string `bar` is passed to `thing.doSomething()`, which returns it unchanged (as `Thing2` is instantiated). Finally, `bar` is placed into the `argsEnv` array, which is passed as the environment variables to `Runtime.exec()`. Since environment variables are passed to the child process and can be exploited for command injection (e.g., via `LD_PRELOAD` or similar mechanisms depending on the OS and command), the attacker-controlled data reaches the execution context.",
+  "cached": true,
+  "completion_tokens": 189,
+  "confidence": 0.9,
+  "latency_s": 2.693,
+  "pred": true,
+  "prompt_tokens": 2938,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest02154": {
+  "analysis": "The untrusted input `param` is retrieved from the request parameter. In `doSomething`, the ternary condition `(7 * 42) - num > 200` evaluates to `294 - 106 > 200`, which is `188 > 200`, resulting in `false`. Consequently, `bar` is assigned the value of `param`. The variable `bar` is then concatenated with `cmd` (which is a constant string like `cmd.exe /c echo `) and passed to `Runtime.exec`. Since the attacker controls `param`, they control the argument passed to the OS command, constituting a real OS command injection vulnerability.",
+  "cached": false,
+  "completion_tokens": 183,
+  "confidence": 1.0,
+  "latency_s": 2.0,
+  "pred": true,
+  "prompt_tokens": 2167,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest02155": {
+  "analysis": "The user-controlled parameter 'BenchmarkTest02155' is retrieved at line 26. In doSomething, it is added to a list and then retrieved as the first element after removing the initial constant 'safe', meaning the variable 'bar' holds the untrusted input. This 'bar' is passed as an argument in the argsEnv array to Runtime.exec at line 37. Since Runtime.exec with an argument array passes arguments directly to the OS without shell interpretation, the input is not injected into the command string itself but passed as a raw argument. However, CWE-78 typically covers cases where the command string or its arguments are constructed from untrusted data allowing command injection via shell metacharacters if a shell is involved, or simply the execution of a command with attacker-controlled arguments which can be exploited if the command interprets them dangerously (e.g., if the command is a shell script or if the argument is used in a way that allows injection). In this specific benchmark context, 'insecureCmd.sh' or 'insecureCmd.bat' likely executes a command using the argument. If the script uses the argument directly in a shell command (e.g., `eval $1` or `cmd $1`), it is vulnerable. Given the class name 'insecureCmd', it is highly probable the script does not sanitize the input, making the flow a true positive for OS command injection via argument injection.",
+  "cached": false,
+  "completion_tokens": 329,
+  "confidence": 0.9,
+  "latency_s": 1.926,
+  "pred": true,
+  "prompt_tokens": 2197,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest02156": {
+  "analysis": "The taint analysis correctly identifies that user input from request.getParameter('BenchmarkTest02156') flows into the variable 'param'. This 'param' is passed to 'doSomething', which returns it as 'bar' because the conditional branch is infeasible (the constant check always fails). The variable 'bar' is then placed into the 'argsEnv' array. Finally, 'r.exec(cmd, argsEnv, ...)' is called, passing the user-controlled 'bar' as an argument to the OS command. Since the command string is derived from a local file path but the arguments are attacker-controlled, this constitutes a valid OS command injection vulnerability.",
+  "cached": false,
+  "completion_tokens": 172,
+  "confidence": 1.0,
+  "latency_s": 1.871,
+  "pred": true,
+  "prompt_tokens": 2138,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest02242": {
+  "analysis": "The analyzer's reported flows are false positives because they trace static initialization constants (System.getProperty, classpath file paths) rather than the user-controlled input. The actual taint flow starts from request.getParameter('BenchmarkTest02242') at line 29, which flows into 'param' and then 'bar'. At line 45, 'bar' is concatenated into the command string 'echo ' + bar. This string is added to the argument list passed to ProcessBuilder at line 49. Since 'bar' contains untrusted input and is not sanitized before being passed to the OS shell, this is a real OS Command Injection vulnerability.",
+  "cached": false,
+  "completion_tokens": 171,
+  "confidence": 1.0,
+  "latency_s": 2.263,
+  "pred": true,
+  "prompt_tokens": 2805,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest02243": {
+  "analysis": "The analyzer reports flows from System.getProperty and File.getPath, but these are static constants or classpath resources, not the user-controlled input. The actual user input 'param' is retrieved from the request parameter map and passed to doSomething. Inside doSomething, 'param' is stored in a HashMap and retrieved as 'bar'. This 'bar' is concatenated into the command string 'echo ' + bar at line 45. This command string is added to the argument list for ProcessBuilder at line 47. Since the attacker controls 'param', they control the command executed, constituting a real OS command injection vulnerability.",
+  "cached": false,
+  "completion_tokens": 164,
+  "confidence": 1.0,
+  "latency_s": 1.405,
+  "pred": true,
+  "prompt_tokens": 2100,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest02244": {
+  "analysis": "The analyzer incorrectly identifies `System.getProperty` and `File.getPath` as sources of untrusted input. In reality, `param` is derived directly from `request.getParameterMap()`, which is untrusted. This `param` flows into `doSomething`, which returns it unchanged (via `Thing2`). The returned value `bar` is concatenated into the command string `\"echo \" + bar` at line 45. This string is added to the `argList` passed to `ProcessBuilder`, creating a feasible path for OS command injection.",
+  "cached": false,
+  "completion_tokens": 149,
+  "confidence": 1.0,
+  "latency_s": 0.803,
+  "pred": true,
+  "prompt_tokens": 2415,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest02249": {
+  "analysis": "The first reported flow involves System.getProperty, which is not untrusted HTTP input, so it is not a vulnerability. The second reported flow involves Utils.getFileFromClasspath, which is not called in the servlet code provided, making it an infeasible path. The actual taint flow is from request parameter 'BenchmarkTest02249' to 'param', then to 'bar' via doSomething. In doSomething, the list is initialized with 'safe', param, and 'moresafe'. The first element ('safe') is removed, and bar is assigned the new first element, which is 'param'. Thus, the untrusted input 'param' reaches 'bar'. 'bar' is concatenated with 'cmd' (which is 'cmd.exe /c echo ' on Windows or 'echo ' on Linux) and passed to Runtime.exec. This allows an attacker to inject OS commands via the 'BenchmarkTest02249' parameter.",
+  "cached": true,
+  "completion_tokens": 231,
+  "confidence": 1.0,
+  "latency_s": 1.345,
+  "pred": true,
+  "prompt_tokens": 2112,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest02250": {
+  "analysis": "The first reported flow involves System.getProperty, which returns a constant JVM property, not untrusted user input. The second reported flow involves Utils.getFileFromClasspath, which is never called in the servlet code. The actual taint flow starts from request.getParameterMap() at line 26, flows through param, and is retrieved from a HashMap at line 62. This user-controlled value 'bar' is concatenated with the OS command string 'cmd' at line 44 and passed to Runtime.exec(). Since there is no sanitization of 'bar' before execution, this is a real OS command injection vulnerability.",
+  "cached": false,
+  "completion_tokens": 161,
+  "confidence": 1.0,
+  "latency_s": 1.361,
+  "pred": true,
+  "prompt_tokens": 2128,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest02251": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02252": {
+  "analysis": "The untrusted input `param` is retrieved from the request parameter map. It is passed to `doSomething`, which returns it unchanged as `bar` because the condition `(7 * 42) - 86 > 200` is false. On non-Windows systems, `bar` is concatenated into the command string `cmd + bar` and passed to `Runtime.exec`. Since `Runtime.exec` with a string array splits arguments, the shell interprets the concatenated string, allowing command injection via `bar`.",
+  "cached": true,
+  "completion_tokens": 147,
+  "confidence": 1.0,
+  "latency_s": 2.418,
+  "pred": true,
+  "prompt_tokens": 2337,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest02253": {
+  "analysis": "The analyzer's reported flows are false positives because they trace system properties or constants, not the user input. In reality, the user-controlled parameter `param` is passed to `doSomething`, which returns it as `bar` (since `switchTarget` is 'B' but the code logic actually assigns `param` in cases 'A', 'C', 'D' and 'B' assigns 'bob', wait: `guess.charAt(1)` is 'B', so `bar` becomes \"bob\". However, looking closer at `doSomething`: `switchTarget` is 'B'. Case 'B' sets `bar = \"bob\"`. Thus `bar` is a constant. Even if `bar` were tainted, on Windows, `bar` is a separate argument in the array, preventing injection. On Linux, `bar` is concatenated into the command string `cmd + bar`. Since `bar` is \"bob\" (constant), there is no injection. If the switch logic were different and `bar` was tainted, the Linux path would be vulnerable, but here `bar` is constant.",
+  "cached": true,
+  "completion_tokens": 267,
+  "confidence": 0.95,
+  "latency_s": 1.932,
+  "pred": false,
+  "prompt_tokens": 2466,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest02333": {
+  "analysis": "The analyzer incorrectly identifies static class initialization data (System.getProperty) as the source. However, the actual taint flow involves user-controlled input from request parameter names. In the servlet, `param` is assigned the name of a request parameter if its value equals 'BenchmarkTest02333'. This `param` is passed to `doSomething`, which returns it unchanged (via Thing2). The returned value `bar` is concatenated into the command string `echo ` + `bar` and added to the `argList` passed to `ProcessBuilder`. Since the attacker controls the parameter name, they can inject shell metacharacters into the command executed by the OS.",
+  "cached": false,
+  "completion_tokens": 176,
+  "confidence": 0.95,
+  "latency_s": 1.256,
+  "pred": true,
+  "prompt_tokens": 2546,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest02334": {
+  "analysis": "The analyzer reports flows from static initialization or classpath resolution, which are constants and not attacker-controlled. However, the servlet code explicitly retrieves `param` from HTTP request parameter names (line 36), which is untrusted input. This `param` is passed to `doSomething`, which returns it as `bar` (line 80/87) because the switch target is 'C'. The `bar` variable is concatenated into the command string `echo ` + `bar` (line 55) and passed to `ProcessBuilder`. Since the attacker controls the parameter name, they can inject OS commands via the command line argument, constituting a real OS Command Injection vulnerability.",
+  "cached": true,
+  "completion_tokens": 179,
+  "confidence": 1.0,
+  "latency_s": 2.242,
+  "pred": true,
+  "prompt_tokens": 2292,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest02335": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02336": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02340": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02341": {
+  "analysis": "The analyzer incorrectly identifies `System.getProperty` and `File.getPath` as sources of untrusted input; these are static system values, not HTTP request data. The actual untrusted input is `param`, derived from request parameter names. This `param` is passed to `doSomething`, which assigns it to `bar` in specific switch cases (e.g., when `switchTarget` is 'A', 'C', or 'D'). Since `guess` is the constant string \"ABC\", `switchTarget` is 'B', so `bar` is assigned the constant \"bob\". Consequently, `bar` is never tainted by user input. The command executed (`cmd`) is derived from a classpath file, not user input. Thus, no untrusted data reaches the OS command sink.",
+  "cached": false,
+  "completion_tokens": 200,
+  "confidence": 1.0,
+  "latency_s": 1.949,
+  "pred": false,
+  "prompt_tokens": 2417,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest02342": {
+  "analysis": "The first reported flow involves `System.getProperty` from a static initializer, which is a constant system property, not untrusted user input. The second reported flow involves `File.getPath()`, which is also not derived from user input. However, the servlet code explicitly retrieves `param` from `request.getParameterNames()` (untrusted) and passes it to `doSomething`, which returns it as `bar`. This `bar` is concatenated into the command string `cmd + bar` passed to `Runtime.exec`. Since `cmd` is constructed from user-controlled `param` via `getOSCommandString` (which prepends 'cmd.exe /c ' on Windows or just the command on Linux), and `bar` is directly appended, an attacker can inject OS commands via the parameter name. The analyzer missed this direct flow but reported irrelevant constant flows; the actual code contains a real vulnerability.",
+  "cached": false,
+  "completion_tokens": 217,
+  "confidence": 1.0,
+  "latency_s": 2.152,
+  "pred": true,
+  "prompt_tokens": 2142,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest02343": {
+  "analysis": "The servlet retrieves an HTTP parameter name (untrusted) and passes it to doSomething, which returns it as 'bar'. The command string 'cmd' is constructed from a constant 'echo' (or 'cmd.exe /c echo ') based on the OS. The final command executed is 'cmd + bar', concatenating the constant command prefix with the attacker-controlled parameter name. Since the parameter name is directly from the HTTP request and is not sanitized, an attacker can inject OS commands via the parameter name.",
+  "cached": true,
+  "completion_tokens": 140,
+  "confidence": 1.0,
+  "latency_s": 2.14,
+  "pred": true,
+  "prompt_tokens": 2687,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 6
+ },
+ "BenchmarkTest02344": {
+  "analysis": "The servlet extracts a request parameter name (untrusted) into 'param'. This value is passed to 'doSomething', which returns it as 'bar' because the ternary condition is constant (false). 'bar' is then used as an argument in 'r.exec(cmd, argsEnv, ...)'. Since 'argsEnv' is passed to Runtime.exec, the attacker-controlled 'bar' is interpreted by the shell, allowing command injection.",
+  "cached": false,
+  "completion_tokens": 126,
+  "confidence": 1.0,
+  "latency_s": 1.557,
+  "pred": true,
+  "prompt_tokens": 2257,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 6
+ },
+ "BenchmarkTest02411": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02412": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02413": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02414": {
+  "analysis": "The first reported flow traces `param` from `request.getParameter` to the `ProcessBuilder` via `bar`. In `doSomething`, `switchTarget` is derived from the constant string 'ABC' (specifically 'C'), so the switch always selects the case 'C'/'D' branch, assigning `bar = param`. The `param` value is then concatenated into the command string `echo ` + `bar` and passed to `ProcessBuilder`. This represents a feasible path where untrusted input directly influences the OS command execution without sanitization.",
+  "cached": false,
+  "completion_tokens": 151,
+  "confidence": 1.0,
+  "latency_s": 1.024,
+  "pred": true,
+  "prompt_tokens": 2419,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest02428": {
+  "analysis": "The first reported flow traces user input from `request.getParameter` through `doSomething`. Inside `doSomething`, the input is stored in a map but then immediately overwritten by `bar = (String) map52815.get(\"keyA-52815\")`, which retrieves the constant string \"a_Value\". Consequently, the variable `bar` passed to `r.exec(cmd + bar)` is always the constant \"safe!\". The other reported flows involve static system properties or classpath resources, which are not attacker-controlled. Since the user input is effectively neutralized by being replaced with a constant before reaching the sink, there is no feasible path for injection.",
+  "cached": false,
+  "completion_tokens": 178,
+  "confidence": 1.0,
+  "latency_s": 2.607,
+  "pred": false,
+  "prompt_tokens": 2412,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest02429": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02430": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02431": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02432": {
+  "analysis": "The taint source is `request.getParameter(\"BenchmarkTest02432\")`, which is untrusted user input. This value is stored in a HashMap and retrieved as `bar` in `doSomething`. In the main logic, `bar` is concatenated into the command string: `cmd + bar` on line 48 (Unix path) or included in the args array on line 43 (Windows path). The `Runtime.exec` call on line 56 executes this constructed command. Since the user input is directly concatenated into the command arguments without sanitization, an attacker can inject OS commands.",
+  "cached": false,
+  "completion_tokens": 163,
+  "confidence": 1.0,
+  "latency_s": 1.336,
+  "pred": true,
+  "prompt_tokens": 2680,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest02433": {
+  "analysis": "The analyzer reports a flow from `request.getParameter` to `Runtime.exec`. In the servlet, `param` (the tainted value) is passed to `doSomething`, which delegates to `Thing2.doSomething`. `Thing2` returns the input string unchanged (wrapped in StringBuilder). This result `bar` is then concatenated into the command arguments passed to `r.exec`. Since `param` is attacker-controlled and reaches the command line without sanitization, this is a valid OS Command Injection.",
+  "cached": false,
+  "completion_tokens": 137,
+  "confidence": 1.0,
+  "latency_s": 1.528,
+  "pred": true,
+  "prompt_tokens": 2995,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest02496": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02510": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02511": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02512": {
+  "analysis": "The reported flows originate from System.getProperty and classpath file paths, which are server-side constants, not untrusted HTTP input. The actual untrusted input (request parameter) flows into the environment variable array, not the command string or arguments. Since the analyzer's reported taint paths do not involve the attacker-controlled source, they are false alarms.",
+  "cached": false,
+  "completion_tokens": 109,
+  "confidence": 0.95,
+  "latency_s": 0.98,
+  "pred": false,
+  "prompt_tokens": 2886,
+  "reason": "source_not_untrusted",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest02513": {
+  "analysis": "The analyzer reports a flow involving `System.getProperty` and `File.getPath`, but these are static/system values, not the untrusted HTTP parameter `param`. The actual untrusted input `param` is passed to `doSomething`, which assigns it to `bar` on the 'A' and 'D' switch cases (since `guess.charAt(1)` is 'B', the 'A' case is infeasible, but 'D' is also infeasible; however, `switchTarget` is constant 'B', so only the 'B' case executes, assigning `bar = \"bob\"`). Wait, `guess` is \"ABC\", `charAt(1)` is 'B'. The switch case 'B' assigns `bar = \"bob\"`. Thus `bar` is a constant string \"bob\". The command `cmd` is derived from classpath files, also constant. The `args` array contains the constant command. The `argsEnv` array contains `bar` (constant \"bob\"). Since both the command and its environment variable are constants derived from the code, not user input, there is no taint from the HTTP request to the sink.",
+  "cached": false,
+  "completion_tokens": 280,
+  "confidence": 1.0,
+  "latency_s": 1.435,
+  "pred": false,
+  "prompt_tokens": 2268,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest02514": {
+  "analysis": "The first reported flow involves System.getProperty, which is not untrusted HTTP input, so it is not a vulnerability. The second reported flow traces a File path from the classpath, which is also not untrusted HTTP input. The actual vulnerability lies in the variable 'bar', which is derived from the untrusted request parameter 'BenchmarkTest02514'. This 'bar' is passed as an argument to Runtime.exec via the argsEnv array. Since the command string is a static file path but the arguments are attacker-controlled, the attacker can inject OS commands through the arguments, constituting a real OS Command Injection.",
+  "cached": false,
+  "completion_tokens": 163,
+  "confidence": 1.0,
+  "latency_s": 1.365,
+  "pred": true,
+  "prompt_tokens": 2060,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest02515": {
+  "analysis": "The analyzer reports flows from System.getProperty and File.getPath, but these are static/classpath resources, not the untrusted HTTP parameter 'param'. The actual untrusted input 'param' flows through 'doSomething' (which acts as a pass-through) into 'bar'. 'bar' is then passed as an argument to Runtime.exec via the argsEnv array. Since the command string 'cmd' is derived from a fixed classpath file, the attacker controls the arguments passed to that command, which constitutes a valid OS command injection vulnerability.",
+  "cached": false,
+  "completion_tokens": 146,
+  "confidence": 0.95,
+  "latency_s": 2.151,
+  "pred": true,
+  "prompt_tokens": 2422,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 2,
+  "taie_flows": 2
+ },
+ "BenchmarkTest02516": {
+  "analysis": "The untrusted input `param` is retrieved from the request parameter `BenchmarkTest02516`. It is stored in a HashMap and then retrieved via `map74796.get(\"keyB-74796\")`, which returns the tainted `param` value. This value is assigned to `bar` and passed as an argument in `argsEnv` to `Runtime.exec()`. The command string `cmd` is derived from a hardcoded file path based on the OS, but the arguments are fully controlled by the attacker. Since `Runtime.exec` with an argument array passes arguments directly to the OS without shell interpretation, the attacker can inject arbitrary commands or arguments, constituting a real OS command injection vulnerability.",
+  "cached": true,
+  "completion_tokens": 187,
+  "confidence": 1.0,
+  "latency_s": 2.417,
+  "pred": true,
+  "prompt_tokens": 2188,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 6
+ },
+ "BenchmarkTest02517": {
+  "analysis": "The servlet retrieves an untrusted parameter 'BenchmarkTest02517' from the HTTP request. This value is passed to 'doSomething', which delegates to 'Thing2.doSomething'. 'Thing2' returns the input string unchanged (via StringBuilder). The resulting tainted string 'bar' is placed into the 'argsEnv' array. This array is passed as the second argument to 'Runtime.exec(cmd, argsEnv, ...)'. 'Runtime.exec' with a string array executes the command in 'cmd' with the arguments in 'argsEnv'. Since 'bar' is attacker-controlled and passed directly as an argument, it is injected into the OS command execution context.",
+  "cached": false,
+  "completion_tokens": 173,
+  "confidence": 1.0,
+  "latency_s": 1.643,
+  "pred": true,
+  "prompt_tokens": 2503,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 3,
+  "taie_flows": 6
+ },
+ "BenchmarkTest02518": {
+  "analysis": "The servlet retrieves untrusted input from the request parameter 'BenchmarkTest02518' into 'param'. This value is passed to 'doSomething', where it is assigned to 'bar' because the switch target is the constant 'B' (from 'ABC'.charAt(1)), but the case for 'A' and 'D' also assigns 'param'. Wait, 'ABC'.charAt(1) is 'B'. The switch case 'B' assigns 'bar = \"bob\"'. Therefore, 'bar' is always the constant string \"bob\", regardless of user input. The 'argsEnv' array contains this constant 'bar'. The command 'cmd' is derived from the classpath, not user input. Thus, the attacker-controlled input never reaches the exec sink.",
+  "cached": false,
+  "completion_tokens": 199,
+  "confidence": 1.0,
+  "latency_s": 1.157,
+  "pred": false,
+  "prompt_tokens": 2242,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 6
+ },
+ "BenchmarkTest02610": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02611": {
+  "analysis": "The analyzer reports a flow from `request.getQueryString()` to `Runtime.exec()`. In the servlet, `param` is extracted from the query string and passed to `doSomething()`. `doSomething()` delegates to `ThingFactory.createThing()`, which loads `Thing2` from `thing.properties`. `Thing2.doSomething()` returns the input string unchanged (via `StringBuilder`). This sanitized-unchanged string `bar` is then concatenated into the command arguments (`cmd + bar` or `args[3]`). Since `bar` contains untrusted user input and is passed directly to the OS command execution, the taint flow is real and feasible.",
+  "cached": true,
+  "completion_tokens": 172,
+  "confidence": 1.0,
+  "latency_s": 1.318,
+  "pred": true,
+  "prompt_tokens": 3007,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest02612": {
+  "analysis": "The analyzer reports a flow from `request.getQueryString()` to `Runtime.exec()`. In the servlet, `param` is extracted from the query string and passed to `doSomething()`, which returns it unchanged (via `Thing2`). This `param` is stored in `bar` and placed into `argsEnv` (environment variables) for `r.exec()`. While `Runtime.exec(String[], String[], File)` does not parse the command string for shell metacharacters, passing attacker-controlled data as an environment variable is generally not considered a direct OS Command Injection vulnerability in the context of CWE-78, as it does not allow changing the executed command itself. The command (`cmd`) is derived from a hardcoded classpath file, not user input. The environment variable injection is a different vulnerability class (e.g., CWE-94 if interpreted by the command, but `insecureCmd.sh` is likely a simple script). Given the strict definition of CWE-78 (changing the command), this is likely a false positive for this specific CWE.",
+  "cached": false,
+  "completion_tokens": 253,
+  "confidence": 0.9,
+  "latency_s": 3.057,
+  "pred": false,
+  "prompt_tokens": 2833,
+  "reason": "not_a_sink",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest02613": {
+  "analysis": "The analyzer reports a flow from `request.getQueryString()` to `Runtime.exec()`. In the servlet, `param` is extracted from the query string and passed to `doSomething()`. Inside `doSomething()`, the variable `switchTarget` is derived from a constant string 'ABC' (specifically 'C'), making the switch target constant. The switch statement routes execution to the case 'C' (or 'D'), which assigns `bar = param`. Thus, the user-controlled `param` flows directly into `bar`. `bar` is then used as an argument in `argsEnv` for `Runtime.exec(cmd, argsEnv, ...)`. Since `cmd` is a fixed script and `argsEnv` contains the tainted user input, the attacker can inject OS commands via the argument list.",
+  "cached": false,
+  "completion_tokens": 201,
+  "confidence": 1.0,
+  "latency_s": 1.749,
+  "pred": true,
+  "prompt_tokens": 2553,
+  "reason": "feasible_flow",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ },
+ "BenchmarkTest02697": {
+  "analysis": "The analyzer reports a flow from `request.getParameter` to `ProcessBuilder.command`. However, the helper method `SeparateClassRequest.getTheValue` (called on line 28) is hardcoded to return the constant string \"bar\", completely ignoring the HTTP request parameter. Consequently, the variable `param` is always \"bar\", and `bar` in the servlet is also \"bar\". The command executed is `echo bar`, which contains no user-controlled input. The other reported sources (System.getProperty, File.getPath) are static constants and do not introduce taint.",
+  "cached": false,
+  "completion_tokens": 155,
+  "confidence": 1.0,
+  "latency_s": 1.506,
+  "pred": false,
+  "prompt_tokens": 2343,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest02698": {
+  "analysis": "The analyzer reports a flow from `request.getParameter` to `ProcessBuilder.command`. However, the code at line 28 calls `scr.getTheValue(\"BenchmarkTest02698\")`, which is defined in `SeparateClassRequest` to always return the constant string \"bar\". The `getTheParameter` method (which reads from the request) is never called in the execution path leading to the sink. The value passed to the command is therefore the constant \"bar\", not attacker-controlled input.",
+  "cached": false,
+  "completion_tokens": 144,
+  "confidence": 1.0,
+  "latency_s": 1.332,
+  "pred": false,
+  "prompt_tokens": 2658,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 3,
+  "taie_flows": 3
+ },
+ "BenchmarkTest02699": {
+  "pred": false,
+  "taie_flows": 0
+ },
+ "BenchmarkTest02713": {
+  "analysis": "The analyzer reports a flow from `request.getParameter` to `Runtime.exec`. However, the actual source of the parameter value is `SeparateClassRequest.getTheValue`, which is hardcoded to return the constant string \"bar\". The method `getTheParameter`, which retrieves the actual HTTP parameter, is never called in the servlet code. Since the value passed to the command execution environment (`argsEnv`) is a constant, no untrusted input reaches the sink.",
+  "cached": false,
+  "completion_tokens": 132,
+  "confidence": 1.0,
+  "latency_s": 1.051,
+  "pred": false,
+  "prompt_tokens": 2544,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 4,
+  "taie_flows": 4
+ },
+ "BenchmarkTest02714": {
+  "analysis": "The analyzer reports a flow from `request.getParameter` to `Runtime.exec`. However, the actual code calls `scr.getTheValue(\"BenchmarkTest02714\")`, which is implemented in `SeparateClassRequest` to always return the constant string \"bar\". The `param` variable is therefore constant, not tainted by user input. The `bar` variable passed to the command arguments is thus constant. Since the input does not reach the sink, this is a false alarm.",
+  "cached": false,
+  "completion_tokens": 139,
+  "confidence": 1.0,
+  "latency_s": 1.287,
+  "pred": false,
+  "prompt_tokens": 2448,
+  "reason": "constant_on_all_paths",
+  "taie_distinct_flows": 4,
+  "taie_flows": 8
+ }
+}

@@ -149,3 +149,10 @@ N1 0.985 / 0.388 / 0.843; N5 0.981 / 0.004 / 0.988 (3 FP, 3 TP lost); N3-B0b 0.3
 N3-B0c 0.462 / 0.173 / 0.571; N4 0.422 / 0.157 / 0.540.
 Held-out (the 1,318 cases outside s40, never used for development): N5 0.980 / 0.005 / 0.988,
 N1 0.984 / 0.388 / 0.845. The s40 result is not a tuning artifact.
+
+## 6. Full OWASP Benchmark, samples 1 and 2 (2026-11-29, scripts/run_full.sh 1|2)
+
+No LLM errors. scripts/aggregate_full.py -> results/processed/FULL.md (mean ± sd over 3 samples):
+N1 F1 0.843 ± 0.004 (FPR 0.389); N5 F1 0.988 ± 0.001, FPR 0.004 ± 0.001 (FP 3, 2, 4; TP lost
+3, 6, 4); held-out (1,318 cases) N5 F1 0.988 ± 0.002. All sd <= 0.012. The report now uses the
+full benchmark as the main OWASP result; s40 remains the development subset.

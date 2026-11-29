@@ -1,0 +1,32 @@
+{
+ "content": "{\n  \"analysis\": \"The source is `request.getParameterNames()`, which yields parameter names (strings). The code iterates through these names and assigns the name to `param` only if a corresponding parameter value equals the constant string \\\"BenchmarkTest01426\\\". Thus, `param` is an attacker-controlled parameter name. This `param` is passed to `doSomething`, where it is assigned to `bar` because the switch target is 'C' (from \\\"ABC\\\"). Finally, `bar` (the parameter name) is printed to the response. Since parameter names are user-controlled and printed without encoding, this is a valid XSS vector.\",\n  \"true_positive\": true,\n  \"confidence\": 1.0,\n  \"reason\": \"feasible_flow\"\n}",
+ "reasoning": null,
+ "usage": {
+  "prompt_tokens": 1387,
+  "total_tokens": 1555,
+  "completion_tokens": 168,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.508,
+ "model": "qwen3.6:35b",
+ "tag": "n3:BenchmarkTest01426",
+ "sample": 1,
+ "request": {
+  "model": "qwen3.6:35b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a meticulous Java application-security auditor reviewing alarms from a static taint analyzer. The analyzer is sound-ish but imprecise: it ignores branch conditions, cannot tell which element of a collection is retrieved, merges values across calls, and does not understand most sanitizers. Your job is to decide, for each alarm, whether it is a TRUE vulnerability (attacker-controlled data really reaches the sink on a feasible path, un-neutralized) or a FALSE alarm. Judge the code, not the analyzer."
+   },
+   {
+    "role": "user",
+    "content": "Vulnerability class: CWE-79 Cross-site Scripting (reflected): untrusted input is written into the HTTP response body (response.getWriter().print/println/write/format/printf, ServletOutputStream, etc.) without HTML encoding, so an attacker can inject script into the page.\nUntrusted input = any data from the HTTP request: parameters, parameter names/maps/values, headers and header names, cookies, query string, request URI/path, request body.\n\nThe static analyzer reported the following taint flow(s) in this servlet:\n- source servlet line 28: `java.util.Enumeration<String> names = request.getParameterNames();`\n  sink   servlet line 46: `response.getWriter().println(bar);`\n\nCode (line numbers are given for the servlet file only):\n\n=== FILE: testcode/BenchmarkTest01426.java ===\n   1| package org.owasp.benchmark.testcode;\n   2| \n   3| import java.io.IOException;\n   4| import javax.servlet.ServletException;\n   5| import javax.servlet.annotation.WebServlet;\n   6| import javax.servlet.http.HttpServlet;\n   7| import javax.servlet.http.HttpServletRequest;\n   8| import javax.servlet.http.HttpServletResponse;\n   9| \n  10| @WebServlet(value = \"/BenchmarkTest01426\")\n  11| public class BenchmarkTest01426 extends HttpServlet {\n  12| \n  13|     private static final long serialVersionUID = 1L;\n  14| \n  15|     @Override\n  16|     public void doGet(HttpServletRequest request, HttpServletResponse response)\n  17|             throws ServletException, IOException {\n  18|         doPost(request, response);\n  19|     }\n  20| \n  21|     @Override\n  22|     public void doPost(HttpServletRequest request, HttpServletResponse response)\n  23|             throws ServletException, IOException {\n  24|         response.setContentType(\"text/html;charset=UTF-8\");\n  25| \n  26|         String param = \"\";\n  27|         boolean flag = true;\n  28|         java.util.Enumeration<String> names = request.getParameterNames();\n  29|         while (names.hasMoreElements() && flag) {\n  30|             String name = (String) names.nextElement();\n  31|             String[] values = request.getParameterValues(name);\n  32|             if (values != null) {\n  33|                 for (int i = 0; i < values.length && flag; i++) {\n  34|                     String value = values[i];\n  35|                     if (value.equals(\"BenchmarkTest01426\")) {\n  36|                         param = name;\n  37|                         flag = false;\n  38|                     }\n  39|                 }\n  40|             }\n  41|         }\n  42| \n  43|         String bar = new Test().doSomething(request, param);\n  44| \n  45|         response.setHeader(\"X-XSS-Protection\", \"0\");\n  46|         response.getWriter().println(bar);\n  47|     }\n  48| \n  49|     private class Test {\n  50| \n  51|         public String doSomething(HttpServletRequest request, String param)\n  52|                 throws ServletException, IOException {\n  53| \n  54|             String bar;\n  55|             String guess = \"ABC\";\n  56|             char switchTarget = guess.charAt(2);\n  57| \n  58|             switch (switchTarget) {\n  59|                 case 'A':\n  60|                     bar = param;\n  61|                     break;\n  62|                 case 'B':\n  63|                     bar = \"bobs_your_uncle\";\n  64|                     break;\n  65|                 case 'C':\n  66|                 case 'D':\n  67|                     bar = param;\n  68|                     break;\n  69|                 default:\n  70|                     bar = \"bobs_your_uncle\";\n  71|                     break;\n  72|             }\n  73| \n  74|             return bar;\n  75|         }\n  76|     }\n  77| }\n\n\nDecide whether at least one reported flow is a real CWE-79 vulnerability. Typical reasons for a false alarm: the tainted value is replaced by a constant on every feasible path (e.g. a condition that is always true/false, a switch on a constant); a collection operation returns a different (constant) element than the tainted one; the value is converted to a number/boolean; it is properly encoded/escaped for this sink; for SQL, it is only a bound parameter of a PreparedStatement.\n\nReply with ONLY a JSON object, no other text:\n{\n  \"analysis\": \"<at most 6 short sentences tracing the reported value from source to sink>\",\n  \"true_positive\": true or false,\n  \"confidence\": <number between 0 and 1>,\n  \"reason\": \"<one of: feasible_flow, constant_on_all_paths, infeasible_branch, collection_other_element, type_conversion, sanitized_or_encoded, parameterized_query, not_a_sink, source_not_untrusted, other>\"\n}"
+   }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 4096
+ },
+ "created": "2026-11-29T17:59:44"
+}
