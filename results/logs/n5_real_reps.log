@@ -1,0 +1,26 @@
+[16:16:14] N5-real spark base=n1-qwen3.6-35b-r1 sample=1
+n5-n1-qwen3.6-35b-r1-r1: checked 9, kept 9, {'verified': 1, 'error': 4, 'unfaithful': 1, 'compile_error': 3}
+[16:22:22] N5-real spark base=n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1 sample=1
+n5-n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1-r1: checked 22, kept 22, {'compile_error': 7, 'unfaithful': 9, 'verified': 6}
+[16:24:51] N5-real spark27 base=n1-qwen3.6-35b-r1 sample=1
+n5-n1-qwen3.6-35b-r1-r1: checked 8, kept 8, {'unfaithful': 6, 'verified': 1, 'compile_error': 1}
+[16:26:07] N5-real spark27 base=n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1 sample=1
+n5-n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1-r1: checked 5, kept 5, {'verified': 5}
+[16:26:09] N5-real jolokia base=n1-qwen3.6-35b-r1 sample=1
+n5-n1-qwen3.6-35b-r1-r1: checked 6, kept 6, {'verified': 2, 'exec_crash': 1, 'compile_error': 1, 'unfaithful': 2}
+[16:27:19] N5-real jolokia base=n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1 sample=1
+n5-n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1-r1: checked 4, kept 4, {'unfaithful': 2, 'verified': 2}
+[16:28:05] N5-real spark base=n1-qwen3.6-35b-r2 sample=2
+n5-n1-qwen3.6-35b-r2-r2: checked 9, kept 9, {'verified': 1, 'compile_error': 5, 'unfaithful': 3}
+[16:30:11] N5-real spark base=n3-n2v1-qwen3.6-35b-ci-r2-qwen3.6-35b-r2 sample=2
+    spark 25/36
+n5-n3-n2v1-qwen3.6-35b-ci-r2-qwen3.6-35b-r2-r2: checked 36, kept 36, {'compile_error': 11, 'unfaithful': 17, 'exec_crash': 1, 'verified': 7}
+[16:34:43] N5-real spark27 base=n1-qwen3.6-35b-r2 sample=2
+n5-n1-qwen3.6-35b-r2-r2: checked 6, kept 6, {'verified': 1, 'compile_error': 3, 'unfaithful': 2}
+[16:36:20] N5-real spark27 base=n3-n2v1-qwen3.6-35b-ci-r2-qwen3.6-35b-r2 sample=2
+n5-n3-n2v1-qwen3.6-35b-ci-r2-qwen3.6-35b-r2-r2: checked 8, kept 8, {'exec_exception': 1, 'unfaithful': 3, 'verified': 4}
+[16:36:50] N5-real jolokia base=n1-qwen3.6-35b-r2 sample=2
+n5-n1-qwen3.6-35b-r2-r2: checked 6, kept 6, {'verified': 3, 'unfaithful': 3}
+[16:37:42] N5-real jolokia base=n3-n2v1-qwen3.6-35b-ci-r2-qwen3.6-35b-r2 sample=2
+n5-n3-n2v1-qwen3.6-35b-ci-r2-qwen3.6-35b-r2-r2: checked 0, kept 0, {}
+[16:37:43] done
