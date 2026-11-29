@@ -1,0 +1,258 @@
+[
+ {
+  "source": "request.getPathInfo() and request.getServletPath() on line 51 or 55",
+  "sink": "spark.resource.AbstractResourceHandler.getResource (line 59): `return getResource(pathInContext);`",
+  "faithfulness": 0.636,
+  "n_checked_stmts": 22,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [
+   "StringBuilder sb = new StringBuilder();",
+   "for (String path : paths) {",
+   "if (path != null) {",
+   "if (sb.length() > 0 && !sb.toString().endsWith(\"/\")) {",
+   "sb.append(\"/\");",
+   "if (path.startsWith(\"/\")) {",
+   "sb.append(path.substring(1));",
+   "sb.append(path);"
+  ],
+  "repaired": true,
+  "prompt_tokens": 11825,
+  "completion_tokens": 4419,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "TNT9q/../x~~~~~~~~/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "TNT9q\\..\\x~~~~~~~~/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "The 'path' parameter passed to the constructor. In the context of the Spark framework, this class is typically instantiated with user-supplied paths (e.g., for serving static resources) derived from HTTP request URIs.",
+  "sink": "spark.resource.ExternalResource.ExternalResource (line 40): `file = new File(StringUtils.cleanPath(path));`",
+  "faithfulness": 0.542,
+  "n_checked_stmts": 24,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "private static final Logger LOG = LoggerFactory.getLogger(ExternalResourceHandler.class);",
+   "if (pathInContext == null || !pathInContext.startsWith(\"/\")) {",
+   "throw new MalformedURLException(pathInContext);",
+   "String canonicalPath = UriPath.canonical(pathInContext);",
+   "final String addedPath = addPaths(BASE_RESOURCE_EXTERNAL, canonicalPath);",
+   "if (base == null || base.isEmpty()) {",
+   "if (path == null || path.isEmpty()) {",
+   "if (!base.endsWith(\"/\")) {",
+   "base = base + \"/\";",
+   "if (!path.startsWith(\"/\")) {"
+  ],
+  "repaired": true,
+  "prompt_tokens": 9012,
+  "completion_tokens": 1321,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/var/www/x~~~~~~~~/x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/var/www/TNT9q\\..\\x~~~~~~~~/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "The 'file' field, which is initialized in the constructor from attacker-controlled input.",
+  "sink": "spark.resource.ExternalResource.getInputStream (line 67): `return new FileInputStream(file);`",
+  "faithfulness": 0.375,
+  "n_checked_stmts": 8,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [
+   "List<AbstractResourceHandler> staticResourceHandlers = new ArrayList<>();",
+   "staticResourceHandlers.add(new ClassPathResourceHandler(STATIC_FILES_LOCATION, WELCOME_FILE));",
+   "staticResourceHandlers.add(new ExternalResourceHandler(EXTERNAL_FILES_LOCATION));",
+   "if (resource instanceof ExternalResource) {",
+   "ExternalResource externalResource = (ExternalResource) resource;"
+  ],
+  "repaired": true,
+  "prompt_tokens": 11361,
+  "completion_tokens": 4638,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "null"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "null"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": false,
+  "keep": true
+ },
+ {
+  "source": "The `httpRequest` parameter is passed directly from the servlet container, containing attacker-controlled data (e.g., the URL path). This object is passed to `consumeWithFileResourceHandlers`.",
+  "sink": "spark.staticfiles.StaticFilesConfiguration.consume (line 70): `if (consumeWithFileResourceHandlers(httpRequest, httpResponse)) {`",
+  "faithfulness": 1.0,
+  "n_checked_stmts": 0,
+  "n_methods_shown": 3,
+  "unfaithful_lines": [],
+  "repaired": true,
+  "prompt_tokens": 8853,
+  "completion_tokens": 2840,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "The `httpRequest` parameter originates from the `consume` method, which receives it from the servlet container (attacker-controlled).",
+  "sink": "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers (line 91): `AbstractFileResolvingResource resource = staticResourceHandler.getResource(httpRequest);`",
+  "faithfulness": 0.091,
+  "n_checked_stmts": 11,
+  "n_methods_shown": 4,
+  "unfaithful_lines": [
+   "private static final Logger LOG = LoggerFactory.getLogger(StaticFilesConfiguration.class);",
+   "private static final List<AbstractResourceHandler> staticResourceHandlers = new ArrayList<>();",
+   "static {",
+   "ClassPathResourceHandler classPathHandler = new ClassPathResourceHandler(STATIC_FILES_LOCATION, WELCOME_FILE);",
+   "staticResourceHandlers.add(classPathHandler);",
+   "ExternalResourceHandler externalHandler = new ExternalResourceHandler(EXTERNAL_LOCATION, WELCOME_FILE);",
+   "staticResourceHandlers.add(externalHandler);",
+   "} catch (Exception e) {",
+   "e.printStackTrace();",
+   "private static final Map<String, String> customHeaders = new HashMap<>();"
+  ],
+  "repaired": false,
+  "prompt_tokens": 3333,
+  "completion_tokens": 1753,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "x"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "x"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": false,
+  "keep": true
+ },
+ {
+  "source": "The `resourceLocation` parameter is a String that typically originates from HTTP request parameters or configuration values provided by the user (e.g., static file serving paths in Spark framework).",
+  "sink": "spark.utils.ResourceUtils.getFile (line 182): `return new File(resourceLocation);`",
+  "faithfulness": 0.6,
+  "n_checked_stmts": 10,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "private static final java.util.List<AbstractResourceHandler> staticResourceHandlers = new java.util.ArrayList<>();",
+   "static {",
+   "ExternalResource resource = new ExternalResource(EXTERNAL_LOCATION);",
+   "staticResourceHandlers.add(new ExternalResourceHandler(EXTERNAL_LOCATION, WELCOME_FILE));"
+  ],
+  "repaired": true,
+  "prompt_tokens": 12172,
+  "completion_tokens": 5423,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark27/n5-n1-qwen3.6-35b-r1-r1/_91_0_/Slice.java:23: error: return outside method\n                return;\n                ^\n1 error\n"
+ },
+ {
+  "source": "The `resourceUrl` parameter is derived from `resourceLocation` (which comes from HTTP requests) via `new URL(resourceLocation)` at line 179.",
+  "sink": "spark.utils.ResourceUtils.getFile (line 219): `return new File(toURI(resourceUrl).getSchemeSpecificPart());`",
+  "faithfulness": 0.316,
+  "n_checked_stmts": 19,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "private static final List<AbstractResourceHandler> staticResourceHandlers = new ArrayList<>();",
+   "static {",
+   "staticResourceHandlers.add(new ExternalResourceHandler(EXTERNAL_LOCATION, WELCOME_FILE));",
+   "staticResourceHandlers.add(new ClassPathResourceHandler(STATIC_FILES_LOCATION));",
+   "} catch (Exception e) {",
+   "} catch (Exception e) {",
+   "e.printStackTrace();",
+   "URL url = resource.getURL();",
+   "if (resource != null) {",
+   "URL resourceUrl = resource.getURL();"
+  ],
+  "repaired": false,
+  "prompt_tokens": 3786,
+  "completion_tokens": 1987,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "null"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "null"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": false,
+  "keep": true
+ },
+ {
+  "source": "The `resourceUri` parameter is derived from `resourceLocation` (which comes from HTTP requests) via `new URI(...)` at line 339 or passed directly.",
+  "sink": "spark.utils.ResourceUtils.getFile (line 258): `return new File(resourceUri.getSchemeSpecificPart());`",
+  "faithfulness": 0.333,
+  "n_checked_stmts": 9,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "private static final java.util.List<AbstractResourceHandler> staticResourceHandlers = new java.util.ArrayList<>();",
+   "static {",
+   "staticResourceHandlers.add(new ClassPathResourceHandler(STATIC_FILES_LOCATION, WELCOME_FILE));",
+   "staticResourceHandlers.add(new ExternalResourceHandler(EXTERNAL_LOCATION, WELCOME_FILE));",
+   "URL url = resource.getURL();",
+   "String description = resource.getDescription();"
+  ],
+  "repaired": false,
+  "prompt_tokens": 3785,
+  "completion_tokens": 827,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "null"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "null"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": false,
+  "keep": true
+ }
+]

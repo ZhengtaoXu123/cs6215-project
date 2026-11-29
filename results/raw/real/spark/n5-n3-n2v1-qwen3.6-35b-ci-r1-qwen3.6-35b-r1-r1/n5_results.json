@@ -1,0 +1,629 @@
+[
+ {
+  "source": "spark.http.matching.MatcherFilter.doFilter (line 101): `%v27 = invokeinterface %v18.getHeader(%c26)`",
+  "sink": "spark.resource.ClassPathResource.getURL (line 163): `$1 = invokevirtual %v6.getResource(%v7)`",
+  "faithfulness": 0.615,
+  "n_checked_stmts": 26,
+  "n_methods_shown": 8,
+  "unfaithful_lines": [
+   "AbstractResourceHandler handler = new ClassPathResourceHandler(BASE_RESOURCE, WELCOME_FILE);",
+   "AbstractFileResolvingResource resource = handler.getResource(request);",
+   "String path = pathInContext;",
+   "path = StringUtils.canonicalize(path);",
+   "final String addedPath = addPaths(BASE_RESOURCE, path);",
+   "ClassPathResource resourceObj = new ClassPathResource(addedPath);",
+   "if (path1 == null) {",
+   "if (path2 == null) {",
+   "if (path1.endsWith(\"/\") && path2.startsWith(\"/\")) {",
+   "if (!path1.endsWith(\"/\") && !path2.startsWith(\"/\")) {"
+  ],
+  "repaired": true,
+  "prompt_tokens": 9632,
+  "completion_tokens": 3004,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1-r1/12/Slice.java:110: error: cannot find symbol\n            path = StringUtils.canonicalize(path);\n                              ^\n  symbol:   method canonicalize(String)\n  location: class StringUtils\n1 error\n"
+ },
+ {
+  "source": "spark.http.matching.MatcherFilter.doFilter (line 101): `%v27 = invokeinterface %v18.getHeader(%c26)`",
+  "sink": "spark.resource.ExternalResource.<init> (line 40): `invokespecial %v2.<init>(%v3)`",
+  "faithfulness": 0.812,
+  "n_checked_stmts": 16,
+  "n_methods_shown": 6,
+  "unfaithful_lines": [
+   "```java",
+   "if (pathInContext == null || !pathInContext.startsWith(\"/\")) {",
+   "throw new MalformedURLException(pathInContext);"
+  ],
+  "repaired": true,
+  "prompt_tokens": 8079,
+  "completion_tokens": 4787,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1-r1/13/Slice.java:1: error: illegal character: '`'\n```java\n^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1-r1/13/Slice.java:1: error: illegal character: '`'\n```java\n ^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1-r1/13/Slice.java:1: error: illegal character: '`'\n```java\n  ^\n/Users/zhengtao/Do"
+ },
+ {
+  "source": "spark.http.matching.MatcherFilter.doFilter (line 101): `%v27 = invokeinterface %v18.getHeader(%c26)`",
+  "sink": "spark.utils.ResourceUtils.getFile (line 219): `invokespecial %v15.<init>(%v17)`",
+  "faithfulness": 0.882,
+  "n_checked_stmts": 17,
+  "n_methods_shown": 8,
+  "unfaithful_lines": [
+   "```java",
+   "String path = pathInContext;"
+  ],
+  "repaired": true,
+  "prompt_tokens": 9414,
+  "completion_tokens": 4983,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1-r1/14/Slice.java:1: error: illegal character: '`'\n```java\n^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1-r1/14/Slice.java:1: error: illegal character: '`'\n```java\n ^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1-r1/14/Slice.java:1: error: illegal character: '`'\n```java\n  ^\n/Users/zhengtao/Do"
+ },
+ {
+  "source": "spark.http.matching.MatcherFilter.doFilter (line 101): `%v27 = invokeinterface %v18.getHeader(%c26)`",
+  "sink": "spark.utils.ResourceUtils.getFile (line 222): `invokespecial %v19.<init>(%v20)`",
+  "faithfulness": 0.677,
+  "n_checked_stmts": 31,
+  "n_methods_shown": 8,
+  "unfaithful_lines": [
+   "String path = pathInContext;",
+   "final String addedPath = addPaths(BASE_RESOURCE, path);",
+   "if (WELCOME_FILE != null) {",
+   "resource = new ClassPathResource(addPaths(resource.getPath(), WELCOME_FILE));",
+   "if (resource == null) {",
+   "URL url = resource.getURL();",
+   "String description = resource.getDescription();",
+   "if (basePath == null) {",
+   "if (path == null) {",
+   "if (basePath.endsWith(\"/\")) {"
+  ],
+  "repaired": true,
+  "prompt_tokens": 12851,
+  "completion_tokens": 4643,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1-r1/15/Slice.java:11: error: cannot find symbol\nimport spark.utils.UriPath;\n                  ^\n  symbol:   class UriPath\n  location: package spark.utils\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1-r1/15/Slice.java:43: error: cannot find symbol\n        path = UriPath.canonical(path);\n               ^\n  symbol:   variable UriPath\n  location: class Slice\n2 errors\n"
+ },
+ {
+  "source": "spark.resource.AbstractResourceHandler.getResource (line 54): `$2 = invokeinterface $1.getServletPath()`",
+  "sink": "spark.resource.ExternalResource.<init> (line 40): `invokespecial %v2.<init>(%v3)`",
+  "faithfulness": 0.364,
+  "n_checked_stmts": 11,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "String servletPath = request.getServletPath();",
+   "String pathInfo = request.getPathInfo();",
+   "String path = pathInContext;",
+   "String addedPath = addPaths(BASE_RESOURCE, path);",
+   "if (base == null) {",
+   "if (path == null) {",
+   "if (base.endsWith(\"/\")) {"
+  ],
+  "repaired": true,
+  "prompt_tokens": 11490,
+  "completion_tokens": 3423,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1-r1/45/Slice.java:13: error: cannot find symbol\nimport spark.utils.UriPath;\n                  ^\n  symbol:   class UriPath\n  location: package spark.utils\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1-r1/45/Slice.java:41: error: cannot find symbol\n        path = UriPath.canonical(path);\n               ^\n  symbol:   variable UriPath\n  location: class Slice\n2 errors\n"
+ },
+ {
+  "source": "spark.resource.AbstractResourceHandler.getResource (line 54): `$2 = invokeinterface $1.getServletPath()`",
+  "sink": "spark.utils.ResourceUtils.getFile (line 219): `invokespecial %v15.<init>(%v17)`",
+  "faithfulness": 0.571,
+  "n_checked_stmts": 28,
+  "n_methods_shown": 8,
+  "unfaithful_lines": [
+   "private static final Logger LOG = LoggerFactory.getLogger(ClassPathResourceHandler.class);",
+   "List<AbstractResourceHandler> staticResourceHandlers = new ArrayList<>();",
+   "ClassPathResourceHandler classPathHandler = new ClassPathResourceHandler(STATIC_FILES_LOCATION, WELCOME_FILE);",
+   "staticResourceHandlers.add(classPathHandler);",
+   "ExternalResourceHandler externalHandler = new ExternalResourceHandler(EXTERNAL_FILES_LOCATION);",
+   "staticResourceHandlers.add(externalHandler);",
+   "URL url = resource.getURL();",
+   "String description = resource.getDescription();",
+   "if (path1 == null) {",
+   "if (path2 == null) {"
+  ],
+  "repaired": true,
+  "prompt_tokens": 10107,
+  "completion_tokens": 1938,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "null"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "null"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": false,
+  "keep": true
+ },
+ {
+  "source": "spark.resource.AbstractResourceHandler.getResource (line 54): `$2 = invokeinterface $1.getServletPath()`",
+  "sink": "spark.utils.ResourceUtils.getFile (line 222): `invokespecial %v19.<init>(%v20)`",
+  "faithfulness": 0.5,
+  "n_checked_stmts": 6,
+  "n_methods_shown": 8,
+  "unfaithful_lines": [
+   "String servletPath = request.getServletPath();",
+   "String pathInfo = request.getPathInfo();",
+   "String path = pathInContext;"
+  ],
+  "repaired": true,
+  "prompt_tokens": 12091,
+  "completion_tokens": 5843,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1-r1/47/Slice.java:38: error: cannot find symbol\n        String pathInContext = addPaths(servletPath, pathInfo);\n                               ^\n  symbol:   method addPaths(String,String)\n  location: class Slice\n1 error\n"
+ },
+ {
+  "source": "spark.resource.AbstractResourceHandler.getResource (line 55): `$3 = invokeinterface $1.getPathInfo()`",
+  "sink": "spark.resource.ExternalResource.<init> (line 40): `invokespecial %v2.<init>(%v3)`",
+  "faithfulness": 0.286,
+  "n_checked_stmts": 14,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "String servletPath = request.getServletPath();",
+   "String pathInfo = request.getPathInfo();",
+   "String path = pathInContext;",
+   "final String addedPath = addPaths(BASE_RESOURCE, path);",
+   "/*",
+   "if (base == null) {",
+   "if (path == null) {",
+   "*/",
+   "if (base == null) {",
+   "if (path == null) {"
+  ],
+  "repaired": false,
+  "prompt_tokens": 4130,
+  "completion_tokens": 1433,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/var/www//x~~~~~~~~//x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/var/www//TNT9q\\..\\x~~~~~~~~//TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.resource.AbstractResourceHandler.getResource (line 55): `$3 = invokeinterface $1.getPathInfo()`",
+  "sink": "spark.utils.ResourceUtils.getFile (line 219): `invokespecial %v15.<init>(%v17)`",
+  "faithfulness": 0.789,
+  "n_checked_stmts": 19,
+  "n_methods_shown": 8,
+  "unfaithful_lines": [
+   "```java",
+   "private static final List<AbstractResourceHandler> staticResourceHandlers = new ArrayList<>();",
+   "static {",
+   "ClassPathResourceHandler classPathHandler = new ClassPathResourceHandler(STATIC_FILES_LOCATION);"
+  ],
+  "repaired": true,
+  "prompt_tokens": 10905,
+  "completion_tokens": 5458,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1-r1/54/Slice.java:1: error: illegal character: '`'\n```java\n^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1-r1/54/Slice.java:1: error: illegal character: '`'\n```java\n ^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n3-n2v1-qwen3.6-35b-ci-r1-qwen3.6-35b-r1-r1/54/Slice.java:1: error: illegal character: '`'\n```java\n  ^\n/Users/zhengtao/Do"
+ },
+ {
+  "source": "spark.resource.JarResourceHandler.getResource (line 67): `$2 = invokeinterface $1.getServletPath()`",
+  "sink": "spark.resource.ClassPathResource.getInputStream (line 141): `$1 = invokevirtual %v6.getResourceAsStream(%v7)`",
+  "faithfulness": 0.609,
+  "n_checked_stmts": 23,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [
+   "ClassPathResource resource = new ClassPathResource(pathInContext, Slice.class.getClassLoader());",
+   "StringBuilder sb = new StringBuilder();",
+   "for (String path : paths) {",
+   "if (path != null) {",
+   "if (sb.length() > 0 && !sb.toString().endsWith(\"/\")) {",
+   "sb.append(\"/\");",
+   "if (path.startsWith(\"/\")) {",
+   "sb.append(path.substring(1));",
+   "sb.append(path);"
+  ],
+  "repaired": true,
+  "prompt_tokens": 7844,
+  "completion_tokens": 1219,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "TNT9q/../x~~~~~~~~/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "TNT9q\\..\\x~~~~~~~~/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.resource.JarResourceHandler.getResource (line 67): `$2 = invokeinterface $1.getServletPath()`",
+  "sink": "spark.resource.ClassPathResource.getURL (line 161): `$1 = invokevirtual %v4.getResource(%v5)`",
+  "faithfulness": 0.765,
+  "n_checked_stmts": 17,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [
+   "String resourcePath = addPaths(BASE_RESOURCE, pathInContext);",
+   "if (path1 == null) {",
+   "if (path2 == null) {",
+   "if (path1.endsWith(\"/\")) {"
+  ],
+  "repaired": false,
+  "prompt_tokens": 3574,
+  "completion_tokens": 916,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/public//TNT9q/../x~~~~~~~~//TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/public//TNT9q\\..\\x~~~~~~~~//TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.resource.JarResourceHandler.getResource (line 68): `$3 = invokeinterface $1.getPathInfo()`",
+  "sink": "spark.resource.ClassPathResource.exists (line 122): `$1 = invokevirtual %v6.getResource(%v7)`",
+  "faithfulness": 0.619,
+  "n_checked_stmts": 21,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [
+   "private static final ClassPathResourceHandler classPathResourceHandler = new ClassPathResourceHandler(STATIC_FILES_LOCATION);",
+   "private static final ExternalResourceHandler externalResourceHandler = new ExternalResourceHandler(STATIC_FILES_EXTERNAL_LOCATION);",
+   "private static final JarResourceHandler jarResourceHandler = new JarResourceHandler(STATIC_FILES_LOCATION, WELCOME_FILE);",
+   "private static final StaticFilesConfiguration staticFilesConfiguration = new StaticFilesConfiguration();",
+   "if (path1 == null) {",
+   "if (path2 == null) {",
+   "if (path1.endsWith(\"/\") && path2.startsWith(\"/\")) {",
+   "if (!path1.endsWith(\"/\") && !path2.startsWith(\"/\")) {"
+  ],
+  "repaired": true,
+  "prompt_tokens": 8812,
+  "completion_tokens": 2343,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.resource.JarResourceHandler.getResource (line 68): `$3 = invokeinterface $1.getPathInfo()`",
+  "sink": "spark.resource.ClassPathResource.getURL (line 161): `$1 = invokevirtual %v4.getResource(%v5)`",
+  "faithfulness": 0.591,
+  "n_checked_stmts": 22,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [
+   "if (path1 == null) {",
+   "path1 = \"\";",
+   "if (path2 == null) {",
+   "path2 = \"\";",
+   "if (path1.isEmpty()) {",
+   "if (path2.isEmpty()) {",
+   "if (path1.endsWith(\"/\")) {",
+   "if (path2.startsWith(\"/\")) {",
+   "if (path2.startsWith(\"/\")) {"
+  ],
+  "repaired": true,
+  "prompt_tokens": 10632,
+  "completion_tokens": 3777,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.resource.JarResourceHandler.getResource (line 68): `$3 = invokeinterface $1.getPathInfo()`",
+  "sink": "spark.resource.ClassPathResource.getURL (line 163): `$1 = invokevirtual %v6.getResource(%v7)`",
+  "faithfulness": 0.565,
+  "n_checked_stmts": 23,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [
+   "if (path1 == null) {",
+   "path1 = \"\";",
+   "if (path2 == null) {",
+   "path2 = \"\";",
+   "if (path1.length() > 0 && !path1.endsWith(\"/\")) {",
+   "path1 = path1 + \"/\";",
+   "if (path2.length() > 0 && path2.startsWith(\"/\")) {",
+   "path2 = path2.substring(1);",
+   "String baseResource = STATIC_FILES_LOCATION;",
+   "String fullPath = addPaths(STATIC_FILES_LOCATION, pathInContext);"
+  ],
+  "repaired": false,
+  "prompt_tokens": 3573,
+  "completion_tokens": 1612,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/public/TNT9q/../x~~~~~~~~/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/public/TNT9q\\..\\x~~~~~~~~/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.resource.JarResourceHandler.getResource (line 71): `$2 = invokeinterface $1.getServletPath()`",
+  "sink": "spark.resource.ClassPathResource.getInputStream (line 141): `$1 = invokevirtual %v6.getResourceAsStream(%v7)`",
+  "faithfulness": 0.619,
+  "n_checked_stmts": 21,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [
+   "if (path1 == null) {",
+   "path1 = \"\";",
+   "if (path2 == null) {",
+   "path2 = \"\";",
+   "if (path1.length() > 0 && !path1.endsWith(\"/\")) {",
+   "path1 = path1 + \"/\";",
+   "if (path2.length() > 0 && path2.startsWith(\"/\")) {",
+   "path2 = path2.substring(1);"
+  ],
+  "repaired": false,
+  "prompt_tokens": 3573,
+  "completion_tokens": 2010,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.resource.JarResourceHandler.getResource (line 71): `$2 = invokeinterface $1.getServletPath()`",
+  "sink": "spark.resource.ClassPathResource.getURL (line 161): `$1 = invokevirtual %v4.getResource(%v5)`",
+  "faithfulness": 1.0,
+  "n_checked_stmts": 13,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [],
+  "repaired": true,
+  "prompt_tokens": 8101,
+  "completion_tokens": 1738,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.resource.JarResourceHandler.getResource (line 71): `$2 = invokeinterface $1.getServletPath()`",
+  "sink": "spark.resource.ClassPathResource.getURL (line 163): `$1 = invokevirtual %v6.getResource(%v7)`",
+  "faithfulness": 0.765,
+  "n_checked_stmts": 17,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [
+   "StringBuilder sb = new StringBuilder();",
+   "for (String path : paths) {",
+   "if (path != null) {",
+   "sb.append(path);"
+  ],
+  "repaired": true,
+  "prompt_tokens": 8144,
+  "completion_tokens": 1327,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.servlet.FilterTools.getRelativePath (line 34): `%v5 = invokeinterface $0.getRequestURI()`",
+  "sink": "spark.resource.ClassPathResource.exists (line 120): `$1 = invokevirtual %v4.getResource(%v5)`",
+  "faithfulness": 0.933,
+  "n_checked_stmts": 15,
+  "n_methods_shown": 3,
+  "unfaithful_lines": [
+   "String filterPath = \"\";"
+  ],
+  "repaired": false,
+  "prompt_tokens": 2002,
+  "completion_tokens": 482,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.servlet.FilterTools.getRelativePath (line 34): `%v5 = invokeinterface $0.getRequestURI()`",
+  "sink": "spark.resource.ClassPathResource.exists (line 122): `$1 = invokevirtual %v6.getResource(%v7)`",
+  "faithfulness": 0.966,
+  "n_checked_stmts": 29,
+  "n_methods_shown": 3,
+  "unfaithful_lines": [
+   "String filterPath = \"\";"
+  ],
+  "repaired": false,
+  "prompt_tokens": 2002,
+  "completion_tokens": 3257,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.servlet.FilterTools.getRelativePath (line 34): `%v5 = invokeinterface $0.getRequestURI()`",
+  "sink": "spark.resource.ClassPathResource.getInputStream (line 141): `$1 = invokevirtual %v6.getResourceAsStream(%v7)`",
+  "faithfulness": 0.824,
+  "n_checked_stmts": 17,
+  "n_methods_shown": 3,
+  "unfaithful_lines": [
+   "String filterPath = \"\";",
+   "String baseResource = \"/public\";",
+   "String resourcePath = baseResource + path;"
+  ],
+  "repaired": false,
+  "prompt_tokens": 2054,
+  "completion_tokens": 532,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/public/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/public/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.servlet.FilterTools.getRelativePath (line 34): `%v5 = invokeinterface $0.getRequestURI()`",
+  "sink": "spark.resource.ClassPathResource.getURL (line 161): `$1 = invokevirtual %v4.getResource(%v5)`",
+  "faithfulness": 0.933,
+  "n_checked_stmts": 15,
+  "n_methods_shown": 3,
+  "unfaithful_lines": [
+   "String filterPath = \"\";"
+  ],
+  "repaired": false,
+  "prompt_tokens": 2055,
+  "completion_tokens": 360,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.servlet.FilterTools.getRelativePath (line 34): `%v5 = invokeinterface $0.getRequestURI()`",
+  "sink": "spark.resource.ExternalResource.<init> (line 40): `invokespecial %v2.<init>(%v3)`",
+  "faithfulness": 0.933,
+  "n_checked_stmts": 15,
+  "n_methods_shown": 3,
+  "unfaithful_lines": [
+   "String filterPath = \"\";"
+  ],
+  "repaired": false,
+  "prompt_tokens": 1907,
+  "completion_tokens": 280,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ }
+]

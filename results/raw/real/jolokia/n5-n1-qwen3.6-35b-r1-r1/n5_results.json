@@ -1,0 +1,156 @@
+[
+ {
+  "source": "The 'callback' parameter is retrieved from the HTTP request via pReq.getParameter(ConfigKey.CALLBACK.getKeyValue()) in the calling method sendResponse (line 472).",
+  "sink": "org.jolokia.http.AgentServlet.sendAllJSON (line 499): `String content = callback == null ? json : callback + \"(\" + json + \");\";`",
+  "faithfulness": 1.0,
+  "n_checked_stmts": 1,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [],
+  "repaired": false,
+  "prompt_tokens": 2222,
+  "completion_tokens": 3200,
+  "runs": [
+   {
+    "marker": "TNT9q<b>",
+    "exec_status": "ok",
+    "sink_value": "TNT9q<b>~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "The 'callback' parameter is retrieved from the HTTP request via pReq.getParameter(ConfigKey.CALLBACK.getKeyValue()) in the calling method sendResponse (line 472).",
+  "sink": "org.jolokia.http.AgentServlet.sendStreamingResponse (line 492): `IoUtil.streamResponseAndClose(writer, pJson, pCallback);`",
+  "faithfulness": 1.0,
+  "n_checked_stmts": 1,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [],
+  "repaired": false,
+  "prompt_tokens": 2057,
+  "completion_tokens": 807,
+  "runs": [
+   {
+    "marker": "TNT9q<b>",
+    "exec_status": "ok",
+    "sink_value": "TNT9q<b>~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "The 'callback' parameter is passed into this method. In the context of Jolokia, this method is used to handle JSONP requests where the 'callback' parameter corresponds to the 'callback' query parameter from the HTTP request, which is attacker-controlled.",
+  "sink": "org.jolokia.util.IoUtil.streamResponseAndClose (line 36): `pWriter.write(callback);`",
+  "faithfulness": 0.696,
+  "n_checked_stmts": 23,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "JSONStreamAware pJson = new JSONStreamAware() {",
+   "@Override",
+   "out.write(\"{}\");",
+   "Writer writer = new OutputStreamWriter(System.out, \"UTF-8\"); // Dummy writer, not used for actual output in slice",
+   "streamResponseAndClose(writer, pJson, callback);",
+   "writer.close();",
+   "private static final String STREAM_END_MARKER = \"\"; // Value not strictly needed for the slice logic, but present in original"
+  ],
+  "repaired": false,
+  "prompt_tokens": 3534,
+  "completion_tokens": 519,
+  "runs": [
+   {
+    "marker": "TNT9q<b>",
+    "exec_status": "crash",
+    "sink_value": ""
+   }
+  ],
+  "status": "exec_crash",
+  "keep": true
+ },
+ {
+  "source": "The parameter pName is derived from the HTTP request URI path (specifically the operation type segment) handled by Jolokia's servlet dispatcher.",
+  "sink": "org.jolokia.util.RequestType.getTypeByName (line 69): `throw new IllegalArgumentException(\"No type with name '\" + pName + \"' exists\");`",
+  "faithfulness": 0.083,
+  "n_checked_stmts": 12,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "String pathInfo = request.getRequestURI();",
+   "String queryString = request.getQueryString();",
+   "Map<ConfigKey, String> config = new HashMap<>();",
+   "String agentId = \"\";",
+   "ProcessingParameters pProcessingParameters = new ProcessingParameters(config, agentId);",
+   "String extractedPathInfo = extractPathInfo(pathInfo, pProcessingParameters);",
+   "Stack<String> elements = EscapeUtil.extractElementsFromPath(extractedPathInfo);",
+   "if (elements.size() != 0) {",
+   "String pName = elements.pop();",
+   "String sinkArg = \"No type with name '\" + pName + \"' exists\";"
+  ],
+  "repaired": true,
+  "prompt_tokens": 7585,
+  "completion_tokens": 4220,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/jolokia/n5-n1-qwen3.6-35b-r1-r1/_131_0_/Slice.java:23: error: ProcessingParameters(Map<ConfigKey,String>,String) is not public in ProcessingParameters; cannot be accessed from outside package\n        ProcessingParameters pProcessingParameters = new ProcessingParameters(config, agentId);\n                                                     ^\n1 error\n"
+ },
+ {
+  "source": "pParsedUri.getParameter(ConfigKey.CALLBACK.getKeyValue())",
+  "sink": "org.jolokia.jvmagent.handler.JolokiaHttpHandler.sendAllJSON (line 363): `String content = callback == null ? json : callback + \"(\" + json + \");\";`",
+  "faithfulness": 0.154,
+  "n_checked_stmts": 13,
+  "n_methods_shown": 6,
+  "unfaithful_lines": [
+   "String uriString = request.getRequestURI();",
+   "String queryString = request.getQueryString();",
+   "URI uri;",
+   "if (queryString != null) {",
+   "uri = new URI(uriString + \"?\" + queryString);",
+   "uri = new URI(uriString);",
+   "JSONAware json = new JSONObject();",
+   "((JSONObject) json).put(\"status\", \"OK\");",
+   "String jsonStr = json.toJSONString();",
+   "String callback = parsedUri.getParameter(ConfigKey.CALLBACK.getKeyValue());"
+  ],
+  "repaired": true,
+  "prompt_tokens": 7737,
+  "completion_tokens": 1845,
+  "runs": [
+   {
+    "marker": "TNT9q<b>",
+    "exec_status": "ok",
+    "sink_value": "TNT9q<b>~~~~~~~~({\"status\":\"OK\"});"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "pParsedUri.getParameter(ConfigKey.CALLBACK.getKeyValue())",
+  "sink": "org.jolokia.jvmagent.handler.JolokiaHttpHandler.sendStreamingResponse (line 348): `IoUtil.streamResponseAndClose(writer, pJson, callback);`",
+  "faithfulness": 0.0,
+  "n_checked_stmts": 5,
+  "n_methods_shown": 6,
+  "unfaithful_lines": [
+   "String uriString = request.getRequestURI();",
+   "String queryString = request.getQueryString();",
+   "String contextPath = \"\";",
+   "ParsedUri parsedUri = new ParsedUri(URI.create(uriString + (queryString != null ? \"?\" + queryString : \"\")), contextPath);",
+   "String callback = parsedUri.getParameter(ConfigKey.CALLBACK.getKeyValue());"
+  ],
+  "repaired": true,
+  "prompt_tokens": 6378,
+  "completion_tokens": 1242,
+  "runs": [
+   {
+    "marker": "TNT9q<b>",
+    "exec_status": "ok",
+    "sink_value": "TNT9q<b>~~~~~~~~"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": true,
+  "keep": true
+ }
+]

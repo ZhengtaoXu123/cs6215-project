@@ -1,0 +1,56 @@
+[
+ {
+  "source": "The 'callback' parameter is retrieved from the HTTP request via pReq.getParameter(ConfigKey.CALLBACK.getKeyValue()) in the calling method sendResponse (line 472).",
+  "sink": "org.jolokia.http.AgentServlet.sendAllJSON@L499",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.http.AgentServlet.sendAllJSON"
+  ],
+  "confidence": 0.9,
+  "explanation": "The callback name, which is attacker-controlled via the request parameter, is concatenated directly into the response body as part of a JSONP response. It is not HTML-encoded or validated against a whitelist of safe characters, allowing an attacker to inject arbitrary JavaScript code into the page."
+ },
+ {
+  "source": "The 'callback' parameter is retrieved from the HTTP request via pReq.getParameter(ConfigKey.CALLBACK.getKeyValue()) in the calling method sendResponse (line 472).",
+  "sink": "org.jolokia.http.AgentServlet.sendStreamingResponse@L492",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.http.AgentServlet.sendStreamingResponse"
+  ],
+  "confidence": 0.9,
+  "explanation": "The callback name is passed to IoUtil.streamResponseAndClose. Assuming this utility function writes the callback prefix to the output stream (standard for JSONP streaming), the unvalidated callback string is written directly to the HTTP response body without encoding, enabling XSS."
+ },
+ {
+  "source": "The 'callback' parameter is passed into this method. In the context of Jolokia, this method is used to handle JSONP requests where the 'callback' parameter corresponds to the 'callback' query parameter from the HTTP request, which is attacker-controlled.",
+  "sink": "org.jolokia.util.IoUtil.streamResponseAndClose@L36",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.9,
+  "explanation": "The 'callback' string is written directly to the response writer without HTML encoding. If an attacker supplies a malicious script in the callback parameter, it will be executed in the context of the victim's browser when the JSONP response is loaded."
+ },
+ {
+  "source": "The parameter pName is derived from the HTTP request URI path (specifically the operation type segment) handled by Jolokia's servlet dispatcher.",
+  "sink": "org.jolokia.util.RequestType.getTypeByName@L69",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.9,
+  "explanation": "The method throws an IllegalArgumentException containing the raw, unescaped value of pName in the error message. If this exception is caught and its message is written directly to the HTTP response body (e.g., via response.getWriter().print(throwable.getMessage())) without HTML encoding, it results in reflected XSS."
+ },
+ {
+  "source": "pParsedUri.getParameter(ConfigKey.CALLBACK.getKeyValue())",
+  "sink": "org.jolokia.jvmagent.handler.JolokiaHttpHandler.sendAllJSON@L363",
+  "cve_hit": true,
+  "fixed_methods_on_path": [
+   "org.jolokia.jvmagent.handler.JolokiaHttpHandler.sendAllJSON"
+  ],
+  "confidence": 0.9,
+  "explanation": "The 'callback' parameter is extracted directly from the HTTP request URI query parameters. It is concatenated into the response body as part of a JSONP response without HTML/JavaScript encoding. If an attacker controls the callback name, they can inject arbitrary JavaScript code into the page."
+ },
+ {
+  "source": "pParsedUri.getParameter(ConfigKey.CALLBACK.getKeyValue())",
+  "sink": "org.jolokia.jvmagent.handler.JolokiaHttpHandler.sendStreamingResponse@L348",
+  "cve_hit": false,
+  "fixed_methods_on_path": [],
+  "confidence": 0.9,
+  "explanation": "Similar to sendAllJSON, the 'callback' parameter from the request is passed to IoUtil.streamResponseAndClose. This utility writes the callback string directly to the output stream as part of a JSONP response without encoding, allowing XSS injection."
+ }
+]

@@ -1,0 +1,24 @@
+{
+ "base_run": "n2v1-qwen3.6-35b-ci-r2",
+ "method": "N5-real",
+ "n5_base": "n3-n2v1-qwen3.6-35b-ci-r2-qwen3.6-35b-r2",
+ "prompt": "n5_real.v1",
+ "model": "qwen3.6:35b",
+ "sample": 2,
+ "n_checked": 8,
+ "status_counts": {
+  "exec_exception": 1,
+  "unfaithful": 3,
+  "verified": 4
+ },
+ "wall_seconds": 111.88,
+ "llm": {
+  "calls": 96,
+  "cache_hits": 6,
+  "prompt_tokens": 314806,
+  "completion_tokens": 27257,
+  "latency_s": 77.248,
+  "errors": 0
+ },
+ "dry_run": false
+}

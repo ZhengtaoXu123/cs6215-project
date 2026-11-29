@@ -1,0 +1,144 @@
+[
+ {
+  "source": "spark.servlet.FilterTools.getRelativePath (line 34): `%v5 = invokeinterface $0.getRequestURI()`",
+  "sink": "spark.resource.ClassPathResource.exists (line 120): `$1 = invokevirtual %v4.getResource(%v5)`",
+  "faithfulness": 0.933,
+  "n_checked_stmts": 15,
+  "n_methods_shown": 3,
+  "unfaithful_lines": [
+   "String filterPath = \"\";"
+  ],
+  "repaired": false,
+  "prompt_tokens": 2002,
+  "completion_tokens": 482,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.servlet.FilterTools.getRelativePath (line 34): `%v5 = invokeinterface $0.getRequestURI()`",
+  "sink": "spark.resource.ClassPathResource.exists (line 122): `$1 = invokevirtual %v6.getResource(%v7)`",
+  "faithfulness": 0.966,
+  "n_checked_stmts": 29,
+  "n_methods_shown": 3,
+  "unfaithful_lines": [
+   "String filterPath = \"\";"
+  ],
+  "repaired": false,
+  "prompt_tokens": 2002,
+  "completion_tokens": 3257,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.servlet.FilterTools.getRelativePath (line 34): `%v5 = invokeinterface $0.getRequestURI()`",
+  "sink": "spark.resource.ClassPathResource.getInputStream (line 141): `$1 = invokevirtual %v6.getResourceAsStream(%v7)`",
+  "faithfulness": 0.824,
+  "n_checked_stmts": 17,
+  "n_methods_shown": 3,
+  "unfaithful_lines": [
+   "String filterPath = \"\";",
+   "String baseResource = \"/public\";",
+   "String resourcePath = baseResource + path;"
+  ],
+  "repaired": false,
+  "prompt_tokens": 2054,
+  "completion_tokens": 532,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/public/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/public/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.servlet.FilterTools.getRelativePath (line 34): `%v5 = invokeinterface $0.getRequestURI()`",
+  "sink": "spark.resource.ClassPathResource.getURL (line 161): `$1 = invokevirtual %v4.getResource(%v5)`",
+  "faithfulness": 0.933,
+  "n_checked_stmts": 15,
+  "n_methods_shown": 3,
+  "unfaithful_lines": [
+   "String filterPath = \"\";"
+  ],
+  "repaired": false,
+  "prompt_tokens": 2055,
+  "completion_tokens": 360,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "spark.servlet.FilterTools.getRelativePath (line 34): `%v5 = invokeinterface $0.getRequestURI()`",
+  "sink": "spark.resource.ExternalResource.<init> (line 40): `invokespecial %v2.<init>(%v3)`",
+  "faithfulness": 0.933,
+  "n_checked_stmts": 15,
+  "n_methods_shown": 3,
+  "unfaithful_lines": [
+   "String filterPath = \"\";"
+  ],
+  "repaired": false,
+  "prompt_tokens": 1907,
+  "completion_tokens": 280,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ }
+]

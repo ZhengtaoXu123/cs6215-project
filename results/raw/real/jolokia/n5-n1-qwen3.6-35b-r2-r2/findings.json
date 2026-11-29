@@ -1,0 +1,1368 @@
+[
+ {
+  "file": "agent/core/src/main/java/org/jolokia/Version.java",
+  "class": "org.jolokia.Version",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 532,
+  "completion_tokens": 7
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/backend/BackendManager.java",
+  "class": "org.jolokia.backend.BackendManager",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 4400,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/backend/Config.java",
+  "class": "org.jolokia.backend.Config",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1517,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/backend/ConfigMBean.java",
+  "class": "org.jolokia.backend.ConfigMBean",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 798,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/backend/LocalRequestDispatcher.java",
+  "class": "org.jolokia.backend.LocalRequestDispatcher",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1895,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/backend/MBeanServerExecutorLocal.java",
+  "class": "org.jolokia.backend.MBeanServerExecutorLocal",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1226,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/backend/MBeanServerHandler.java",
+  "class": "org.jolokia.backend.MBeanServerHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 3762,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/backend/MBeanServerHandlerMBean.java",
+  "class": "org.jolokia.backend.MBeanServerHandlerMBean",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 457,
+  "completion_tokens": 12
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/backend/MBeanServers.java",
+  "class": "org.jolokia.backend.MBeanServers",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1690,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/backend/RequestDispatcher.java",
+  "class": "org.jolokia.backend.RequestDispatcher",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 551,
+  "completion_tokens": 7
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/backend/executor/AbstractMBeanServerExecutor.java",
+  "class": "org.jolokia.backend.executor.AbstractMBeanServerExecutor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1721,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/backend/executor/MBeanServerExecutor.java",
+  "class": "org.jolokia.backend.executor.MBeanServerExecutor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 732,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/backend/executor/NotChangedException.java",
+  "class": "org.jolokia.backend.executor.NotChangedException",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 523,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/backend/plugin/MBeanPlugin.java",
+  "class": "org.jolokia.backend.plugin.MBeanPlugin",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 477,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/backend/plugin/MBeanPluginContext.java",
+  "class": "org.jolokia.backend.plugin.MBeanPluginContext",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 505,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/config/ConfigExtractor.java",
+  "class": "org.jolokia.config.ConfigExtractor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 456,
+  "completion_tokens": 12
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/config/ConfigKey.java",
+  "class": "org.jolokia.config.ConfigKey",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2065,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/config/Configuration.java",
+  "class": "org.jolokia.config.Configuration",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1337,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/config/ProcessingParameters.java",
+  "class": "org.jolokia.config.ProcessingParameters",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1003,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/Converters.java",
+  "class": "org.jolokia.converter.Converters",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 704,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/ArrayExtractor.java",
+  "class": "org.jolokia.converter.json.ArrayExtractor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1602,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/BeanExtractor.java",
+  "class": "org.jolokia.converter.json.BeanExtractor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 3777,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/CollectionExtractor.java",
+  "class": "org.jolokia.converter.json.CollectionExtractor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1419,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/CompositeDataExtractor.java",
+  "class": "org.jolokia.converter.json.CompositeDataExtractor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1128,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/DateExtractor.java",
+  "class": "org.jolokia.converter.json.DateExtractor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1160,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/EnumExtractor.java",
+  "class": "org.jolokia.converter.json.EnumExtractor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 823,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/Extractor.java",
+  "class": "org.jolokia.converter.json.Extractor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 575,
+  "completion_tokens": 7
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/JsonConvertOptions.java",
+  "class": "org.jolokia.converter.json.JsonConvertOptions",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1623,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/ListExtractor.java",
+  "class": "org.jolokia.converter.json.ListExtractor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1526,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/MapExtractor.java",
+  "class": "org.jolokia.converter.json.MapExtractor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1652,
+  "completion_tokens": 10
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/ObjectSerializationContext.java",
+  "class": "org.jolokia.converter.json.ObjectSerializationContext",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1027,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/ObjectToJsonConverter.java",
+  "class": "org.jolokia.converter.json.ObjectToJsonConverter",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2877,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/PathAttributeFilterValueFaultHandler.java",
+  "class": "org.jolokia.converter.json.PathAttributeFilterValueFaultHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 592,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/TabularDataExtractor.java",
+  "class": "org.jolokia.converter.json.TabularDataExtractor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 3668,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/ValueFaultHandler.java",
+  "class": "org.jolokia.converter.json.ValueFaultHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 671,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/simplifier/ClassSimplifier.java",
+  "class": "org.jolokia.converter.json.simplifier.ClassSimplifier",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 686,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/simplifier/DomElementSimplifier.java",
+  "class": "org.jolokia.converter.json.simplifier.DomElementSimplifier",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 715,
+  "completion_tokens": 10
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/simplifier/FileSimplifier.java",
+  "class": "org.jolokia.converter.json.simplifier.FileSimplifier",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 966,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/simplifier/ObjectNameSimplifier.java",
+  "class": "org.jolokia.converter.json.simplifier.ObjectNameSimplifier",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 570,
+  "completion_tokens": 10
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/simplifier/SimplifierExtractor.java",
+  "class": "org.jolokia.converter.json.simplifier.SimplifierExtractor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1690,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/json/simplifier/UrlSimplifier.java",
+  "class": "org.jolokia.converter.json.simplifier.UrlSimplifier",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 549,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/object/ArrayTypeConverter.java",
+  "class": "org.jolokia.converter.object.ArrayTypeConverter",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1073,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/object/CompositeTypeConverter.java",
+  "class": "org.jolokia.converter.object.CompositeTypeConverter",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1507,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/object/OpenTypeConverter.java",
+  "class": "org.jolokia.converter.object.OpenTypeConverter",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 826,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/object/SimpleTypeConverter.java",
+  "class": "org.jolokia.converter.object.SimpleTypeConverter",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 642,
+  "completion_tokens": 10
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/object/StringToObjectConverter.java",
+  "class": "org.jolokia.converter.object.StringToObjectConverter",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 4167,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/object/StringToOpenTypeConverter.java",
+  "class": "org.jolokia.converter.object.StringToOpenTypeConverter",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 840,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/converter/object/TabularDataConverter.java",
+  "class": "org.jolokia.converter.object.TabularDataConverter",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2488,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/detector/AbstractServerDetector.java",
+  "class": "org.jolokia.detector.AbstractServerDetector",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1794,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/detector/ActiveMQDetector.java",
+  "class": "org.jolokia.detector.ActiveMQDetector",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 563,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/detector/GeronimoDetector.java",
+  "class": "org.jolokia.detector.GeronimoDetector",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 578,
+  "completion_tokens": 10
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/detector/GlassfishDetector.java",
+  "class": "org.jolokia.detector.GlassfishDetector",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2735,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/detector/JBossDetector.java",
+  "class": "org.jolokia.detector.JBossDetector",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2666,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/detector/JettyDetector.java",
+  "class": "org.jolokia.detector.JettyDetector",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 879,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/detector/LightstreamerDetector.java",
+  "class": "org.jolokia.detector.LightstreamerDetector",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1272,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/detector/ServerDetector.java",
+  "class": "org.jolokia.detector.ServerDetector",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 538,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/detector/ServerHandle.java",
+  "class": "org.jolokia.detector.ServerHandle",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1596,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/detector/TomcatDetector.java",
+  "class": "org.jolokia.detector.TomcatDetector",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 746,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/detector/WeblogicDetector.java",
+  "class": "org.jolokia.detector.WeblogicDetector",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 920,
+  "completion_tokens": 10
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/detector/WebsphereDetector.java",
+  "class": "org.jolokia.detector.WebsphereDetector",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1699,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/discovery/AbstractDiscoveryMessage.java",
+  "class": "org.jolokia.discovery.AbstractDiscoveryMessage",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1244,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/discovery/AgentDetails.java",
+  "class": "org.jolokia.discovery.AgentDetails",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1846,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/discovery/AgentDetailsHolder.java",
+  "class": "org.jolokia.discovery.AgentDetailsHolder",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 434,
+  "completion_tokens": 12
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/discovery/DiscoveryIncomingMessage.java",
+  "class": "org.jolokia.discovery.DiscoveryIncomingMessage",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1201,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/discovery/DiscoveryMulticastResponder.java",
+  "class": "org.jolokia.discovery.DiscoveryMulticastResponder",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1229,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/discovery/DiscoveryOutgoingMessage.java",
+  "class": "org.jolokia.discovery.DiscoveryOutgoingMessage",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1176,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/discovery/JolokiaDiscovery.java",
+  "class": "org.jolokia.discovery.JolokiaDiscovery",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 800,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/discovery/JolokiaDiscoveryMBean.java",
+  "class": "org.jolokia.discovery.JolokiaDiscoveryMBean",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 498,
+  "completion_tokens": 12
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/discovery/MulticastSocketListenerThread.java",
+  "class": "org.jolokia.discovery.MulticastSocketListenerThread",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2042,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/discovery/MulticastUtil.java",
+  "class": "org.jolokia.discovery.MulticastUtil",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 3281,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/handler/ExecHandler.java",
+  "class": "org.jolokia.handler.ExecHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 3395,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/handler/JsonRequestHandler.java",
+  "class": "org.jolokia.handler.JsonRequestHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1387,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/handler/ListHandler.java",
+  "class": "org.jolokia.handler.ListHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2227,
+  "completion_tokens": 10
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/handler/ReadHandler.java",
+  "class": "org.jolokia.handler.ReadHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 3336,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/handler/RequestHandlerManager.java",
+  "class": "org.jolokia.handler.RequestHandlerManager",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 916,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/handler/SearchHandler.java",
+  "class": "org.jolokia.handler.SearchHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 986,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/handler/VersionHandler.java",
+  "class": "org.jolokia.handler.VersionHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1241,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/handler/WriteHandler.java",
+  "class": "org.jolokia.handler.WriteHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2032,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/handler/list/AttributeDataUpdater.java",
+  "class": "org.jolokia.handler.list.AttributeDataUpdater",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 738,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/handler/list/ClassNameDataUpdater.java",
+  "class": "org.jolokia.handler.list.ClassNameDataUpdater",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 602,
+  "completion_tokens": 10
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/handler/list/DataKeys.java",
+  "class": "org.jolokia.handler.list.DataKeys",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 634,
+  "completion_tokens": 12
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/handler/list/DataUpdater.java",
+  "class": "org.jolokia.handler.list.DataUpdater",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 802,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/handler/list/DescriptionDataUpdater.java",
+  "class": "org.jolokia.handler.list.DescriptionDataUpdater",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 598,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/handler/list/MBeanInfoData.java",
+  "class": "org.jolokia.handler.list.MBeanInfoData",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 3054,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/handler/list/NotificationDataUpdater.java",
+  "class": "org.jolokia.handler.list.NotificationDataUpdater",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 793,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/handler/list/OperationDataUpdater.java",
+  "class": "org.jolokia.handler.list.OperationDataUpdater",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1061,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/history/HistoryEntry.java",
+  "class": "org.jolokia.history.HistoryEntry",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1136,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/history/HistoryKey.java",
+  "class": "org.jolokia.history.HistoryKey",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2133,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/history/HistoryLimit.java",
+  "class": "org.jolokia.history.HistoryLimit",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 913,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/history/HistoryStore.java",
+  "class": "org.jolokia.history.HistoryStore",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 4588,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/history/ValueEntry.java",
+  "class": "org.jolokia.history.ValueEntry",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 689,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/http/AgentServlet.java",
+  "class": "org.jolokia.http.AgentServlet",
+  "findings": [
+   {
+    "method": "sendAllJSON",
+    "sink_line": 499,
+    "source": "pReq.getParameter(ConfigKey.CALLBACK.getKeyValue()) in sendResponse (line 472), which reads the 'callback' query parameter from the HTTP request.",
+    "confidence": 1,
+    "explanation": "The 'callback' parameter is retrieved directly from the HTTP request without HTML encoding. It is concatenated into the response body as part of a JSONP response (e.g., `callback(json)`). If the callback name contains script tags or other HTML, they will be reflected in the page, allowing Cross-site Scripting."
+   },
+   {
+    "method": "sendStreamingResponse",
+    "sink_line": 492,
+    "source": "pReq.getParameter(ConfigKey.CALLBACK.getKeyValue()) in sendResponse (line 472), which reads the 'callback' query parameter from the HTTP request.",
+    "confidence": 1,
+    "explanation": "The 'callback' parameter is passed to `IoUtil.streamResponseAndClose`. This utility likely writes the callback string directly to the output stream as part of the JSONP wrapper. Since the input is not encoded, it allows for reflected XSS via the callback parameter."
+   }
+  ],
+  "parse_error": false,
+  "prompt_tokens": 5964,
+  "completion_tokens": 295
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/http/HttpRequestHandler.java",
+  "class": "org.jolokia.http.HttpRequestHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 3711,
+  "completion_tokens": 2388
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/request/JmxExecRequest.java",
+  "class": "org.jolokia.request.JmxExecRequest",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1454,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/request/JmxListRequest.java",
+  "class": "org.jolokia.request.JmxListRequest",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 890,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/request/JmxObjectNameRequest.java",
+  "class": "org.jolokia.request.JmxObjectNameRequest",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1207,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/request/JmxReadRequest.java",
+  "class": "org.jolokia.request.JmxReadRequest",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2064,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/request/JmxRequest.java",
+  "class": "org.jolokia.request.JmxRequest",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1942,
+  "completion_tokens": 10
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/request/JmxRequestFactory.java",
+  "class": "org.jolokia.request.JmxRequestFactory",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1700,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/request/JmxSearchRequest.java",
+  "class": "org.jolokia.request.JmxSearchRequest",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 895,
+  "completion_tokens": 10
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/request/JmxVersionRequest.java",
+  "class": "org.jolokia.request.JmxVersionRequest",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 798,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/request/JmxWriteRequest.java",
+  "class": "org.jolokia.request.JmxWriteRequest",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1325,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/request/ProxyTargetConfig.java",
+  "class": "org.jolokia.request.ProxyTargetConfig",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 916,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/request/RequestCreator.java",
+  "class": "org.jolokia.request.RequestCreator",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 768,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/restrictor/AbstractConstantRestrictor.java",
+  "class": "org.jolokia.restrictor.AbstractConstantRestrictor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 808,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/restrictor/AllowAllRestrictor.java",
+  "class": "org.jolokia.restrictor.AllowAllRestrictor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 467,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/restrictor/DenyAllRestrictor.java",
+  "class": "org.jolokia.restrictor.DenyAllRestrictor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 469,
+  "completion_tokens": 7
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/restrictor/PolicyRestrictor.java",
+  "class": "org.jolokia.restrictor.PolicyRestrictor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1375,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/restrictor/Restrictor.java",
+  "class": "org.jolokia.restrictor.Restrictor",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 595,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/restrictor/RestrictorFactory.java",
+  "class": "org.jolokia.restrictor.RestrictorFactory",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1658,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/restrictor/policy/AbstractChecker.java",
+  "class": "org.jolokia.restrictor.policy.AbstractChecker",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 677,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/restrictor/policy/CorsChecker.java",
+  "class": "org.jolokia.restrictor.policy.CorsChecker",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1087,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/restrictor/policy/HttpMethodChecker.java",
+  "class": "org.jolokia.restrictor.policy.HttpMethodChecker",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 880,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/restrictor/policy/MBeanAccessChecker.java",
+  "class": "org.jolokia.restrictor.policy.MBeanAccessChecker",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2448,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/restrictor/policy/MBeanPolicyConfig.java",
+  "class": "org.jolokia.restrictor.policy.MBeanPolicyConfig",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 989,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/restrictor/policy/NetworkChecker.java",
+  "class": "org.jolokia.restrictor.policy.NetworkChecker",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1213,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/restrictor/policy/RequestTypeChecker.java",
+  "class": "org.jolokia.restrictor.policy.RequestTypeChecker",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 837,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/util/Base64Util.java",
+  "class": "org.jolokia.util.Base64Util",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 4392,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/util/ClassUtil.java",
+  "class": "org.jolokia.util.ClassUtil",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 3182,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/util/DateUtil.java",
+  "class": "org.jolokia.util.DateUtil",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 993,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/util/DebugStore.java",
+  "class": "org.jolokia.util.DebugStore",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1512,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/util/EscapeUtil.java",
+  "class": "org.jolokia.util.EscapeUtil",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2079,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/util/HttpMethod.java",
+  "class": "org.jolokia.util.HttpMethod",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 514,
+  "completion_tokens": 7
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/util/IoUtil.java",
+  "class": "org.jolokia.util.IoUtil",
+  "findings": [
+   {
+    "method": "streamResponseAndClose",
+    "sink_line": 36,
+    "source": "The 'callback' parameter is passed into this method. In the context of Jolokia, this method is used to handle JSONP requests where the 'callback' parameter corresponds to the 'callback' query parameter from the HTTP request, which is attacker-controlled.",
+    "confidence": 0.9,
+    "explanation": "The 'callback' string is written directly to the response writer without HTML encoding. If an attacker supplies a malicious script in the callback parameter, it will be executed in the context of the victim's browser when the JSONP response is loaded."
+   }
+  ],
+  "parse_error": false,
+  "prompt_tokens": 701,
+  "completion_tokens": 164
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/util/IpChecker.java",
+  "class": "org.jolokia.util.IpChecker",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1456,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/util/JmxUtil.java",
+  "class": "org.jolokia.util.JmxUtil",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1106,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/util/JolokiaCipher.java",
+  "class": "org.jolokia.util.JolokiaCipher",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2261,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/util/JulLogHandler.java",
+  "class": "org.jolokia.util.JulLogHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 584,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/util/LogHandler.java",
+  "class": "org.jolokia.util.LogHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 766,
+  "completion_tokens": 10
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/util/NetworkUtil.java",
+  "class": "org.jolokia.util.NetworkUtil",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 4842,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/util/QuietLogHandler.java",
+  "class": "org.jolokia.util.QuietLogHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 472,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/util/RequestType.java",
+  "class": "org.jolokia.util.RequestType",
+  "findings": [
+   {
+    "method": "getTypeByName",
+    "sink_line": 69,
+    "source": "The parameter pName is attacker-controlled, originating from the HTTP request URI path or query parameters processed by the Jolokia agent's servlet handler before invoking this utility method.",
+    "confidence": 0.9,
+    "explanation": "The method throws an IllegalArgumentException containing the raw, unescaped value of pName in the error message. If the Jolokia agent is configured to return HTTP 500 errors with the exception message in the response body, this results in reflected XSS."
+   }
+  ],
+  "parse_error": false,
+  "prompt_tokens": 832,
+  "completion_tokens": 147
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/util/ServersInfo.java",
+  "class": "org.jolokia.util.ServersInfo",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1015,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/util/ServiceObjectFactory.java",
+  "class": "org.jolokia.util.ServiceObjectFactory",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2538,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/core/src/main/java/org/jolokia/util/UserPasswordCallbackHandler.java",
+  "class": "org.jolokia.util.UserPasswordCallbackHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 673,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/CleanupThread.java",
+  "class": "org.jolokia.jvmagent.CleanupThread",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1344,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/JolokiaServer.java",
+  "class": "org.jolokia.jvmagent.JolokiaServer",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 4273,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/JolokiaServerConfig.java",
+  "class": "org.jolokia.jvmagent.JolokiaServerConfig",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 6446,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/JvmAgent.java",
+  "class": "org.jolokia.jvmagent.JvmAgent",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1348,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/JvmAgentConfig.java",
+  "class": "org.jolokia.jvmagent.JvmAgentConfig",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1277,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/ParsedUri.java",
+  "class": "org.jolokia.jvmagent.ParsedUri",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1479,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/client/AgentLauncher.java",
+  "class": "org.jolokia.jvmagent.client.AgentLauncher",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 969,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/client/command/AbstractBaseCommand.java",
+  "class": "org.jolokia.jvmagent.client.command.AbstractBaseCommand",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1354,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/client/command/CommandDispatcher.java",
+  "class": "org.jolokia.jvmagent.client.command.CommandDispatcher",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 949,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/client/command/EncryptCommand.java",
+  "class": "org.jolokia.jvmagent.client.command.EncryptCommand",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1127,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/client/command/HelpCommand.java",
+  "class": "org.jolokia.jvmagent.client.command.HelpCommand",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 3087,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/client/command/ListCommand.java",
+  "class": "org.jolokia.jvmagent.client.command.ListCommand",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 784,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/client/command/StartCommand.java",
+  "class": "org.jolokia.jvmagent.client.command.StartCommand",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1008,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/client/command/StatusCommand.java",
+  "class": "org.jolokia.jvmagent.client.command.StatusCommand",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 794,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/client/command/StopCommand.java",
+  "class": "org.jolokia.jvmagent.client.command.StopCommand",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 792,
+  "completion_tokens": 12
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/client/command/ToggleCommand.java",
+  "class": "org.jolokia.jvmagent.client.command.ToggleCommand",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 665,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/client/command/VersionCommand.java",
+  "class": "org.jolokia.jvmagent.client.command.VersionCommand",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 704,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/client/util/OptionsAndArgs.java",
+  "class": "org.jolokia.jvmagent.client.util.OptionsAndArgs",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 3833,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/client/util/ProcessDescription.java",
+  "class": "org.jolokia.jvmagent.client.util.ProcessDescription",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 561,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/client/util/ProcessingException.java",
+  "class": "org.jolokia.jvmagent.client.util.ProcessingException",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 696,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/client/util/ToolsClassFinder.java",
+  "class": "org.jolokia.jvmagent.client.util.ToolsClassFinder",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1179,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/client/util/VirtualMachineHandler.java",
+  "class": "org.jolokia.jvmagent.client.util.VirtualMachineHandler",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2363,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/handler/JolokiaHttpHandler.java",
+  "class": "org.jolokia.jvmagent.handler.JolokiaHttpHandler",
+  "findings": [
+   {
+    "method": "sendAllJSON",
+    "sink_line": 363,
+    "source": "pParsedUri.getParameter(ConfigKey.CALLBACK.getKeyValue())",
+    "confidence": 0.9,
+    "explanation": "The 'callback' parameter is extracted directly from the HTTP request URI query parameters. It is concatenated into the response body as part of a JSONP response without HTML/JavaScript encoding. An attacker can inject arbitrary JavaScript via the callback parameter."
+   },
+   {
+    "method": "sendStreamingResponse",
+    "sink_line": 348,
+    "source": "pParsedUri.getParameter(ConfigKey.CALLBACK.getKeyValue())",
+    "confidence": 0.9,
+    "explanation": "The 'callback' parameter is extracted from the HTTP request URI. It is passed to IoUtil.streamResponseAndClose, which writes it to the response body as part of a JSONP response without encoding. This allows script injection."
+   }
+  ],
+  "parse_error": false,
+  "prompt_tokens": 4750,
+  "completion_tokens": 233
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/security/ClientCertAuthenticator.java",
+  "class": "org.jolokia.jvmagent.security.ClientCertAuthenticator",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2247,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/security/DelegatingAuthenticator.java",
+  "class": "org.jolokia.jvmagent.security.DelegatingAuthenticator",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 2437,
+  "completion_tokens": 16
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/security/JaasAuthenticator.java",
+  "class": "org.jolokia.jvmagent.security.JaasAuthenticator",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 927,
+  "completion_tokens": 10
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/security/KeyStoreUtil.java",
+  "class": "org.jolokia.jvmagent.security.KeyStoreUtil",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 3054,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/security/MultiAuthenticator.java",
+  "class": "org.jolokia.jvmagent.security.MultiAuthenticator",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 848,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/security/PKCS1Util.java",
+  "class": "org.jolokia.jvmagent.security.PKCS1Util",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 1599,
+  "completion_tokens": 11
+ },
+ {
+  "file": "agent/jvm/src/main/java/org/jolokia/jvmagent/security/UserPasswordAuthenticator.java",
+  "class": "org.jolokia.jvmagent.security.UserPasswordAuthenticator",
+  "findings": [],
+  "parse_error": false,
+  "prompt_tokens": 588,
+  "completion_tokens": 11
+ }
+]

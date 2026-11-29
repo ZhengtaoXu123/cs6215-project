@@ -1,0 +1,242 @@
+[
+ {
+  "source": "request.getPathInfo() and request.getServletPath() on line 51 or 55",
+  "sink": "spark.resource.AbstractResourceHandler.getResource (line 59): `return getResource(pathInContext);`",
+  "faithfulness": 0.875,
+  "n_checked_stmts": 16,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [
+   "if (servletPath == null) {",
+   "if (pathInfo == null) {"
+  ],
+  "repaired": false,
+  "prompt_tokens": 3576,
+  "completion_tokens": 509,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "The 'path' parameter passed to the constructor. In the context of the Spark framework, this class is typically instantiated with user-supplied paths (e.g., for serving static resources) derived from HTTP request URIs.",
+  "sink": "spark.resource.ExternalResource.ExternalResource (line 40): `file = new File(StringUtils.cleanPath(path));`",
+  "faithfulness": 0.833,
+  "n_checked_stmts": 18,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "```java",
+   "private static final Logger LOG = LoggerFactory.getLogger(ExternalResourceHandler.class);",
+   "String path = pathInContext;"
+  ],
+  "repaired": true,
+  "prompt_tokens": 8757,
+  "completion_tokens": 4792,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n1-qwen3.6-35b-r1-r1/_56_0_/Slice.java:1: error: illegal character: '`'\n```java\n^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n1-qwen3.6-35b-r1-r1/_56_0_/Slice.java:1: error: illegal character: '`'\n```java\n ^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n1-qwen3.6-35b-r1-r1/_56_0_/Slice.java:1: error: illegal character: '`'\n```java\n  ^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build"
+ },
+ {
+  "source": "The 'file' field, which is initialized in the constructor from attacker-controlled input.",
+  "sink": "spark.resource.ExternalResource.getInputStream (line 67): `return new FileInputStream(file);`",
+  "faithfulness": 0.036,
+  "n_checked_stmts": 28,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [
+   "private static final java.util.List<AbstractResourceHandler> staticResourceHandlers = new java.util.ArrayList<>();",
+   "static {",
+   "ExternalResourceHandler externalHandler = new ExternalResourceHandler(EXTERNAL_LOCATION, WELCOME_FILE);",
+   "staticResourceHandlers.add(externalHandler);",
+   "HttpServletResponse response = null; // Not used in the slice logic for argument computation, but needed for signature if we were to call consume directly.",
+   "String resourcePath = getResourcePath(request);",
+   "if (resourcePath == null) {",
+   "ExternalResource resource = new ExternalResource(resourcePath);",
+   "/**",
+   "* Helper method copied from ExternalResourceHandler to compute the resource path."
+  ],
+  "repaired": false,
+  "prompt_tokens": 3340,
+  "completion_tokens": 1100,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/x~~~~~~~~"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": false,
+  "keep": true
+ },
+ {
+  "source": "The 'path' parameter is passed from the parent class AbstractResourceHandler, which is invoked by the Spark framework to handle HTTP requests for static resources. The 'baseResource' field is also attacker-controlled if the user can influence the initialization of the ExternalResourceHandler (e.g., via configuration or reflection, though less likely in standard usage, the 'path' is definitely from the request URI).",
+  "sink": "spark.resource.ExternalResourceHandler.getResource (line 69): `ExternalResource resource = new ExternalResource(addedPath);`",
+  "faithfulness": 0.8,
+  "n_checked_stmts": 25,
+  "n_methods_shown": 6,
+  "unfaithful_lines": [
+   "if (path1 == null) path1 = \"\";",
+   "if (path2 == null) path2 = \"\";",
+   "if (!path1.isEmpty() && !path1.endsWith(\"/\") && !path2.isEmpty()) {",
+   "path1 = path1 + \"/\";",
+   "if (path2.startsWith(\"/\")) {"
+  ],
+  "repaired": true,
+  "prompt_tokens": 10439,
+  "completion_tokens": 3414,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n1-qwen3.6-35b-r1-r1/_57_0_/Slice.java:113: error: illegal start of type\n    return getResourceInternal(pathInContext);\n    ^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n1-qwen3.6-35b-r1-r1/_57_0_/Slice.java:113: error: invalid method declaration; return type required\n    return getResourceInternal(pathInContext);\n           ^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n1-qwen3.6-35b-r1-r1/_57_0_/Slice.java"
+ },
+ {
+  "source": "The `httpRequest` parameter passed to `consumeWithFileResourceHandlers`, which originates from the HTTP request URI/path handled by the Spark framework.",
+  "sink": "spark.staticfiles.StaticFilesConfiguration.consumeWithFileResourceHandlers (line 86): `AbstractFileResolvingResource resource = staticResourceHandler.getResource(httpRequest);`",
+  "faithfulness": 0.286,
+  "n_checked_stmts": 7,
+  "n_methods_shown": 4,
+  "unfaithful_lines": [
+   "private static final List<AbstractResourceHandler> staticResourceHandlers = new ArrayList<>();",
+   "private static final Map<String, String> customHeaders = new HashMap<>();",
+   "static {",
+   "staticResourceHandlers.add(new ClassPathResourceHandler(\"/public\"));",
+   "staticResourceHandlers.add(new ExternalResourceHandler(\"/var/www\"));"
+  ],
+  "repaired": false,
+  "prompt_tokens": 3259,
+  "completion_tokens": 573,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "x"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "x"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": false,
+  "keep": true
+ },
+ {
+  "source": "The `httpRequest` parameter passed to `consumeWithJarResourceHandler`, which originates from the HTTP request URI/path handled by the Spark framework.",
+  "sink": "spark.staticfiles.StaticFilesConfiguration.consumeWithJarResourceHandler (line 108): `InputStream stream = jarResourceHandler.getResource(httpRequest);`",
+  "faithfulness": 0.0,
+  "n_checked_stmts": 9,
+  "n_methods_shown": 4,
+  "unfaithful_lines": [
+   "private static final List<JarResourceHandler> jarResourceHandlers = new ArrayList<>();",
+   "private static final List<AbstractResourceHandler> fileResourceHandlers = new ArrayList<>();",
+   "private static final List<ExternalResourceHandler> externalResourceHandlers = new ArrayList<>();",
+   "private static final Map<String, String> customHeaders = new HashMap<>();",
+   "static {",
+   "ClassPathResourceHandler classPathHandler = new ClassPathResourceHandler(STATIC_FILES_LOCATION);",
+   "fileResourceHandlers.add(classPathHandler);",
+   "ExternalResourceHandler externalHandler = new ExternalResourceHandler(EXTERNAL_LOCATION);",
+   "externalResourceHandlers.add(externalHandler);"
+  ],
+  "repaired": false,
+  "prompt_tokens": 3253,
+  "completion_tokens": 1187,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "x"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "x"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": false,
+  "keep": true
+ },
+ {
+  "source": "The `resourceLocation` parameter is a String that typically originates from HTTP request parameters or configuration values provided by the user (e.g., static file serving paths in Spark framework).",
+  "sink": "spark.utils.ResourceUtils.getFile (line 182): `return new File(resourceLocation);`",
+  "faithfulness": 0.375,
+  "n_checked_stmts": 8,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "```java",
+   "private static final List<AbstractResourceHandler> staticResourceHandlers = new ArrayList<>();",
+   "static {",
+   "staticResourceHandlers.add(new ClassPathResourceHandler(BASE_RESOURCE_PUBLIC, WELCOME_FILE));",
+   "staticResourceHandlers.add(new ExternalResourceHandler(BASE_RESOURCE_EXTERNAL, WELCOME_FILE));"
+  ],
+  "repaired": true,
+  "prompt_tokens": 10873,
+  "completion_tokens": 7508,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n1-qwen3.6-35b-r1-r1/_87_0_/Slice.java:1: error: illegal character: '`'\n```java\n^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n1-qwen3.6-35b-r1-r1/_87_0_/Slice.java:1: error: illegal character: '`'\n```java\n ^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n1-qwen3.6-35b-r1-r1/_87_0_/Slice.java:1: error: illegal character: '`'\n```java\n  ^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build"
+ },
+ {
+  "source": "The `resourceUrl` parameter is derived from `resourceLocation` (which comes from HTTP requests) via `new URL(resourceLocation)` at line 179.",
+  "sink": "spark.utils.ResourceUtils.getFile (line 219): `return new File(toURI(resourceUrl).getSchemeSpecificPart());`",
+  "faithfulness": 0.467,
+  "n_checked_stmts": 15,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "private static final Logger LOG = LoggerFactory.getLogger(Slice.class);",
+   "private static final List<AbstractResourceHandler> staticResourceHandlers = new ArrayList<>();",
+   "static {",
+   "staticResourceHandlers.add(new ClassPathResourceHandler(BASE_RESOURCE_PUBLIC, WELCOME_FILE));",
+   "staticResourceHandlers.add(new ExternalResourceHandler(BASE_RESOURCE_EXTERNAL, WELCOME_FILE));",
+   "LOG.error(\"Error configuring static resource handlers\", e);",
+   "URL url = resource.getURL();",
+   "String description = resource.getDescription();"
+  ],
+  "repaired": true,
+  "prompt_tokens": 10877,
+  "completion_tokens": 4594,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n1-qwen3.6-35b-r1-r1/_87_1_/Slice.java:25: error: cannot find symbol\nimport spark.utils.MimeType;\n                  ^\n  symbol:   class MimeType\n  location: package spark.utils\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n1-qwen3.6-35b-r1-r1/_87_1_/Slice.java:26: error: cannot find symbol\nimport spark.utils.UriPath;\n                  ^\n  symbol:   class UriPath\n  location: package spark.utils\n2 errors\n"
+ },
+ {
+  "source": "The `resourceUri` parameter is derived from `resourceLocation` (which comes from HTTP requests) via `new URI(...)` at line 339 or passed directly.",
+  "sink": "spark.utils.ResourceUtils.getFile (line 258): `return new File(resourceUri.getSchemeSpecificPart());`",
+  "faithfulness": 0.188,
+  "n_checked_stmts": 16,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "String resourceLocation = request.getRequestURI();",
+   "URI resourceUri = new URI(resourceLocation);",
+   "String path = resourceUri.getSchemeSpecificPart();",
+   "String addedPath = addPaths(BASE_RESOURCE, path);",
+   "if (WELCOME_FILE != null) {",
+   "addedPath = addPaths(resource.getPath(), WELCOME_FILE);",
+   "resource = new ClassPathResource(addedPath);",
+   "if (resource == null || !resource.exists()) {",
+   "URL url = resource.getURL();",
+   "if (base == null) {"
+  ],
+  "repaired": true,
+  "prompt_tokens": 10884,
+  "completion_tokens": 4497,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n1-qwen3.6-35b-r1-r1/_87_2_/Slice.java:11: error: cannot find symbol\nimport spark.utils.UriPath;\n                  ^\n  symbol:   class UriPath\n  location: package spark.utils\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark/n5-n1-qwen3.6-35b-r1-r1/_87_2_/Slice.java:22: error: cannot find symbol\n        path = UriPath.canonical(path);\n               ^\n  symbol:   variable UriPath\n  location: class Slice\n2 errors\n"
+ }
+]

@@ -1,0 +1,170 @@
+[
+ {
+  "source": "request.getServletPath() and request.getPathInfo() (lines 54-55) or request attributes (lines 46-47) which contain attacker-controlled URI components",
+  "sink": "spark.resource.AbstractResourceHandler.getResource (line 59): `return getResource(pathInContext);`",
+  "faithfulness": 0.875,
+  "n_checked_stmts": 16,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [
+   "if (servletPath == null) {",
+   "if (pathInfo == null) {"
+  ],
+  "repaired": false,
+  "prompt_tokens": 3671,
+  "completion_tokens": 443,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q/../x~~~~~~~~/TNT9q/../x~~~~~~~~"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "/TNT9q\\..\\x~~~~~~~~/TNT9q\\..\\x~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "The 'path' parameter of the constructor is plausibly derived from user input (e.g., a URL path or query parameter) handled by the Spark framework's static file serving or routing logic, which passes request-derived strings to resource constructors.",
+  "sink": "spark.resource.ExternalResource.ExternalResource (line 40): `file = new File(StringUtils.cleanPath(path));`",
+  "faithfulness": 0.719,
+  "n_checked_stmts": 32,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "private static final Logger LOG = LoggerFactory.getLogger(ExternalResourceHandler.class);",
+   "String path = pathInContext;",
+   "String cleanPath = StringUtils.cleanPath(addedPath);",
+   "if (base == null || base.isEmpty()) {",
+   "if (path == null || path.isEmpty()) {",
+   "if (!base.endsWith(\"/\")) {",
+   "base = base + \"/\";",
+   "if (path.startsWith(\"/\")) {",
+   "path = path.substring(1);"
+  ],
+  "repaired": true,
+  "prompt_tokens": 9440,
+  "completion_tokens": 2848,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark27/n5-n1-qwen3.6-35b-r2-r2/_60_0_/Slice.java:131: error: cannot find symbol\n            path = spark.utils.UriPath.canonical(path);\n                              ^\n  symbol:   class UriPath\n  location: package spark.utils\n1 error\n"
+ },
+ {
+  "source": "The 'file' field is initialized in the constructor from the attacker-controlled 'path' parameter.",
+  "sink": "spark.resource.ExternalResource.getInputStream (line 67): `return new FileInputStream(file);`",
+  "faithfulness": 0.429,
+  "n_checked_stmts": 7,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [
+   "```java",
+   "ExternalResourceHandler externalResourceHandler = new ExternalResourceHandler(EXTERNAL_LOCATION);",
+   "AbstractResourceHandler[] staticResourceHandlers = new AbstractResourceHandler[]{externalResourceHandler};",
+   "HttpServletResponse httpResponse = null; // Not used for the return value"
+  ],
+  "repaired": true,
+  "prompt_tokens": 11364,
+  "completion_tokens": 8192,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark27/n5-n1-qwen3.6-35b-r2-r2/_60_1_/Slice.java:1: error: illegal character: '`'\n```java\n^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark27/n5-n1-qwen3.6-35b-r2-r2/_60_1_/Slice.java:1: error: illegal character: '`'\n```java\n ^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark27/n5-n1-qwen3.6-35b-r2-r2/_60_1_/Slice.java:1: error: illegal character: '`'\n```java\n  ^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint"
+ },
+ {
+  "source": "The `resourceLocation` parameter of the `getFile(String)` method. In the context of the Spark framework, this method is used to resolve static file resources. If a user can influence the resource path (e.g., via a static file route configuration or a request parameter passed to a handler that uses this utility), this input is attacker-controlled.",
+  "sink": "spark.utils.ResourceUtils.getFile (line 182): `return new File(resourceLocation);`",
+  "faithfulness": 0.286,
+  "n_checked_stmts": 14,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "```java",
+   "private static final java.util.List<AbstractResourceHandler> staticResourceHandlers;",
+   "static {",
+   "java.util.List<AbstractResourceHandler> handlers = new java.util.ArrayList<>();",
+   "handlers.add(new ClassPathResourceHandler(STATIC_FILES_LOCATION, WELCOME_FILE));",
+   "} catch (Exception e) {",
+   "handlers.add(new ExternalResourceHandler(EXTERNAL_LOCATION, WELCOME_FILE));",
+   "} catch (Exception e) {",
+   "staticResourceHandlers = handlers;",
+   "Object sinkArg = null;"
+  ],
+  "repaired": true,
+  "prompt_tokens": 12154,
+  "completion_tokens": 8192,
+  "status": "compile_error",
+  "keep": true,
+  "detail": "/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark27/n5-n1-qwen3.6-35b-r2-r2/_91_0_/Slice.java:1: error: illegal character: '`'\n```java\n^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark27/n5-n1-qwen3.6-35b-r2-r2/_91_0_/Slice.java:1: error: illegal character: '`'\n```java\n ^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint/build/n5real/spark27/n5-n1-qwen3.6-35b-r2-r2/_91_0_/Slice.java:1: error: illegal character: '`'\n```java\n  ^\n/Users/zhengtao/Documents/course/CS6215/project/cs6215-neurosym-taint"
+ },
+ {
+  "source": "The `resourceUrl` parameter of the `getFile(URL, String)` method. This URL is derived from user-controlled input in the `getFile(String)` method (line 179) or potentially directly from request parameters if the framework exposes this utility.",
+  "sink": "spark.utils.ResourceUtils.getFile (line 219): `return new File(toURI(resourceUrl).getSchemeSpecificPart());`",
+  "faithfulness": 0.364,
+  "n_checked_stmts": 11,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "private static final List<AbstractResourceHandler> staticResourceHandlers = new ArrayList<>();",
+   "static {",
+   "ExternalResourceHandler externalHandler = new ExternalResourceHandler(EXTERNAL_LOCATION, WELCOME_FILE);",
+   "staticResourceHandlers.add(externalHandler);",
+   "} catch (Exception e) {",
+   "URL url = resource.getURL();",
+   "String description = resource.getDescription();"
+  ],
+  "repaired": false,
+  "prompt_tokens": 3803,
+  "completion_tokens": 598,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "null"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "null"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": false,
+  "keep": true
+ },
+ {
+  "source": "The `resourceUri` parameter of the `getFile(URI, String)` method. This URI is derived from user-controlled input in the `getFile(String)` method (via `toURI`) or directly from request parameters.",
+  "sink": "spark.utils.ResourceUtils.getFile (line 258): `return new File(resourceUri.getSchemeSpecificPart());`",
+  "faithfulness": 0.312,
+  "n_checked_stmts": 16,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "private static final java.util.List<AbstractResourceHandler> staticResourceHandlers;",
+   "static {",
+   "staticResourceHandlers.add(new ExternalResourceHandler(EXTERNAL_LOCATION, WELCOME_FILE));",
+   "} catch (Exception e) {",
+   "if (resource != null) {",
+   "URL url = getURL(resource);",
+   "if (url != null && isFileURL(url)) {",
+   "File file = getFile(resource);",
+   "String schemeSpecificPart = toURI(url).getSchemeSpecificPart();",
+   "} catch (URISyntaxException e) {"
+  ],
+  "repaired": false,
+  "prompt_tokens": 3793,
+  "completion_tokens": 996,
+  "runs": [
+   {
+    "marker": "TNT9q/../x",
+    "exec_status": "ok",
+    "sink_value": "null"
+   },
+   {
+    "marker": "TNT9q\\..\\x",
+    "exec_status": "ok",
+    "sink_value": "null"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": false,
+  "keep": true
+ }
+]

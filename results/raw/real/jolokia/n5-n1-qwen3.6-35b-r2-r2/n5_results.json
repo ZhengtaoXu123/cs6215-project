@@ -1,0 +1,154 @@
+[
+ {
+  "source": "pReq.getParameter(ConfigKey.CALLBACK.getKeyValue()) in sendResponse (line 472), which reads the 'callback' query parameter from the HTTP request.",
+  "sink": "org.jolokia.http.AgentServlet.sendAllJSON (line 499): `String content = callback == null ? json : callback + \"(\" + json + \");\";`",
+  "faithfulness": 1.0,
+  "n_checked_stmts": 1,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [],
+  "repaired": false,
+  "prompt_tokens": 2220,
+  "completion_tokens": 1161,
+  "runs": [
+   {
+    "marker": "TNT9q<b>",
+    "exec_status": "ok",
+    "sink_value": "TNT9q<b>~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "pReq.getParameter(ConfigKey.CALLBACK.getKeyValue()) in sendResponse (line 472), which reads the 'callback' query parameter from the HTTP request.",
+  "sink": "org.jolokia.http.AgentServlet.sendStreamingResponse (line 492): `IoUtil.streamResponseAndClose(writer, pJson, pCallback);`",
+  "faithfulness": 1.0,
+  "n_checked_stmts": 1,
+  "n_methods_shown": 5,
+  "unfaithful_lines": [],
+  "repaired": false,
+  "prompt_tokens": 2055,
+  "completion_tokens": 507,
+  "runs": [
+   {
+    "marker": "TNT9q<b>",
+    "exec_status": "ok",
+    "sink_value": "TNT9q<b>~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "The 'callback' parameter is passed into this method. In the context of Jolokia, this method is used to handle JSONP requests where the 'callback' parameter corresponds to the 'callback' query parameter from the HTTP request, which is attacker-controlled.",
+  "sink": "org.jolokia.util.IoUtil.streamResponseAndClose (line 36): `pWriter.write(callback);`",
+  "faithfulness": 1.0,
+  "n_checked_stmts": 1,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [],
+  "repaired": false,
+  "prompt_tokens": 3534,
+  "completion_tokens": 268,
+  "runs": [
+   {
+    "marker": "TNT9q<b>",
+    "exec_status": "ok",
+    "sink_value": "TNT9q<b>~~~~~~~~"
+   }
+  ],
+  "status": "verified",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "The parameter pName is attacker-controlled, originating from the HTTP request URI path or query parameters processed by the Jolokia agent's servlet handler before invoking this utility method.",
+  "sink": "org.jolokia.util.RequestType.getTypeByName (line 69): `throw new IllegalArgumentException(\"No type with name '\" + pName + \"' exists\");`",
+  "faithfulness": 0.4,
+  "n_checked_stmts": 5,
+  "n_methods_shown": 7,
+  "unfaithful_lines": [
+   "String pPathInfo = request.getRequestURI();",
+   "ProcessingParameters pProcessingParameters = null;",
+   "String pName = elements.pop();"
+  ],
+  "repaired": true,
+  "prompt_tokens": 9496,
+  "completion_tokens": 4277,
+  "runs": [
+   {
+    "marker": "TNT9q<b>",
+    "exec_status": "ok",
+    "sink_value": ""
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": false,
+  "keep": true
+ },
+ {
+  "source": "pParsedUri.getParameter(ConfigKey.CALLBACK.getKeyValue())",
+  "sink": "org.jolokia.jvmagent.handler.JolokiaHttpHandler.sendAllJSON (line 363): `String content = callback == null ? json : callback + \"(\" + json + \");\";`",
+  "faithfulness": 0.188,
+  "n_checked_stmts": 16,
+  "n_methods_shown": 6,
+  "unfaithful_lines": [
+   "String uriString = request.getRequestURI();",
+   "String queryString = request.getQueryString();",
+   "URI uri;",
+   "if (queryString != null) {",
+   "uri = new URI(uriString + \"?\" + queryString);",
+   "uri = new URI(uriString);",
+   "} catch (URISyntaxException e) {",
+   "throw new RuntimeException(e);",
+   "ParsedUri parsedUri = new ParsedUri(uri, null);",
+   "String callback = parsedUri.getParameter(ConfigKey.CALLBACK.getKeyValue());"
+  ],
+  "repaired": true,
+  "prompt_tokens": 8148,
+  "completion_tokens": 2555,
+  "runs": [
+   {
+    "marker": "TNT9q<b>",
+    "exec_status": "ok",
+    "sink_value": "TNT9q<b>~~~~~~~~({\"status\":\"ok\"});"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": true,
+  "keep": true
+ },
+ {
+  "source": "pParsedUri.getParameter(ConfigKey.CALLBACK.getKeyValue())",
+  "sink": "org.jolokia.jvmagent.handler.JolokiaHttpHandler.sendStreamingResponse (line 348): `IoUtil.streamResponseAndClose(writer, pJson, callback);`",
+  "faithfulness": 0.231,
+  "n_checked_stmts": 13,
+  "n_methods_shown": 6,
+  "unfaithful_lines": [
+   "String uriString = request.getRequestURI();",
+   "String queryString = request.getQueryString();",
+   "URI uri = null;",
+   "if (queryString != null) {",
+   "uri = new URI(uriString + \"?\" + queryString);",
+   "uri = new URI(uriString);",
+   "} catch (Exception e) {",
+   "uri = URI.create(uriString);",
+   "String context = \"\";",
+   "String callback = parsedUri.getParameter(ConfigKey.CALLBACK.getKeyValue());"
+  ],
+  "repaired": false,
+  "prompt_tokens": 2791,
+  "completion_tokens": 1169,
+  "runs": [
+   {
+    "marker": "TNT9q<b>",
+    "exec_status": "ok",
+    "sink_value": "TNT9q<b>~~~~~~~~"
+   }
+  ],
+  "status": "unfaithful",
+  "marker_reached": true,
+  "keep": true
+ }
+]

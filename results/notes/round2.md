@@ -121,7 +121,7 @@ Real projects (3 CVEs, 3 samples):
 | N4 = N2 + triage | 3/3, 3/3, 2/3 | 40.0 ± 7.8 | 0.528 ± 0.039 |
 
 - The OWASP ranking and every headline number are stable (sd <= 0.035). N5's FPR stays at
-  0-0.008 and its F1 at 0.985 ± 0.007; the N5 v2 sample-0 number (0.994) is at the top of
+  0-0.0125 (at most one FP per sample) and its F1 at 0.985 ± 0.007; the N5 v2 sample-0 number (0.994) is at the top of
   that range, so the report should quote the mean.
 - Real projects: N1 misses spark 2.7.1 in every sample. N4 misses jolokia in sample 2: that
   sample's N2 specs lack the Writer.write XSS sinks, Tai-e finds only 2 alarms (the CVE among
@@ -130,3 +130,14 @@ Real projects (3 CVEs, 3 samples):
 - Labels: items that appear only in repetitions, N5 or triage v2 are labelled by the same
   rules plus 8 new ones (scripts/prelabel_real.py, 64 new keys). The author verified all 129
   labels on 2026-11-28.
+
+## 4. N5-real repetitions (2026-11-29, scripts/run_n5_real_reps.sh)
+
+N5-real on samples 1 and 2 (bases: N1-real and N4-real of the same sample). 4 LLM read timeouts
+in spark N1 r1 were rerun. scripts/hybrid_real.py now aggregates samples 0-2
+(results/processed/real/HYBRID.md):
+- N5 removes no alarm in any sample. Verified N1 findings: 15/15 TP (vs 32/49 for the rest).
+- Every marker-missed slice is unfaithful (29 items: 19 TP, 10 FP).
+- H = N1 + verified N4: 3/3 CVEs in every sample, precision 0.70 ± 0.04 (N4 0.53 ± 0.04,
+  union 0.60 ± 0.01); variant-as-FP 0.64 ± 0.09 (union 0.57 ± 0.02). In sample 2 N4 misses
+  Jolokia but N1 finds it.
