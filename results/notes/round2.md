@@ -61,7 +61,7 @@ Findings:
 - The Jolokia JVM-agent front end (JDK HttpExchange, not a servlet request) cannot be
   modelled by the servlet mock: those slices are unfaithful (adapted source reads); they keep
   the alarm.
-- Cost: +7 to +36 LLM calls per run (one per item plus repairs), 1-4 min.
+- Cost: +3 to +60 LLM calls per run over the base (one per item plus repairs), +7 s to +4.3 min (corrected 2026-11-29).
 
 ## 2. Fixing the cross-handler ci-merge FPs (17 of N4's 20 FPs)
 
